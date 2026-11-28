@@ -2,17 +2,19 @@
  "date": "2026-11-28",
  "new": [],
  "diagnostics": {
-  "items_received": 3305,
-  "items_fresh": 3148,
-  "detected": 60,
-  "relevance_accepted": 42,
-  "relevance_rejected": 18,
+  "items_received": 3387,
+  "items_fresh": 3238,
+  "detected": 95,
+  "relevance_accepted": 76,
+  "relevance_rejected": 19,
   "region_rejected": 1,
-  "candidates": 41,
+  "candidates": 75,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 11,
-   "foreign_event_geography_overrides_org_dictionary": 5,
-   "regional_deputy_appointee_not_identified": 2
+   "missing_regional_event_anchor": 10,
+   "foreign_event_geography_overrides_org_dictionary": 4,
+   "regional_deputy_appointee_not_identified": 3,
+   "proceeding_without_explicit_region": 1,
+   "election_date_is_not_governor_departure": 1
   },
   "rejected_examples": [
    {
@@ -32,16 +34,6 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Саша Золотовицкий возглавит театр \"Практика\"",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Александр Золотовицкий возглавит театр \"Практика\"",
-    "source": "РИА Новости"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Александр Беглов стал почетным гражданином Ханоя",
     "source": "Коммерсантъ Санкт-Петербург"
    },
@@ -49,11 +41,6 @@
     "reason": "missing_regional_event_anchor",
     "title": "Новым худруком театра «Практика» станет Александр Золотовицкий",
     "source": "Ведомости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "У тюменского завода «Фармасинтез» сменился гендиректор",
-    "source": "АБН24"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -89,10 +76,25 @@
     "reason": "missing_regional_event_anchor",
     "title": "Александр Беглов стал почетным гражданином Ханоя",
     "source": "Google Новости · Ленинградская область"
+   },
+   {
+    "reason": "regional_deputy_appointee_not_identified",
+    "title": "Врио главы Мурманской области назначена заместитель губернатора",
+    "source": "Google Новости · Ленинградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Агентство государственной противопожарной службы возглавил Андрей Варюхин",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Председатель областного суда переназначен на второй срок",
+    "source": "Google Новости · Калининградская область"
    }
   ],
-  "not_detected": 3088,
-  "duplicates": 41,
+  "not_detected": 3143,
+  "duplicates": 75,
   "new_events": 0,
   "sources": [
    {
@@ -117,8 +119,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 86",
+    "items": 86
    },
    {
     "id": "interfax",
@@ -127,8 +129,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 116",
-    "items": 116
+    "status": "rss 120",
+    "items": 120
    },
    {
     "id": "vedomosti",
@@ -142,8 +144,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "genproc_tg",
@@ -177,8 +179,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 70",
-    "items": 70
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "genproc_78",
@@ -192,8 +194,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lo_zaks",
@@ -242,8 +244,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "newsvo",
@@ -267,13 +269,13 @@
    },
    {
     "id": "klops",
-    "status": "html 26",
-    "items": 26
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 78",
-    "items": 78
+    "status": "rss 73",
+    "items": 73
    },
    {
     "id": "genproc_39",
@@ -317,8 +319,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 14",
-    "items": 14
+    "status": "html 17",
+    "items": 17
    },
    {
     "id": "genproc_10",
@@ -327,8 +329,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "informpskov",
@@ -392,8 +394,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -402,13 +404,13 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "dp_tg",
@@ -417,8 +419,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lentv24_tg",
@@ -432,8 +434,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -447,8 +449,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mchs_10_tg",
@@ -472,8 +474,8 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_arh",
@@ -482,18 +484,18 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 14",
-    "items": 14
+    "status": "rss 12",
+    "items": 12
    },
    {
     "id": "gnews_klg",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_mur",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "gnews_kar",
@@ -502,13 +504,13 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 16",
+    "items": 16
    },
    {
     "id": "gnews_nov",
@@ -529,17 +531,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "bnkomi",
    "name": "БНК",
    "status": "error: ReadTimeout"
-  },
-  {
-   "id": "gnews_mur",
-   "name": "Google Новости · Мурманская область",
-   "status": "error: HTTP 429"
   }
  ]
 }

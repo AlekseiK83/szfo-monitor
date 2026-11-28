@@ -1,5 +1,20 @@
 [
  {
+  "type": "obituary",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Вологодская область",
+  "title": "Губернатор Вологодской области рассказал о состоянии ребенка из семьи, где девочка умерла от истощения",
+  "summary": "",
+  "link": "https://47news.ru/articles/296365/",
+  "date": "2026-11-29",
+  "source": "47news",
+  "source_id": "47news",
+  "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "status",
   "level": "head",
   "org_class": "gov",
@@ -31,6 +46,21 @@
    "Ленинградская АЭС",
    "Ленинградской АЭС"
   ]
+ },
+ {
+  "type": "anniversary",
+  "level": "head",
+  "org_class": "podved",
+  "region": "Архангельская область",
+  "title": "Архангельская городская клиническая больница №6 отметила 90-летие · EIA",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeFdibVA5UTZzcU1qMTk3RVYyRk5scVZPVjVMbVhwRkk3VlRZaEFPVHQwYkd1LVBrR25GMThrT2NmcWoxeTN5UF8xak1pTWZjRHJ6cDhMNmdSQTUtR25XdENCY2RzV3dIeHBEVkVEM0E2TEJFdGV2aXdUdDhaOV9zUkNLOXllSy1Ia1NTYkotOGtQUDdTT0VfaXhoVHY0U003T210SzlDbw?oc=5",
+  "date": "2026-11-28",
+  "source": "Google Новости · Архангельская область",
+  "source_id": "gnews_arh",
+  "rank": 4,
+  "person": "",
+  "orgs": []
  },
  {
   "type": "status",

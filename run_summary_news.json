@@ -1,48 +1,18 @@
 {
  "date": "2026-11-29",
- "new": [
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "В Старорусском округе открылся новый тепличный комплекс",
-   "summary": "В Старорусском округе открылся новый тепличный комплекс\n \nКак сообщил губернатор Александр Дронов, там будут выращивать больше миллиона молодых елей в год.\n \n «Этого хватит, чтобы восстанавливать леса в нашей области и делиться саженцами с другими регионами.\n \nЕли растят в специальных контейнерах — вместе с корнями и земляным комом. Это позволяет работать круглый год, а сами деревья при пересадке ",
-   "link": "https://t.me/novgorodinfo/11456",
-   "date": "2026-11-29",
-   "source": "Официально 53. Новгородская область (Telegram)",
-   "source_id": "nov_official_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "title",
-   "level": "head",
-   "org_class": "person",
-   "region": "Калининградская область",
-   "title": "Президент присвоил звание «Мать-героиня» Вере Вениковой из Калининграда",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00R0JULVJ6b094bVZnSFNacTFnRG9xcWdTN2U2b3NuN1hVQi1JNlQ4RU9ZSm5hNzR5LXBwM3VmQmF1RTczRVU3WFNlRHpBYS16Z3JDUFFla3IxX0xId3ZnMmZEYV8tdW1qeFp3RWhtMA?oc=5",
-   "date": "2026-11-29",
-   "source": "Google Новости · Калининградская область",
-   "source_id": "gnews_klg",
-   "rank": 4,
-   "person": "Вере Вениковой",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3264,
-  "items_fresh": 3098,
-  "detected": 85,
-  "relevance_accepted": 71,
-  "relevance_rejected": 15,
+  "items_received": 3231,
+  "items_fresh": 3050,
+  "detected": 70,
+  "relevance_accepted": 58,
+  "relevance_rejected": 13,
   "region_rejected": 0,
-  "candidates": 71,
+  "candidates": 58,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 9,
-   "foreign_event_geography_overrides_org_dictionary": 3,
+   "missing_regional_event_anchor": 7,
+   "foreign_event_geography_overrides_org_dictionary": 2,
+   "greenhouse_without_major_investment_or_scale": 1,
    "advertisement_disclosure": 1,
    "proceeding_without_explicit_region": 1,
    "election_date_is_not_governor_departure": 1
@@ -65,22 +35,22 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "Пашинян готов уйти в отставку, если не будет референдума по конституции",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Новым худруком театра «Практика» станет Александр Золотовицкий",
     "source": "Ведомости"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Жизни детей из семьи, где погибла пятилетняя девочка, ничего не угрожает",
-    "source": "cherinfo.ru"
+    "reason": "greenhouse_without_major_investment_or_scale",
+    "title": "В Старорусском округе открылся новый тепличный комплекс",
+    "source": "Официально 53. Новгородская область (Telegram)"
    },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Александр Беглов стал почетным гражданином Ханоя",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушел из жизни почетный гражданин Самарской области Владимир Ощепков",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -105,23 +75,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Арестованному и уволенному Путиным Чибису нашли замену на посту губернатора",
-    "source": "Google Новости · Мурманская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин отправил в отставку губернатора Чибиса на фоне дела о хищениях",
-    "source": "Google Новости · Мурманская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Константин Широков назначен заместителем министра культурного наследия региона",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3012,
-  "duplicates": 69,
-  "new_events": 2,
+  "not_detected": 2979,
+  "duplicates": 58,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -205,8 +165,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -230,8 +190,8 @@
    },
    {
     "id": "47news",
-    "status": "html 117",
-    "items": 117
+    "status": "html 118",
+    "items": 118
    },
    {
     "id": "online47",
@@ -270,8 +230,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 3",
+    "items": 3
    },
    {
     "id": "newsvo",
@@ -295,13 +255,13 @@
    },
    {
     "id": "klops",
-    "status": "html 24",
-    "items": 24
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "genproc_39",
@@ -345,8 +305,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 17",
-    "items": 17
+    "status": "html 18",
+    "items": 18
    },
    {
     "id": "genproc_10",
@@ -355,8 +315,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "informpskov",
@@ -420,8 +380,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "bport_tg",
@@ -460,8 +420,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "komiinform_tg",
@@ -495,13 +455,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 19",
+    "items": 19
    },
    {
     "id": "gnews_lo",
-    "status": "rss 21",
-    "items": 21
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "gnews_arh",
@@ -525,8 +485,8 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 18",
+    "items": 18
    },
    {
     "id": "gnews_psk",
@@ -535,13 +495,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "gnews_nov",
-    "status": "rss 23",
-    "items": 23
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "rosbalt",

@@ -15,6 +15,36 @@
   "orgs": []
  },
  {
+  "type": "launch",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Новгородская область",
+  "title": "В Старорусском округе открылся новый тепличный комплекс",
+  "summary": "В Старорусском округе открылся новый тепличный комплекс\n \nКак сообщил губернатор Александр Дронов, там будут выращивать больше миллиона молодых елей в год.\n \n «Этого хватит, чтобы восстанавливать леса в нашей области и делиться саженцами с другими регионами.\n \nЕли растят в специальных контейнерах — вместе с корнями и земляным комом. Это позволяет работать круглый год, а сами деревья при пересадке ",
+  "link": "https://t.me/novgorodinfo/11456",
+  "date": "2026-11-29",
+  "source": "Официально 53. Новгородская область (Telegram)",
+  "source_id": "nov_official_tg",
+  "rank": 1,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "title",
+  "level": "head",
+  "org_class": "person",
+  "region": "Калининградская область",
+  "title": "Президент присвоил звание «Мать-героиня» Вере Вениковой из Калининграда",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00R0JULVJ6b094bVZnSFNacTFnRG9xcWdTN2U2b3NuN1hVQi1JNlQ4RU9ZSm5hNzR5LXBwM3VmQmF1RTczRVU3WFNlRHpBYS16Z3JDUFFla3IxX0xId3ZnMmZEYV8tdW1qeFp3RWhtMA?oc=5",
+  "date": "2026-11-29",
+  "source": "Google Новости · Калининградская область",
+  "source_id": "gnews_klg",
+  "rank": 4,
+  "person": "Вере Вениковой",
+  "orgs": []
+ },
+ {
   "type": "obituary",
   "level": "head",
   "org_class": "gov",

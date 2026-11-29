@@ -1146,3 +1146,120 @@ class TestHumanAnniversaryNoise20261128(unittest.TestCase):
         ]}
         kept, _ = nm.reconcile([false_event, true_event], cfg)
         self.assertEqual([e["title"] for e in kept], [true_event["title"]])
+
+
+class TestEditorialScopeRelease20261129(unittest.TestCase):
+    """29.11: социальные персональные награды, малые теплицы, планы и бытовые ЧП."""
+
+    MOTHER = 'Президент присвоил звание «Мать-героиня» Вере Вениковой из Калининграда'
+    GREENHOUSE = 'В Старорусском округе открылся новый тепличный комплекс'
+    GREENHOUSE_LEAD = (
+        'Губернатор Новгородской области рассказал, что здесь будут выращивать '
+        'более миллиона сеянцев ели. Проект обошёлся в 58,269 млн рублей.'
+    )
+    SUBWAY = 'В Смольном назвали сроки открытия "Каменки" и "Богатырской"'
+    CRIME = (
+        'Губернатор Вологодской области рассказал о состоянии ребенка '
+        'из семьи, где девочка умерла от истощения'
+    )
+
+    def src(self, region):
+        return {'id': 'editorial_20261129', 'name': 'Региональный источник',
+                'region': region, 'rank': 3}
+
+    def test_personal_mother_heroine_presidential_title_not_second_stream(self):
+        for headline in (self.MOTHER,
+                         'Калининградке Вере Вениковой присвоили звание «Мать-героиня»',
+                         'Жительница Псковской области получила звание мать-героиня'):
+            with self.subTest(headline=headline):
+                self.assertIsNone(nm.detect_all(headline, '', ORGS))
+
+    def test_real_awards_to_managers_and_organizations_remain(self):
+        self.assertEqual(nm.detect_all(
+            'Ректору университета присвоено звание почётного гражданина Петербурга', '', ORGS)['type'], 'title')
+        self.assertEqual(nm.detect_all(
+            'Севмаш награждён орденом «За заслуги перед Отечеством» I степени', '', ORGS)['type'], 'award')
+
+    def test_mother_heroine_who_is_actually_appointed_remains_appointment(self):
+        headline = 'Мать-героиня Анна Иванова назначена министром социальной защиты Мурманской области'
+        d = nm.detect_all(headline, '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'appointment')
+
+    def test_greenhouse_release_with_governor_in_lead_is_minor(self):
+        d = nm.detect_all(self.GREENHOUSE, self.GREENHOUSE_LEAD, ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'launch')
+        self.assertEqual(nm.event_relevance(self.GREENHOUSE, self.GREENHOUSE_LEAD, d,
+                                            self.src('Новгородская область'), ORGS),
+                         (False, 'greenhouse_without_major_investment_or_scale'))
+
+    def test_greenhouse_one_million_seedlings_not_capital_investment(self):
+        self.assertTrue(nm.minor_greenhouse_launch(
+            self.GREENHOUSE, 'В Старорусском лесничестве будут выращивать 1 миллион сеянцев. '
+                             'Строительство стоило 58 миллионов рублей.'))
+
+    def test_large_greenhouse_investments_remain(self):
+        title = 'В Новгородской области открыли тепличный комплекс'
+        lead = 'Правительство сообщило, что инвестиции в проект составили 3 млрд рублей.'
+        d = nm.detect_all(title, lead, ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'launch')
+        self.assertFalse(nm.minor_greenhouse_launch(title, lead))
+        self.assertTrue(nm.event_relevance(title, lead, d,
+                                          self.src('Новгородская область'), ORGS)[0])
+
+    def test_large_greenhouse_by_area_remains(self):
+        self.assertFalse(nm.minor_greenhouse_launch(
+            'В Псковской области открылся тепличный комплекс',
+            'Площадь нового комплекса составляет 35 гектаров.'))
+        self.assertFalse(nm.minor_greenhouse_launch(
+            'В Псковской области открылся тепличный комплекс',
+            'Создано 300 новых рабочих мест.'))
+
+    def test_future_metro_opening_date_is_not_actual_opening(self):
+        self.assertIsNone(nm.detect_all(
+            self.SUBWAY,
+            'Правительство Санкт-Петербурга сообщило, что открытие станций метро '
+            'планируется в 2029 году.', ORGS))
+        self.assertIsNone(nm.detect_all(
+            'В Петербурге назвали дату открытия новой станции метро',
+            'Комитет по строительству отчитался о ходе работ.', ORGS))
+
+    def test_completed_metro_launch_not_confused_with_opening_schedule(self):
+        title = 'В Петербурге открыли новый участок метрополитена'
+        lead = 'Правительство Санкт-Петербурга завершило строительство и ввело объект в эксплуатацию.'
+        d = nm.detect_all(title, lead, ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'launch')
+        self.assertTrue(nm.event_relevance(title, lead, d,
+                                          self.src('Санкт-Петербург'), ORGS)[0])
+
+    def test_governor_commenting_on_deceased_child_is_not_obituary(self):
+        self.assertIsNone(nm.detect_all(self.CRIME,
+            'Георгий Филимонов рассказал, что мальчик остаётся в реанимации.', ORGS))
+        self.assertIsNone(nm.detect_all(
+            'Глава Карелии сообщил, что в больнице умерла девочка',
+            'Правительство региона прокомментировало случившееся.', ORGS))
+
+    def test_actual_director_obituary_still_recognized(self):
+        d = nm.detect_all('Скончался бывший генеральный директор Севмаша Николай Калистратов', '', ORGS)
+        self.assertEqual(d['type'], 'obituary')
+
+    def test_reconciliation_removes_all_four_archived_false_positives(self):
+        cases = [
+            (self.MOTHER, '', 'Калининградская область', 'title'),
+            (self.GREENHOUSE, self.GREENHOUSE_LEAD, 'Новгородская область', 'launch'),
+            (self.SUBWAY, 'Правительство Петербурга назвало сроки открытия метро в 2029 году.', 'Санкт-Петербург', 'launch'),
+            (self.CRIME, 'Губернатор рассказал о состоянии мальчика.', 'Вологодская область', 'obituary'),
+        ]
+        events = [{
+            'title': title, 'summary': summary, 'region': region, 'type': t,
+            'date': '2026-11-29', 'level': 'head', 'org_class': 'gov',
+            'source_id': 'editorial_20261129', 'source': 'Региональный источник',
+            'rank': 3, 'link': f'https://test.invalid/{i}', 'person': '', 'orgs': []
+        } for i, (title, summary, region, t) in enumerate(cases)]
+        cfg = {'organizations': ORGS,
+               'sources': [self.src('Новгородская область')]}
+        kept, _seen = nm.reconcile(events, cfg)
+        self.assertEqual(kept, [])

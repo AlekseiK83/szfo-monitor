@@ -2,48 +2,33 @@
  "date": "2026-11-29",
  "new": [
   {
-   "type": "obituary",
+   "type": "launch",
    "level": "head",
    "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "Губернатор Вологодской области рассказал о состоянии ребенка из семьи, где девочка умерла от истощения",
-   "summary": "",
-   "link": "https://47news.ru/articles/296365/",
+   "region": "Санкт-Петербург",
+   "title": "В Смольном назвали сроки открытия \"Каменки\" и \"Богатырской\"",
+   "summary": "Петербургские власти назвали сроки открытия станций метро \"Каменка\" и \"Богатырская\". Ответ на вопрос в рамках прямой линии губернатора Александра Беглова дал комитет по строительству. Корреспондент \"ДП\" поинтересовался, когда планируется ближайшее открытие станции метро в Северной столице. \"Открытие станций метро \"Каменка\" и \"Богатырская\" запланировано на 2029 год. В настоящее время полностью заве",
+   "link": "https://www.dp.ru/a/2026/11/29/v-smolnom-nazvali-sroki-otkritija",
    "date": "2026-11-29",
-   "source": "47news",
-   "source_id": "47news",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
    "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "anniversary",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Архангельская область",
-   "title": "Архангельская городская клиническая больница №6 отметила 90-летие · EIA",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeFdibVA5UTZzcU1qMTk3RVYyRk5scVZPVjVMbVhwRkk3VlRZaEFPVHQwYkd1LVBrR25GMThrT2NmcWoxeTN5UF8xak1pTWZjRHJ6cDhMNmdSQTUtR25XdENCY2RzV3dIeHBEVkVEM0E2TEJFdGV2aXdUdDhaOV9zUkNLOXllSy1Ia1NTYkotOGtQUDdTT0VfaXhoVHY0U003T210SzlDbw?oc=5",
-   "date": "2026-11-28",
-   "source": "Google Новости · Архангельская область",
-   "source_id": "gnews_arh",
-   "rank": 4,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3275,
-  "items_fresh": 3054,
-  "detected": 94,
-  "relevance_accepted": 73,
-  "relevance_rejected": 21,
+  "items_received": 3258,
+  "items_fresh": 3056,
+  "detected": 87,
+  "relevance_accepted": 69,
+  "relevance_rejected": 18,
   "region_rejected": 1,
-  "candidates": 72,
+  "candidates": 68,
   "rejection_reasons": {
    "missing_regional_event_anchor": 12,
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "regional_deputy_appointee_not_identified": 3,
+   "foreign_event_geography_overrides_org_dictionary": 3,
+   "regional_deputy_appointee_not_identified": 1,
    "proceeding_without_explicit_region": 1,
    "election_date_is_not_governor_departure": 1
   },
@@ -80,17 +65,12 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "Жизни детей из семьи, где погибла пятилетняя девочка, ничего не угрожает",
+    "source": "cherinfo.ru"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Александр Беглов стал почетным гражданином Ханоя",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "regional_deputy_appointee_not_identified",
-    "title": "Врио главы Мурманской области назначена заместитель губернатора",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушел из жизни почетный гражданин Самарской области Владимир Ощепков",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -120,13 +100,18 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Максим Коновалов назначен генеральным директором страховой компании «Согласие-Вита",
-    "source": "Google Новости · Архангельская область"
+    "title": "Председатель областного суда переназначен на второй срок",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "proceeding_without_explicit_region",
+    "title": "Суд в Москве арестовал губернатора Мурманской области Андрея Чибиса",
+    "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 2960,
-  "duplicates": 70,
-  "new_events": 2,
+  "not_detected": 2969,
+  "duplicates": 67,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -150,8 +135,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 90",
+    "items": 90
    },
    {
     "id": "interfax",
@@ -160,8 +145,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 69",
-    "items": 69
+    "status": "rss 71",
+    "items": 71
    },
    {
     "id": "vedomosti",
@@ -190,8 +175,8 @@
    },
    {
     "id": "rosguard",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "spb_smolny_tg",
@@ -210,8 +195,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -225,8 +210,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lo_zaks",
@@ -235,8 +220,8 @@
    },
    {
     "id": "47news",
-    "status": "html 114",
-    "items": 114
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
@@ -250,13 +235,13 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "region29",
@@ -275,13 +260,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "newsvo",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "krassever",
@@ -305,8 +290,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "genproc_39",
@@ -315,8 +300,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 57",
-    "items": 57
+    "status": "html 56",
+    "items": 56
    },
    {
     "id": "mur_gub_tg",
@@ -350,8 +335,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 6",
+    "items": 6
    },
    {
     "id": "genproc_10",
@@ -360,8 +345,8 @@
    },
    {
     "id": "pln",
-    "status": "html 84",
-    "items": 84
+    "status": "rss 5",
+    "items": 5
    },
    {
     "id": "informpskov",
@@ -380,8 +365,8 @@
    },
    {
     "id": "bnkomi",
-    "status": "html 25",
-    "items": 25
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "bnkomi_tg",
@@ -400,8 +385,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "nov_official_tg",
@@ -435,8 +420,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "first_arctic_tg",
@@ -450,8 +435,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "lentv24_tg",
@@ -500,23 +485,23 @@
    },
    {
     "id": "gnews_spb",
+    "status": "rss 19",
+    "items": 19
+   },
+   {
+    "id": "gnews_lo",
+    "status": "rss 44",
+    "items": 44
+   },
+   {
+    "id": "gnews_arh",
     "status": "rss 47",
     "items": 47
    },
    {
-    "id": "gnews_lo",
-    "status": "rss 46",
-    "items": 46
-   },
-   {
-    "id": "gnews_arh",
-    "status": "rss 48",
-    "items": 48
-   },
-   {
     "id": "gnews_vol",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_klg",
@@ -530,23 +515,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_psk",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "rss 16",
-    "items": 16
+    "status": "rss 17",
+    "items": 17
    },
    {
     "id": "gnews_nov",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "rosbalt",
@@ -562,17 +547,6 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
- "failed": [
-  {
-   "id": "rosguard",
-   "name": "Росгвардия",
-   "status": "error: ReadTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
-  }
- ]
+ "sources_failed": 0,
+ "failed": []
 }

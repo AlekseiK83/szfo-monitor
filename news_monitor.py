@@ -510,6 +510,43 @@ def detect(title, summary, organizations):
     return {"type": etype, "level": level, "org_class": org_class or "company", "orgs": orgs}
 
 
+# Заголовок о дате *будущего* ввода — не состоявшееся открытие.
+# Не блокируем настоящие открытия даже если далее обсуждаются другие сроки.
+PENDING_LAUNCH_HEADLINE = re.compile(
+    r"\b(?:срок\w*|дат\w*)\s+(?:планируем\w*\s+)?(?:открыти\w*|ввода|запуска|пуска)\b|"
+    r"\b(?:когда|в\s+каком\s+году)\s+(?:откро\w*|запуст\w*|введут)\b|"
+    r"\b(?:открыти\w*|запуск\w*|пуск)\s+(?:перенес\w*|ожида\w*|планиру\w*)\b",
+    re.I,
+)
+ACTUAL_LAUNCH_HEADLINE = re.compile(
+    r"\b(?:открыл(?:ся|ась|ось|ись|и|а)?|запустил\w*|запущен\w*|"
+    r"введ[её]н\w*\s+в\s+эксплуатацию|ввели\s+в\s+эксплуатацию)\b",
+    re.I,
+)
+
+
+def pending_launch_without_completion(title):
+    return bool(PENDING_LAUNCH_HEADLINE.search(title or "")
+                and not ACTUAL_LAUNCH_HEADLINE.search(title or ""))
+
+
+# Общеизвестное должностное лицо может лишь комментировать трагедию;
+# «девочка умерла» не делает умершим самого губернатора.
+NONEXECUTIVE_DEATH_SUBJECT = re.compile(
+    r"\b(?:девочк\w*|мальчик\w*|реб[её]нк\w*|подрост\w*|школьник\w*|"
+    r"младенц\w*|пациент\w*|пенсионер\w*|водител\w*|пассажир\w*)"
+    r"(?:\s+[^\s,.!?;:]+){0,5}\s+(?:умер\w*|погиб\w*|скончал\w*)\b|"
+    r"\b(?:умер\w*|погиб\w*|скончал\w*)\s+"
+    r"(?:[^\s,.!?;:]+\s+){0,4}(?:девочк\w*|мальчик\w*|"
+    r"реб[её]нк\w*|подрост\w*|школьник\w*|младенц\w*)\b",
+    re.I,
+)
+
+
+def routine_private_tragedy(title):
+    return bool(NONEXECUTIVE_DEATH_SUBJECT.search(title or ""))
+
+
 def detect_extra(title, summary, organizations, region_hint=None):
     """Инфоповоды по ключевым учреждениям и компаниям (кроме назначений и званий).
 
@@ -521,12 +558,16 @@ def detect_extra(title, summary, organizations, region_hint=None):
     lead = title + " " + first_sentence(summary)
     if UNCERTAIN_EXTRA.search(lead) or NOT_OUR_SCOPE.search(lead):
         return None
+    if pending_launch_without_completion(title):
+        return None
     orgs = find_org_names(head, organizations)
     org_class = classify_org(head)
     known = bool(orgs) or org_class in ("gov", "force", "podved")
     has_pos = POSITION.search(head)
 
     # 1. Смерть руководителя или известного лица, связанного с учреждением
+    if OBITUARY.search(lead) and routine_private_tragedy(title):
+        return None
     if OBITUARY.search(lead) and ((has_pos and (known or org_class)) or TITLE_NOUN.search(head)) \
             and not (re.search(r"\b(?:бывш\w+|экс-|ветеран\w*|пенсионер\w*|в\s+прошлом|почётн\w+\s+работник|заслуженн\w+\s+(?:работник|строител|врач|учител|юрист|экономист|энергетик|машиностроител|деятел)\w*\s+(?:РФ|России))", head, re.I)
                      and not CORE_TITLE.search(head) and not orgs):      # бывший глава Севмаша — да, бывший управляющий трестом — нет
@@ -723,7 +764,16 @@ def routine_sports_result(title):
                 and _SPORTS_VICTORY.search(title))
 
 
+# «Мать-героиня» — подлинное государственное звание, но награда частному
+# лицу не является кадровым/институциональным событием второго потока.
+# Первый поток указов Президента (generate.py) не затрагивается.
+PERSONAL_FAMILY_TITLE = re.compile(r"\bмать[\s-]+героин[яеию]\b", re.I)
+
+
 def detect_all(title, summary, organizations):
+    if (PERSONAL_FAMILY_TITLE.search(title or "")
+            and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
+        return None
     if routine_sports_result(title):
         return None
     # Подтверждённое процессуальное событие о должностном лице сохраняем.
@@ -1051,6 +1101,38 @@ def followup_appointment_commentary(title, summary=""):
                 re.search(r"\b(?:назначен[аыо]?|стал[аи]?|стала|возглавил[аи]?)\b", summary, re.I))
 
 
+# Частный/лесовосстановительный тепличный комплекс — не крупная
+# промышленная инвестиция только из-за слова «комплекс» и упоминания
+# губернатора. Большие инвестиции / площади / новые рабочие места сохраняем.
+GREENHOUSE_FACILITY = re.compile(
+    r"\b(?:тепличн\w*\s+(?:комплекс\w*|хозяйств\w*|питомник\w*)|"
+    r"теплиц[аыуе])\b", re.I,
+)
+GREENHOUSE_MAJOR_CAPEX = re.compile(
+    r"\b(?:инвестиц\w*|вложени\w*|стоимост\w*|финансирован\w*|"
+    r"строительств\w*|проект\w*)[^.!?]{0,110}"
+    r"\b\d+(?:[.,]\d+)?\s*(?:млрд|миллиард\w*)\s*(?:рубл\w*|₽)?\b",
+    re.I,
+)
+GREENHOUSE_HECTARES = re.compile(r"\b(\d+(?:[.,]\d+)?)\s*(?:га|гектар\w*)\b", re.I)
+GREENHOUSE_JOBS = re.compile(r"\b(\d[\d ]*)\s+(?:нов\w*\s+)?(?:рабочих\s+мест|сотрудник\w*)\b", re.I)
+
+
+def minor_greenhouse_launch(title, summary=""):
+    if not GREENHOUSE_FACILITY.search(title or ""):
+        return False
+    anchor = (title or "") + " " + first_sentence(normalize(summary or ""), limit=600)
+    if GREENHOUSE_MAJOR_CAPEX.search(anchor):
+        return False
+    for m in GREENHOUSE_HECTARES.finditer(anchor):
+        if float(m.group(1).replace(",", ".")) >= 20:
+            return False
+    for m in GREENHOUSE_JOBS.finditer(anchor):
+        if int(re.sub(r"\D", "", m.group(1))) >= 200:
+            return False
+    return True
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
     extra_reason = extra_quality_rejection(title, summary, detection)
@@ -1072,6 +1154,10 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "hotel_project_not_opened"
     if detection["type"] == "launch" and minor_local_utility_launch(title, summary):
         return False, "minor_local_utility_without_regional_scale"
+    if detection["type"] == "launch" and pending_launch_without_completion(title):
+        return False, "future_launch_date_not_commissioning"
+    if detection["type"] == "launch" and minor_greenhouse_launch(title, summary):
+        return False, "greenhouse_without_major_investment_or_scale"
     if detection["type"] not in ("workforce", "proceeding") and outside_szfo_event_focus(
             title, summary, source, detection.get("orgs", ()), detection["type"]):
         return False, "foreign_event_geography_overrides_org_dictionary"

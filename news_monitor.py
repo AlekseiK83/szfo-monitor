@@ -105,8 +105,39 @@ LEAVE_VERB = re.compile(
     r"\b(?:покинул[аи]?\s+(?:пост|должност|свой\s+пост)|покидает\s+(?:пост|должност)|покинет\s+(?:пост|должност|свой\s+пост)|покинут\s+(?:пост|должност)|уходит\s+(?:в\s+отставку|с\s+поста|"
     r"с\s+должности)|уш[её]л\s+(?:в\s+отставку|с\s+поста)|ушла\s+(?:в\s+отставку|с\s+поста)|"
     r"уйд[её]т\s+(?:в\s+отставку|с\s+поста|с\s+должности)|уходят\s+(?:в\s+отставку|с\s+пост)|переш[её]л\s+(?:на\s+работу\s+)?(?:в|на\s+(?:пост|должност|работу))|переходит\s+(?:на\s+работу\s+)?(?:в|на\s+(?:пост|должност|работу))|отставк[аеиу]|освобожд[её]н[аы]?\s+от\s+должност|освободил[аи]?\s+от\s+должност|"
-    r"отправлен[аы]?\s+в\s+отставку|уволен[аы]?|лишил[аи]?сь\s+(?:поста|должности)|сложил[аи]?\s+полномочия)",
+    r"отправлен[аы]?\s+в\s+отставку|уволен[аоы]?\b|лишил[аи]?сь\s+(?:поста|должности)|сложил[аи]?\s+полномочия)",
     re.I)
+# Отставка руководителя должна относиться именно к нему, а не к работнику,
+# которого директор уволил или о котором он сообщил. Формы «уволенного» и
+# «уволенной» — атрибуты прошлого увольнения, не новое решение.
+_DISMISSED_LEADER = (
+    r"(?:гендиректор\w*|генеральн\w+\s+директор\w*|директор\w*|"
+    r"руководител\w*|начальник\w*|министр\w*|губернатор\w*|"
+    r"ректор\w*|главврач\w*|председател\w*|вице-губернатор\w*|"
+    r"глав[ауые]\b|замдиректор\w*)"
+)
+_DISMISSAL_PASSIVE = re.compile(
+    r"\b" + _DISMISSED_LEADER + r"\b[^.!?;:,]{0,85}\b(?:был[ао]?\s+)?уволен[аоы]?\b|"
+    r"\bуволен[аоы]?\b[^.!?;:,]{0,60}\b" + _DISMISSED_LEADER + r"\b",
+    re.I,
+)
+_DISMISSAL_ACTIVE = re.compile(
+    r"\b(?:уволил[аи]?|увольняют|уволят)\b[^.!?;:,]{0,90}\b"
+    r"(?:генеральн\w+\s+)?(?:директора|гендиректора|руководителя|начальника|"
+    r"министра|губернатора|ректора|главврача|председателя|главу|"
+    r"вице-губернатора|замдиректора)\b",
+    re.I,
+)
+
+
+def dismissed_leader_in_headline(title):
+    """True только для подтверждённого увольнения должностного лица в заголовке."""
+    title = normalize(title or "")
+    if re.search(r"\b(?:не\s+(?:был[ао]?\s+)?уволен[аоы]?|уволен[аоы]?\s+не\s+был[ао]?)\b", title, re.I):
+        return False  # «директор не был уволен» — сообщение об отсутствии решения
+    return bool(_DISMISSAL_PASSIVE.search(title) or _DISMISSAL_ACTIVE.search(title))
+
+
 POSITION = re.compile(
     r"\b(?:губернатор|вице-губернатор|глав(?:а|ы|у|е|ой|ою)\b|руководител|председател|зампред|заместител|"
     r"министр|директор|гендиректор|генеральн\w+\s+директор|начальник|ректор|главн(?:ый|ого|ым|ому)\s+врач|"
@@ -271,6 +302,45 @@ LAUNCH_SCALE = re.compile(r"\b(?:млрд|миллиард|крупнейш|пе
 LAUNCH_OBJECT = re.compile(r"\b(?:выпуск|производств|серийн|на\s+воду|эксплуатаци|строительств|контракт|заложил|первый\s+камень|"
                            r"лини[июя]|агрегат|цех|завод|терминал|энергоблок|судн[оа]|корабл|ледокол|мощност|месторожден|скважин|"
                            r"печ[ьи]\b|домн|стан\b|установк|комплекс|участок|очеред[ьи])", re.I)
+# «Начала выпуск новой модели / запустила производство настоек» —
+# запуск товарной категории, а не автоматически ввод нового промышленного объекта.
+# Исключение: подтверждённый запуск нового цеха, завода или технологической линии.
+_PRODUCT_START = re.compile(
+    r"\b(?:запустил[аи]?|начал[аио]?|приступил[аи]?\s+к)\s+"
+    r"(?:серийн\w+\s+)?(?:выпуск\w*|производств\w*)\b|"
+    r"\b(?:нов\w+\s+)?(?:бренд\w*|модел\w*|линейк\w*|"
+    r"ассортимент\w*|категори\w*|вкус\w*)\b[^.!?]{0,55}"
+    r"\b(?:выпуск\w*|производств\w*|запустил\w*)\b",
+    re.I,
+)
+_ACTUAL_FACILITY_START = re.compile(
+    r"\b(?:открыл[аи]?|запустил[аи]?|вв[её]л[иа]?\s+в\s+эксплуатацию|"
+    r"ввели\s+в\s+эксплуатацию|введ[её]н[аоы]?\s+в\s+эксплуатацию|"
+    r"построил[аи]?|создал[аи]?)\b[^.!?;:,]{0,115}?\b"
+    r"(?:нов\w+\s+)?(?:производственн\w+\s+|технологическ\w+\s+)?"
+    r"(?:лини[юияе]\b|цех\w*\b|завод\w*\b|корпус\w*\b|"
+    r"производственн\w*\s+комплекс\w*\b|мощност\w*\b)",
+    re.I,
+)
+
+_NEW_FACILITY_AS_SUBJECT = re.compile(
+    r"\bнов\w+\s+(?:завод\w*|цех\w*|производственн\w+\s+комплекс\w*)\b"
+    r"[^.!?;]{0,115}\b(?:запустил[аи]?|начал[аио]?\s+(?:выпуск|производств))\b",
+    re.I,
+)
+
+
+def routine_product_start(title, summary=""):
+    """Отделить запуск ассортимента от фактического ввода мощностей."""
+    title = normalize(title or "")
+    if not _PRODUCT_START.search(title):
+        return False
+    lead = first_sentence(normalize(summary or ""), limit=380)
+    return not (_ACTUAL_FACILITY_START.search(title) or
+                _NEW_FACILITY_AS_SUBJECT.search(title) or
+                _ACTUAL_FACILITY_START.search(lead))
+
+
 COURT_ROUTINE = re.compile(r"\d+\s+(?:лет|года?)\s+(?:условно|колонии|лишения|строгого|общего)|\bусловно\b|получил[аи]?\s+(?:срок|\d+\s+(?:лет|года?))|штраф\w*\s+(?:в\s+)?\d|оштрафован|гособвинител|государственн\w+\s+обвин|вынес\w*\s+приговор|приговор\w*\s+вынес|суд\s+(?:вынес|приговорил|признал|назначил\s+наказ)|приговорил|признан\w*\s+виновн|бывш\w+\s+(?:судь|глав|начальник|директор|руководител|министр|заместител|замест|чиновник|депутат|мэр|сотрудник)|экс-", re.I)
 CRIMINAL = re.compile(r"обыск|задержан|арестован|уголовн|приговор|под\s+стражу|домашн\w+\s+арест|арест\w*", re.I)
 MEDIA_SELF = re.compile(r"\b(?:цитируем|СМИ\b|медиа|телеканал\w*\s+(?:вош|стал|призна)|издани[ея]\s+(?:вош|стал|призна)|подписчик|просмотр)", re.I)
@@ -491,7 +561,16 @@ def detect(title, summary, organizations):
         appoint, has_pos = True, True
     if not has_pos:
         return None
-    leave = LEAVE_VERB.search(lead) or GOVERNOR_REMOVAL.search(title)
+    leave_match = LEAVE_VERB.search(lead)
+    direct_dismissal = dismissed_leader_in_headline(title)
+    # «уволенного сотрудника» и «уволен работник, директор сообщил» не
+    # означают отставку директора. Сохраняем другие доказанные формы ухода.
+    leave = bool(GOVERNOR_REMOVAL.search(title) or direct_dismissal or
+                 (leave_match and not leave_match.group(0).lower().startswith("уволен")))
+    # Заголовок об увольнении руководителя важнее общей фразы «кадровое
+    # решение» из аннотации, которая не является новым назначением.
+    if direct_dismissal and not APPOINT_VERB.search(title) and not HEAD_VERB.search(title):
+        appoint = False
     if not appoint and not leave:
         return None
     # «Врио станет один из замов» — предварительное предположение, а не
@@ -605,6 +684,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
                  r"(?:смогут|может|планиру\w*)\s+получить[^.]{0,90}?\b(?:рубл|миллион)|"
                  r"на\s+открытие\s+(?:своего|собственного)\s+(?:дела|бизнеса))", title, re.I):
         lm = None
+    if lm and routine_product_start(title, summary):
+        lm = None  # ассортимент / модель / товарная категория — не ввод объекта
     if lm and (re.search(r"\d+\s*%|процент|больше,?\s+чем|меньше,?\s+чем|снизил|сократил|вырос|упал|закрыл", title, re.I)
                or not (LAUNCH_OBJECT.search(title) or LAUNCH_SCALE.search(title) or LAUNCH_TITLE_NOUN.search(title))):
         lm = None                                      # «закрылось на 39 % больше, чем открылось» — статистика, не запуск
@@ -1156,6 +1237,8 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "minor_local_utility_without_regional_scale"
     if detection["type"] == "launch" and pending_launch_without_completion(title):
         return False, "future_launch_date_not_commissioning"
+    if detection["type"] == "launch" and routine_product_start(title, summary):
+        return False, "product_assortment_not_new_industrial_facility"
     if detection["type"] == "launch" and minor_greenhouse_launch(title, summary):
         return False, "greenhouse_without_major_investment_or_scale"
     if detection["type"] not in ("workforce", "proceeding") and outside_szfo_event_focus(

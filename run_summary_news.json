@@ -1,20 +1,19 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "new": [],
  "diagnostics": {
-  "items_received": 3231,
-  "items_fresh": 3050,
-  "detected": 70,
-  "relevance_accepted": 58,
-  "relevance_rejected": 13,
+  "items_received": 3239,
+  "items_fresh": 2906,
+  "detected": 48,
+  "relevance_accepted": 41,
+  "relevance_rejected": 8,
   "region_rejected": 0,
-  "candidates": 58,
+  "candidates": 41,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 7,
-   "foreign_event_geography_overrides_org_dictionary": 2,
+   "missing_regional_event_anchor": 4,
+   "foreign_event_geography_overrides_org_dictionary": 1,
    "greenhouse_without_major_investment_or_scale": 1,
    "advertisement_disclosure": 1,
-   "proceeding_without_explicit_region": 1,
    "election_date_is_not_governor_departure": 1
   },
   "rejected_examples": [
@@ -27,16 +26,6 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Церемония подъёма флага на атомном подводном крейсере «Пермь»",
     "source": "Президент России"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Владимир Путин провёл встречу с Президентом Казахстана Касым-Жомартом Токаевым, который прибыл в Москву с рабочим визитом",
-    "source": "Кремль. Новости (Telegram)"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Пашинян готов уйти в отставку, если не будет референдума по конституции",
-    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -55,32 +44,17 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Новак возглавил правительственную подкомиссию по развитию цифровых платформ",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Председатель областного суда переназначен на второй срок",
     "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "proceeding_without_explicit_region",
-    "title": "Суд в Москве арестовал губернатора Мурманской области Андрея Чибиса",
-    "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "election_date_is_not_governor_departure",
     "title": "В Мурманской области назвали дату выборов нового губернатора после отставки Андрея Чибиса",
     "source": "Google Новости · Мурманская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Константин Широков назначен заместителем министра культурного наследия региона",
-    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2979,
-  "duplicates": 58,
+  "not_detected": 2857,
+  "duplicates": 41,
   "new_events": 0,
   "sources": [
    {
@@ -115,8 +89,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 82",
-    "items": 82
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "vedomosti",
@@ -165,8 +139,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -175,8 +149,8 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 81",
-    "items": 81
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "lo_tg",
@@ -220,8 +194,8 @@
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -230,8 +204,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "newsvo",
@@ -255,8 +229,8 @@
    },
    {
     "id": "klops",
-    "status": "html 26",
-    "items": 26
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
@@ -305,8 +279,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 18",
-    "items": 18
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -315,8 +289,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 1",
+    "items": 1
    },
    {
     "id": "informpskov",
@@ -380,8 +354,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "bport_tg",
@@ -420,8 +394,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "komiinform_tg",
@@ -435,8 +409,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "mchs_10_tg",
@@ -460,23 +434,23 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_arh",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "gnews_vol",
-    "status": "rss 14",
-    "items": 14
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_klg",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_mur",
@@ -485,23 +459,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 18",
-    "items": 18
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_psk",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_nov",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "rosbalt",

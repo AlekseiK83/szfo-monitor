@@ -1,19 +1,79 @@
 {
  "date": "2026-11-30",
- "new": [],
+ "new": [
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Российской \"дочкой\" Metro будут управлять Йоханнес Толай и Сергей Куропатов",
+   "summary": "Исполняющим обязанности гендиректора \"Metro Россия\" назначен Сергей Куропатов, сообщили в пресс-службе компании. Действующий гендиректор Йоханнес Толай сохранит общее руководство. \"Компания объявляет о переходе на новую структуру руководства в рамках плана долгосрочного развития. Генеральный директор Йоханнес Толай сохраняет за собой стратегическое лидерство, GR и ключевые партнерства. Исполняющим",
+   "link": "https://www.dp.ru/a/2026/11/30/rossijskoj-dochkoj-metro",
+   "date": "2026-11-30",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "Йоханнес Толай",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Петербургская Ladoga запустила производство сладких настоек",
+   "summary": "Петербургская группа Ladoga запустила производство сладких настоек, сообщает \"Коммерсантъ\". Таким образом, компания планирует занять порядка 7% рынка в категории продажи настоек. По данным Ladoga, объём продаж в 2027 году должен составить не менее 350 тыс. декалитров. Производство ведётся на мощностях в Петербурге — для запуска расширили ёмкости под изготовление морсов. Продукт выйдет с семью фрук",
+   "link": "https://www.dp.ru/a/2026/11/30/peterburgskaja-ladoga-zapustila",
+   "date": "2026-11-30",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "leave",
+   "level": "head",
+   "org_class": "force",
+   "region": "Мурманская область",
+   "title": "В Апатитах руководитель учреждения культуры «забыл» про оплату в выходные и праздники",
+   "summary": "Прокуратурой на основании обращения уволенного работника о нарушении трудовых прав проведена проверка в деятельности учреждения культуры в Апатитах.\nБыло установлено, что руководством учреждения не...",
+   "link": "https://severpost.ru/read/216735",
+   "date": "2026-11-30",
+   "source": "СеверПост",
+   "source_id": "severpost",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "business",
+   "region": "Псковская область",
+   "title": "В Псковской области назначен новый региональный управляющий «Почты России»",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQWpIeXlNVC1vN3VJeng3OEgwWUx1dnpOUHE5OUZZdk9TYVVmcEE5aVhZLWhCb2JNdk16b0gwS0FSdF81NTIxck1MOXhWbVlkLUYyeUlaMDdGZDRwQ3hNRlpQT1h0UGNqVkJSQk4wTjFRd3pObHpJV0hiajRzNEhDU2FHSzQxeTJkUFpkdW5xSWRTU0RzQ0dwai1wUlNnQWFmeFU4?oc=5",
+   "date": "2026-11-30",
+   "source": "Google Новости · Псковская область",
+   "source_id": "gnews_psk",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3239,
-  "items_fresh": 2906,
-  "detected": 48,
-  "relevance_accepted": 41,
-  "relevance_rejected": 8,
+  "items_received": 3364,
+  "items_fresh": 3124,
+  "detected": 62,
+  "relevance_accepted": 45,
+  "relevance_rejected": 17,
   "region_rejected": 0,
-  "candidates": 41,
+  "candidates": 45,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 4,
-   "foreign_event_geography_overrides_org_dictionary": 1,
+   "missing_regional_event_anchor": 5,
+   "foreign_event_geography_overrides_org_dictionary": 10,
    "greenhouse_without_major_investment_or_scale": 1,
-   "advertisement_disclosure": 1,
    "election_date_is_not_governor_departure": 1
   },
   "rejected_examples": [
@@ -29,8 +89,18 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Новым худруком театра «Практика» станет Александр Золотовицкий",
-    "source": "Ведомости"
+    "title": "Владимир Путин провёл встречу с президентом АО «Группа Альянс» Мусой Бажаевым",
+    "source": "Кремль. Новости (Telegram)"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новый глава Гагаузии будет включен в состав правительства Молдавии",
+    "source": "Интерфакс"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Мужчина погиб после атаки БПЛА на промзону в Калуге",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "greenhouse_without_major_investment_or_scale",
@@ -44,6 +114,11 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "В МГУ им. Огарёва назначили новых директоров трёх институтов и деканов пяти факультетов",
+    "source": "Google Новости · Вологодская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Председатель областного суда переназначен на второй срок",
     "source": "Google Новости · Калининградская область"
    },
@@ -51,11 +126,36 @@
     "reason": "election_date_is_not_governor_departure",
     "title": "В Мурманской области назвали дату выборов нового губернатора после отставки Андрея Чибиса",
     "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Назначен новый начальник Пограничного управления ФСБ России по Смоленской области",
+    "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ушёл из жизни Почётный гражданин Тверской области Пётр Фёдоров",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ушел из жизни участник Великой Отечественной войны и Почётный гражданин Тверской области Пётр Иванович Фёдоров",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Умер ветеран войны, почетный гражданин Тверской области Пётр Иванович Фёдоров",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новый министр перебрался в Хабаровск из ЕАО",
+    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2857,
+  "not_detected": 3062,
   "duplicates": 41,
-  "new_events": 0,
+  "new_events": 4,
   "sources": [
    {
     "id": "kremlin",
@@ -79,8 +179,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "interfax",
@@ -89,8 +189,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 72",
+    "items": 72
    },
    {
     "id": "vedomosti",
@@ -104,13 +204,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "mchs_tg",
@@ -119,8 +219,8 @@
    },
    {
     "id": "rosguard",
-    "status": "rss 20",
-    "items": 20
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "spb_smolny_tg",
@@ -129,8 +229,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "dp",
@@ -139,8 +239,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "genproc_78",
@@ -149,8 +249,8 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 79",
-    "items": 79
+    "status": "html 80",
+    "items": 80
    },
    {
     "id": "lo_tg",
@@ -164,13 +264,13 @@
    },
    {
     "id": "47news",
-    "status": "html 118",
-    "items": 118
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
-    "status": "html 30",
-    "items": 30
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -179,13 +279,13 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "29ru",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "region29",
@@ -194,8 +294,8 @@
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -204,8 +304,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "newsvo",
@@ -229,23 +329,23 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 23",
+    "items": 23
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 69",
+    "items": 69
    },
    {
     "id": "genproc_39",
-    "status": "html 45",
-    "items": 45
+    "status": "html 47",
+    "items": 47
    },
    {
     "id": "mur_gov",
-    "status": "html 55",
-    "items": 55
+    "status": "html 54",
+    "items": 54
    },
    {
     "id": "mur_gub_tg",
@@ -254,8 +354,8 @@
    },
    {
     "id": "bport",
-    "status": "html 38",
-    "items": 38
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -264,8 +364,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_51",
@@ -279,8 +379,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 39",
+    "items": 39
    },
    {
     "id": "genproc_10",
@@ -289,8 +389,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 1",
-    "items": 1
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "informpskov",
@@ -299,8 +399,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "genproc_60",
@@ -329,8 +429,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 77",
-    "items": 77
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "nov_official_tg",
@@ -354,8 +454,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "bport_tg",
@@ -374,18 +474,18 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "online47_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "stolicaonego_tg",
@@ -394,8 +494,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "komiinform_tg",
@@ -409,8 +509,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "mchs_10_tg",
@@ -419,8 +519,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "mvd_53_tg",
@@ -429,53 +529,53 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 19",
-    "items": 19
+    "status": "rss 16",
+    "items": 16
    },
    {
     "id": "gnews_lo",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_arh",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "gnews_vol",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_klg",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_mur",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 86",
+    "items": 86
    },
    {
     "id": "gnews_kar",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_psk",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_komi",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "gnews_nov",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "rosbalt",
@@ -491,6 +591,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "rosguard",
+   "name": "Росгвардия",
+   "status": "error: ReadTimeout"
+  }
+ ]
 }

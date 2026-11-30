@@ -397,7 +397,7 @@ class TestExtraEvents(unittest.TestCase):
         self.assertEqual(self.ex("В Усть-Луге запустили первую очередь комплекса по переработке газа за 2 трлн рублей")["type"], "launch")
         self.assertEqual(self.ex("ФосАгро ввела в эксплуатацию новое производство в Череповце")["type"], "launch")
         self.assertEqual(self.ex("Акрон подписал контракт на строительство агрегата аммиака")["type"], "launch")
-        self.assertEqual(self.ex("Автотор начал выпуск новой модели")["type"], "launch")
+        self.assertIsNone(self.ex("Автотор начал выпуск новой модели"))  # модель — не новый завод
         self.assertIsNone(self.ex("Эрмитаж открыл выставку импрессионистов"))
         self.assertIsNone(self.ex("В Пскове открыли отремонтированную детскую площадку во дворе на Рижском"))
         self.assertIsNone(self.ex("В Петербурге открылся сезон фонтанов"))
@@ -1263,3 +1263,124 @@ class TestEditorialScopeRelease20261129(unittest.TestCase):
                'sources': [self.src('Новгородская область')]}
         kept, _seen = nm.reconcile(events, cfg)
         self.assertEqual(kept, [])
+
+
+class TestFacilityAndDismissalPrecision20261130(unittest.TestCase):
+    """30.11: новый ассортимент не равен производственному объекту;
+    увольнение сотрудника не является отставкой руководителя.
+    """
+
+    PRODUCT = "Петербургская Ladoga запустила производство сладких настоек"
+    PRODUCT_SUMMARY = (
+        "Петербургская группа Ladoga запустила производство сладких настоек, "
+        "сообщает Коммерсантъ. Для запуска расширили ёмкости под морсы."
+    )
+    STAFF = "В Апатитах руководитель учреждения культуры «забыл» про оплату в выходные и праздники"
+    STAFF_SUMMARY = (
+        "Прокуратура проверила обращение уволенного работника учреждения культуры. "
+        "Руководителя оштрафовали на 11 тысяч рублей."
+    )
+
+    def test_ladoga_product_category_is_not_factory_launch(self):
+        self.assertTrue(nm.routine_product_start(self.PRODUCT, self.PRODUCT_SUMMARY))
+        self.assertIsNone(nm.detect_all(self.PRODUCT, self.PRODUCT_SUMMARY, ORGS))
+
+    def test_a_recognized_company_new_model_is_not_facility(self):
+        self.assertIsNone(nm.detect_all("Автотор начал выпуск новой модели", "", ORGS))
+
+    def test_assortment_expansion_not_promoted_by_big_company(self):
+        title = "Северсталь начала выпуск новых марок стали"
+        self.assertIsNone(nm.detect_all(title, "Компания вышла на новый рынок", ORGS))
+
+    def test_modest_modification_to_existing_capacity_stays_product_only(self):
+        summary = ("Компания Ladoga сообщила о запуске новой категории напитков. "
+                   "Для этого расширены ёмкости по изготовлению морсов на действующем предприятии.")
+        self.assertIsNone(nm.detect_all(self.PRODUCT, summary, ORGS))
+
+    def test_new_manufacturing_line_still_qualifies(self):
+        title = "Северсталь запустила новую производственную линию по выпуску стали"
+        summary = "Инвестиции в её создание превысили 2 млрд рублей."
+        d = nm.detect_all(title, summary, ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d["type"], "launch")
+        self.assertTrue(nm.event_relevance(title, summary, d,
+                         {"id": "steel", "region": "Вологодская область"}, ORGS)[0])
+
+    def test_product_start_plus_real_commissioned_workshop_is_eligible(self):
+        title = "Автотор начал выпуск новой модели"
+        summary = "Компания ввела в эксплуатацию новый производственный цех для выпуска автомобилей."
+        d = nm.detect_all(title, summary, ORGS)
+        self.assertEqual(d["type"], "launch")
+
+    def test_future_factory_mentioned_with_model_does_not_create_launch(self):
+        title = "Автотор начал выпуск новой модели"
+        summary = "Компания планирует запустить новую производственную линию в следующем году."
+        self.assertIsNone(nm.detect_all(title, summary, ORGS))
+
+    def test_existing_real_facility_examples_survive(self):
+        for title in (
+            "ФосАгро ввела в эксплуатацию новое производство в Череповце",
+            "Севмаш запустил новую производственную линию в Северодвинске",
+            "Балтийский завод спустил на воду новый атомный ледокол",
+            "Новый завод Автотора в Калининграде запустил производство автомобилей",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "", ORGS)
+                self.assertIsNotNone(d)
+                self.assertEqual(d["type"], "launch")
+
+    def test_severpost_fired_employee_is_not_director_resignation(self):
+        self.assertIsNone(nm.detect_all(self.STAFF, self.STAFF_SUMMARY, ORGS))
+
+    def test_fired_employee_participle_with_named_director_is_not_leave(self):
+        for title in (
+            "Уволенный работник музея пожаловался на директора в прокуратуру",
+            "Уволенной сотруднице учреждения культуры не выплатили компенсацию: директор оштрафован",
+            "В Апатитах уволен сотрудник учреждения культуры, директор сообщил о проверке",
+        ):
+            with self.subTest(title=title):
+                self.assertIsNone(nm.detect_all(title, "Прокуратура начала проверку.", ORGS))
+
+    def test_director_firing_employee_is_not_director_resignation(self):
+        self.assertIsNone(nm.detect_all(
+            "Директор учреждения культуры уволил работника в Апатитах",
+            "Прокуратура восстановила трудовые права сотрудника.", ORGS))
+
+    def test_actual_director_passive_and_active_dismissal_survives(self):
+        for title in (
+            "Уволен генеральный директор Севмаша",
+            "Генеральный директор Севмаша был уволен",
+            "В Северодвинске уволили гендиректора Севмаша",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "Компания подтвердила кадровое решение.", ORGS)
+                self.assertIsNotNone(d)
+                self.assertEqual(d["type"], "leave")
+
+    def test_negation_director_not_dismissed_is_not_leave(self):
+        self.assertIsNone(nm.detect_all("Директор Севмаша не был уволен",
+                                         "Компания опровергла сообщения об увольнении.", ORGS))
+
+    def test_old_state_reconciliation_drops_both_false_positives(self):
+        data = (
+            (self.PRODUCT, self.PRODUCT_SUMMARY, "Санкт-Петербург", "launch", "dp"),
+            (self.STAFF, self.STAFF_SUMMARY, "Мурманская область", "leave", "severpost"),
+        )
+        events = [{"title": title, "summary": summary, "region": region,
+                   "type": event_type, "date": "2026-11-30", "level": "head",
+                   "org_class": "business", "source_id": sid, "source": sid,
+                   "link": "https://example.invalid/" + sid, "rank": 3, "orgs": []}
+                  for title, summary, region, event_type, sid in data]
+        cfg = {"organizations": ORGS, "sources": [
+            {"id": "dp", "region": "Санкт-Петербург", "rank": 3},
+            {"id": "severpost", "region": "Мурманская область", "rank": 3},
+        ]}
+        kept, _ = nm.reconcile(events, cfg)
+        self.assertEqual(kept, [])
+
+    def test_relevance_rejects_old_cached_launch_classification(self):
+        det_old = {"type": "launch", "level": "head", "org_class": "business", "orgs": []}
+        good, reason = nm.event_relevance(self.PRODUCT, self.PRODUCT_SUMMARY,
+                                          det_old, {"region": "Санкт-Петербург"}, ORGS)
+        self.assertFalse(good)
+        self.assertEqual(reason, "product_assortment_not_new_industrial_facility")

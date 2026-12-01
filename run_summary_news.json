@@ -4,62 +4,193 @@
   {
    "type": "launch",
    "level": "head",
-   "org_class": "podved",
-   "region": "Санкт-Петербург",
-   "title": "Традиционный полуденный выстрел пушки Петропавловской крепости сегодня дал символический старт чемпионату «Профессионалы»; торжественная церемония открытия прошла во Дворце спорта «Юбилейный».",
-   "summary": "Традиционный полуденный выстрел пушки Петропавловской крепости сегодня дал символический старт чемпионату «Профессионалы»; торжественная церемония открытия прошла во Дворце спорта «Юбилейный». \n\nЧемпионат по профессиональному мастерству, который продлится всю неделю, – одно из крупнейших событий в России в сфере СПО. В этом году Петербург принимает свыше 20 тысяч участников и гостей из 89 российск",
-   "link": "https://t.me/a_beglov/15588",
-   "date": "2026-11-30",
-   "source": "Александр Беглов (Telegram)",
-   "source_id": "spb_beglov_tg",
+   "org_class": "business",
+   "region": "Архангельская область",
+   "title": "В Архангельске на судоремонтном заводе «Красная Кузница» ввели в эксплуатацию новый плавучий док ПД-01.",
+   "summary": "В Архангельске на судоремонтном заводе «Красная Кузница» ввели в эксплуатацию новый плавучий док ПД-01. Для старейшей верфи Поморья с многовековой историей это важный этап обновления производственных мощностей.\n\nГрузоподъемность нового дока – до 5 000 тонн. Его длина составляет 150 метров, на палубе установлены четыре крана. Проект специально адаптирован под северные условия: заводить и выводить с",
+   "link": "https://t.me/Tsybulskiy_A/22729",
+   "date": "2026-12-01",
+   "source": "Александр Цыбульский (Telegram)",
+   "source_id": "arh_gub_tg",
    "rank": 1,
-   "person": "",
-   "orgs": [
-    "Петропавловская крепость"
-   ]
+   "person": "Красная Кузница",
+   "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Ленобласть освоила лайк, шер и репост // Губернатор Дрозденко первым среди коллег на Северо-Западе сравнял число подписчиков в Telegram и Max",
-   "summary": "Глава Ленинградской области Александр Дрозденко стал первым руководителем региона в Северо-Западном федеральном округе, которому удалось сравнять количество подписчиков в Telegram и Max. По состоянию на 30 ноября на каналы губернатора Дрозденко в этих мессенджерах суммарно подписаны свыше 174,4 тыс. пользователей. За ним следят по 87 тыс. человек в каждой из соцсетей, обратил внимание «Ъ Северо-За",
-   "link": "https://www.kommersant.ru/doc/9146279",
+   "region": "Калининградская область",
+   "title": "Экс-глава завода «Янтарь» Илья Самарин возглавил «Северную верфь»",
+   "summary": "Илья Самарин, ранее возглавлявший Прибалтийский судостроительный завод «Янтарь» в Калининграде, с 1 декабря назначен генеральным директором петербургской «Северной верфи». О кадровом решении сообщила пресс-служба предприятия.",
+   "link": "https://www.kommersant.ru/doc/9146821",
    "date": "2026-12-01",
    "source": "Коммерсантъ Санкт-Петербург",
    "source_id": "kommersant_spb",
    "rank": 2,
+   "person": "Илья Самарин",
+   "orgs": [
+    "Северная верфь"
+   ]
+  },
+  {
+   "type": "ownership",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Водоканал будет промывать сети на юге Петербурга, пока не уйдёт запах воды",
+   "summary": "\"Водоканал Петербурга\" будет промывать сети на участках Южной водопроводной станции (ЮВС) до полной ликвидации неприятного запаха холодной воды, сообщили в пресс-службе предприятия. Жалобы на запах холодной воды поступают на горячую линию \"Водоканала\" с 27 ноября. Промывка продолжится, пока обращения от жителей, чьи дома находятся на участках ЮВС, не прекратятся. \"Дополнительно специалисты ведут о",
+   "link": "https://www.dp.ru/a/2026/12/01/vodokanal-budet-promivat",
+   "date": "2026-12-01",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Водоканал"
+   ]
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Республика Карелия",
+   "title": "Новый буксир с ледовым классом Arc4 «Байкал» спустили на воду в Петрозаводске",
+   "summary": "Он стал вторым из трех судов, которые строят на Онежском судостроительно-судоремонтном заводе по заказу ФГУП «Росморпорт».",
+   "link": "https://stolicaonego.ru/news/novyj-buksir-s-ledovym-klassom-arc4-bajkal-spustili-na-vodu-v-petrozavodske/",
+   "date": "2026-12-01",
+   "source": "Столица на Onego",
+   "source_id": "stolicaonego",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Онежский судостроительн",
+    "Онежский судостроительно"
+   ]
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "business",
+   "region": "Республика Карелия",
+   "title": "Первый в России участок изготовления блоков цилиндров двигателей большой мощности открыли в Карелии",
+   "summary": "На Литейном заводе «Петрозаводскмаш», специализирующемся на производстве сложных литых изделий, открыли уникальный производственный участок. Здесь будут выпускать блоки цилиндров для двигателей большой мощности.",
+   "link": "https://stolicaonego.ru/news/pervyj-v-rossii-uchastok-izgotovlenija-blokov-tsilindrov-dvigatelej-bolshoj-moschnosti-otkryli-v-karelii/",
+   "date": "2026-12-01",
+   "source": "Столица на Onego",
+   "source_id": "stolicaonego",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Петрозаводскмаш"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Санкт-Петербург",
+   "title": "Кабмин назначил Андрея Потёмкина новым руководителем Росавиации",
+   "summary": "Федеральное агентство воздушного транспорта (Росавиацию) возглавил Андрей Потёмкин, сообщили в правительстве. До недавнего времени он занимал пост заместителя руководителя предприятия. \"Назначить Потёмкина Андрея Александровича руководителем Федерального агентства воздушного транспорта, освободив его от занимаемой должности\", — следует из распоряжения премьер-министра Михаила Мишустина. Андрею Пот",
+   "link": "https://www.dp.ru/a/2026/12/01/kabmin-naznachil-andreja-potjomkina",
+   "date": "2026-12-01",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "Андрея Потёмкина",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Илья Самарин возглавил «Северную верфь» в Петербурге",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObzJJZzZyUHJSYVRJOHRSQmlCOXJqWjhQVlpiZjFSOVJweDE0WmduTlhNaFRoRXhSX3kteXQ3cXlSRGRLVVU4M3RwSmJ2bWRBVUJQVWx2anJtcm41Y0VEeDdkclRZd05lOHkwZk9GR2ctT3Nwa1ZyM0VBYmlRMGpWQk5aRHh0NmZIMVdYNFhn?oc=5",
+   "date": "2026-12-01",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
+   "rank": 4,
+   "person": "Илья Самарин",
+   "orgs": [
+    "Северная верфь"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "deputy",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Наталья Гуляева снова назначена зампредседателя Второго апелляционного суда в СПб Фактор",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcnBtZ21oeVZ3WWhUQWF4V3RTdGl4Ul9TUmU3c2dRVk52bmxIOTk5M1daWEdXQ09FRnVWalI5S1V1MENTUG9XdUtfS2RGTl9DbTFyT3lzREZ0aDFKYXVVcjNYX3ZxSWE0elRqdktRdDRUSkJkZlB5OXJ3UkxYMEUyZ3NOa1NaWHJnYkxOMWF0dFhJNnlXZUo3QzJ5WmpMamtFellUeFlOSnFxYXprTVY2UUZ0bGM?oc=5",
+   "date": "2026-12-01",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
+   "rank": 4,
+   "person": "Наталья Гуляева",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Ленинградская область",
+   "title": "В Гатчине назначен новый начальник УМВД полковник Алексей Сливний",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9zckxKbVhJRl9peXNGRmV6bnlReXQtX3pDdGdmZmRiN1FHMnhubEtLSnhKbnhFVUI5NWpqQ0g4eU5rbktTN1lMazVQWm1XYmUyT19GRUhYYmpuRk93YzV2V0hYYw?oc=5",
+   "date": "2026-12-01",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
+   "rank": 4,
+   "person": "Алексей Сливний",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Участник программы «Время героев Санкт-Петербурга» возглавил сектор Городского центра управления парковками",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdlVEdW5zV2I4S2Y0VEVMek5GeXFfOGhHRmdENEJ6QTZOVW9QN21JTEdVNjRpRUhqVW9ZSEJtemp0N3JLUnlWQnhjS3RWOUxYdkVtcVFWc3R3R1EyMGpDVzRlTmZ2Zy1WbVJDQlpHWUZSOGtTMzVlUFBYbl9pUXhJNnYxSmF0ZGdaS0lBQXdpQS1lUmxic0RMek04WFhraWM5dTdUeGN4U3FuVWs2MTlYOC1Ic3VIWU1PWUhoU0JnLTVHenpvZFRvTVIyTGVvaXZuV2xF?oc=5",
+   "date": "2026-12-01",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
+   "rank": 4,
    "person": "",
    "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
-   "org_class": "podved",
-   "region": "Вологодская область",
-   "title": "Новым главврачом Вологодской областной больницы стал Сергей Зуев",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "ОСК сменила руководителей двух судостроительных заводов в Петербурге и Выборге",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRTVQZGVPeU5HN2toV0lSYWkwZWFwTEVzM1pwQVBJckEtSzZSWGY4cGg0SUp3UEZfRURhOGdsRGdZNEJjSnB4aGtCRlBDek5OY3YzMVJBVnA3VUFYZERoNG1UTFA2VEVRblYtNERrQU1HTEctLU4xQkFaMnZ5NERjNDZrejdqUGY2djBtZlptYjQtUkRhbHZ5SmxOYU1hSnZVUXZKSGM3RHhqeDd5TWJQag?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOTUR5NElhcDZCS3RWWTd5TklyMWh1dFdrUkhMZ1NoTU84eHdlYlBoaVJWR09iVVdBelE2Zm1IdVZ2Qy1wYWZZbHRQb0hHZ21oVWtCbnFnWDF1amFHNmlSQ3lpOUY1UWpsS3llSzlWejNpWHBFNmxkTWhwVHVHZ1FwSFVFazFVMkRUMFlCeF8wdVdXOUFRMDFyX1NBc1pBcEJ0c0tYODJ3NGE1Rld5MEE1T2k4dkrSAboBQVVfeXFMTzlsZUJ5WUN5NVRtbm5KZFVqT3dfYnpRMVJObXM0aUl1NjBaWEtUbVR5X1d4Tl9ILS05cl9VNm44WGtGcDd1d2lTRjc5MUdrdS1HakxaRjdQcWFKcUpTNXJ5REo4TzZPWnRWclJtWHh1bVhUd2VDRkV1V0NfX05WQThuV3Vfcml5WW13aEUzOWg0cERUd2lINDlQREdNc1J4dVVDNm9VQ1lOT2tmakxlN1RCS1h1WlJCNC1n?oc=5",
    "date": "2026-12-01",
-   "source": "Google Новости · Вологодская область",
-   "source_id": "gnews_vol",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
    "rank": 4,
-   "person": "Сергей Зуев",
-   "orgs": []
+   "person": "",
+   "orgs": [
+    "ОСК"
+   ]
   }
  ],
  "diagnostics": {
-  "items_received": 3292,
-  "items_fresh": 2930,
-  "detected": 23,
-  "relevance_accepted": 14,
-  "relevance_rejected": 9,
+  "items_received": 3481,
+  "items_fresh": 3211,
+  "detected": 55,
+  "relevance_accepted": 35,
+  "relevance_rejected": 20,
   "region_rejected": 0,
-  "candidates": 14,
+  "candidates": 35,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 2,
-   "foreign_event_geography_overrides_org_dictionary": 6,
+   "missing_regional_event_anchor": 9,
+   "foreign_event_geography_overrides_org_dictionary": 10,
    "greenhouse_without_major_investment_or_scale": 1
   },
   "rejected_examples": [
@@ -69,9 +200,34 @@
     "source": "Кремль. Новости (Telegram)"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Михаил Мишустин назначил Андрея Потемкина главой Росавиации",
+    "source": "Правительство России"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Мужчина погиб после атаки БПЛА на промзону в Калуге",
-    "source": "Деловой Петербург"
+    "title": "США и Азербайджан подписали соглашения на $20 млрд, могут подписать еще на $50 млрд",
+    "source": "Интерфакс"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Мишустин назначил Потемкина главой Росавиации",
+    "source": "Ведомости"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "ВТБ: Россия и Китай обсудили детали запуска совместных предприятий",
+    "source": "АБН24"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "МЧС России организованы учения сразу в трех регионах: последствия условного ДТП ликвидируют на трассе М-12 «Восток»",
+    "source": "МЧС России (Telegram)"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Глава Службы ветеринарии области уволен из-за утраты доверия",
+    "source": "Новый Калининград"
    },
    {
     "reason": "greenhouse_without_major_investment_or_scale",
@@ -80,38 +236,43 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "Главой Росавиации назначен Андрей Потемкин",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Мишустин сменил главу Росавиации",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ушел из жизни почетный гражданин Самарской области Владимир Ощепков",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Председатель областного суда переназначен на второй срок",
     "source": "Google Новости · Калининградская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушёл из жизни Почётный гражданин Тверской области Пётр Фёдоров",
-    "source": "Google Новости · Псковская область"
+    "reason": "missing_regional_event_anchor",
+    "title": "Глава Службы ветеринарии области уволен из-за утраты доверия",
+    "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Умер ветеран войны, почетный гражданин Тверской области Пётр Иванович Фёдоров",
-    "source": "Google Новости · Псковская область"
+    "title": "Назначен новый начальник Пограничного управления ФСБ России по Смоленской области",
+    "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушел из жизни участник Великой Отечественной войны и Почётный гражданин Тверской области Пётр Иванович Фёдоров",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Новый министр перебрался в Хабаровск из ЕАО",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Первым заместителем министра экономики Удмуртии назначен Дмитрий Никонов",
+    "title": "Скончался Почетный гражданин Тверской области Петр Иванович Федоров",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2907,
-  "duplicates": 11,
-  "new_events": 3,
+  "not_detected": 3156,
+  "duplicates": 24,
+  "new_events": 11,
   "sources": [
    {
     "id": "kremlin",
@@ -120,8 +281,8 @@
    },
    {
     "id": "kremlin_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "government",
@@ -130,13 +291,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -145,8 +306,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 68",
-    "items": 68
+    "status": "rss 118",
+    "items": 118
    },
    {
     "id": "vedomosti",
@@ -160,13 +321,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "mchs_tg",
@@ -185,8 +346,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -195,8 +356,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 76",
-    "items": 76
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -215,13 +376,13 @@
    },
    {
     "id": "lo_zaks",
-    "status": "html 43",
-    "items": 43
+    "status": "html 44",
+    "items": 44
    },
    {
     "id": "47news",
-    "status": "html 115",
-    "items": 115
+    "status": "html 114",
+    "items": 114
    },
    {
     "id": "online47",
@@ -235,23 +396,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "29ru",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "region29",
-    "status": "html 77",
-    "items": 77
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_29",
@@ -285,23 +446,23 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 84",
-    "items": 84
+    "status": "rss 118",
+    "items": 118
    },
    {
     "id": "genproc_39",
-    "status": "html 47",
-    "items": 47
+    "status": "html 45",
+    "items": 45
    },
    {
     "id": "mur_gov",
-    "status": "html 54",
-    "items": 54
+    "status": "html 56",
+    "items": 56
    },
    {
     "id": "mur_gub_tg",
@@ -320,13 +481,13 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "genproc_51",
-    "status": "html 49",
-    "items": 49
+    "status": "html 47",
+    "items": 47
    },
    {
     "id": "kar_tg",
@@ -335,8 +496,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 9",
-    "items": 9
+    "status": "html 68",
+    "items": 68
    },
    {
     "id": "genproc_10",
@@ -345,8 +506,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 8",
-    "items": 8
+    "status": "rss 83",
+    "items": 83
    },
    {
     "id": "informpskov",
@@ -355,8 +516,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "genproc_60",
@@ -385,8 +546,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 76",
-    "items": 76
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -405,13 +566,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 48",
-    "items": 48
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "bport_tg",
@@ -420,23 +581,23 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 11",
-    "items": 11
-   },
-   {
-    "id": "first_arctic_tg",
-    "status": "telegram 13",
-    "items": 13
-   },
-   {
-    "id": "dp_tg",
     "status": "telegram 18",
     "items": 18
    },
    {
+    "id": "first_arctic_tg",
+    "status": "telegram 11",
+    "items": 11
+   },
+   {
+    "id": "dp_tg",
+    "status": "telegram 20",
+    "items": 20
+   },
+   {
     "id": "online47_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "lentv24_tg",
@@ -450,8 +611,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "komiinform_tg",
@@ -485,43 +646,43 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 19",
-    "items": 19
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_lo",
-    "status": "rss 21",
-    "items": 21
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_arh",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_vol",
-    "status": "rss 18",
-    "items": 18
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_klg",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_mur",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_kar",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 17",
+    "items": 17
    },
    {
     "id": "gnews_psk",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
@@ -530,8 +691,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "rosbalt",
@@ -547,6 +708,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
+  }
+ ]
 }

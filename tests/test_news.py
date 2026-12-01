@@ -1384,3 +1384,162 @@ class TestFacilityAndDismissalPrecision20261130(unittest.TestCase):
                                           det_old, {"region": "Санкт-Петербург"}, ORGS)
         self.assertFalse(good)
         self.assertEqual(reason, "product_assortment_not_new_industrial_facility")
+
+
+class TestDecemberFirstEditorialScope(unittest.TestCase):
+    """2026-12-01: service works, national appointments, cross-region duplicates."""
+
+    WATER = "Водоканал будет промывать сети на юге Петербурга, пока не уйдёт запах воды"
+    WATER_SUMMARY = (
+        '«Водоканал Петербурга» продолжит промывку сетей Южной водопроводной '
+        'станции до полной ликвидации неприятного запаха холодной воды.'
+    )
+    FEDERAL = "Кабмин назначил Андрея Потёмкина новым руководителем Росавиации"
+    SAMARIN_SPB = "Илья Самарин возглавил «Северную верфь» в Петербурге"
+    SAMARIN_KLG = "Экс-глава завода «Янтарь» Илья Самарин возглавил «Северную верфь»"
+    SAMARIN_KLG_SUMMARY = (
+        "Ранее он возглавлял Прибалтийский судостроительный завод Янтарь "
+        "в Калининграде, с 1 декабря назначен гендиректором петербургской верфи."
+    )
+
+    def test_vodokanal_water_flushing_not_corporate_liquidation(self):
+        self.assertIsNone(nm.detect_all(self.WATER, self.WATER_SUMMARY, ORGS))
+
+    def test_odor_removal_or_utility_accident_not_company_liquidation(self):
+        for title in (
+            "Водоканал завершил ликвидацию аварии на водоводе Петербурга",
+            "Водоканал заявил о ликвидации неприятного запаха воды в Петербурге",
+            "Водоканал ликвидирует последствия аварии на сети Петербурга",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "Работы ведутся на существующих сетях.", ORGS)
+                self.assertFalse(d and d["type"] == "ownership")
+
+    def test_actual_corporate_liquidation_is_still_event(self):
+        for title in (
+            "Северная верфь объявила о ликвидации дочерней компании",
+            "Северная верфь ликвидирует дочернюю компанию",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "Решение подтверждено советом директоров.", ORGS)
+                self.assertIsNotNone(d)
+                self.assertEqual(d["type"], "ownership")
+
+    def test_federal_rosaviation_head_rejected_from_petersburg_source(self):
+        det = nm.detect_all(self.FEDERAL, "Соответствующее распоряжение подписал премьер-министр.", ORGS)
+        self.assertEqual(det["type"], "appointment")
+        ok, reason = nm.event_relevance(self.FEDERAL, "", det,
+                    {"id": "dp", "region": "Санкт-Петербург"}, ORGS)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "national_federal_head_not_szfo_appointment")
+
+    def test_other_central_agency_head_decisions_rejected(self):
+        for title in (
+            "Росавиацию возглавил Андрей Потёмкин",
+            "Роскомнадзор возглавил Сергей Иванов",
+            "Кабмин назначил нового главу Росреестра",
+            "Руководителем Росстата назначен Алексей Иванов",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "", ORGS)
+                self.assertIsNotNone(d)
+                self.assertTrue(nm.central_federal_head_decision(title, d))
+                self.assertFalse(nm.event_relevance(title, "", d,
+                             {"region": "Санкт-Петербург"}, ORGS)[0])
+
+    def test_local_territorial_office_appointment_still_allowed(self):
+        title = "Руководителем управления Росавиации по Санкт-Петербургу назначен Алексей Соколов"
+        d = nm.detect_all(title, "Решение вступило в силу 1 декабря.", ORGS)
+        self.assertIsNotNone(d)
+        self.assertFalse(nm.central_federal_head_decision(title, d))
+        self.assertTrue(nm.event_relevance(title, "", d, {"region": "Санкт-Петербург"}, ORGS)[0])
+
+    def test_former_federal_head_now_leads_local_airport_not_excluded(self):
+        for title in (
+            "Руководитель Росавиации назначен главой аэропорта Пулково",
+            "Экс-глава Роскомнадзора возглавил аэропорт Пулково",
+        ):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, "", ORGS)
+                self.assertIsNotNone(d)
+                self.assertFalse(nm.central_federal_head_decision(title, d))
+
+    def test_samarin_two_sources_target_is_saint_petersburg(self):
+        first = nm.detect_all(self.SAMARIN_SPB, "", ORGS)
+        second = nm.detect_all(self.SAMARIN_KLG, self.SAMARIN_KLG_SUMMARY, ORGS)
+        self.assertEqual(first["type"], "appointment")
+        self.assertEqual(second["type"], "appointment")
+        self.assertEqual(nm.event_region({"region": "Санкт-Петербург"},
+                         self.SAMARIN_SPB, "", first), "Санкт-Петербург")
+        self.assertEqual(nm.event_region({"region": None},
+                         self.SAMARIN_KLG, self.SAMARIN_KLG_SUMMARY, second),
+                         "Санкт-Петербург")
+
+    def test_samarin_is_single_event_after_region_correction(self):
+        first = {"region": "Санкт-Петербург", "title": self.SAMARIN_SPB,
+                 "type": "appointment", "date": "2026-12-01", "summary": "",
+                 "person": "Илья Самарин", "orgs": ["Северная верфь"]}
+        second = dict(first, title=self.SAMARIN_KLG, summary=self.SAMARIN_KLG_SUMMARY)
+        self.assertTrue(nm.similar(first, second))
+        self.assertEqual(nm.event_key(first), nm.event_key(second))
+
+    def test_kaliningrad_new_yantar_director_is_separate(self):
+        title = "Сергей Чертов назначен генеральным директором завода «Янтарь» в Калининграде"
+        d = nm.detect_all(title, "Он сменил Илью Самарина.", ORGS)
+        self.assertEqual(d["type"], "appointment")
+        self.assertEqual(nm.event_region({"region": "Калининградская область"},
+                         title, "", d), "Калининградская область")
+
+    def test_very_minor_sector_head_appointment_not_in_scope(self):
+        title = ("Участник программы «Время героев Санкт-Петербурга» возглавил "
+                 "сектор Городского центра управления парковками")
+        self.assertIsNone(nm.detect_all(title, "", ORGS))
+
+    def test_reconcile_removes_false_events_and_merges_samarin(self):
+        source_items = [
+            ("dp", self.WATER, self.WATER_SUMMARY, "ownership", "Санкт-Петербург"),
+            ("dp", self.FEDERAL, "Руководитель назначен распоряжением кабмина.",
+             "appointment", "Санкт-Петербург"),
+            ("gnews_spb", self.SAMARIN_SPB, "", "appointment", "Санкт-Петербург"),
+            ("kommersant_spb", self.SAMARIN_KLG, self.SAMARIN_KLG_SUMMARY,
+             "appointment", "Калининградская область"),
+        ]
+        events = [dict(source_id=sid, source=sid, title=t, summary=s,
+                       type=kind, region=r, date="2026-12-01", rank=3,
+                       org_class="business", orgs=[], person="", level="head",
+                       link=f"https://example.invalid/{ix}")
+                  for ix, (sid, t, s, kind, r) in enumerate(source_items)]
+        cfg = {"organizations": ORGS, "sources": [
+            {"id": "dp", "region": "Санкт-Петербург", "rank": 3},
+            {"id": "gnews_spb", "region": "Санкт-Петербург",
+             "region_from_text": True, "rank": 3},
+            {"id": "kommersant_spb", "region": None, "rank": 2},
+        ]}
+        kept, seen = nm.reconcile(events, cfg)
+        self.assertEqual(len(kept), 1, kept)
+        self.assertEqual(kept[0]["region"], "Санкт-Петербург")
+        self.assertEqual(kept[0]["person"], "Илья Самарин")
+        self.assertTrue(seen)
+
+    def test_yantar_successor_not_merged_into_samarin_move(self):
+        samarin_title = self.SAMARIN_KLG
+        samarin_det = nm.detect_all(samarin_title, self.SAMARIN_KLG_SUMMARY, ORGS)
+        samarin_ev = {
+            "type": "appointment", "title": samarin_title,
+            "summary": self.SAMARIN_KLG_SUMMARY, "date": "2026-12-01",
+            "region": nm.event_region({"region": None}, samarin_title,
+                                      self.SAMARIN_KLG_SUMMARY, samarin_det),
+            "person": "Илья Самарин", "orgs": ["Северная верфь"],
+        }
+        chertov_title = "Сергей Чертов назначен гендиректором завода «Янтарь» в Калининграде"
+        chertov_det = nm.detect_all(chertov_title, "", ORGS)
+        chertov_ev = {
+            "type": "appointment", "title": chertov_title, "summary": "",
+            "date": "2026-12-01",
+            "region": nm.event_region({"region": "Калининградская область"},
+                                      chertov_title, "", chertov_det),
+            "person": "Сергей Чертов", "orgs": ["Янтарь"],
+        }
+        self.assertNotEqual(samarin_ev["region"], chertov_ev["region"])
+        self.assertFalse(nm.similar(samarin_ev, chertov_ev))
+        self.assertNotEqual(nm.event_key(samarin_ev), nm.event_key(chertov_ev))

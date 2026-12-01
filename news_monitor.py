@@ -360,7 +360,7 @@ STATUS = re.compile(r"\b(?:вош[её]л[аи]?\s+в\s+(?:топ|число\s+�
 OWNERSHIP = re.compile(r"\b(?:переш[её]л\w*\s+под\s+(?:управление|контроль)|передан\w*\s+(?:под\s+управление|в\s+управление|в\s+собственность)|перед[аё]\w+\s+в\s+доверительное\s+управление|сменил[аи]?\s+(?:владельц|собственник|хозяин)|нов\w+\s+(?:владелец|собственник|владельца|собственника)|продан[аоы]?\b|продаж[аеуи]\s+(?:доли|пакета|акций|контрольного|завода|компании|предприятия)|"
                        r"продал[аи]?\s+(?:долю|пакет|акции|завод|компанию|предприятие|бизнес)|купил[аи]?\s+(?:долю|пакет|акции|завод|компанию|предприятие)|"
                        r"приобр[её]л[аи]?\s+(?:долю|пакет|акции|контроль|завод|компанию)|выкупил[аи]?|поглоти\w+|поглощени|слияни|объединя\w+ся\s+с|объединени[ея]\s+с|"
-                       r"банкрот\w*|ликвидац\w*|ликвидиру\w*|национализ\w*|изъят\w*\s+в\s+(?:пользу|доход)\s+государства|потребовал[аи]?\s+изъять|обратить\s+в\s+доход\s+государства|"
+                       r"банкрот\w*|ликвидаци\w*\s+(?:компани\w*|предприяти\w*|организаци\w*|завод\w*|банк\w*|юридическ\w+\s+лиц\w*|юрлиц\w*|дочерн\w+\s+(?:обществ\w*|компани\w*))|ликвидиру\w*\s+(?:(?:крупн\w*|региональн\w*|дочерн\w*)\s+){0,2}(?:компани\w*|предприяти\w*|организаци\w*|завод\w*|банк\w*|общество)|национализ\w*|изъят\w*\s+в\s+(?:пользу|доход)\s+государства|потребовал[аи]?\s+изъять|обратить\s+в\s+доход\s+государства|"
                        r"перешл[аио]\s+(?:под\s+контроль|в\s+собственность|государству)|передан[аоы]?\s+(?:в\s+собственность|под\s+управление|Росимуществу)|"
                        r"внешн\w+\s+управлени|временн\w+\s+управлени|конкурсн\w+\s+управляющ|арест\w*\s+(?:имуществ|акций|счет)|обыск\w*|задержан[аы]?\b|"
                        r"арестован[аы]?\b|уголовн\w+\s+дел|приговор\w*|под\s+стражу|домашн\w+\s+арест)", re.I)
@@ -381,6 +381,7 @@ NOT_OUR_SCOPE = re.compile(
     r"церемони\w+\s+награждения\s+(?:конкурс|премии)|премии\s+«|"
     r"начальник\w*\s+(?:отдела|отделения|участка|смены|караула|цеха|сектора|пункта)|заведующ\w+\s+(?:отдел|сектор|кафедр|лаборатор)|"
     r"руководител\w*\s+(?:отдела|направления|проекта|группы|кружка|студии|сектора)|замначальника\s+отдела|"
+    r"возглавил[аи]?\s+(?:(?:нов\w+|городск\w+)\s+)?(?:сектор\w*|отдел\w*|отделени\w*)\b|"
     r"районн\w+\s+(?:больниц|поликлиник|суд|прокурор|отдел)|межрайонн|\bЦРБ\b|поликлиник|амбулатори|\bФАП\b|"
     r"дом\w*\s+культуры|\bДК\b|библиотек\w+\s+№|детск\w+\s+(?:школ|поликлиник|библиотек)|спортивн\w+\s+школ|ДЮСШ|"
     r"колледж|техникум|училищ|"
@@ -1214,8 +1215,63 @@ def minor_greenhouse_launch(title, summary=""):
     return True
 
 
+# A national federal agency head is not a regional appointment merely because a
+# Saint Petersburg newspaper covered the government order.  Territorial offices
+# remain eligible when the local office is the actual target of the decision.
+_CENTRAL_FEDERAL_BODY = (
+    r"(?:Росавиаци\w*|Росреестр\w*|Роскомнадзор\w*|Росстат\w*|"
+    r"Ространснадзор\w*|Росморречфлот\w*|Росфинмониторинг\w*|"
+    r"Росприроднадзор\w*|Роспотребнадзор\w*|"
+    r"Федеральн\w+\s+агентств\w+\s+воздушн\w+\s+транспорт\w*)"
+)
+_CENTRAL_FEDERAL_ROLE = re.compile(
+    r"\b(?:руководител(?:ем|я)|глав(?:ой|у)|директор(?:ом|а)|начальник(?:ом|а))\s+"
+    r"(?:нов\w+\s+)?" + _CENTRAL_FEDERAL_BODY + r"\b", re.I,
+)
+_CENTRAL_FEDERAL_DIRECT = re.compile(
+    r"\b" + _CENTRAL_FEDERAL_BODY +
+    r"\s+(?:возглавил[аи]?|возглавит|получил[аи]?\s+нового\s+руководител\w*)\b", re.I,
+)
+_CENTRAL_LOCAL_OFFICE = re.compile(
+    r"\b(?:территориальн\w*|межрегиональн\w*|окружн\w*|"
+    r"региональн\w*\s+(?:управлени\w*|отделени\w*)|"
+    r"управлени\w*\s+Рос\w+\s+по\s+|"
+    r"Рос\w+\s+по\s+(?:Санкт-Петербург\w*|Карели\w*|Коми\b|"
+    r"Ленинградск\w*|Архангельск\w*|Мурманск\w*|Калининградск\w*|"
+    r"Вологодск\w*|Псковск\w*|Новгородск\w*|СЗФО\b))", re.I,
+)
+
+
+def central_federal_head_decision(title, detection):
+    """National agency appointment/leave, without a territorial SZFO target."""
+    if detection.get("type") not in ("appointment", "leave"):
+        return False
+    title = normalize(title or "")
+    if _CENTRAL_LOCAL_OFFICE.search(title):
+        return False
+    match = _CENTRAL_FEDERAL_ROLE.search(title)
+    if match:
+        prefix = title[:match.start()]
+        # The agency head may be a previous role in a local appointment:
+        # «Экс-глава Росавиации возглавил аэропорт Пулково».
+        if re.search(r"\b(?:экс[- ]|бывш\w*\s+)\s*(?:глав\w*|руководител\w*)", prefix[-65:], re.I):
+            return False
+        if APPOINT_VERB.search(prefix) or LEAVE_VERB.search(prefix):
+            return True
+        if re.search(r"\b(?:стал[аи]?|назначен[аоы]?|уволен[аоы]?)\b", title[match.end():match.end()+85], re.I):
+            return True
+    direct = _CENTRAL_FEDERAL_DIRECT.search(title)
+    if direct and not re.search(
+            r"\b(?:глава|главой|руководитель|директор)\s+$",
+            title[:direct.start()], re.I):
+        return True
+    return False
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
+    if central_federal_head_decision(title, detection):
+        return False, "national_federal_head_not_szfo_appointment"
     extra_reason = extra_quality_rejection(title, summary, detection)
     if extra_reason:
         return False, extra_reason
@@ -1257,9 +1313,42 @@ def event_relevance(title, summary, detection, source, organizations):
                            organizations, find_org_names, news_region)
 
 
+def appointment_target_organization_region(title, detection):
+    """Resolve the *new* company in a personnel decision, not a former employer.
+
+    Example: «Экс-глава калининградского Янтаря возглавил Северную верфь»
+    belongs to Petersburg.  Prefer an organization after the appointment verb;
+    where the title mentions one identifiable organization, use that region.
+    """
+    if detection.get("type") not in ("appointment", "leave"):
+        return None
+    title = normalize(title or "")
+    organizations = detection.get("orgs") or []
+    action = APPOINT_VERB.search(title)
+    if not action or not organizations:
+        return None
+    after = title[action.end():]
+    targets = []
+    for region, name in organizations:
+        found = org_pattern(name).search(after)
+        if found:
+            targets.append((found.start(), region))
+    if targets:
+        return min(targets)[1]
+    mentioned = {region for region, name in organizations if org_pattern(name).search(title)}
+    # If the *only* listed company is explicitly described as former employment,
+    # its geography cannot be treated as the target of the new appointment.
+    if re.search(r"\b(?:экс[- ]|бывш\w*\s+)\s*(?:глав\w*|директор\w*|руководител\w*)", title[:action.start()], re.I):
+        return None
+    return next(iter(mentioned)) if len(mentioned) == 1 else None
+
+
 def event_region(source, title, summary, detection):
     if detection["type"] == "workforce":
         return staffing_region_for_story(title, summary)
+    target_region = appointment_target_organization_region(title, detection)
+    if target_region:
+        return target_region
     return attribute_region(source, title + " " + summary[:300], detection["orgs"])
 
 

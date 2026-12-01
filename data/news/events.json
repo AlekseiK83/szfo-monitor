@@ -4,15 +4,17 @@
   "level": "head",
   "org_class": "gov",
   "region": "Санкт-Петербург",
-  "title": "Участник программы «Время героев Санкт-Петербурга» возглавил сектор Городского центра управления парковками",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdlVEdW5zV2I4S2Y0VEVMek5GeXFfOGhHRmdENEJ6QTZOVW9QN21JTEdVNjRpRUhqVW9ZSEJtemp0N3JLUnlWQnhjS3RWOUxYdkVtcVFWc3R3R1EyMGpDVzRlTmZ2Zy1WbVJDQlpHWUZSOGtTMzVlUFBYbl9pUXhJNnYxSmF0ZGdaS0lBQXdpQS1lUmxic0RMek04WFhraWM5dTdUeGN4U3FuVWs2MTlYOC1Ic3VIWU1PWUhoU0JnLTVHenpvZFRvTVIyTGVvaXZuV2xF?oc=5",
+  "title": "Экс-глава завода «Янтарь» Илья Самарин возглавил «Северную верфь»",
+  "summary": "Илья Самарин, ранее возглавлявший Прибалтийский судостроительный завод «Янтарь» в Калининграде, с 1 декабря назначен генеральным директором петербургской «Северной верфи». О кадровом решении сообщила пресс-служба предприятия.",
+  "link": "https://www.kommersant.ru/doc/9146821",
   "date": "2026-12-01",
-  "source": "Google Новости · Санкт-Петербург",
-  "source_id": "gnews_spb",
-  "rank": 4,
-  "person": "",
-  "orgs": []
+  "source": "Коммерсантъ Санкт-Петербург",
+  "source_id": "kommersant_spb",
+  "rank": 2,
+  "person": "Илья Самарин",
+  "orgs": [
+   "Северная верфь"
+  ]
  },
  {
   "type": "appointment",
@@ -45,55 +47,6 @@
   "rank": 4,
   "person": "Наталья Гуляева",
   "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "force",
-  "region": "Санкт-Петербург",
-  "title": "Кабмин назначил Андрея Потёмкина новым руководителем Росавиации",
-  "summary": "Федеральное агентство воздушного транспорта (Росавиацию) возглавил Андрей Потёмкин, сообщили в правительстве. До недавнего времени он занимал пост заместителя руководителя предприятия. \"Назначить Потёмкина Андрея Александровича руководителем Федерального агентства воздушного транспорта, освободив его от занимаемой должности\", — следует из распоряжения премьер-министра Михаила Мишустина. Андрею Пот",
-  "link": "https://www.dp.ru/a/2026/12/01/kabmin-naznachil-andreja-potjomkina",
-  "date": "2026-12-01",
-  "source": "Деловой Петербург",
-  "source_id": "dp",
-  "rank": 3,
-  "person": "Андрея Потёмкина",
-  "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "business",
-  "region": "Санкт-Петербург",
-  "title": "Илья Самарин возглавил «Северную верфь» в Петербурге",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObzJJZzZyUHJSYVRJOHRSQmlCOXJqWjhQVlpiZjFSOVJweDE0WmduTlhNaFRoRXhSX3kteXQ3cXlSRGRLVVU4M3RwSmJ2bWRBVUJQVWx2anJtcm41Y0VEeDdkclRZd05lOHkwZk9GR2ctT3Nwa1ZyM0VBYmlRMGpWQk5aRHh0NmZIMVdYNFhn?oc=5",
-  "date": "2026-12-01",
-  "source": "Google Новости · Санкт-Петербург",
-  "source_id": "gnews_spb",
-  "rank": 4,
-  "person": "Илья Самарин",
-  "orgs": [
-   "Северная верфь"
-  ]
- },
- {
-  "type": "ownership",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Санкт-Петербург",
-  "title": "Водоканал будет промывать сети на юге Петербурга, пока не уйдёт запах воды",
-  "summary": "\"Водоканал Петербурга\" будет промывать сети на участках Южной водопроводной станции (ЮВС) до полной ликвидации неприятного запаха холодной воды, сообщили в пресс-службе предприятия. Жалобы на запах холодной воды поступают на горячую линию \"Водоканала\" с 27 ноября. Промывка продолжится, пока обращения от жителей, чьи дома находятся на участках ЮВС, не прекратятся. \"Дополнительно специалисты ведут о",
-  "link": "https://www.dp.ru/a/2026/12/01/vodokanal-budet-promivat",
-  "date": "2026-12-01",
-  "source": "Деловой Петербург",
-  "source_id": "dp",
-  "rank": 3,
-  "person": "",
-  "orgs": [
-   "Водоканал"
-  ]
  },
  {
   "type": "launch",
@@ -159,23 +112,6 @@
   "rank": 4,
   "person": "Алексей Сливний",
   "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Калининградская область",
-  "title": "Экс-глава завода «Янтарь» Илья Самарин возглавил «Северную верфь»",
-  "summary": "Илья Самарин, ранее возглавлявший Прибалтийский судостроительный завод «Янтарь» в Калининграде, с 1 декабря назначен генеральным директором петербургской «Северной верфи». О кадровом решении сообщила пресс-служба предприятия.",
-  "link": "https://www.kommersant.ru/doc/9146821",
-  "date": "2026-12-01",
-  "source": "Коммерсантъ Санкт-Петербург",
-  "source_id": "kommersant_spb",
-  "rank": 2,
-  "person": "Илья Самарин",
-  "orgs": [
-   "Северная верфь"
-  ]
  },
  {
   "type": "appointment",

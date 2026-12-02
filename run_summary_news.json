@@ -1,18 +1,18 @@
 {
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "new": [],
  "diagnostics": {
-  "items_received": 3523,
-  "items_fresh": 3267,
-  "detected": 46,
+  "items_received": 3465,
+  "items_fresh": 3127,
+  "detected": 48,
   "relevance_accepted": 27,
-  "relevance_rejected": 19,
+  "relevance_rejected": 21,
   "region_rejected": 0,
   "candidates": 27,
   "rejection_reasons": {
    "missing_regional_event_anchor": 5,
-   "national_federal_head_not_szfo_appointment": 3,
-   "foreign_event_geography_overrides_org_dictionary": 10,
+   "national_federal_head_not_szfo_appointment": 4,
+   "foreign_event_geography_overrides_org_dictionary": 11,
    "greenhouse_without_major_investment_or_scale": 1
   },
   "rejected_examples": [
@@ -28,7 +28,7 @@
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "США и Азербайджан подписали соглашения на $20 млрд, могут подписать еще на $50 млрд",
+    "title": "Американский миллиардер Уоррен Баффет скончался в возрасте 96 лет",
     "source": "Интерфакс"
    },
    {
@@ -62,9 +62,19 @@
     "source": "Официально 53. Новгородская область (Telegram)"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Председатель областного суда переназначен на второй срок",
-    "source": "Google Новости · Калининградская область"
+    "reason": "national_federal_head_not_szfo_appointment",
+    "title": "Главой Росавиации назначен Андрей Потемкин",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ушел из жизни почетный гражданин Самарской области Владимир Ощепков",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Никита Климов назначен Нижегородским транспортным прокурором",
+    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -77,22 +87,12 @@
     "source": "Google Новости · Мурманская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Скончался Почетный гражданин Тверской области Петр Иванович Федоров",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Умер ветеран войны, почетный гражданин Тверской области Пётр Иванович Фёдоров",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушел из жизни участник Великой Отечественной войны и Почётный гражданин Тверской области Пётр Иванович Фёдоров",
+    "reason": "missing_regional_event_anchor",
+    "title": "Ушел из жизни Почетный гражданин региона Петр Федоров",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3221,
+  "not_detected": 3079,
   "duplicates": 27,
   "new_events": 0,
   "sources": [
@@ -113,13 +113,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "interfax",
@@ -128,8 +128,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 118",
-    "items": 118
+    "status": "rss 105",
+    "items": 105
    },
    {
     "id": "vedomosti",
@@ -158,8 +158,8 @@
    },
    {
     "id": "rosguard",
-    "status": "rss 20",
-    "items": 20
+    "status": "html 63",
+    "items": 63
    },
    {
     "id": "spb_smolny_tg",
@@ -178,8 +178,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "genproc_78",
@@ -223,18 +223,18 @@
    },
    {
     "id": "29ru",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "region29",
-    "status": "html 76",
-    "items": 76
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
-    "status": "html 29",
-    "items": 29
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -243,8 +243,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "newsvo",
@@ -268,8 +268,8 @@
    },
    {
     "id": "klops",
-    "status": "html 27",
-    "items": 27
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "newkaliningrad",
@@ -318,8 +318,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 68",
-    "items": 68
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -328,8 +328,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 85",
-    "items": 85
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -423,8 +423,8 @@
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "stolicaonego_tg",
@@ -433,8 +433,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "komiinform_tg",
@@ -468,13 +468,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_lo",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_arh",
@@ -483,18 +483,18 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_klg",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_mur",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 81",
+    "items": 81
    },
    {
     "id": "gnews_kar",
@@ -503,18 +503,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "gnews_komi",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "gnews_nov",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "rosbalt",

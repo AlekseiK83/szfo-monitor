@@ -1543,3 +1543,74 @@ class TestDecemberFirstEditorialScope(unittest.TestCase):
         self.assertNotEqual(samarin_ev["region"], chertov_ev["region"])
         self.assertFalse(nm.similar(samarin_ev, chertov_ev))
         self.assertNotEqual(nm.event_key(samarin_ev), nm.event_key(chertov_ev))
+
+
+class TestObituarySubject20261202(unittest.TestCase):
+    """Исторические регалии умершего не превращают некролог в новость власти."""
+
+    TITLE = ('Ушёл из жизни коми поэт и переводчик, редактор журнала '
+             '"Войвыв Кодзув" Евгений Козлов')
+    SUMMARY = (
+        'Ушёл из жизни поэт, переводчик, редактор журнала "Войвыв Кодзув" '
+        'и деятель коми культуры Евгений Козлов. '
+        'Как сообщили в Союзе писателей Коми, Е.Козлов был удостоен '
+        'званий Заслуженный работник Республики Коми, дважды - лауреата '
+        'премии Правительства Республики Коми в области журналистики, '
+        'а также лауреата литературной премии им. А.Ванеева.')
+
+    def test_real_komi_poet_with_historical_regalia_rejected(self):
+        self.assertIsNone(det(self.TITLE, self.SUMMARY))
+        self.assertIsNone(nm.detect_all(self.TITLE, self.SUMMARY, ORGS))
+
+    def test_no_summary_and_short_summary_consistent(self):
+        for summary in ('', self.SUMMARY[:125], self.SUMMARY):
+            with self.subTest(summary_length=len(summary)):
+                self.assertIsNone(nm.detect_all(self.TITLE, summary, ORGS))
+
+    def test_biographical_regional_government_award_not_current_office(self):
+        title = 'В Коми ушёл из жизни известный поэт и переводчик Алексей Петров'
+        summary = ('Был удостоен звания Заслуженный работник Республики Коми '
+                   'и получил премию Правительства Республики Коми.')
+        self.assertIsNone(nm.detect_all(title, summary, ORGS))
+
+    def test_journal_editor_without_major_public_leadership_rejected(self):
+        self.assertIsNone(nm.detect_all(
+            'Скончался главный редактор литературного журнала Коми Иван Иванов',
+            'Ранее он получал премию Правительства Республики Коми.', ORGS))
+
+    def test_official_reporting_death_not_deceased(self):
+        self.assertIsNone(nm.detect_all(
+            'Министр культуры Коми выразил соболезнования в связи с уходом поэта',
+            'Умер известный писатель. Правительство Коми сообщило подробности.', ORGS))
+
+    def test_deceased_regional_governor_is_significant(self):
+        d = nm.detect_all('Умер губернатор Республики Коми Александр Иванов', '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'obituary')
+        self.assertEqual(d['org_class'], 'gov')
+
+    def test_deceased_industrial_general_director_is_significant(self):
+        d = nm.detect_all('Скончался бывший генеральный директор Севмаша Николай Калистратов', '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'obituary')
+
+    def test_honorary_citizen_subject_is_significant(self):
+        d = nm.detect_all('Ушёл из жизни почётный гражданин Петербурга композитор Андрей Петров', '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'obituary')
+
+    def test_reconcile_removes_legacy_komi_card_without_touching_positive(self):
+        negative = {
+            'title': self.TITLE, 'summary': self.SUMMARY, 'region': 'Республика Коми',
+            'type': 'obituary', 'date': '2026-12-02', 'level': 'head',
+            'org_class': 'gov', 'orgs': [], 'person': 'Евгений Козлов',
+            'source_id': 'komi_test', 'source': 'Комиинформ', 'rank': 2,
+            'link': 'https://komiinform.ru/news/303661',
+        }
+        positive = dict(negative, title='Умер губернатор Республики Коми Александр Иванов',
+                        summary='', person='Александр Иванов', link='https://example.invalid/gov')
+        source = {'id': 'komi_test', 'region': 'Республика Коми', 'name': 'Комиинформ', 'rank': 2}
+        kept, _seen = nm.reconcile([negative, positive], {
+            'organizations': ORGS, 'sources': [source],
+        })
+        self.assertEqual([e['title'] for e in kept], [positive['title']])

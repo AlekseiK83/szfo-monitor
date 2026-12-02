@@ -536,7 +536,9 @@ def detect(title, summary, organizations):
 
     # ── Звание ──
     tv_title = TITLE_VERB.search(title)
-    tv = tv_title or TITLE_VERB.search(first_sentence(summary))
+    # Некролог не является новым присвоением звания: историческое
+    # «был удостоен» в аннотации относится к биографии умершего.
+    tv = None if OBITUARY.search(title) else (tv_title or TITLE_VERB.search(first_sentence(summary)))
     # Не превращать новость о пособиях/пенсиях в новое награждение только
     # потому, что в её аннотации сказано «ранее присвоено звание».
     historical_benefits = bool(SOCIAL_BENEFITS_HEADLINE.search(title) and not tv_title)
@@ -627,6 +629,55 @@ def routine_private_tragedy(title):
     return bool(NONEXECUTIVE_DEATH_SUBJECT.search(title or ""))
 
 
+# Некролог — не сообщение о вручении награды. Исторические звания и
+# премии в аннотации не делают умершего руководителем органа власти.
+# Проверяем статус САМОГО умершего по заголовку, не по биографии в лиде.
+OBITUARY_PUBLIC_LEADER = re.compile(
+    r"\b(?:губернатор\w*|вице-губернатор\w*|министр\w*|мэр\w*|"
+    r"полпред\w*|прокурор\w*|депутат\w*|"
+    r"глав[аы]\s+(?:республик\w*|регион\w*|област\w*|город\w*|"
+    r"администраци\w*|правительств\w*)|"
+    r"председател\w*\s+(?:правительств\w*|суд\w*|госсовет\w*|дум\w*))\b", re.I)
+OBITUARY_ORG_LEADER = re.compile(
+    r"\b(?:гендиректор\w*|генеральн\w+\s+директор\w*|"
+    r"директор\w*|ректор\w*|главврач\w*|главн\w+\s+врач\w*|"
+    r"начальник\w*|руководител\w*|командующ\w*)\b", re.I)
+OBITUARY_MINOR_LEADER = re.compile(
+    r"\b(?:начальник\w*|руководител\w*|директор\w*)\s+"
+    r"(?:отдел\w*|сектор\w*|кружк\w*|редакци\w*|отделени\w*)\b", re.I)
+OBITUARY_HONORARY_CITIZEN = re.compile(
+    r"\bпоч[её]тн\w*\s+граждан\w*\b", re.I)
+# «Министр сообщил о смерти поэта» — министр выступает комментатором.
+OBITUARY_OFFICIAL_SPEAKER = re.compile(
+    r"^.{0,95}?\b(?:губернатор\w*|министр\w*|мэр\w*|"
+    r"депутат\w*|полпред\w*|прокурор\w*|"
+    r"глав[аы]\s+(?:республик\w*|регион\w*|город\w*))\b"
+    r"[^.!?]{0,130}?\b(?:сообщил\w*|рассказал\w*|прокомментировал\w*|"
+    r"выразил\w*\s+соболезновани\w*|передал\w*\s+соболезновани\w*)\b", re.I)
+
+
+def significant_obituary_subject(title, organizations):
+    """Только утрата руководителя значимого учреждения / публичного лица.
+
+    Нельзя использовать org_class из аннотации: «премия Правительства
+    Республики Коми» там относится к награде, а не к должности умершего.
+    """
+    if not OBITUARY.search(title) or routine_private_tragedy(title):
+        return False
+    if OBITUARY_HONORARY_CITIZEN.search(title):
+        return True
+    title_class = classify_org(title)
+    title_orgs = find_org_names(title, organizations)
+    speaker = OBITUARY_OFFICIAL_SPEAKER.search(title)
+    if speaker and not (OBITUARY_ORG_LEADER.search(title[speaker.end():]) and title_orgs):
+        return False
+    if OBITUARY_PUBLIC_LEADER.search(title):
+        return bool(title_class in ("gov", "force") or title_orgs)
+    if OBITUARY_ORG_LEADER.search(title) and not OBITUARY_MINOR_LEADER.search(title):
+        return bool(title_class in ("gov", "force", "business", "podved") or title_orgs)
+    return False
+
+
 def detect_extra(title, summary, organizations, region_hint=None):
     """Инфоповоды по ключевым учреждениям и компаниям (кроме назначений и званий).
 
@@ -645,13 +696,15 @@ def detect_extra(title, summary, organizations, region_hint=None):
     known = bool(orgs) or org_class in ("gov", "force", "podved")
     has_pos = POSITION.search(head)
 
-    # 1. Смерть руководителя или известного лица, связанного с учреждением
-    if OBITUARY.search(lead) and routine_private_tragedy(title):
-        return None
-    if OBITUARY.search(lead) and ((has_pos and (known or org_class)) or TITLE_NOUN.search(head)) \
-            and not (re.search(r"\b(?:бывш\w+|экс-|ветеран\w*|пенсионер\w*|в\s+прошлом|почётн\w+\s+работник|заслуженн\w+\s+(?:работник|строител|врач|учител|юрист|экономист|энергетик|машиностроител|деятел)\w*\s+(?:РФ|России))", head, re.I)
-                     and not CORE_TITLE.search(head) and not orgs):      # бывший глава Севмаша — да, бывший управляющий трестом — нет
-        return {"type": "obituary", "level": "head", "org_class": org_class or "person", "orgs": orgs}
+    # 1. Утрата значимого руководителя либо почётного гражданина.
+    # Звание «Заслуженный работник» и лауреатство, упомянутые только в
+    # биографической аннотации, недостаточны для включения некролога.
+    if OBITUARY.search(lead):
+        if not significant_obituary_subject(title, organizations):
+            return None
+        title_orgs = find_org_names(title, organizations)
+        return {"type": "obituary", "level": "head",
+                "org_class": classify_org(title) or "person", "orgs": title_orgs}
 
     # 2. Визит первого лица в регион / на предприятие
     vm, vv = VISIT.search(head), VISIT_VERB.search(head)

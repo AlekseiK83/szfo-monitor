@@ -1,18 +1,49 @@
 {
  "date": "2026-12-02",
- "new": [],
+ "new": [
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Ленинградская область",
+   "title": "В ожидании легенды футбола. Ленобласть эффектно меняет спортивный кадр",
+   "summary": "13:12, 30.11.2026 Власть Кадровые перестановки в правительстве Ленобласти. Никогда не угадаете, кого ждут.",
+   "link": "https://47news.ru/articles/296422/",
+   "date": "2026-12-02",
+   "source": "47news",
+   "source_id": "47news",
+   "rank": 3,
+   "person": "Власть Кадровые",
+   "orgs": []
+  },
+  {
+   "type": "obituary",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Ушёл из жизни коми поэт и переводчик, редактор журнала \"Войвыв Кодзув\" Евгений Козлов",
+   "summary": "Ушёл из жизни поэт, переводчик, редактор журнала \"Войвыв Кодзув\" и деятель коми культуры Евгений Козлов. \n Как сообщили в Союзе писателей Коми, Е.Козлов был удостоен званий Заслуженный работник Республики Коми, дважды - лауреата премии Правительства Республики Коми в области журналистики, а также лауреата литературной премии им. А.Ванеева. \n Евгений Козлов родился 18 мая 1960 года в деревне Эжолты",
+   "link": "https://komiinform.ru/news/303661",
+   "date": "2026-12-02",
+   "source": "Комиинформ",
+   "source_id": "komiinform",
+   "rank": 3,
+   "person": "Войвыв Кодзув",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3465,
-  "items_fresh": 3127,
-  "detected": 48,
-  "relevance_accepted": 27,
-  "relevance_rejected": 21,
+  "items_received": 3325,
+  "items_fresh": 3066,
+  "detected": 37,
+  "relevance_accepted": 22,
+  "relevance_rejected": 15,
   "region_rejected": 0,
-  "candidates": 27,
+  "candidates": 22,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 5,
-   "national_federal_head_not_szfo_appointment": 4,
-   "foreign_event_geography_overrides_org_dictionary": 11,
+   "missing_regional_event_anchor": 7,
+   "national_federal_head_not_szfo_appointment": 1,
+   "foreign_event_geography_overrides_org_dictionary": 6,
    "greenhouse_without_major_investment_or_scale": 1
   },
   "rejected_examples": [
@@ -27,28 +58,13 @@
     "source": "Правительство России"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Американский миллиардер Уоррен Баффет скончался в возрасте 96 лет",
-    "source": "Интерфакс"
-   },
-   {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Мишустин назначил Потемкина главой Росавиации",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "ВТБ: Россия и Китай обсудили детали запуска совместных предприятий",
-    "source": "АБН24"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "МЧС России организованы учения сразу в трех регионах: последствия условного ДТП ликвидируют на трассе М-12 «Восток»",
     "source": "МЧС России (Telegram)"
    },
    {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Кабмин назначил Андрея Потёмкина новым руководителем Росавиации",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В Финляндии запускают новый завод по производству корпусов для снарядов",
     "source": "Деловой Петербург"
    },
    {
@@ -57,24 +73,19 @@
     "source": "Новый Калининград"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "В Троицко-Печорском районе — новый прокурор",
+    "source": "БНК"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "В Троицко-Печорском районе — новый прокурор",
+    "source": "БНК (Telegram)"
+   },
+   {
     "reason": "greenhouse_without_major_investment_or_scale",
     "title": "В Старорусском округе открылся новый тепличный комплекс",
     "source": "Официально 53. Новгородская область (Telegram)"
-   },
-   {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Главой Росавиации назначен Андрей Потемкин",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ушел из жизни почетный гражданин Самарской области Владимир Ощепков",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Никита Климов назначен Нижегородским транспортным прокурором",
-    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -83,18 +94,38 @@
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен новый начальник Пограничного управления ФСБ России по Смоленской области",
-    "source": "Google Новости · Мурманская область"
+    "title": "Ушёл из жизни Почётный гражданин Тверской области Пётр Фёдоров",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Умер ветеран войны, почетный гражданин Тверской области Пётр Иванович Фёдоров",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ушел из жизни участник Великой Отечественной войны и Почётный гражданин Тверской области Пётр Иванович Фёдоров ТИА",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Первым заместителем министра экономики Удмуртии назначен Дмитрий Никонов",
+    "source": "Google Новости · Псковская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Ушел из жизни Почетный гражданин региона Петр Федоров",
-    "source": "Google Новости · Псковская область"
+    "title": "В Троицко-Печорском районе новый прокурор",
+    "source": "Google Новости · Республика Коми"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В Югре назначили нового директора департамента экономического развития -Новости Сургута",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3079,
-  "duplicates": 27,
-  "new_events": 0,
+  "not_detected": 3029,
+  "duplicates": 20,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -118,8 +149,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 0",
+    "items": 0
    },
    {
     "id": "interfax",
@@ -128,8 +159,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 105",
-    "items": 105
+    "status": "rss 127",
+    "items": 127
    },
    {
     "id": "vedomosti",
@@ -143,13 +174,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "mchs_tg",
@@ -158,8 +189,8 @@
    },
    {
     "id": "rosguard",
-    "status": "html 63",
-    "items": 63
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "spb_smolny_tg",
@@ -178,8 +209,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 79",
-    "items": 79
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -193,8 +224,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "lo_zaks",
@@ -203,13 +234,13 @@
    },
    {
     "id": "47news",
-    "status": "html 115",
-    "items": 115
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_47",
@@ -218,23 +249,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "29ru",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 75",
-    "items": 75
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_29",
@@ -243,8 +274,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "newsvo",
@@ -253,8 +284,8 @@
    },
    {
     "id": "krassever",
-    "status": "html 83",
-    "items": 83
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "cherinfo",
@@ -268,13 +299,13 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 118",
-    "items": 118
+    "status": "rss 115",
+    "items": 115
    },
    {
     "id": "genproc_39",
@@ -283,8 +314,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 56",
-    "items": 56
+    "status": "html 54",
+    "items": 54
    },
    {
     "id": "mur_gub_tg",
@@ -293,8 +324,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "html 35",
+    "items": 35
    },
    {
     "id": "severpost",
@@ -303,8 +334,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "genproc_51",
@@ -318,8 +349,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 32",
+    "items": 32
    },
    {
     "id": "genproc_10",
@@ -328,8 +359,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "informpskov",
@@ -338,8 +369,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "genproc_60",
@@ -368,8 +399,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 76",
-    "items": 76
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "nov_official_tg",
@@ -393,8 +424,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "bport_tg",
@@ -408,18 +439,18 @@
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "dp_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "online47_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lentv24_tg",
@@ -433,8 +464,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -448,8 +479,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "mchs_10_tg",
@@ -468,38 +499,38 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "gnews_lo",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_arh",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_klg",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_mur",
-    "status": "rss 81",
-    "items": 81
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_kar",
-    "status": "rss 17",
-    "items": 17
+    "status": "rss 18",
+    "items": 18
    },
    {
     "id": "gnews_psk",
@@ -508,13 +539,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 13",
+    "items": 13
    },
    {
     "id": "gnews_nov",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "rosbalt",

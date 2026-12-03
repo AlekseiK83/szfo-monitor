@@ -2,6 +2,38 @@
  {
   "type": "appointment",
   "level": "head",
+  "org_class": "force",
+  "region": "Республика Карелия",
+  "title": "Новый начальник Карельской таможни приступил к работе",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTXJhVnEzUWx0S0VJS2k2TW1sOVdaU3htZWMzUl94RUU2OGFEZDhXMk1WWFBmc1pNV3hxOTZONDF5Z3p2Zk5iTV9adDNlNlVxVXAtZkpBMW94SE9pUDNYMjJSbTZ6aFhmMXVZd25VOTlCSXAwU2hiMmk0WUQxQk5rSXVHNTRfdFhHX052NVluMXkxRWM?oc=5",
+  "date": "2026-12-02",
+  "source": "Google Новости · Республика Карелия",
+  "source_id": "gnews_kar",
+  "rank": 4,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "launch",
+  "level": "head",
+  "org_class": "company",
+  "region": "Республика Карелия",
+  "title": "«Карельский окатыш» ввел в строй пульпонасосную станцию за 1 млрд рублей",
+  "summary": "«Карельский окатыш», резидент Арктической зоны России, запустил подпорную пульпонасосную станцию. Проект обошелся более чем в 1 млрд рублей.",
+  "link": "https://www.kommersant.ru/doc/9148262",
+  "date": "2026-12-02",
+  "source": "Коммерсантъ Санкт-Петербург",
+  "source_id": "kommersant_spb",
+  "rank": 2,
+  "person": "",
+  "orgs": [
+   "Карельский окатыш"
+  ]
+ },
+ {
+  "type": "appointment",
+  "level": "head",
   "org_class": "gov",
   "region": "Ленинградская область",
   "title": "В ожидании легенды футбола. Ленобласть эффектно меняет спортивный кадр",

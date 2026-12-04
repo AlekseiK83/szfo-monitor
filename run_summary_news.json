@@ -1,32 +1,105 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "new": [
   {
-   "type": "launch",
+   "type": "appointment",
    "level": "head",
-   "org_class": "company",
-   "region": "Республика Карелия",
-   "title": "«Карельский окатыш» ввел в строй пульпонасосную станцию за 1 млрд рублей",
-   "summary": "«Карельский окатыш», резидент Арктической зоны России, запустил подпорную пульпонасосную станцию. Проект обошелся более чем в 1 млрд рублей.",
-   "link": "https://www.kommersant.ru/doc/9148262",
-   "date": "2026-12-02",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
+   "org_class": "gov",
+   "region": "Калининградская область",
+   "title": "Калининградский губернатор назначен председателем комиссии Госсовета по туризму",
+   "summary": "",
+   "link": "https://www.vedomosti.ru/politics/news/2026/12/03/1417777-predsedatelem-komissii-turizmu",
+   "date": "2026-12-03",
+   "source": "Ведомости",
+   "source_id": "vedomosti",
    "rank": 2,
    "person": "",
-   "orgs": [
-    "Карельский окатыш"
-   ]
+   "orgs": []
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Мурманская область",
+   "title": "🥇 Мурманская самбистка взяла золото всероссийского турнира",
+   "summary": "🥇 Мурманская самбистка взяла золото всероссийского турнира\n\nМария Гусева из спортшколы № 13 стала победительницей соревнований в Сергиевом Посаде. Турнир памяти заслуженного тренера РСФСР С. И. Тропинова проходил с 30 ноября по 2 декабря.\n\nСпортсменка тренируется под руководством Виталия Аспера. Поздравляем Марию и ее наставника с золотом! 👏\n\n📸: Администрация города Мурманска\n\n📺 Не грузятся фото и",
+   "link": "https://t.me/tv21_life/16988",
+   "date": "2026-12-03",
+   "source": "ТВ-21 (Telegram)",
+   "source_id": "tv21_tg",
+   "rank": 3,
+   "person": "Мария Гусева",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "В Управлении ветеринарии Коми сменился руководитель",
+   "summary": "Новости сайта БНК",
+   "link": "https://www.bnkomi.ru/data/news/206515/",
+   "date": "2026-12-03",
+   "source": "БНК",
+   "source_id": "bnkomi",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Санкт-Петербург",
+   "title": "«Мы своего добьемся»: Университет имени Лесгафта отметил 130-летний юбилей",
+   "summary": "",
+   "link": "https://spbdnevnik.ru/news/2026-12-03/my-svoego-dobemsia-universitet-imeni-lesgafta-otmetil-130-letnii-iubilei",
+   "date": "2026-12-04",
+   "source": "Петербургский дневник",
+   "source_id": "spbdnevnik",
+   "rank": 3,
+   "person": "",
+   "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "force",
    "region": "Республика Карелия",
-   "title": "Новый начальник Карельской таможни приступил к работе",
+   "title": "Прошедший СВО Анатолий Лопатин возглавил таможню Карелии Фактор",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTXJhVnEzUWx0S0VJS2k2TW1sOVdaU3htZWMzUl94RUU2OGFEZDhXMk1WWFBmc1pNV3hxOTZONDF5Z3p2Zk5iTV9adDNlNlVxVXAtZkpBMW94SE9pUDNYMjJSbTZ6aFhmMXVZd25VOTlCSXAwU2hiMmk0WUQxQk5rSXVHNTRfdFhHX052NVluMXkxRWM?oc=5",
-   "date": "2026-12-02",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQOG9EaDdIY0MxNC1UTU9EbzRUck40d19IdlFWRVNrWjVJMjZUbWFXMnNaZGZhMDBLSmwzbmljcHNDOGk4QW1uWUJoak41cnQ0bDhhV2FGdm5tclZ4RlhicGtrZEVMNlNGUmZQNnVQZmdnME5qTzFoU3JYdGhNdFFoV0gzaFlyb2NRTVozZkxtTEk0Zw?oc=5",
+   "date": "2026-12-03",
+   "source": "Google Новости · Республика Карелия",
+   "source_id": "gnews_kar",
+   "rank": 4,
+   "person": "Анатолий Лопатин",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Назначен новый начальник Управления ветеринарии Коми",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNLU9Qdy11dlBmVFlTelJyUWQ3ZENTNjR5TUtjdVdxakJkTjQwQTMxb2lDV3pGQnRwVk1aVkJNY19iVEJXaVgyMGdKbDRsMHJ1dzRlWUNDR053blJkaU9oT19Bc2lZd2MwV2F6b0ZwMUpTX3lvOUctalpfSE90eWxRTVdieFZtOUkzR0F1Rw?oc=5",
+   "date": "2026-12-03",
+   "source": "Google Новости · Республика Коми",
+   "source_id": "gnews_komi",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Республика Карелия",
+   "title": "В Карелии назначили нового начальника таможни Новости Карелии и Петрозаводска",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOTXJ5eHJKSHB3X3otNHBWdWhabjVCbllwRnBJYjlGWm5LdWstYUhBU1dVaTRMQTVfQW13bEFBOEQ3b1l2R3JoYmpBUldnTFFSa2FXUWtJV1Z5TFpWRXpXcDVyaTVwSnJXTDNTZTFNeGI2QzNUYzJWQ1djcTFRX3NuQWI4UTk5VEY1elJYWDNKUXhCY3A5OUxEaTZR?oc=5",
+   "date": "2026-12-03",
    "source": "Google Новости · Республика Карелия",
    "source_id": "gnews_kar",
    "rank": 4,
@@ -35,18 +108,17 @@
   }
  ],
  "diagnostics": {
-  "items_received": 3339,
-  "items_fresh": 3067,
-  "detected": 50,
-  "relevance_accepted": 28,
-  "relevance_rejected": 22,
-  "region_rejected": 0,
-  "candidates": 28,
+  "items_received": 3204,
+  "items_fresh": 3026,
+  "detected": 40,
+  "relevance_accepted": 26,
+  "relevance_rejected": 14,
+  "region_rejected": 1,
+  "candidates": 25,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 10,
+   "missing_regional_event_anchor": 9,
    "national_aggregate_not_local_event": 1,
-   "foreign_event_geography_overrides_org_dictionary": 9,
-   "greenhouse_without_major_investment_or_scale": 1,
+   "foreign_event_geography_overrides_org_dictionary": 3,
    "national_federal_head_not_szfo_appointment": 1
   },
   "rejected_examples": [
@@ -71,38 +143,18 @@
     "source": "МЧС России (Telegram)"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Финляндии запускают новый завод по производству корпусов для снарядов",
-    "source": "Деловой Петербург"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "В Шлиссельбурге - новый глава администрации",
     "source": "47news"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Глава Службы ветеринарии области уволен из-за утраты доверия",
-    "source": "Новый Калининград"
-   },
-   {
-    "reason": "greenhouse_without_major_investment_or_scale",
-    "title": "В Старорусском округе открылся новый тепличный комплекс",
-    "source": "Официально 53. Новгородская область (Telegram)"
-   },
-   {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Главой Росавиации назначен Андрей Потемкин",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Алексей Медведев назначен спортивным директором академии «Ростова»",
-    "source": "Google Новости · Санкт-Петербург"
+    "title": "Запускаем новую рубрику «Губернатор решает».",
+    "source": "Вологодская область (Telegram)"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Мишустин сменил главу Росавиации",
+    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -111,24 +163,39 @@
     "source": "Google Новости · Архангельская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Кузбассе назначили врио главного судебного пристава",
-    "source": "Google Новости · Калининградская область"
+    "reason": "national_federal_head_not_szfo_appointment",
+    "title": "Мишустин назначил Андрея Потемкина главой Росавиации",
+    "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Король Испании отправил в отставку премьер-министра и все правительство",
-    "source": "Google Новости · Калининградская область"
+    "title": "Бывший начальник Ростовской таможни перешел на работу в Карелии",
+    "source": "Google Новости · Республика Карелия"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
+    "source": "Google Новости · Республика Карелия"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Заместителем министра здравоохранения Саратовской области назначен Станислав Герасимов",
-    "source": "Google Новости · Мурманская область"
+    "title": "Новый министр перебрался в Хабаровск из ЕАО",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Алексей Фомин возглавил Министерство культуры Удмуртии",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "В Троицко-Печорском районе новый прокурор",
+    "source": "Google Новости · Республика Коми"
    }
   ],
-  "not_detected": 3017,
-  "duplicates": 26,
-  "new_events": 2,
+  "not_detected": 2986,
+  "duplicates": 18,
+  "new_events": 7,
   "sources": [
    {
     "id": "kremlin",
@@ -147,8 +214,8 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
@@ -162,8 +229,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 115",
-    "items": 115
+    "status": "rss 131",
+    "items": 131
    },
    {
     "id": "vedomosti",
@@ -177,18 +244,18 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "rosguard",
@@ -202,8 +269,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -212,8 +279,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 76",
-    "items": 76
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -242,8 +309,8 @@
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -252,43 +319,43 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "region29",
-    "status": "html 76",
-    "items": 76
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
-    "status": "html 48",
-    "items": 48
+    "status": "html 47",
+    "items": 47
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "krassever",
-    "status": "html 81",
-    "items": 81
+    "status": "html 82",
+    "items": 82
    },
    {
     "id": "cherinfo",
@@ -302,13 +369,13 @@
    },
    {
     "id": "klops",
-    "status": "error: на странице нет заголовков",
-    "items": 0
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 112",
-    "items": 112
+    "status": "html 83",
+    "items": 83
    },
    {
     "id": "genproc_39",
@@ -337,8 +404,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_51",
@@ -352,8 +419,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 4",
+    "items": 4
    },
    {
     "id": "genproc_10",
@@ -362,8 +429,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 2",
+    "items": 2
    },
    {
     "id": "informpskov",
@@ -372,8 +439,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_60",
@@ -417,8 +484,8 @@
    },
    {
     "id": "novgorod_ru",
-    "status": "html 15",
-    "items": 15
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "genproc_53",
@@ -427,18 +494,18 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "bport_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "first_arctic_tg",
@@ -447,18 +514,18 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "online47_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "stolicaonego_tg",
@@ -467,8 +534,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "komiinform_tg",
@@ -482,8 +549,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "mchs_10_tg",
@@ -502,43 +569,43 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_lo",
-    "status": "rss 13",
-    "items": 13
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "gnews_arh",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "gnews_vol",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 18",
+    "items": 18
    },
    {
     "id": "gnews_klg",
-    "status": "rss 29",
-    "items": 29
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_mur",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_kar",
-    "status": "rss 19",
-    "items": 19
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_psk",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 28",
+    "items": 28
    },
    {
     "id": "gnews_komi",
@@ -547,8 +614,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 32",
-    "items": 32
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "rosbalt",
@@ -564,12 +631,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
-   "id": "klops",
-   "name": "Клопс",
-   "status": "error: на странице нет заголовков"
+   "id": "gnews_klg",
+   "name": "Google Новости · Калининградская область",
+   "status": "error: HTTP 429"
+  },
+  {
+   "id": "gnews_nov",
+   "name": "Google Новости · Новгородская область",
+   "status": "error: HTTP 429"
   }
  ]
 }

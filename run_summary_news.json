@@ -2,17 +2,17 @@
  "date": "2026-12-05",
  "new": [],
  "diagnostics": {
-  "items_received": 3457,
-  "items_fresh": 3200,
-  "detected": 41,
-  "relevance_accepted": 26,
-  "relevance_rejected": 15,
+  "items_received": 3462,
+  "items_fresh": 3223,
+  "detected": 54,
+  "relevance_accepted": 30,
+  "relevance_rejected": 24,
   "region_rejected": 0,
-  "candidates": 26,
+  "candidates": 30,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 10,
-   "foreign_event_geography_overrides_org_dictionary": 3,
-   "national_federal_head_not_szfo_appointment": 2
+   "missing_regional_event_anchor": 16,
+   "national_federal_head_not_szfo_appointment": 2,
+   "foreign_event_geography_overrides_org_dictionary": 6
   },
   "rejected_examples": [
    {
@@ -21,19 +21,14 @@
     "source": "Кремль. Новости (Telegram)"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Parisien: глава МИД Франции может готовиться возглавить правительство страны",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Менеджер Тарасов допустил, что Копылов на кураже победит Адесанью в UFC",
-    "source": "Интерфакс"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "МЧС России организованы учения сразу в трех регионах: последствия условного ДТП ликвидируют на трассе М-12 «Восток»",
     "source": "МЧС России (Telegram)"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Производителя судовых VR–тренажёров возглавила продюсер художественных фильмов",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -51,48 +46,53 @@
     "source": "Google Новости · Ленинградская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Экс-мэр Невинномысска станет временным главой округа в Белгородской области",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Губернатор на выход? Почему в Кировской области заговорили о досрочной отставке",
     "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Андрей Потёмкин возглавил Росавиацию",
-    "source": "Google Новости · Мурманская область"
-   },
-   {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Мишустин назначил Андрея Потемкина главой Росавиации",
-    "source": "Google Новости · Мурманская область"
+    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
+    "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Мурманская область"
+    "title": "Назначен председатель комиссии Госсовета по туризму",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Каскад.тв Алексея Беспрозванных назначили председателем комиссии Госсовета по туризму Каскад.тв",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
+    "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Республика Карелия"
+    "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "В Троицко-Печорском районе новый прокурор",
-    "source": "Google Новости · Республика Коми"
+    "title": "Губернатор Беспрозванных возглавил туристическое направление Госсовета",
+    "source": "Google Новости · Калининградская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Югре назначили нового директора департамента экономического развития -Новости Сургута",
-    "source": "Google Новости · Новгородская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Экс-прокурор Ставрополья Немкин перешел на работу в Подмосковье",
-    "source": "Google Новости · Новгородская область"
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
+    "source": "Google Новости · Калининградская область"
    }
   ],
-  "not_detected": 3159,
-  "duplicates": 26,
+  "not_detected": 3169,
+  "duplicates": 30,
   "new_events": 0,
   "sources": [
    {
@@ -112,13 +112,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "interfax",
@@ -127,8 +127,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 118",
-    "items": 118
+    "status": "rss 122",
+    "items": 122
    },
    {
     "id": "vedomosti",
@@ -142,8 +142,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "genproc_tg",
@@ -177,8 +177,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -192,23 +192,23 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lo_zaks",
-    "status": "html 43",
-    "items": 43
+    "status": "html 42",
+    "items": 42
    },
    {
     "id": "47news",
-    "status": "html 120",
-    "items": 120
+    "status": "html 118",
+    "items": 118
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "genproc_47",
@@ -217,18 +217,18 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "29ru",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "region29",
-    "status": "html 79",
-    "items": 79
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "news29",
@@ -242,8 +242,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "newsvo",
@@ -317,8 +317,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 7",
+    "items": 7
    },
    {
     "id": "genproc_10",
@@ -327,8 +327,8 @@
    },
    {
     "id": "pln",
-    "status": "html 83",
-    "items": 83
+    "status": "rss 6",
+    "items": 6
    },
    {
     "id": "informpskov",
@@ -392,13 +392,13 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "bport_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "rusever_tg",
@@ -407,8 +407,8 @@
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "dp_tg",
@@ -417,8 +417,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "lentv24_tg",
@@ -432,8 +432,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "komiinform_tg",
@@ -447,8 +447,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "mchs_10_tg",
@@ -467,38 +467,38 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_lo",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_arh",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_vol",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_klg",
-    "status": "rss 0",
-    "items": 0
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_mur",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_kar",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_psk",
@@ -507,13 +507,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_nov",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "rosbalt",

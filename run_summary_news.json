@@ -1,146 +1,39 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "new": [
   {
    "type": "visit",
    "level": "head",
-   "org_class": "business",
+   "org_class": "company",
    "region": "Санкт-Петербург",
-   "title": "Церемония спуска на воду атомного ледокола «Ленинград»",
-   "summary": "Владимир Путин\nпринял участие в церемонии спуска на воду атомного ледокола «Ленинград» на Балтийском заводе в Санкт-Петербурге.",
-   "link": "http://kremlin.ru/events/president/news/81471",
-   "date": "2026-12-05",
-   "source": "Президент России",
-   "source_id": "kremlin",
-   "rank": 1,
-   "person": "",
-   "orgs": [
-    "Балтийский завод",
-    "атомный ледокол"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Александр Беглов: На Балтийском заводе в присутствии Президента России спущен на воду самый большой и мощный в мире атомный ледокол «Ленинград»",
-   "summary": "Александр Беглов: На Балтийском заводе в присутствии Президента России спущен на воду самый большой и мощный в мире атомный ледокол «Ленинград» \n\nСегодня, 5 декабря, на Балтийском заводе спущен на воду серийный универсальный атомный ледокол «Ленинград» серии 22220. Команду на спуск дал Президент России Владимир Путин. \n\n«Всех поздравляю с этим замечательным событием. Уверен, экипаж судна будет дос",
-   "link": "https://t.me/smolnypress/5733",
+   "title": "Александр Беглов: Национальный кампус технологического лидерства и развития критических технологий «Сириус» в Петербурге объединит науку, высшее образование, промышленность и станет моделью для всей страны",
+   "summary": "Александр Беглов: Национальный кампус технологического лидерства и развития критических технологий «Сириус» в Петербурге объединит науку, высшее образование, промышленность и станет моделью для всей страны \n\nСегодня, 5 декабря, Президент России Владимир Путин провел заседание попечительского совета Образовательного фонда «Талант и успех». Одним из вопросов обсуждения стало создание в Петербурге На",
+   "link": "https://t.me/smolnypress/5735",
    "date": "2026-12-05",
    "source": "Смольный (Telegram)",
    "source_id": "spb_smolny_tg",
    "rank": 1,
    "person": "",
-   "orgs": [
-    "Балтийский завод",
-    "атомный ледокол"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "В Вологде открыли Некрасовский мост",
-   "summary": "По словам губернатора региона Георгия Филимонова, благодаря ему будет снижена транспортная нагрузка на центр города, где находится в том числе ансамбль Вологодского кремля",
-   "link": "https://tass.ru/ekonomika/28387957",
-   "date": "2026-12-05",
-   "source": "ТАСС",
-   "source_id": "tass",
-   "rank": 2,
-   "person": "",
-   "orgs": [
-    "Вологодский кремль"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Архангельская область",
-   "title": "В Архангельской области отменили угрозу БПЛА и открыли аэропорт // Работу воздушной гавани приостанавливали на несколько часов",
-   "summary": "Об отмене беспилотной опасности в воздушном пространстве Архангельской области объявил глава региона Александр Цыбульский. Сообщение об отмене угрозы БПЛА появилось в канале губернатора в Max в 12:23.",
-   "link": "https://www.kommersant.ru/doc/9164377",
-   "date": "2026-12-05",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "leave",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Архангельская область",
-   "title": "«Мешал чиновникам?»: что про отставку руководителя Первой городской больницы говорят жители Архангельска",
-   "summary": "Алексей Попов намерен покинуть регион",
-   "link": "https://29.ru/text/health/2026/12/05/76813573/",
-   "date": "2026-12-05",
-   "source": "29.ru",
-   "source_id": "29ru",
-   "rank": 3,
-   "person": "Алексей Попов",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Владимир Путин принимает участие в церемонии спуска на воду атомного ледокола \"Ленинград\" в Санкт-Петербурге Судно проекта 22220 заложили на Балтийском заводе 26 января 2024 года.",
-   "summary": "Владимир Путин принимает участие в церемонии спуска на воду атомного ледокола \"Ленинград\" в Санкт-Петербурге Судно проекта 22220 заложили на Балтийском заводе 26 января 2024 года. Его ввод в эксплуатацию запланирован на 2028 год. Название ледокол получил…",
-   "link": "https://t.me/dprunews/66557",
-   "date": "2026-12-05",
-   "source": "Деловой Петербург (Telegram)",
-   "source_id": "dp_tg",
-   "rank": 3,
-   "person": "Санкт-Петербурге Судно",
-   "orgs": [
-    "Балтийский завод",
-    "атомный ледокол"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Архангельская область",
-   "title": "Международный аэропорт в Архангельске снова открыт",
-   "summary": "Ограничения вводили на несколько часов",
-   "link": "https://29.ru/text/transport/2026/12/05/76812993/",
-   "date": "2026-12-05",
-   "source": "29.ru",
-   "source_id": "29ru",
-   "rank": 3,
-   "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3488,
-  "items_fresh": 3270,
-  "detected": 66,
-  "relevance_accepted": 42,
-  "relevance_rejected": 24,
+  "items_received": 3404,
+  "items_fresh": 3102,
+  "detected": 50,
+  "relevance_accepted": 34,
+  "relevance_rejected": 16,
   "region_rejected": 0,
-  "candidates": 42,
+  "candidates": 34,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 19,
-   "national_federal_head_not_szfo_appointment": 2,
-   "foreign_event_geography_overrides_org_dictionary": 3
+   "missing_regional_event_anchor": 11,
+   "foreign_event_geography_overrides_org_dictionary": 5
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
     "title": "Президент по видеосвязи проводит совещание с членами Правительства",
     "source": "Кремль. Новости (Telegram)"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "МЧС России организованы учения сразу в трех регионах: последствия условного ДТП ликвидируют на трассе М-12 «Восток»",
-    "source": "МЧС России (Telegram)"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -158,23 +51,13 @@
     "source": "Google Новости · Ленинградская область"
    },
    {
-    "reason": "national_federal_head_not_szfo_appointment",
-    "title": "Главой Росавиации назначен Андрей Потемкин",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Артём Здунов возглавил рейтинг губернаторов по реализации Стратегии государственной национальной политики",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Экс-мэр Невинномысска станет временным главой округа в Белгородской области",
     "source": "Google Новости · Архангельская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Губернатор на выход? Почему в Кировской области заговорили о досрочной отставке",
-    "source": "Google Новости · Вологодская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Вологодская область"
    },
    {
@@ -194,23 +77,38 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Губернатор Беспрозванных возглавил туристическое направление Госсовета",
-    "source": "Google Новости · Калининградская область"
+    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
+    "source": "Google Новости · Республика Карелия"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Алексей Фомин возглавил Министерство культуры Удмуртии",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Экс-мэр Невинномысска станет временным главой округа в Белгородской области",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Премьер-министр Швеции объявил новый состав правительства",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "В Троицко-Печорском районе новый прокурор",
+    "source": "Google Новости · Республика Коми"
    }
   ],
-  "not_detected": 3204,
-  "duplicates": 35,
-  "new_events": 7,
+  "not_detected": 3052,
+  "duplicates": 33,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -219,8 +117,8 @@
    },
    {
     "id": "kremlin_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "government",
@@ -234,8 +132,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -244,8 +142,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 136",
-    "items": 136
+    "status": "rss 69",
+    "items": 69
    },
    {
     "id": "vedomosti",
@@ -269,8 +167,8 @@
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "rosguard",
@@ -349,8 +247,8 @@
    },
    {
     "id": "news29",
-    "status": "html 28",
-    "items": 28
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -359,13 +257,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "newsvo",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "krassever",
@@ -384,13 +282,13 @@
    },
    {
     "id": "klops",
-    "status": "html 27",
-    "items": 27
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 78",
-    "items": 78
+    "status": "rss 77",
+    "items": 77
    },
    {
     "id": "genproc_39",
@@ -419,8 +317,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "genproc_51",
@@ -434,8 +332,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 17",
-    "items": 17
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -444,8 +342,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -509,8 +407,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "bport_tg",
@@ -584,18 +482,18 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_lo",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_arh",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_vol",
@@ -604,28 +502,28 @@
    },
    {
     "id": "gnews_klg",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_mur",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_kar",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_komi",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_nov",

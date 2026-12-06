@@ -2,32 +2,32 @@
  "date": "2026-12-06",
  "new": [
   {
-   "type": "visit",
+   "type": "appointment",
    "level": "head",
-   "org_class": "company",
-   "region": "Санкт-Петербург",
-   "title": "Александр Беглов: Национальный кампус технологического лидерства и развития критических технологий «Сириус» в Петербурге объединит науку, высшее образование, промышленность и станет моделью для всей страны",
-   "summary": "Александр Беглов: Национальный кампус технологического лидерства и развития критических технологий «Сириус» в Петербурге объединит науку, высшее образование, промышленность и станет моделью для всей страны \n\nСегодня, 5 декабря, Президент России Владимир Путин провел заседание попечительского совета Образовательного фонда «Талант и успех». Одним из вопросов обсуждения стало создание в Петербурге На",
-   "link": "https://t.me/smolnypress/5735",
-   "date": "2026-12-05",
-   "source": "Смольный (Telegram)",
-   "source_id": "spb_smolny_tg",
-   "rank": 1,
+   "org_class": "gov",
+   "region": "Вологодская область",
+   "title": "В двух министерствах Вологодчины назначены новые руководители",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX0pOUHFhRkVzdFdEZHJzUGdsa2RqR3BhWG1sMTRheWRic2Itb1FyTW1PbW82TjVxSG16VDdwUGpXOXRtckRnMnZienJtanJNMk1RR0xGY0NCOFQxdUNxYWdUTG9DS1RVSWQ0NUxIeVFRM0p1bGItalZXRE9PQ0daWWNGN0pZWlp0T2VHTmh4a3lxUVhJVHZtZFN5ODE?oc=5",
+   "date": "2026-12-04",
+   "source": "Google Новости · Вологодская область",
+   "source_id": "gnews_vol",
+   "rank": 4,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3404,
-  "items_fresh": 3102,
-  "detected": 50,
+  "items_received": 3335,
+  "items_fresh": 3038,
+  "detected": 52,
   "relevance_accepted": 34,
-  "relevance_rejected": 16,
+  "relevance_rejected": 18,
   "region_rejected": 0,
   "candidates": 34,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 11,
-   "foreign_event_geography_overrides_org_dictionary": 5
+   "missing_regional_event_anchor": 12,
+   "foreign_event_geography_overrides_org_dictionary": 6
   },
   "rejected_examples": [
    {
@@ -77,6 +77,16 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "Беспрозванных возглавил туристическую комиссию Госсовета",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В Кузбассе назначили врио главного судебного пристава",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Калининградская область"
    },
@@ -94,19 +104,9 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Экс-мэр Невинномысска станет временным главой округа в Белгородской области",
     "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Премьер-министр Швеции объявил новый состав правительства",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "В Троицко-Печорском районе новый прокурор",
-    "source": "Google Новости · Республика Коми"
    }
   ],
-  "not_detected": 3052,
+  "not_detected": 2986,
   "duplicates": 33,
   "new_events": 1,
   "sources": [
@@ -127,13 +127,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -142,8 +142,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 69",
-    "items": 69
+    "status": "rss 73",
+    "items": 73
    },
    {
     "id": "vedomosti",
@@ -192,8 +192,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 71",
-    "items": 71
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -217,13 +217,13 @@
    },
    {
     "id": "47news",
-    "status": "html 118",
-    "items": 118
+    "status": "html 119",
+    "items": 119
    },
    {
     "id": "online47",
-    "status": "html 30",
-    "items": 30
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "genproc_47",
@@ -232,18 +232,18 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "29ru",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "region29",
-    "status": "html 79",
-    "items": 79
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "news29",
@@ -257,13 +257,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "newsvo",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "krassever",
@@ -282,13 +282,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "error: на странице нет заголовков",
+    "items": 0
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 77",
-    "items": 77
+    "status": "rss 66",
+    "items": 66
    },
    {
     "id": "genproc_39",
@@ -297,8 +297,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 53",
-    "items": 53
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "mur_gub_tg",
@@ -332,8 +332,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 6",
+    "items": 6
    },
    {
     "id": "genproc_10",
@@ -342,8 +342,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 6",
+    "items": 6
    },
    {
     "id": "informpskov",
@@ -407,8 +407,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "bport_tg",
@@ -432,8 +432,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -447,8 +447,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "komiinform_tg",
@@ -482,38 +482,38 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_lo",
-    "status": "rss 39",
-    "items": 39
-   },
-   {
-    "id": "gnews_arh",
     "status": "rss 44",
     "items": 44
    },
    {
+    "id": "gnews_arh",
+    "status": "rss 39",
+    "items": 39
+   },
+   {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_klg",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_mur",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_kar",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_psk",
@@ -544,6 +544,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "klops",
+   "name": "Клопс",
+   "status": "error: на странице нет заголовков"
+  }
+ ]
 }

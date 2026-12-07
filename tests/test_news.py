@@ -1614,3 +1614,236 @@ class TestObituarySubject20261202(unittest.TestCase):
             'organizations': ORGS, 'sources': [source],
         })
         self.assertEqual([e['title'] for e in kept], [positive['title']])
+
+
+class TestUnifiedEditorialRelease20261207(unittest.TestCase):
+    """December 5-7 editorial audit: 12 infrastructure + 4 staffing + 8 sports/customs."""
+
+    SHIP_KREMLIN = 'Церемония спуска на воду атомного ледокола «Ленинград»'
+    SHIP_KREMLIN_SUMMARY = ('Владимир Путин принял участие в церемонии спуска на воду '
+                            'атомного ледокола «Ленинград» на Балтийском заводе в Санкт-Петербурге.')
+    SHIP_DP = ('Владимир Путин принимает участие в церемонии спуска на воду '
+               'атомного ледокола "Ленинград" в Санкт-Петербурге')
+    SHIP_DP_SUMMARY = ('Судно проекта 22220 заложили на Балтийском заводе 26 января 2024 года. '
+                       'Его ввод в эксплуатацию запланирован на 2028 год.')
+    SHIP_SMOLNY = ('Александр Беглов: На Балтийском заводе в присутствии Президента '
+                   'России спущен на воду самый большой и мощный в мире атомный '
+                   'ледокол «Ленинград»')
+    CAMPUS = ('Александр Беглов: Национальный кампус технологического лидерства '
+              'и развития критических технологий «Сириус» в Петербурге объединит '
+              'науку, высшее образование, промышленность и станет моделью для всей страны')
+    CAMPUS_SUMMARY = ('Сегодня, 5 декабря, Президент России Владимир Путин провел заседание '
+                      'попечительского совета Образовательного фонда «Талант и успех». '
+                      'Одним из вопросов обсуждения стало создание кампуса в Петербурге.')
+    BRIDGE = 'В Вологде открыли Некрасовский мост'
+    BRIDGE_SUMMARY = ('По словам губернатора Георгия Филимонова, благодаря ему будет '
+                      'снижена транспортная нагрузка на центр, где находится '
+                      'ансамбль Вологодского кремля. Стоимость проекта — 6 млрд рублей.')
+    AIR1 = 'Международный аэропорт в Архангельске снова открыт'
+    AIR2 = 'В Архангельской области отменили угрозу БПЛА и открыли аэропорт'
+    NAMES = 'Имя Михаил стало самым популярным среди мальчиков в Петербурге в 2026 году'
+    NAMES_SUMMARY = ('Михаил возглавил список самых популярных имён для новорождённых '
+                     'мальчиков, сообщили в городском комитете по делам ЗАГС.')
+    CLEANERS = 'Мурманские дворники работают в весьма оригинальном стиле'
+    CLEANERS_SUMMARY = ('Дворники одной из управляющих компаний Мурманска избрали '
+                        'для себя весьма оригинальный способ выполнения должностных обязанностей.')
+    SAMBO = 'Мурманская самбистка взяла золото всероссийского турнира'
+    CUSTOMS = (
+        'Прошедший СВО Анатолий Лопатин возглавил таможню Карелии',
+        'В Карелии назначили нового начальника таможни',
+        'Новый начальник Карельской таможни приступил к работе',
+    )
+
+    @staticmethod
+    def ev(title, kind, *, date_str='2026-12-05', region='Санкт-Петербург',
+           summary='', source_id='src', orgs=None, person=''):
+        return dict(title=title, type=kind, date=date_str, region=region,
+                    summary=summary, source_id=source_id, source=source_id, rank=3,
+                    org_class='business', orgs=orgs or [], person=person,
+                    link='https://example.invalid/' + source_id, level='head')
+
+    # 12 infrastructure/launch/visit/archival cases.
+    def test_01_three_ship_publications_one_event(self):
+        records = [self.ev(self.SHIP_KREMLIN, 'visit', summary=self.SHIP_KREMLIN_SUMMARY,
+                           source_id='kremlin'),
+                   self.ev(self.SHIP_DP, 'launch', summary=self.SHIP_DP_SUMMARY, source_id='dp'),
+                   self.ev(self.SHIP_SMOLNY, 'launch', source_id='smolny')]
+        cfg = dict(organizations=ORGS, sources=[dict(id=x, region='Санкт-Петербург', rank=2)
+                     for x in ('kremlin', 'dp', 'smolny')])
+        kept, seen = nm.reconcile(records, cfg)
+        self.assertEqual(len(kept), 1, kept)
+        self.assertEqual(kept[0]['type'], 'launch')
+        self.assertEqual(kept[0]['region'], 'Санкт-Петербург')
+        self.assertEqual(len(seen), 1)
+
+    def test_02_ship_float_out_and_commission_not_merged(self):
+        a = self.ev(self.SHIP_SMOLNY, 'launch')
+        b = self.ev('В Петербурге введён в эксплуатацию ледокол «Ленинград»',
+                    'launch', date_str='2028-04-10')
+        self.assertEqual(nm.ship_stage(a['title']), 'float_out')
+        self.assertEqual(nm.ship_stage(b['title']), 'commission')
+        self.assertNotEqual(nm.event_key(a), nm.event_key(b))
+        self.assertFalse(nm.similar(a, b))
+
+    def test_03_president_at_float_out_is_not_visit(self):
+        d = nm.detect_all(self.SHIP_KREMLIN, self.SHIP_KREMLIN_SUMMARY, ORGS)
+        self.assertEqual(d['type'], 'launch')
+        self.assertEqual(nm.detect_all(self.SHIP_DP, self.SHIP_DP_SUMMARY, ORGS)['type'], 'launch')
+
+    def test_04_independent_real_presidential_visit_kept(self):
+        d = nm.detect_all('Президент Владимир Путин посетил Балтийский завод в Петербурге', '', ORGS)
+        self.assertEqual(d['type'], 'visit')
+
+    def test_05_sirius_campus_board_discussion_rejected(self):
+        self.assertIsNone(nm.detect_all(self.CAMPUS, self.CAMPUS_SUMMARY, ORGS))
+        self.assertTrue(nm.future_project_only(self.CAMPUS, self.CAMPUS_SUMMARY))
+
+    def test_06_real_campus_construction_kept(self):
+        title = 'В Петербурге начали строительство нового кампуса университета стоимостью 8 млрд рублей'
+        d = nm.detect_all(title, '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'launch')
+        self.assertFalse(nm.future_project_only(title))
+
+    def test_07_airport_reopened_after_hours_is_not_launch(self):
+        self.assertIsNone(nm.detect_all(self.AIR1, 'Ограничения вводили на несколько часов.', ORGS))
+        self.assertIsNone(nm.detect_all(self.AIR2, 'Работу приостанавливали на несколько часов.', ORGS))
+
+    def test_08_new_airport_terminal_kept(self):
+        t = 'В Архангельске открыт новый терминал международного аэропорта'
+        d = nm.detect_all(t, 'Введён в эксплуатацию новый терминал.', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'launch')
+
+    def test_09_nekrasovsky_bridge_kept_without_kremlin_alias(self):
+        d = nm.detect_all(self.BRIDGE, self.BRIDGE_SUMMARY, ORGS)
+        self.assertEqual(d['type'], 'launch')
+        self.assertFalse(any('кремл' in name.lower() for _, name in d['orgs']))
+        self.assertEqual(nm.event_region({'region': None}, self.BRIDGE, self.BRIDGE_SUMMARY, d),
+                         'Вологодская область')
+
+    def test_10_two_vessels_same_shipyard_distinct(self):
+        a = self.ev(self.SHIP_SMOLNY, 'launch')
+        b = self.ev('На Балтийском заводе спущен на воду атомный ледокол «Арктика»', 'launch')
+        self.assertFalse(nm.similar(a, b))
+        self.assertNotEqual(nm.event_key(a), nm.event_key(b))
+
+    def test_11_canonical_ship_independent_of_media(self):
+        a = self.ev(self.SHIP_KREMLIN, 'visit')
+        b = self.ev(self.SHIP_DP, 'launch', date_str='2026-12-07')
+        self.assertTrue(nm.similar(a, b))
+
+    def test_12_reconciliation_idempotent_after_cleaning(self):
+        bad = self.ev(self.AIR1, 'launch', summary='Ограничения вводили несколько часов.',
+                      region='Архангельская область', source_id='29ru')
+        real = self.ev(self.BRIDGE, 'launch', summary=self.BRIDGE_SUMMARY,
+                       region='Вологодская область', source_id='tass')
+        cfg = {'organizations': ORGS, 'sources': [
+            dict(id='29ru', region='Архангельская область', rank=2),
+            dict(id='tass', region='Вологодская область', rank=1)]}
+        first, _ = nm.reconcile([bad, real], cfg)
+        second, _ = nm.reconcile(first, cfg)
+        self.assertEqual([e['title'] for e in first], [self.BRIDGE])
+        self.assertEqual([e['title'] for e in second], [self.BRIDGE])
+
+    # 4 lexical false appointment cases.
+    def test_13_most_popular_baby_name_is_not_appointment(self):
+        self.assertIsNone(nm.detect_all(self.NAMES, self.NAMES_SUMMARY, ORGS))
+
+    def test_14_cleaners_choose_method_not_manager(self):
+        self.assertIsNone(nm.detect_all(self.CLEANERS, self.CLEANERS_SUMMARY, ORGS))
+
+    def test_15_real_head_of_city_committee_remains(self):
+        self.assertEqual(nm.detect_all('Михаил Иванов возглавил комитет ЗАГС Петербурга', '', ORGS)['type'],
+                         'appointment')
+
+    def test_16_real_management_company_ceo_remains(self):
+        self.assertEqual(nm.detect_all('Генеральным директором управляющей компании в Мурманске '
+                                       'назначен Алексей Иванов', '', ORGS)['type'], 'appointment')
+
+    # 8 sports + regional force office cases.
+    def test_17_sambo_gold_victory_rejected(self):
+        self.assertIsNone(nm.detect_all(self.SAMBO,
+                          'Мария Гусева стала победительницей соревнований в Сергиевом Посаде.', ORGS))
+
+    def test_18_sambistka_won_tournament_rejected(self):
+        self.assertIsNone(nm.detect_all('Мурманская самбистка стала победительницей турнира по самбо', '', ORGS))
+
+    def test_19_sportsperson_state_award_not_blanket_blocked(self):
+        title = ('Ректору спортивного университета Петербурга присвоено звание '
+                 '«Почётный работник науки и высоких технологий»')
+        self.assertFalse(nm.routine_sports_result(title))
+        self.assertEqual(nm.detect_all(title, '', ORGS)['type'], 'title')
+
+    def test_20_three_customs_articles_one_event(self):
+        cfg = dict(organizations=ORGS,
+                   sources=[dict(id=x, region='Республика Карелия', rank=2)
+                            for x in ('paper1', 'paper2', 'paper3')])
+        events = [self.ev(t, 'appointment', region='Республика Карелия',
+                          source_id=f'paper{i+1}', date_str=f'2026-12-0{i+1}')
+                  for i, t in enumerate(self.CUSTOMS)]
+        kept, _ = nm.reconcile(events, cfg)
+        self.assertEqual(len(kept), 1, kept)
+
+    def test_21_named_and_unnamed_customs_head_are_same(self):
+        a = self.ev(self.CUSTOMS[0], 'appointment', region='Республика Карелия')
+        b = self.ev(self.CUSTOMS[1], 'appointment', region='Республика Карелия')
+        self.assertTrue(nm.similar(a, b))
+
+    def test_22_appointed_and_started_work_are_same_decision(self):
+        a = self.ev(self.CUSTOMS[1], 'appointment', region='Республика Карелия')
+        b = self.ev(self.CUSTOMS[2], 'appointment', region='Республика Карелия')
+        self.assertTrue(nm.similar(a, b))
+
+    def test_23_different_named_customs_chiefs_not_merged(self):
+        a = self.ev('Анатолий Лопатин возглавил таможню Карелии',
+                    'appointment', region='Республика Карелия')
+        b = self.ev('Иван Петров назначен начальником Карельской таможни',
+                    'appointment', region='Республика Карелия')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_24_lopatin_and_kozhanov_different_offices(self):
+        a = self.ev(self.CUSTOMS[0], 'appointment', region='Республика Карелия')
+        b = self.ev('Игорь Кожанов назначен начальником Центральной почтовой таможни',
+                    'appointment', region='Санкт-Петербург')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_25_ship_keel_float_out_and_commission_are_three_stages(self):
+        titles = ['В Петербурге заложили атомный ледокол «Ленинград»',
+                  self.SHIP_SMOLNY,
+                  'В Петербурге введён в эксплуатацию атомный ледокол «Ленинград»']
+        stages = {nm.ship_stage(t) for t in titles}
+        self.assertEqual(stages, {'keel', 'float_out', 'commission'})
+        keys = {nm.event_key(self.ev(t, 'launch')) for t in titles}
+        self.assertEqual(len(keys), 3)
+
+    def test_26_legacy_bad_categories_removed_during_reconciliation(self):
+        src = dict(id='legacy', region='Санкт-Петербург', rank=2)
+        bad_names = self.ev(self.NAMES, 'appointment', summary=self.NAMES_SUMMARY, source_id='legacy')
+        bad_cleaners = self.ev(self.CLEANERS, 'appointment', summary=self.CLEANERS_SUMMARY,
+                               region='Мурманская область', source_id='legacy')
+        cleaned, _ = nm.reconcile([bad_names, bad_cleaners],
+                                   {'organizations': ORGS, 'sources': [src]})
+        self.assertEqual(cleaned, [])
+
+    def test_27_athlete_without_named_discipline_in_headline_still_rejected(self):
+        title = 'Мария Гусева взяла золото всероссийского турнира'
+        summary = 'Мурманская самбистка победила на соревнованиях по самбо.'
+        self.assertTrue(nm.routine_sports_result(title, summary))
+        self.assertIsNone(nm.detect_all(title, summary, ORGS))
+
+    def test_28_airport_reopened_after_curfew_variants(self):
+        title = 'Аэропорт Архангельска открылся после отмены временных ограничений'
+        self.assertTrue(nm.temporary_airport_reopening(title, 'Полёты не выполнялись несколько часов.'))
+        self.assertIsNone(nm.detect_all(title, 'Росавиация сняла ограничения.', ORGS))
+
+    def test_29_new_terminal_after_long_reconstruction_not_suppressed(self):
+        title = 'После многолетней реконструкции открыт новый терминал аэропорта Архангельска'
+        self.assertFalse(nm.temporary_airport_reopening(title, 'Построено новое здание терминала.'))
+        self.assertEqual(nm.detect_all(title, 'Введён в эксплуатацию новый терминал.', ORGS)['type'], 'launch')
+
+    def test_30_commissioning_word_as_noun_is_own_ship_stage(self):
+        t = 'В Петербурге состоялся ввод в эксплуатацию ледокола «Ленинград»'
+        self.assertEqual(nm.ship_stage(t), 'commission')
+        self.assertNotEqual(nm.event_key(self.ev(t, 'launch')),
+                            nm.event_key(self.ev(self.SHIP_SMOLNY, 'launch')))

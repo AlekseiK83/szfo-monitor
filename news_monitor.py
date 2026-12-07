@@ -510,6 +510,105 @@ GOVERNOR_REMOVAL = re.compile(
 )
 
 
+# Dec 2026 editorial controls: a vessel's stage is the news, not a visit of
+# the person attending the ceremony or a factory mentioned as its shipyard.
+SHIP_IN_TEXT = re.compile(r"\b(?:ледокол\w*|судн\w*|корабл\w*|фрегат\w*|корвет\w*)\b", re.I)
+SHIP_NAMED = re.compile(
+    r"\b(?:ледокол\w*|судн\w*|корабл\w*|фрегат\w*|корвет\w*)\b"
+    r"[^.!?;]{0,100}?[«\"]([^»\"]{2,75})[»\"]", re.I)
+SHIP_STAGE_SPO = re.compile(
+    r"\b(?:спуск\w*|спущен\w*|спустил\w*)\b[^.!?]{0,45}\bна\s+воду\b", re.I)
+SHIP_STAGE_KEEL = re.compile(
+    r"\b(?:заложил\w*|закладк\w*|заложен\w*)\b", re.I)
+SHIP_STAGE_COMMISSION = re.compile(
+    r"\b(?:введ[её]н\w*\s+в\s+эксплуатацию|ввели\s+в\s+эксплуатацию|"
+    r"ввод\w*\s+в\s+эксплуатацию|"
+    r"передан\w*\s+(?:заказчику|флоту|ВМФ)|сдан\w*\s+(?:заказчику|в\s+эксплуатацию))\b", re.I)
+
+
+def ship_stage(title):
+    """Only the headline's completed action; do not use future dates in summary."""
+    title = normalize(title or "")
+    if not SHIP_IN_TEXT.search(title):
+        return ""
+    for stage, rx in (("float_out", SHIP_STAGE_SPO),
+                      ("commission", SHIP_STAGE_COMMISSION),
+                      ("keel", SHIP_STAGE_KEEL)):
+        if rx.search(title):
+            return stage
+    return ""
+
+
+def ship_name(title):
+    match = SHIP_NAMED.search(normalize(title or ""))
+    if not match:
+        return ""
+    name = match.group(1).lower().replace("ё", "е")
+    return re.sub(r"[^а-яa-z0-9]+", "-", name).strip("-")
+
+
+# Only reopening after temporary airspace / security restrictions is routine.
+AIRPORT_REOPEN = re.compile(
+    r"\b(?:аэропорт\w*|воздушн\w*\s+гаван\w*)\b[^.!?]{0,90}"
+    r"\b(?:снова\s+открыт\w*|открыл(?:ся|ось|ась)\b|возобновил\w*\s+работ\w*|"
+    r"вновь\s+начал\w*\s+принимать\s+рейс\w*|открыт\w*)|"
+    r"\b(?:открыли|открыт\w*|возобновил\w*\s+работу)\b[^.!?]{0,80}\bаэропорт\w*", re.I)
+AIRPORT_RESTRICTION = re.compile(
+    r"\b(?:угроз\w*\s+БПЛА|беспилотн\w*\s+опасност\w*|"
+    r"ограничен\w*|нескольк\w*\s+час\w*|"
+    r"приостанавлив\w*|временно\s+закрыт\w*|отменили\s+угроз\w*|"
+    r"сняли\s+ограничен\w*|снова\s+открыт\w*)\b", re.I)
+NEW_AIRPORT_INFRASTRUCTURE = re.compile(
+    r"\b(?:нов\w*\s+терминал\w*|после\s+многолетн\w*\s+реконструкц\w*|"
+    r"построил\w*\s+(?:нов\w*\s+)?терминал\w*|"
+    r"введ[её]н\w*\s+в\s+эксплуатацию\s+(?:нов\w*\s+)?терминал\w*)\b", re.I)
+
+
+def temporary_airport_reopening(title, summary=""):
+    title = normalize(title or "")
+    text = title + " " + first_sentence(normalize(summary or ""))
+    return bool(AIRPORT_REOPEN.search(title) and AIRPORT_RESTRICTION.search(text)
+                and not NEW_AIRPORT_INFRASTRUCTURE.search(text))
+
+
+# An action must apply to a leader, not to a list of names or an elected
+# cleaning method. Do not use a government agency mentioned as a commentator.
+RANKING_HEAD = re.compile(
+    r"\bвозглавил[аи]?\s+(?:рейтинг|топ|список|таблиц\w*|перечень)\w*\b", re.I)
+CHOSEN_METHOD = re.compile(
+    r"\bизбрали\s+(?:для\s+себя\s+)?(?:\S+\s+){0,9}?"
+    r"(?:способ|метод|путь|вариант)\w*\b", re.I)
+def non_personnel_lexical_match(title, summary=""):
+    lead = normalize(title or "") + " " + first_sentence(normalize(summary or ""))
+    if RANKING_HEAD.search(lead):
+        # A different, explicit leadership decision in the headline still wins.
+        if not (APPOINT_VERB.search(title or "") and POSITION.search(title or "")
+                and not RANKING_HEAD.search(title or "")):
+            return True
+    if CHOSEN_METHOD.search(lead) and not (APPOINT_VERB.search(title or "")
+                                          and POSITION.search(title or "")):
+        return True
+    return False
+
+
+# Meeting and future-project statements do not become VIP visits merely
+# because the president chaired the board of an educational institution.
+PROJECT_DISCUSSION_ONLY = re.compile(
+    r"\b(?:обсужд\w*|вопрос\w*\s+создани\w*|попечительск\w*\s+совет\w*|"
+    r"проект\w*\s+кампус\w*|\bкампус\w*\b[^.!?]{0,100}\b(?:станет|объединит|планиру\w*))\b", re.I)
+PROJECT_REAL_START = re.compile(
+    r"\b(?:начал\w*\s+строительств\w*|приступил\w*\s+к\s+строительств\w*|"
+    r"заложил\w*\s+перв\w*\s+камень|введ[её]н\w*\s+в\s+эксплуатацию|"
+    r"открыл\w*\s+нов\w*\s+кампус\w*)\b", re.I)
+
+
+def future_project_only(title, summary=""):
+    title = normalize(title or "")
+    lead = title + " " + first_sentence(normalize(summary or ""))
+    return bool(PROJECT_DISCUSSION_ONLY.search(lead)
+                and not PROJECT_REAL_START.search(title))
+
+
 def detect(title, summary, organizations):
     """Возвращает описание события или None.
 
@@ -523,8 +622,8 @@ def detect(title, summary, organizations):
 
     if UNCERTAIN.search(head) or NOT_OUR_SCOPE.search(head):
         return None
-    # «Компания возглавила рейтинг» — не кадровое назначение.
-    if re.search(r"\bвозглавил[аи]?\s+(?:рейтинг|топ|список|таблиц|перечень)\w*\b", title, re.I):
+    # Лидерство имени в списке и выбор метода работы — не кадровые решения.
+    if non_personnel_lexical_match(title, summary):
         return None
     # Массовый набор специалистов рассматривает только детектор workforce:
     # случайная должность губернатора/министра в лиде не создаёт назначение.
@@ -689,7 +788,9 @@ def detect_extra(title, summary, organizations, region_hint=None):
     lead = title + " " + first_sentence(summary)
     if UNCERTAIN_EXTRA.search(lead) or NOT_OUR_SCOPE.search(lead):
         return None
-    if pending_launch_without_completion(title):
+    if pending_launch_without_completion(title) or temporary_airport_reopening(title, summary):
+        return None
+    if future_project_only(title, summary):
         return None
     orgs = find_org_names(head, organizations)
     org_class = classify_org(head)
@@ -705,6 +806,16 @@ def detect_extra(title, summary, organizations, region_hint=None):
         title_orgs = find_org_names(title, organizations)
         return {"type": "obituary", "level": "head",
                 "org_class": classify_org(title) or "person", "orgs": title_orgs}
+
+    # Спуск/закладка/ввод судна — одно предметное событие независимо от
+    # того, упоминается ли президент как участник церемонии.
+    if ship_stage(title) and (orgs or LAUNCH_SCALE.search(head)):
+        # Словосочетание «атомный ледокол» — не мурманская организация;
+        # реальный завод-строитель определяется по названию отдельно.
+        ship_orgs = [(r, name) for r, name in orgs
+                     if not re.fullmatch(r"(?:атомн\w*\s+)?ледокол", name, re.I)]
+        return {"type": "launch", "level": "head", "org_class": "business",
+                "orgs": ship_orgs}
 
     # 2. Визит первого лица в регион / на предприятие
     vm, vv = VISIT.search(head), VISIT_VERB.search(head)
@@ -750,6 +861,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
             and not re.search(r"\b(?:ремонт|благоустро|сквер|детск\w+\s+площадк|выставк|фестивал|ярмарк|сезон|навигаци|"
                               r"в\s+сел[ео]|в\s+деревн|в\s+пос[её]лке|сельск|каток|катк[аеу]|котельн|ФАП\b|фельдшерск|"
                               r"сформирован\w*\s+(?:план|перечень)|план\w*\s+по\b|дорожн\w+\s+карт)", head, re.I):
+        if re.search(r"\b(?:мост\w*|развязк\w*)\b", title, re.I):
+            orgs = [(r, name) for r, name in orgs if org_pattern(name).search(title)]
         return {"type": "launch", "level": "head", "org_class": org_class or "company", "orgs": orgs}
 
     # 5. Государственная или региональная награда организации либо её руководителю
@@ -877,7 +990,7 @@ _SPORTS_CONTEXT = re.compile(
     r"футбол\w*|хокке\w*|теннис\w*|пловц\w*|пловец\w*|плавани\w*|"
     r"фигурист\w*|легкоатлет\w*|баскетбол\w*|волейбол\w*|"
     r"спортсмен\w*|спринт\w*|забег\w*|масс[- ]?старт\w*|"
-    r"велогонк\w*|лыжн\w*\s+гонк\w*)\b", re.I,
+    r"велогонк\w*|лыжн\w*\s+гонк\w*|самб\w*|самбист\w*)\b", re.I,
 )
 _SPORTS_COMPETITION = re.compile(
     r"\b(?:кубк\w*|чемпионат\w*|первенств\w*|турнир\w*|"
@@ -888,14 +1001,18 @@ _SPORTS_VICTORY = re.compile(
     r"выиграл[аи]?\s+(?:\S+\s+){0,3}?(?:спринт\w*|гонк\w*|матч\w*|турнир\w*|кубк\w*|чемпионат\w*)|"
     r"одержал[аи]?\s+побед\w*|победил[аи]?\s+(?:в|на)\b|"
     r"занял[аи]?\s+(?:перв\w*|втор\w*|треть\w*|\d+-?[её]?)\s+мест\w*|"
-    r"завоевал[аи]?\s+(?:золот\w*|серебр\w*|бронз\w*|медал\w*))", re.I,
+    r"(?:завоевал[аи]?|взял[аи]?)\s+(?:золот\w*|серебр\w*|бронз\w*|медал\w*))", re.I,
 )
 
 
-def routine_sports_result(title):
-    """Подавлять результаты спортивных стартов, но не назначения и госнаграды."""
+def routine_sports_result(title, summary=""):
+    """Спортивное соревнование: факт победы — в заголовке, дисциплина —
+    в заголовке или в первом предложении анонса. Госнаграды без победы в
+    турнире не затрагиваются.
+    """
     title = normalize(title or "")
-    return bool(_SPORTS_CONTEXT.search(title) and _SPORTS_COMPETITION.search(title)
+    lead = title + " " + first_sentence(normalize(summary or ""))
+    return bool(_SPORTS_CONTEXT.search(lead) and _SPORTS_COMPETITION.search(lead)
                 and _SPORTS_VICTORY.search(title))
 
 
@@ -909,7 +1026,7 @@ def detect_all(title, summary, organizations):
     if (PERSONAL_FAMILY_TITLE.search(title or "")
             and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
         return None
-    if routine_sports_result(title):
+    if routine_sports_result(title, summary):
         return None
     # Подтверждённое процессуальное событие о должностном лице сохраняем.
     proceeding = detect_proceedings(title, summary)
@@ -1323,6 +1440,12 @@ def central_federal_head_decision(title, detection):
 
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
+    if non_personnel_lexical_match(title, summary) or routine_sports_result(title, summary):
+        return False, "not_a_personnel_or_state_award_event"
+    if temporary_airport_reopening(title, summary):
+        return False, "temporary_airport_reopening_not_facility_launch"
+    if future_project_only(title, summary) and detection.get("type") in ("visit", "launch"):
+        return False, "future_project_discussion_not_construction"
     if central_federal_head_decision(title, detection):
         return False, "national_federal_head_not_szfo_appointment"
     extra_reason = extra_quality_rejection(title, summary, detection)
@@ -2194,6 +2317,34 @@ def same_unique_regional_force_office(a, b):
     named_b = name_pairs(b.get("title", ""))
     return not (named_a and named_b and not (named_a & named_b))
 
+
+_CUSTOMS_OFFICE = re.compile(
+    r"\b(?:карельск\w*\s+таможн\w*|таможн\w*\s+Карели\w*|"
+    r"в\s+Карели\w*[^.!?]{0,75}\b(?:начальник\w*|руководител\w*|глав\w*)\s+таможн\w*)\b", re.I)
+_CUSTOMS_HEAD_ACTION = re.compile(
+    r"\b(?:начальник\w*|руководител\w*|глав[аойыу]\b|возглавил\w*|"
+    r"назначил\w*|назначен\w*|приступил\w*\s+к\s+работе)\b", re.I)
+_CUSTOMS_DEPUTY = re.compile(
+    r"\b(?:заместител\w*|замначальник\w*|замруководител\w*)\b", re.I)
+
+
+def same_unique_regional_customs_chief(a, b):
+    """Merge variant headlines about the same regional customs chief.
+
+    A named successor can be distinguished from another named predecessor;
+    no heuristic is applied to deputy/customs-inspector appointments.
+    """
+    if a.get("type") != b.get("type") or a.get("type") != "appointment":
+        return False
+    for ev in (a, b):
+        headline = ev.get("title", "")
+        if ev.get("level") == "deputy" or _CUSTOMS_DEPUTY.search(headline):
+            return False
+        if not (_CUSTOMS_OFFICE.search(headline) and _CUSTOMS_HEAD_ACTION.search(headline)):
+            return False
+    names_a, names_b = name_pairs(a.get("title", "")), name_pairs(b.get("title", ""))
+    return not (names_a and names_b and not (names_a & names_b))
+
 # Для единственной должности руководителя региона перефразировки с именем
 # и без имени должны образовывать одно событие. Не применяем эту эвристику
 # к заместителям, министрам и руководителям учреждений (там постов несколько).
@@ -2474,6 +2625,8 @@ def launch_object(ev):
     """Look for the launched object next to the opening verb, not the operator."""
     if ev.get("type") != "launch":
         return ""
+    if ship_stage(ev.get("title", "")):
+        return "ship"  # shipyard/factory is a location, not launched asset
     title = ev.get("title", "")
     action = LAUNCH.search(title)
     # Usually 'company launched [object]'; if absent try the entire headline.
@@ -2498,6 +2651,17 @@ def similar(a, b):
         return same_governor_event(a, b)
     if a["type"] == "proceeding" or b["type"] == "proceeding":
         return same_proceeding(a, b)
+    # Ship staging is a concrete act, independent of a politician attending.
+    if a.get("region") == b.get("region") and {a["type"], b["type"]} <= {"launch", "visit"}:
+        sta, stb = ship_stage(a.get("title", "")), ship_stage(b.get("title", ""))
+        na, nb = ship_name(a.get("title", "")), ship_name(b.get("title", ""))
+        if sta and stb and na and nb:
+            if sta != stb or na != nb:
+                return False
+            try:
+                return abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) <= 21
+            except (KeyError, ValueError, TypeError):
+                return False
     family = {"appointment", "leave"}
     if a["region"] != b["region"] or (a["type"] != b["type"] and not {a["type"], b["type"]} <= family):
         return False
@@ -2537,6 +2701,8 @@ def similar(a, b):
                     and same_regional_deputy_appointment(a, b, days_apart))
     if a["type"] == b["type"] == "appointment" and days_apart <= 10:
         if same_unique_regional_force_office(a, b):
+            return True
+        if same_unique_regional_customs_chief(a, b):
             return True
     if days_apart > 3:
         return False
@@ -2640,6 +2806,10 @@ def event_key(ev):
         return workforce_fingerprint(ev)
     person = ev.get("person", "")
     if ev["type"] == "launch":
+        # Exact vessel + exact stage, independent of news outlet and upload date.
+        vessel, stage = ship_name(ev.get("title", "")), ship_stage(ev.get("title", ""))
+        if vessel and stage:
+            return f"launch:ship:{ev['region']}:{vessel}:{stage}"
         # Avoid a company+month key which suppresses two separate facilities.
         org = (ev.get("orgs") or [""])[0].lower()
         obj = launch_object(ev)

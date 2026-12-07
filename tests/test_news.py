@@ -1847,3 +1847,196 @@ class TestUnifiedEditorialRelease20261207(unittest.TestCase):
         self.assertEqual(nm.ship_stage(t), 'commission')
         self.assertNotEqual(nm.event_key(self.ev(t, 'launch')),
                             nm.event_key(self.ev(self.SHIP_SMOLNY, 'launch')))
+
+class TestTelegramMultiStoryRoundup20261207(unittest.TestCase):
+    """One Telegram weekly digest must not become one overlong 'launch' card."""
+
+    DOCK = ('В Архангельске на судоремонтном заводе «Красная Кузница» '
+            'введен в эксплуатацию новый плавучий док ПД-01')
+    SECOND = ('На развитие Холмогор в ближайшие три года дополнительно '
+              'направим больше 500 млн рублей')
+    WEEKLY = f'Итоги недели:\n✅{DOCK}\n✅{SECOND}\n✅ Подвели итоги Года культуры Русского Севера'
+
+    @staticmethod
+    def tg_html(text, number='22729'):
+        return (f'<div class="tgme_widget_message_wrap js-widget_message_wrap">'
+                f'<div class="tgme_widget_message" data-post="Tsybulskiy_A/{number}">'
+                f'<div class="tgme_widget_message_text js-message_text">'
+                + text.replace('\n', '<br>') +
+                '</div><time datetime="2026-12-06T18:07:00+03:00"></time></div></div>')
+
+    def test_01_weekly_telegram_roundup_identified_after_parsing(self):
+        items = nm.parse_telegram(self.tg_html(self.WEEKLY))
+        self.assertEqual(len(items), 1)
+        self.assertTrue(nm.multi_story_roundup(items[0]['title'], items[0]['summary']))
+        self.assertNotIn('✅', nm.clean_news_text(items[0]['title']))
+        self.assertNotIn('✅', nm.clean_news_text(items[0]['summary']))
+        self.assertIn(self.DOCK, items[0]['summary'])
+
+    def test_02_roundup_is_not_a_single_launch_even_if_first_bullet_qualifies(self):
+        parsed = nm.parse_telegram(self.tg_html(self.WEEKLY))[0]
+        self.assertEqual(nm.detect_all(self.DOCK, '', ORGS)['type'], 'launch')
+        self.assertTrue(nm.multi_story_roundup(parsed['title'], parsed['summary']))
+
+    def test_03_existing_weekly_card_removed_on_reconcile(self):
+        ev = {'type': 'launch', 'level': 'head', 'org_class': 'business',
+              'region': 'Архангельская область', 'title': '✅' + self.DOCK + ' ✅' + self.SECOND + '…',
+              'summary': self.WEEKLY.replace('\n', ' '),
+              'link': 'https://t.me/Tsybulskiy_A/22729', 'date': '2026-12-06',
+              'source': 'Александр Цыбульский (Telegram)', 'source_id': 'arh_gub_tg',
+              'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'arh_gub_tg', 'type': 'telegram',
+             'region': 'Архангельская область', 'rank': 1}]}
+        kept, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(kept, [])
+
+    def test_04_standalone_dock_event_stays_eligible(self):
+        ev = {'type': 'launch', 'level': 'head', 'org_class': 'business',
+              'region': 'Архангельская область', 'title': self.DOCK,
+              'summary': 'На судоремонтном заводе открыт новый плавучий док.',
+              'link': 'https://region29.ru/news/example', 'date': '2026-12-06',
+              'source': 'Регион 29', 'source_id': 'region29',
+              'rank': 2, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'region29', 'type': 'site', 'region': 'Архангельская область', 'rank': 2}]}
+        kept, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['title'], self.DOCK)
+
+    def test_05_single_telegram_post_emoji_removed_without_rejection(self):
+        one = '🚀 ' + self.DOCK + '\nВведен в эксплуатацию новый плавучий док.'
+        it = nm.parse_telegram(self.tg_html(one, '22728'))[0]
+        self.assertFalse(nm.multi_story_roundup(it['title'], it['summary']))
+        self.assertEqual(nm.clean_news_text(it['title']), self.DOCK)
+        self.assertNotIn('🚀', nm.clean_news_text(it['summary']))
+
+    def test_06_roundup_heading_is_checked_at_the_start_only(self):
+        self.assertTrue(nm.multi_story_roundup('Главное за неделю: ✅ открыли завод ✅ запустили цех'))
+        self.assertTrue(nm.multi_story_roundup('Еженедельный обзор: открыли завод и мост'))
+        self.assertFalse(nm.multi_story_roundup(
+            self.DOCK, 'На брифинге губернатор подвёл итоги недели в сфере экономики.'))
+
+    def test_07_bullet_details_of_one_event_not_blocked(self):
+        title = '🚀 Открыт новый производственный корпус в Архангельске'
+        summary = '✅ Завершили строительство. ✅ Созданы рабочие места.'
+        self.assertFalse(nm.multi_story_roundup(title, summary))
+
+    def test_08_rendered_title_and_summary_have_no_decorative_emoji(self):
+        import tempfile
+        ev = {'type': 'launch', 'level': 'head', 'org_class': 'business',
+              'region': 'Архангельская область', 'title': '✅ ' + self.DOCK,
+              'summary': '🚀 Введён в эксплуатацию док ПД-01.',
+              'link': 'https://t.me/Tsybulskiy_A/22728', 'date': '2026-12-06',
+              'source': 'Александр Цыбульский (Telegram)', 'source_id': 'arh_gub_tg',
+              'rank': 1, 'person': '', 'orgs': []}
+        with tempfile.TemporaryDirectory() as tmp:
+            with patch.object(nm, 'PAGE_FILE', Path(tmp) / 'news.html'):
+                nm.render_page([ev], nm.g.msk_today())
+                html = nm.PAGE_FILE.read_text(encoding='utf-8')
+        self.assertIn(self.DOCK, html)
+        self.assertNotIn('✅', html)
+        self.assertNotIn('🚀', html)
+
+    def test_09_raw_roundup_rejected_in_actual_run_before_classification(self):
+        import datetime as dt
+        import tempfile
+        src = {'id': 'arh_gub_tg', 'name': 'Александр Цыбульский (Telegram)',
+               'type': 'telegram', 'url': 'Tsybulskiy_A',
+               'region': 'Архангельская область', 'rank': 1}
+        item = nm.parse_telegram(self.tg_html(self.WEEKLY))[0]
+        # Use the same isolation guarantees as other run() regression tests.
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            saved = tuple(getattr(nm, key) for key in
+                          ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                           'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source'))
+            names = ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                     'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source')
+            nm.DATA_DIR = tmp / 'data'
+            nm.DATA_DIR.mkdir()
+            nm.SOURCES_FILE = tmp / 'sources.json'
+            nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+            nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+            nm.FEEDS_CACHE = nm.DATA_DIR / 'feeds.json'
+            nm.RUN_SUMMARY = tmp / 'summary.json'
+            nm.PAGE_FILE = tmp / 'news.html'
+            nm.fetch_source = lambda _src, _cache: ([item], 'telegram 1')
+            nm.save_json(nm.SOURCES_FILE, {'sources': [src], 'organizations': ORGS})
+            try:
+                with patch('news_diagnostics.TRACE_FILE', nm.DATA_DIR / 'trace.json'):
+                    fresh, _status = nm.run(today=dt.date(2026, 12, 7), verbose=False)
+                self.assertEqual(fresh, [])
+                self.assertEqual(nm.load_json(nm.EVENTS_FILE, []), [])
+                stats = nm.load_json(nm.RUN_SUMMARY, {})['diagnostics']
+                self.assertEqual(stats['rejection_reasons'].get('multi_story_roundup'), 1)
+            finally:
+                for k, v in zip(names, saved):
+                    setattr(nm, k, v)
+
+    def test_10_removing_roundup_unblocks_a_real_standalone_report(self):
+        import datetime as dt
+        import tempfile
+        src = {'id': 'region29', 'name': 'Регион 29', 'type': 'site',
+               'url': 'https://region29.ru', 'region': 'Архангельская область', 'rank': 2}
+        legacy = {'type': 'launch', 'level': 'head', 'org_class': 'business',
+                  'region': 'Архангельская область', 'title': self.DOCK,
+                  'summary': self.WEEKLY.replace('\n', ' '),
+                  'link': 'https://t.me/Tsybulskiy_A/22729', 'date': '2026-12-06',
+                  'source': 'Александр Цыбульский (Telegram)', 'source_id': 'arh_gub_tg',
+                  'rank': 1, 'person': '', 'orgs': []}
+        fresh_item = {'title': self.DOCK, 'summary': 'Новый док ПД-01 введён в эксплуатацию.',
+                      'date': '2026-12-06T20:30:00+03:00',
+                      'link': 'https://region29.ru/example/dock'}
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            names = ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                     'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source')
+            saved = tuple(getattr(nm, k) for k in names)
+            nm.DATA_DIR = tmp / 'data'
+            nm.DATA_DIR.mkdir()
+            nm.SOURCES_FILE = tmp / 'sources.json'
+            nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+            nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+            nm.FEEDS_CACHE = nm.DATA_DIR / 'feeds.json'
+            nm.RUN_SUMMARY = tmp / 'summary.json'
+            nm.PAGE_FILE = tmp / 'news.html'
+            nm.fetch_source = lambda _src, _cache: ([fresh_item], 'html 1')
+            nm.save_json(nm.SOURCES_FILE, {'sources': [src], 'organizations': ORGS})
+            nm.save_json(nm.EVENTS_FILE, [legacy])
+            old_key = nm.event_keys(legacy)[0]
+            nm.save_json(nm.SEEN_FILE, {old_key: '2026-12-06'})
+            try:
+                with patch('news_diagnostics.TRACE_FILE', nm.DATA_DIR / 'trace.json'):
+                    fresh, _status = nm.run(today=dt.date(2026, 12, 7), verbose=False)
+                events = nm.load_json(nm.EVENTS_FILE, [])
+            finally:
+                for k, v in zip(names, saved):
+                    setattr(nm, k, v)
+        self.assertEqual(len(fresh), 1)
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]['link'], fresh_item['link'])
+
+    def test_11_bylined_reprint_of_governor_weekly_digest_is_rejected(self):
+        reprint = 'Александр Цыбульский: Итоги недели: ✅ ' + self.DOCK + ' ✅ ' + self.SECOND
+        self.assertTrue(nm.multi_story_roundup(reprint, ''))
+        self.assertFalse(nm.multi_story_roundup(
+            'Александр Цыбульский сообщил о вводе плавучего дока ПД-01',
+            'Губернатор подвёл итоги недели и рассказал о новом доке.'))
+
+    def test_12_reconcile_retains_wrapped_telegram_headline(self):
+        # Emoji removal must not destroy the newline needed to join a wrapped title.
+        prefix = '✅ В Архангельске на судоремонтном заводе «Красная Кузница» введен в эксплуатацию новый'
+        ev = {'type': 'launch', 'level': 'head', 'org_class': 'business',
+              'region': 'Архангельская область', 'title': prefix,
+              'summary': prefix + '\nплавучий док ПД-01\nНа заводе появился новый плавучий док.',
+              'link': 'https://t.me/Tsybulskiy_A/22720', 'date': '2026-12-06',
+              'source': 'Александр Цыбульский (Telegram)', 'source_id': 'arh_gub_tg',
+              'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'arh_gub_tg', 'type': 'telegram',
+             'region': 'Архангельская область', 'rank': 1}]}
+        kept, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(len(kept), 1)
+        self.assertIn('плавучий док ПД-01', kept[0]['title'])
+        self.assertNotIn('✅', kept[0]['title'])

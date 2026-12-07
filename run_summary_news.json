@@ -1,121 +1,30 @@
 {
  "date": "2026-12-07",
- "new": [
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Архангельская область",
-   "title": "«Севералмаз» и ученые САФУ запустили на месторождении имени М.В. Ломоносова линию переработки полиминеральных глин – отхода, образующегося при добыче алмазов.",
-   "summary": "«Севералмаз» и ученые САФУ запустили на месторождении имени М.В. Ломоносова линию переработки полиминеральных глин – отхода, образующегося при добыче алмазов. Главный компонент сырья – глинистый минерал сапонит, содержание которого в породах месторождения превышает 60%. Первым произведенным продуктом на его основе стало удобрение-мелиорант. Это полностью природный материал без химических добавок, ",
-   "link": "https://t.me/Tsybulskiy_A/22760",
-   "date": "2026-12-07",
-   "source": "Александр Цыбульский (Telegram)",
-   "source_id": "arh_gub_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": [
-    "САФУ",
-    "Севералмаз"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "deputy",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Бюджет-2027, льготные тарифы и новый вице-губернатор: как прошло 9-е заседание Заксобрания Ленобласти",
-   "summary": "",
-   "link": "https://online47.ru/2026/12/07/byudzet-2027-lgotnye-tarify-i-novyi-vice-gubernator-kak-proslo-9-e-zasedanie-zaksobraniya-lenoblasti-249036",
-   "date": "2026-12-07",
-   "source": "Online47",
-   "source_id": "online47",
-   "rank": 3,
-   "person": "Заксобрания Ленобласти",
-   "orgs": []
-  },
-  {
-   "type": "workforce",
-   "level": "head",
-   "org_class": "company",
-   "region": "Санкт-Петербург",
-   "title": "Беглов: в Петербурге создано не менее 40 тысяч новых рабочих мест с начала года",
-   "summary": "",
-   "link": "https://spbdnevnik.ru/news/2026-12-07/beglov-v-peterburge-sozdano-ne-menee-40-tysiac-novyx-rabocix-mest-s-nacala-goda",
-   "date": "2026-12-07",
-   "source": "Петербургский дневник",
-   "source_id": "spbdnevnik",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "business",
-   "region": "Республика Коми",
-   "title": "Сыктывкарский ЛПК стал победителем конкурса «100 лучших товаров России»",
-   "summary": "Новости сайта БНК",
-   "link": "https://www.bnkomi.ru/data/news/206652/",
-   "date": "2026-12-07",
-   "source": "БНК",
-   "source_id": "bnkomi",
-   "rank": 3,
-   "person": "",
-   "orgs": [
-    "Сыктывкарский ЛПК"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Почти 4 млн рублей штрафа назначили предпринимателю, который передал бывшему начальнику управления городского хозяйства Пскова Александру Грацкому земельный участок стоимостью 1,5 млн рублей в качестве взятки.",
-   "summary": "Почти 4 млн рублей штрафа назначили предпринимателю, который передал бывшему начальнику управления городского хозяйства Пскова Александру Грацкому земельный участок стоимостью 1,5 млн рублей в качестве взятки. По версии обвинения, таким образом он рассчитывал обеспечить своевременное и беспрепятственное принятие работ по муниципальным контрактам и подписание актов об их выполнении. Псковский город",
-   "link": "https://t.me/informpskov/99753",
-   "date": "2026-12-07",
-   "source": "ПАИ (Telegram)",
-   "source_id": "informpskov_tg",
-   "rank": 3,
-   "person": "Александру Грацкому",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "deputy",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Леонид Кротов утвержден на посту вице-губернатора Ленобласти",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaUVzQl9sNHpDZm9vYmREVVpjTGgwWVBhQzdKSG56SThlMmN1ZXpaVUhqeTlMZnRYQnZoT0RfbmxKMXllMkNubE5telBYNXJIcVd5VkNSbWgxWjUtajE3VExrY0VKa21YNERBVGxzZXA2eVRrWk9ad01MenpPTzJrQkZjNWQ1aWM3TnNobFJJem5tMkZiWDQtTk0wdXFZZ2p4bG5qOHBKUXdMdkE2SWF4bklB?oc=5",
-   "date": "2026-12-07",
-   "source": "Google Новости · Ленинградская область",
-   "source_id": "gnews_lo",
-   "rank": 4,
-   "person": "Леонид Кротов",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3394,
-  "items_fresh": 3124,
-  "detected": 48,
-  "relevance_accepted": 31,
+  "items_received": 3482,
+  "items_fresh": 3214,
+  "detected": 50,
+  "relevance_accepted": 33,
   "relevance_rejected": 19,
-  "region_rejected": 0,
-  "candidates": 31,
+  "region_rejected": 1,
+  "candidates": 32,
   "rejection_reasons": {
    "foreign_event_geography_overrides_org_dictionary": 4,
+   "missing_regional_event_anchor": 12,
    "regional_deputy_appointee_not_identified": 1,
-   "multi_story_roundup": 2,
-   "missing_regional_event_anchor": 12
+   "multi_story_roundup": 2
   },
   "rejected_examples": [
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Кострома получит 72,5 млн рублей на благоустройство набережной у Кремля",
     "source": "АБН24"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Российская компания заняла третье место в мировом рейтинге производителей оружия",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "regional_deputy_appointee_not_identified",
@@ -125,11 +34,6 @@
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Александр Журавлев возглавил правительство Удмуртии",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Ленинградская область"
    },
    {
@@ -188,9 +92,9 @@
     "source": "Google Новости · Республика Карелия"
    }
   ],
-  "not_detected": 3074,
-  "duplicates": 25,
-  "new_events": 6,
+  "not_detected": 3162,
+  "duplicates": 32,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -224,8 +128,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 88",
-    "items": 88
+    "status": "rss 92",
+    "items": 92
    },
    {
     "id": "vedomosti",
@@ -269,13 +173,13 @@
    },
    {
     "id": "dp",
-    "status": "html 40",
-    "items": 40
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -414,8 +318,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 48",
-    "items": 48
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "genproc_10",
@@ -424,8 +328,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "informpskov",
@@ -454,8 +358,8 @@
    },
    {
     "id": "komiinform",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "genproc_11",
@@ -489,8 +393,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -524,8 +428,8 @@
    },
    {
     "id": "stolicaonego_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "informpskov_tg",
@@ -544,8 +448,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mchs_10_tg",
@@ -564,13 +468,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_lo",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_arh",
@@ -579,13 +483,13 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
@@ -604,13 +508,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_nov",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "rosbalt",
@@ -626,17 +530,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "komiinform",
-   "name": "Комиинформ",
-   "status": "error: ConnectTimeout"
   }
  ]
 }

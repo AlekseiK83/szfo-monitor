@@ -1,39 +1,49 @@
 {
  "date": "2026-12-07",
- "new": [],
+ "new": [
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Вологодская область",
+   "title": "Вологодская область заняла второе место в России по эффективности реализации национальных проектов",
+   "summary": "Вологодская область заняла второе место в России по эффективности реализации национальных проектов\n\nПо итогам третьего квартала регион занял второе место в стране по уровню достижения показателей нацпроектов с результатом 99,99%. Об этом сообщил губернатор Георгий Филимонов.\n\nВ оперативном рейтинге на 4 декабря Вологодчина занимает третье место с аналогичным показателем.\n\nРегион также входит в чис",
+   "link": "https://t.me/vologdaoblast/26878",
+   "date": "2026-12-07",
+   "source": "Вологодская область (Telegram)",
+   "source_id": "vol_gov2_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3302,
-  "items_fresh": 2966,
-  "detected": 41,
+  "items_received": 3326,
+  "items_fresh": 3004,
+  "detected": 34,
   "relevance_accepted": 26,
-  "relevance_rejected": 15,
+  "relevance_rejected": 8,
   "region_rejected": 2,
   "candidates": 24,
   "rejection_reasons": {
-   "generic_federal_without_local_anchor": 1,
-   "missing_regional_event_anchor": 13,
+   "missing_regional_event_anchor": 7,
    "foreign_event_geography_overrides_org_dictionary": 1
   },
   "rejected_examples": [
    {
-    "reason": "generic_federal_without_local_anchor",
-    "title": "Новый глава \"Самрук-Казына\" заявил о финансовой и операционной устойчивости фонда",
+    "reason": "missing_regional_event_anchor",
+    "title": "Миноритарий ВТБ Юрченко станет управляющим партнеров АФК \"Система\"",
     "source": "Интерфакс"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Российская компания заняла третье место в мировом рейтинге производителей оружия",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Производителя судовых VR–тренажёров возглавила продюсер художественных фильмов",
     "source": "Деловой Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -47,27 +57,7 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Каскад.тв Алексея Беспрозванных назначили председателем комиссии Госсовета по туризму Каскад.тв",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных возглавил туристическую комиссию Госсовета",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Губернатор Беспрозванных возглавил туристическое направление Госсовета",
     "source": "Google Новости · Калининградская область"
    },
    {
@@ -77,23 +67,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Республика Карелия"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Премьер-министр Швеции объявил новый состав правительства",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2925,
-  "duplicates": 24,
-  "new_events": 0,
+  "not_detected": 2970,
+  "duplicates": 23,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -117,8 +97,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 93",
+    "items": 93
    },
    {
     "id": "interfax",
@@ -127,8 +107,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 75",
+    "items": 75
    },
    {
     "id": "vedomosti",
@@ -177,8 +157,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 78",
-    "items": 78
+    "status": "html 73",
+    "items": 73
    },
    {
     "id": "genproc_78",
@@ -242,13 +222,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "newsvo",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "krassever",
@@ -272,8 +252,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "genproc_39",
@@ -292,8 +272,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "html 35",
+    "items": 35
    },
    {
     "id": "severpost",
@@ -302,8 +282,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_51",
@@ -317,8 +297,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 9",
-    "items": 9
+    "status": "html 19",
+    "items": 19
    },
    {
     "id": "genproc_10",
@@ -327,8 +307,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 6",
-    "items": 6
+    "status": "rss 7",
+    "items": 7
    },
    {
     "id": "informpskov",
@@ -392,8 +372,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "bport_tg",
@@ -407,18 +387,18 @@
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "dp_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -467,33 +447,33 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_lo",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_arh",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 65",
+    "items": 65
    },
    {
     "id": "gnews_mur",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_kar",
@@ -507,13 +487,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_nov",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "rosbalt",

@@ -2040,3 +2040,115 @@ class TestTelegramMultiStoryRoundup20261207(unittest.TestCase):
         self.assertEqual(len(kept), 1)
         self.assertIn('плавучий док ПД-01', kept[0]['title'])
         self.assertNotIn('✅', kept[0]['title'])
+
+
+class TestNonPersonnelPenaltyAppointments20261207(unittest.TestCase):
+    """Судебные штрафы и наказания — не назначения на должность."""
+
+    SOURCE_TITLE = (
+        "Почти 4 млн рублей штрафа назначили предпринимателю, "
+        "который передал бывшему начальнику управления городского хозяйства "
+        "Пскова Александру Грацкому земельный участок стоимостью "
+        "1,5 млн рублей в качестве взятки."
+    )
+    SOURCE_SUMMARY = (
+        "По версии обвинения, таким образом он рассчитывал обеспечить "
+        "своевременное и беспрепятственное принятие работ по муниципальным "
+        "контрактам и подписание актов об их выполнении."
+    )
+
+    def test_01_exact_pskov_post_is_not_an_appointment(self):
+        self.assertIsNone(det(self.SOURCE_TITLE, self.SOURCE_SUMMARY))
+
+    def test_02_exact_pskov_post_not_any_kind_of_selected_event(self):
+        self.assertIsNone(nm.detect_all(self.SOURCE_TITLE, self.SOURCE_SUMMARY, ORGS))
+
+    def test_03_penalty_before_verb(self):
+        self.assertIsNone(det("Штраф в 4 миллиона рублей назначили предпринимателю за взятку начальнику управления Пскова"))
+
+    def test_04_penalty_after_verb(self):
+        self.assertIsNone(det("Предпринимателю назначили штраф в 4 млн рублей за взятку начальнику управления Пскова"))
+
+    def test_05_passive_penalty(self):
+        self.assertIsNone(det("Бывшему начальнику управления Пскова назначен штраф в 3 млн рублей"))
+
+    def test_06_sentence_not_appointment(self):
+        self.assertIsNone(det("Суд назначил бывшему руководителю управления Пскова наказание в виде штрафа"))
+
+    def test_07_penalty_term_near_official_without_punishment_verb(self):
+        self.assertIsNone(det("Предпринимателю назначили денежную компенсацию за счёт бывшего начальника управления Пскова"))
+
+    def test_08_years_colony_before_verb(self):
+        self.assertIsNone(det("Восемь лет колонии назначили бывшему начальнику управления Пскова"))
+
+    def test_09_real_appointment_new_office_still_passes(self):
+        title = "В Пскове назначили нового начальника управления городского хозяйства"
+        self.assertEqual(det(title)["type"], "appointment")
+
+    def test_10_real_appointment_after_fine_still_passes(self):
+        title = "После штрафа назначили нового начальника управления городского хозяйства Пскова"
+        self.assertEqual(det(title)["type"], "appointment")
+
+    def test_11_real_passive_appointment_still_passes(self):
+        title = "Начальником управления городского хозяйства Пскова назначен Иван Петров"
+        self.assertEqual(det(title)["type"], "appointment")
+
+    def test_12_penalty_in_summary_does_not_cancel_real_appointment(self):
+        title = "В Пскове назначили нового начальника управления городского хозяйства"
+        summary = "Ранее бывшему руководителю назначили штраф по решению суда."
+        self.assertEqual(det(title, summary)["type"], "appointment")
+
+    def test_13_confirmed_proceeding_about_governor_unchanged(self):
+        title = "Суд арестовал губернатора Мурманской области Андрея Чибиса"
+        summary = "Суд сообщил о решении по уголовному делу."
+        result = nm.detect_all(title, summary, ORGS)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["type"], "proceeding")
+
+    def test_14_penalty_and_real_appointment_in_distinct_clauses(self):
+        title = "Суд назначил штраф, а губернатор назначил нового начальника управления Пскова"
+        self.assertEqual(det(title)["type"], "appointment")
+
+    def test_15_crime_of_former_head_in_summary_does_not_cancel_real_appointment(self):
+        title = "В Пскове назначили нового начальника управления городского хозяйства"
+        summary = "Бывший начальник ранее был арестован, по уголовному делу вынесли приговор."
+        self.assertEqual(det(title, summary)["type"], "appointment")
+
+    def test_16_life_sentence_is_not_an_appointment(self):
+        self.assertIsNone(det("Суд назначил лишение свободы бывшему начальнику управления Пскова"))
+
+    def test_17_fine_after_amount_and_verb(self):
+        self.assertIsNone(det("Суд назначил 3,97 млн рублей штрафа бывшему начальнику управления Пскова"))
+
+    def test_18_sentence_as_noun_in_front(self):
+        self.assertIsNone(det("Наказание в виде штрафа назначили экс-начальнику управления Пскова"))
+
+    def test_19_no_inference_from_old_office_in_crime_context(self):
+        title = "Бизнесмену назначили принудительные работы за взятку экс-директору предприятия Пскова"
+        self.assertIsNone(nm.detect_all(title, "Ранее директор руководил компанией.", ORGS))
+
+    def test_20_saved_wrong_appointment_is_removed_on_reconcile(self):
+        event = {
+            "type": "appointment", "level": "head", "org_class": "gov",
+            "region": "Псковская область", "title": self.SOURCE_TITLE,
+            "summary": self.SOURCE_SUMMARY, "source_id": "informpskov",
+            "source": "ПАИ", "link": "https://t.me/informpskov/99753",
+            "date": "2026-12-07", "orgs": [], "person": "",
+        }
+        cfg = {"organizations": ORGS,
+               "sources": [{"id": "informpskov", "rank": 2,
+                            "region": "Псковская область", "type": "telegram"}]}
+        events, _ = nm.reconcile([event.copy()], cfg)
+        self.assertEqual(events, [])
+
+    def test_21_wrong_penalty_card_retires_seen_keys(self):
+        event = {
+            "type": "appointment", "level": "head", "org_class": "gov",
+            "region": "Псковская область", "title": self.SOURCE_TITLE,
+            "summary": self.SOURCE_SUMMARY, "source_id": "informpskov",
+            "source": "ПАИ", "link": "https://t.me/informpskov/99753",
+            "date": "2026-12-07", "orgs": [], "person": "",
+        }
+        old_keys = set(nm.event_keys(event))
+        self.assertTrue(old_keys)
+        self.assertTrue(old_keys.issubset(nm.discarded_false_positive_keys([event])))

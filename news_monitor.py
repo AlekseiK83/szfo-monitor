@@ -1820,6 +1820,40 @@ def telegram_post_title(text):
     return post_title(first, limit=260)
 
 
+# Telegram weekly roundups are collections of unrelated events, not one news item.
+# Do not publish their flattened bullet list as a headline or an article summary.
+ROUNDUP_HEADLINE = re.compile(
+    r"^\s*(?:[А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+\s*:\s*)?"
+    r"(?:(?:итоги|главное|события|новости)\s+(?:(?:прошедшей|этой)\s+)?"
+    r"(?:недели|дня|месяца)\b|главное\s+за\s+(?:неделю|день|месяц)\b|"
+    r"(?:еженедельный|ежедневный)\s+(?:обзор|дайджест)\b)",
+    re.I,
+)
+# Decorative Telegram emoji are not part of the semantic text of a news headline.
+# Keep ordinary punctuation and Unicode letters/numbers intact.
+DECORATIVE_EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0E\uFE0F\u200D]"
+)
+
+
+def clean_news_text(text):
+    """Remove decorative emoji and whitespace artifacts from titles and summaries."""
+    return re.sub(r"\s+", " ", DECORATIVE_EMOJI.sub(" ", text or "")).strip()
+
+
+def multi_story_roundup(title, summary=""):
+    """A labeled weekly/daily/monthly roundup is not an atomic event.
+
+    Evaluate the source's heading, not mentions later in an ordinary article.
+    In particular, 'Итоги недели: ✅ ... ✅ ...' must never become one launch.
+    """
+    for part in (title or "", summary or ""):
+        heading = clean_news_text(part)[:110]
+        if ROUNDUP_HEADLINE.match(heading):
+            return True
+    return False
+
+
 def parse_telegram(page_html):
     items = []
     for block in TG_MSG_RE.findall(page_html):
@@ -2850,10 +2884,17 @@ def reconcile(events, cfg):
     ranks = {src["id"]: src.get("rank", 3) for src in cfg.get("sources", [])}
     srcs = {src["id"]: src for src in cfg.get("sources", [])}
     kept, seen = [], {}
+    # Filter before both normalization AND the subsequent relevance/dedup pass.
+    # Otherwise skipped entries would still be revisited below.
+    events = [ev for ev in events if not multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))]
     for ev in events:
-        ev["title"] = RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])).strip()
-        if srcs.get(ev.get("source_id"), {}).get("type") == "telegram" and ev.get("summary", "").startswith(ev["title"][:40]):
-            ev["title"] = telegram_post_title(ev["summary"])   # сохранить переносы заголовка, не склеивать с лидом
+        raw_summary = ev.get("summary", "")
+        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])))
+        if (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
+                and clean_news_text(raw_summary).startswith(ev["title"][:40])):
+            # Preserve newlines until the Telegram headline is reconstructed.
+            ev["title"] = clean_news_text(telegram_post_title(raw_summary))
+        ev["summary"] = clean_news_text(raw_summary)
         if len(ev["title"]) > 260:                       # только очевидно слипшийся заголовок с аннотацией
             ev["title"], tail = split_anchor(html_module.escape(ev["title"]))
             ev["title"] = html_module.unescape(ev["title"])
@@ -2907,8 +2948,16 @@ def run(today=None, verbose=True):
                 "type": "curated", "region": None, "rank": 2,
                 "items": featured,
             })
-    events, seen_from_events = reconcile(load_json(EVENTS_FILE, []), cfg)
+    archive = load_json(EVENTS_FILE, [])
+    # A discarded composite card must not leave a stale fingerprint that
+    # suppresses a later standalone report about the genuine dock opening.
+    roundup_keys = {k for ev in archive
+                    if multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))
+                    for k in event_keys(ev)}
+    events, seen_from_events = reconcile(archive, cfg)
     seen = load_json(SEEN_FILE, {})
+    for k in roundup_keys - seen_from_events.keys():
+        seen.pop(k, None)
     seen.update(seen_from_events)
     fresh_from = today - timedelta(days=FRESH_DAYS)
 
@@ -2935,6 +2984,12 @@ def run(today=None, verbose=True):
                 trace.update(trace_index, "old", "outside_freshness_window")
                 continue
             diagnostics["items_fresh"] += 1
+            if multi_story_roundup(it.get("title", ""), it.get("summary", "")):
+                reason = "multi_story_roundup"
+                trace.update(trace_index, "relevance_rejected", reason)
+                diagnostics["relevance_rejected"] += 1
+                diagnostics["rejection_reasons"][reason] = diagnostics["rejection_reasons"].get(reason, 0) + 1
+                continue
             promo_reason = promotional_material_reason(it.get("link", ""), it.get("title", ""), it.get("summary", ""))
             if promo_reason:
                 trace.update(trace_index, "relevance_rejected", promo_reason)
@@ -2966,7 +3021,8 @@ def run(today=None, verbose=True):
                 diagnostics["region_rejected"] += 1
                 continue
             ev = {"type": det["type"], "level": det["level"], "org_class": det["org_class"],
-                  "region": region, "title": normalize(it["title"]).strip(), "summary": normalize(it.get("summary", ""))[:400],
+                  "region": region, "title": clean_news_text(normalize(it["title"])),
+                  "summary": clean_news_text(normalize(it.get("summary", "")))[:400],
                   "link": it.get("link", ""), "date": (d or today).isoformat(),
                   "source": src["name"], "source_id": src["id"], "rank": src.get("rank", 3),
                   "person": detected_person(det, it["title"], it.get("summary", "")),
@@ -3251,14 +3307,15 @@ def render_page(events, today):
             if ev.get("orgs"):
                 meta.append(f"<span>{esc(', '.join(ev['orgs'][:3]))}</span>")
             link = esc(ev["link"])
-            summary = ev.get("summary", "")
+            display_title = clean_news_text(ev["title"])
+            summary = clean_news_text(ev.get("summary", ""))
             # Публичный Telegram-пост часто содержит ровно заголовок и URL
             # статьи. Не выводим их второй раз как обрезанную «аннотацию».
             if urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"):
-                if summary.strip().startswith(ev["title"].strip()):
-                    summary = summary.strip()[len(ev["title"].strip()):].strip()
+                if summary.strip().startswith(display_title):
+                    summary = summary.strip()[len(display_title):].strip()
                 summary = re.sub(r"https?://[^\s<>]+", "", summary).strip(" \n—-;,.:")
-            if summary and summary.strip() != ev["title"].strip():
+            if summary and summary.strip() != display_title:
                 if len(summary) > 280:
                     end = summary.rfind(" ", 180, 280)
                     summary = summary[:end if end > 0 else 280].rstrip(" ,;:—-") + "…"
@@ -3267,7 +3324,7 @@ def render_page(events, today):
             rows.append(f"""
       <div class="ev" data-region="{esc(ev['region'])}" data-type="{ev['type']}">
         <div class="ev-top">{' · '.join(meta)}</div>
-        <div class="ev-title"><a href="{link}" target="_blank" rel="noopener">{esc(ev['title'])}</a></div>
+        <div class="ev-title"><a href="{link}" target="_blank" rel="noopener">{esc(display_title)}</a></div>
         {f'<div class="ev-sum">{esc(summary)}</div>' if summary else ''}
         <div class="ev-src">{esc(ev['source'])}</div>
       </div>""")

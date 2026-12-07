@@ -1,26 +1,36 @@
 {
- "date": "2026-12-07",
- "new": [],
+ "date": "2026-12-08",
+ "new": [
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Ленинградская область",
+   "title": "Футболист Александр Кержаков возглавит комитет по физкультуре и спорту Ленобласти",
+   "summary": "",
+   "link": "https://47news.ru/articles/296793/",
+   "date": "2026-12-08",
+   "source": "47news",
+   "source_id": "47news",
+   "rank": 3,
+   "person": "Футболист Александр",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3482,
-  "items_fresh": 3214,
-  "detected": 50,
-  "relevance_accepted": 33,
-  "relevance_rejected": 19,
+  "items_received": 3438,
+  "items_fresh": 3075,
+  "detected": 30,
+  "relevance_accepted": 25,
+  "relevance_rejected": 7,
   "region_rejected": 1,
-  "candidates": 32,
+  "candidates": 24,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "missing_regional_event_anchor": 12,
+   "missing_regional_event_anchor": 4,
    "regional_deputy_appointee_not_identified": 1,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Кострома получит 72,5 млн рублей на благоустройство набережной у Кремля",
-    "source": "АБН24"
-   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Российская компания заняла третье место в мировом рейтинге производителей оружия",
@@ -32,69 +42,24 @@
     "source": "47news"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Александр Журавлев возглавил правительство Удмуртии",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Вологодская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Назначен председатель комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Каскад.тв Алексея Беспрозванных назначили председателем комиссии Госсовета по туризму Каскад.тв",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил Беспрозванных председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных возглавил туристическую комиссию Госсовета",
     "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Губернатор Беспрозванных возглавил туристическое направление Госсовета",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Кузбассе назначили врио главного судебного пристава",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Республика Карелия"
+    "title": "Премьер-министр Швеции объявил новый состав правительства",
+    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3162,
-  "duplicates": 32,
-  "new_events": 0,
+  "not_detected": 3043,
+  "duplicates": 23,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -113,13 +78,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -128,8 +93,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 77",
+    "items": 77
    },
    {
     "id": "vedomosti",
@@ -153,8 +118,8 @@
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "rosguard",
@@ -178,8 +143,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 77",
-    "items": 77
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "genproc_78",
@@ -203,8 +168,8 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
@@ -233,8 +198,8 @@
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -243,13 +208,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "krassever",
@@ -273,8 +238,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 70",
+    "items": 70
    },
    {
     "id": "genproc_39",
@@ -318,8 +283,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 49",
-    "items": 49
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -328,8 +293,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 63",
-    "items": 63
+    "status": "html 91",
+    "items": 91
    },
    {
     "id": "informpskov",
@@ -393,8 +358,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "bport_tg",
@@ -403,8 +368,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "first_arctic_tg",
@@ -418,8 +383,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
@@ -433,8 +398,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "komiinform_tg",
@@ -478,13 +443,13 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_klg",
@@ -493,28 +458,28 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_kar",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_komi",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_nov",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "rosbalt",

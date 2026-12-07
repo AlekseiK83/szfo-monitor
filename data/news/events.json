@@ -1,5 +1,20 @@
 [
  {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Ленинградская область",
+  "title": "Футболист Александр Кержаков возглавит комитет по физкультуре и спорту Ленобласти",
+  "summary": "",
+  "link": "https://47news.ru/articles/296793/",
+  "date": "2026-12-08",
+  "source": "47news",
+  "source_id": "47news",
+  "rank": 3,
+  "person": "Футболист Александр",
+  "orgs": []
+ },
+ {
   "type": "workforce",
   "level": "head",
   "org_class": "company",

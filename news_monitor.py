@@ -609,6 +609,55 @@ def future_project_only(title, summary=""):
                 and not PROJECT_REAL_START.search(title))
 
 
+# Не путать назначение на должность и назначение денежного / судебного
+# наказания.  В русском языке предмет может стоять ПЕРЕД глаголом:
+# «3,97 млн рублей штрафа назначили предпринимателю».
+_SENTENCE_APPOINTMENT_VERB = r"\bназнач(?:ен[аоы]?|ил[аио]?|ат|ит|ают)\b"
+_NONPERSONNEL_TARGET = (
+    r"(?:штраф\w*|наказани\w*|пенси\w*|пособи\w*|выплат\w*|"
+    r"компенсаци\w*|срок\w*|лишени\w*\s+свобод\w*|"
+    r"обязательн\w*\s+работ\w*|принудительн\w*\s+работ\w*)"
+)
+_NONPERSONNEL_BEFORE_APPOINTMENT = re.compile(
+    r"\b" + _NONPERSONNEL_TARGET + r"\b[^.!?;]{0,65}?" +
+    _SENTENCE_APPOINTMENT_VERB, re.I)
+_NONPERSONNEL_AFTER_APPOINTMENT = re.compile(
+    _SENTENCE_APPOINTMENT_VERB + r"\b[^.!?;]{0,75}?\b" +
+    _NONPERSONNEL_TARGET + r"\b", re.I)
+_NONPERSONNEL_YEARS_BEFORE_APPOINTMENT = re.compile(
+    r"\b(?:\d+|один|два|три|четыре|пять|шесть|семь|восемь|"
+    r"девять|десять|двенадцать|пятнадцать|двадцать)\s+"
+    r"(?:лет|год\w*|месяц\w*)\s+(?:колони\w*|лишени\w*|заключени\w*)\b[^.!?;]{0,35}?" +
+    _SENTENCE_APPOINTMENT_VERB, re.I)
+# Защита смешанных заголовков: «после штрафа назначили НОВОГО начальника».
+_EXPLICIT_OFFICE_APPOINTMENT = re.compile(
+    r"\bназнач\w+\s+(?:(?:нов\w+|времен\w+)\s+)?"
+    r"(?:главу|начальника|директора|гендиректора|министра|руководителя|"
+    r"председателя|ректора|прокурора|губернатора)\b|"
+    r"\b(?:главой|начальником|директором|гендиректором|министром|"
+    r"руководителем|председателем|ректором|прокурором|губернатором)"
+    r"\b[^.!?;]{0,65}?\bназнач\w+\b|"
+    r"\bназнач\w+\s+на\s+(?:пост|должность)\b",
+    re.I,
+)
+
+
+def nonpersonnel_penalty_appointment(title):
+    """An appointed fine/sentence/benefit is not an executive appointment.
+
+    Only headline clauses are assessed: a mayor or former official mentioned
+    as the recipient of a bribe must not become the appointee. A distinct
+    explicit appointment remains eligible for normal classification.
+    """
+    title = normalize(title or "")
+    if not re.search(_SENTENCE_APPOINTMENT_VERB, title, re.I):
+        return False
+    penalty = bool(_NONPERSONNEL_BEFORE_APPOINTMENT.search(title) or
+                   _NONPERSONNEL_AFTER_APPOINTMENT.search(title) or
+                   _NONPERSONNEL_YEARS_BEFORE_APPOINTMENT.search(title))
+    return penalty and not _EXPLICIT_OFFICE_APPOINTMENT.search(title)
+
+
 def detect(title, summary, organizations):
     """Возвращает описание события или None.
 
@@ -652,10 +701,20 @@ def detect(title, summary, organizations):
         return None
 
     # ── Назначение / уход ──
-    if CRIMINAL.search(head) and COURT_ROUTINE.search(head):      # «бывшего главврача освободили из-под стражи»
+    if nonpersonnel_penalty_appointment(title):
         return None
-    if re.search(r"назнач\w+\s+(?:ему|ей|им)?\s*(?:\d+\s*(?:лет|год|месяц)|реальн|условн|срок|наказан|штраф|дат[аыуые]|проверк|экспертиз|выплат|пособ|пенси)", lead, re.I) \
-            or re.search(r"\bсуд\w*\s+(?:назначил|приговорил|вынес|признал|оштрафовал)", lead, re.I):
+    if (CRIMINAL.search(head) and COURT_ROUTINE.search(head)
+            and not _EXPLICIT_OFFICE_APPOINTMENT.search(title)):
+        # «бывшего главврача освободили из-под стражи» — не назначение.
+        # Но сообщение о новом начальнике не теряется из-за справки об
+        # уголовном деле его предшественника в аннотации.
+        return None
+    # Штраф/пенсия из аннотации не отменяют самостоятельное назначение,
+    # прямо указанное в заголовке. Смешанный заголовок может сообщать
+    # о двух действиях — суд назначил штраф, губернатор назначил начальника.
+    if not _EXPLICIT_OFFICE_APPOINTMENT.search(title) and (
+            re.search(r"назнач\w+\s+(?:ему|ей|им)?\s*(?:\d+\s*(?:лет|год|месяц)|реальн|условн|срок|наказан|штраф|дат[аыуые]|проверк|экспертиз|выплат|пособ|пенси)", lead, re.I)
+            or re.search(r"\bсуд\w*\s+(?:назначил|приговорил|вынес|признал|оштрафовал)", lead, re.I)):
         return None
     has_pos = POSITION.search(head)
     appoint = APPOINT_VERB.search(lead) or (BECOME.search(lead) and INSTRUMENTAL.search(lead))
@@ -2933,6 +2992,14 @@ def reconcile(events, cfg):
     return kept, seen
 
 
+def discarded_false_positive_keys(events):
+    """Отпечатки карточек, которые новые правила исключают из истории."""
+    return {key for ev in events
+            if (multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))
+                or nonpersonnel_penalty_appointment(ev.get("title", "")))
+            for key in event_keys(ev)}
+
+
 def run(today=None, verbose=True):
     cfg = ensure_university_source(load_json(SOURCES_FILE, {"sources": [], "organizations": {}}))
     organizations = cfg.get("organizations", {})
@@ -2951,12 +3018,13 @@ def run(today=None, verbose=True):
     archive = load_json(EVENTS_FILE, [])
     # A discarded composite card must not leave a stale fingerprint that
     # suppresses a later standalone report about the genuine dock opening.
-    roundup_keys = {k for ev in archive
-                    if multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))
-                    for k in event_keys(ev)}
+    # Удалённые ложные карточки не должны оставлять старый отпечаток дубля.
+    # Это касается как склеенных Telegram-обзоров, так и судебных штрафов,
+    # ошибочно сохранённых ранее как кадровые назначения.
+    discarded_keys = discarded_false_positive_keys(archive)
     events, seen_from_events = reconcile(archive, cfg)
     seen = load_json(SEEN_FILE, {})
-    for k in roundup_keys - seen_from_events.keys():
+    for k in discarded_keys - seen_from_events.keys():
         seen.pop(k, None)
     seen.update(seen_from_events)
     fresh_from = today - timedelta(days=FRESH_DAYS)

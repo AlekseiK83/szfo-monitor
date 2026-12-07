@@ -1,43 +1,29 @@
 {
  "date": "2026-12-07",
- "new": [
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "В Мурманской области на 32,6% увеличили выращивание товарной рыбы",
-   "summary": "Мурманская область за девять месяцев 2026 года увеличила выращивание товарной рыбы на 32,6% и заняла второе место в России по объемам аквакультуры. Об этом пишет пресс-служба правительства региона.",
-   "link": "https://abnews.ru/szfo/news/murmansk/2026/12/6/v-murmanskoj-oblasti-na-326-uvelichili-vyrashhivanie-tovarnoj-ryby",
-   "date": "2026-12-06",
-   "source": "АБН24",
-   "source_id": "abnews",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3366,
-  "items_fresh": 3019,
-  "detected": 47,
-  "relevance_accepted": 33,
-  "relevance_rejected": 14,
-  "region_rejected": 1,
-  "candidates": 32,
+  "items_received": 3302,
+  "items_fresh": 2966,
+  "detected": 41,
+  "relevance_accepted": 26,
+  "relevance_rejected": 15,
+  "region_rejected": 2,
+  "candidates": 24,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 14
+   "generic_federal_without_local_anchor": 1,
+   "missing_regional_event_anchor": 13,
+   "foreign_event_geography_overrides_org_dictionary": 1
   },
   "rejected_examples": [
+   {
+    "reason": "generic_federal_without_local_anchor",
+    "title": "Новый глава \"Самрук-Казына\" заявил о финансовой и операционной устойчивости фонда",
+    "source": "Интерфакс"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Производителя судовых VR–тренажёров возглавила продюсер художественных фильмов",
     "source": "Деловой Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных назначили председателем комиссии Госсовета по туризму",
-    "source": "Google Новости · Санкт-Петербург"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -85,6 +71,11 @@
     "source": "Google Новости · Калининградская область"
    },
    {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В Кузбассе назначили врио главного судебного пристава",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
     "reason": "missing_regional_event_anchor",
     "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
     "source": "Google Новости · Калининградская область"
@@ -100,9 +91,9 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2972,
-  "duplicates": 31,
-  "new_events": 1,
+  "not_detected": 2925,
+  "duplicates": 24,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -126,8 +117,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "interfax",
@@ -136,8 +127,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 71",
+    "items": 71
    },
    {
     "id": "vedomosti",
@@ -186,8 +177,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "genproc_78",
@@ -211,13 +202,13 @@
    },
    {
     "id": "47news",
-    "status": "html 118",
-    "items": 118
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_47",
@@ -236,8 +227,8 @@
    },
    {
     "id": "region29",
-    "status": "html 78",
-    "items": 78
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
@@ -251,13 +242,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "newsvo",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "krassever",
@@ -301,8 +292,8 @@
    },
    {
     "id": "bport",
-    "status": "html 38",
-    "items": 38
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -326,8 +317,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 9",
+    "items": 9
    },
    {
     "id": "genproc_10",
@@ -336,8 +327,8 @@
    },
    {
     "id": "pln",
-    "status": "html 84",
-    "items": 84
+    "status": "rss 6",
+    "items": 6
    },
    {
     "id": "informpskov",
@@ -401,8 +392,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "bport_tg",
@@ -476,38 +467,38 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_lo",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_arh",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_vol",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 64",
+    "items": 64
    },
    {
     "id": "gnews_mur",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_kar",
-    "status": "rss 28",
-    "items": 28
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "gnews_psk",
@@ -516,13 +507,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_nov",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "rosbalt",

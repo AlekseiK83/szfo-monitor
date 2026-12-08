@@ -2458,25 +2458,64 @@ def same_organization_anniversary(a, b):
 
 UNIQUE_FORCE_OFFICE = re.compile(r"\b(?:УФСБ|управлени[яюем]\s+ФСБ|"
                                  r"(?:региональн\w+|областн\w+)\s+управлени[яюем]\s+ФСБ)\b", re.I)
+# Some outlets call a region-wide FSB directorate simply a "подразделение ФСБ
+# [название области]". This wording alone does NOT prove that it is the
+# regional headquarters, so use it only to match a simultaneous explicit
+# regional-head appointment, never as a standalone unique-office key.
+_FSB_GENERIC_UNIT = re.compile(
+    r"\b(?:региональн\w+\s+|областн\w+\s+)?подразделени\w*\s+ФСБ\b", re.I)
+_FSB_REGIONAL_SCOPE = re.compile(
+    r"\b(?:област[ьи\w]*|республик[иае\w]*|кра[йяюем\w]*|"
+    r"регион[а-яё]*|округ[а-яё]*)\b", re.I)
+_FSB_SUBOFFICE = re.compile(
+    r"\b(?:районн\w*|городск\w*|межрайонн\w*|муниципальн\w*|"
+    r"отдел[а-яё]*|отделени[яюем]|сектор[а-яё]*|"
+    r"управлени[яюем]\s+по\s+(?:городу|району|округу)|"
+    r"территориальн\w*\s+отдел\w*)\b", re.I)
+_FSB_DEPUTY = re.compile(
+    r"\b(?:заместител[а-яё]*|замначальник[а-яё]*|замруководител[а-яё]*|"
+    r"вице[- ]?начальник[а-яё]*)\b", re.I)
+_FSB_CHIEF_ACTION = re.compile(
+    r"\b(?:начальник[а-яё]*|руководител[а-яё]*|возглавил[аи]?|"
+    r"назначил[аи]?|назначен[аоы]?|назначили|представил[аи]?|"
+    r"приступил[аи]?\s+к\s+работе)\b", re.I)
 
-def same_unique_regional_force_office(a, b):
-    """Назначен и представлен один руководитель управления ФСБ региона.
+_FSB_RELATED = re.compile(r"\b(?:УФСБ|ФСБ)\b", re.I)
 
-    Совпадение допускается без имени в одной публикации только для
-    уникальной должности главы управления, но не для заместителей.
+
+def same_unique_regional_force_office(a, b, days_apart=0):
+    """Same chief of a regional FSB directorate, named in just one article.
+
+    Merge two unambiguous regional-head titles up to 10 days apart.
+    For an ambiguous 'подразделение ФСБ области', require a second, explicit
+    regional-directorate headline within three days; do not merge deputies,
+    city/district sections or two different named successors.
     """
-    def head_fsb(ev):
-        t = (ev.get("title") or "") + " " + (ev.get("summary") or "")[:160]
-        if re.search(r"\b(?:заместител[а-яё]*|замначальник[а-яё]*|вице-)\s+(?:\S+\s+){0,3}?(?:УФСБ|управлени[яюем]\s+ФСБ)", t, re.I):
-            return False
-        if ev.get("level") == "deputy":
-            return False
-        return bool(UNIQUE_FORCE_OFFICE.search(t) and
-                    re.search(r"\b(?:начальник|глав[аоыую]|руководител|возглав|назнач|представил)\w*", t, re.I))
-    if not (head_fsb(a) and head_fsb(b) and a.get("type") == b.get("type") == "appointment"):
+    if a.get("type") != "appointment" or b.get("type") != "appointment":
         return False
-    named_a = name_pairs(a.get("title", ""))
-    named_b = name_pairs(b.get("title", ""))
+
+    def office(ev):
+        title = ev.get("title", "") or ""
+        if (ev.get("level") == "deputy" or _FSB_DEPUTY.search(title)
+                or _FSB_SUBOFFICE.search(title)):
+            return ""
+        if not _FSB_CHIEF_ACTION.search(title):
+            return ""
+        if UNIQUE_FORCE_OFFICE.search(title):
+            return "explicit"
+        # The word 'подразделение' can mean a district section, so require
+        # an explicit regional modifier in the headline and one solid match.
+        generic = _FSB_GENERIC_UNIT.search(title)
+        if generic and _FSB_REGIONAL_SCOPE.search(title[max(0, generic.start() - 45):generic.end() + 85]):
+            return "generic"
+        return ""
+
+    oa, ob = office(a), office(b)
+    if not (oa and ob):
+        return False
+    if "generic" in (oa, ob) and (oa == ob or days_apart > 3):
+        return False
+    named_a, named_b = name_pairs(a.get("title", "")), name_pairs(b.get("title", ""))
     return not (named_a and named_b and not (named_a & named_b))
 
 
@@ -2930,10 +2969,19 @@ def similar(a, b):
         return bool(deputy_a and deputy_b
                     and same_regional_deputy_appointment(a, b, days_apart))
     if a["type"] == b["type"] == "appointment" and days_apart <= 10:
-        if same_unique_regional_force_office(a, b):
+        if same_unique_regional_force_office(a, b, days_apart):
             return True
         if same_unique_regional_customs_chief(a, b):
             return True
+        if ((_FSB_RELATED.search(a.get("title", ""))
+             and _FSB_RELATED.search(b.get("title", "")))
+            and (UNIQUE_FORCE_OFFICE.search(a.get("title", ""))
+                 or UNIQUE_FORCE_OFFICE.search(b.get("title", ""))
+                 or (_FSB_GENERIC_UNIT.search(a.get("title", ""))
+                     and _FSB_GENERIC_UNIT.search(b.get("title", ""))))):
+            # Prevent generic name/stem matching from overriding a rejected
+            # chief-vs-deputy / regional-vs-district FSB comparison.
+            return False
     if days_apart > 3:
         return False
     if name_pairs(a["title"]) & name_pairs(b["title"]):      # одно «Имя Фамилия» (в любом падеже) в обоих заголовках
@@ -3772,7 +3820,9 @@ ACTING = re.compile(
 # handover: "Мурманскую область возглавил выпускник ПетрГУ".
 HEAD_REGION = re.compile(
     r"\b(?:регион\w*|област\w*|республик\w*)\s+возглавил[аи]?\b|"
-    r"\bвозглавил[аи]?\s+(?:регион\w*|област\w*|республик\w*)\b|"
+    r"\bвозглавил[аи]?\s+(?:регион\w*|област\w*|республик\w*)\b"
+    r"(?!\s+(?:управлени\w*|подразделени\w*|отдел\w*|"
+    r"ведомств\w*|служб\w*|комитет\w*|министерств\w*))|"
     r"\bстал[аи]?\s+(?:нов\w*\s+)?(?:губернатор\w*|главой\s+региона)\b",
     re.I,
 )

@@ -356,7 +356,7 @@ STATUS = re.compile(r"\b(?:вош[её]л[аи]?\s+в\s+(?:топ|число\s+�
                     r"признан[аоы]?\s+(?:лучш|победител|системообразующ)|стал[аи]?\s+(?:лучш|победител|первым\s+в\s+России|первой\s+в\s+России)|"
                     r"победил[аи]?\s+(?:в|во)\s+(?:всероссийск|федеральн|национальн|международн|конкурсе)|выиграл[аи]?\s+(?:всероссийск|федеральн|грант|конкурс)|"
                     r"получил[аи]?\s+(?:статус\s+(?:федеральн|национальн|опорн|системообразующ|особой|территории\s+опережающ|резидента\s+(?:ОЭЗ|ТОР)|наукоград|университет|академи|научн|исследовательск|стратегическ|международн|всероссийск|государственн|объекта\s+культурного\s+наследия\s+федеральн)|грант|федеральн\w+\s+субсиди|лицензи\w+\s+на)|присво[её]н[аоы]?\s+статус\s+(?:федеральн|национальн|опорн|системообразующ|особой|наукоград|университет|академи|государственн|международн|всероссийск)|включ[её]н[аоы]?\s+в\s+(?:перечень|список|реестр|число)\s+(?:системообразующих|опорных|федеральных|ведущих)|"
-                    r"возглавил[аи]?\s+(?:рейтинг|топ)|лидер\w*\s+рейтинг|занял[аи]?\s+(?:первое|второе|третье|\d+-е)\s+место\s+в\s+(?:России|рейтинге|стране|федеральн|всероссийск|национальн))", re.I)
+                    r"возглавил[аи]?\s+(?:(?:федеральн|региональн|всероссийск|национальн|общероссийск)\w*\s+){0,2}(?:рейтинг|топ)|лидер\w*\s+рейтинг|занял[аи]?\s+(?:первое|второе|третье|\d+-е)\s+место\s+в\s+(?:России|рейтинге|стране|федеральн|всероссийск|национальн))", re.I)
 OWNERSHIP = re.compile(r"\b(?:переш[её]л\w*\s+под\s+(?:управление|контроль)|передан\w*\s+(?:под\s+управление|в\s+управление|в\s+собственность)|перед[аё]\w+\s+в\s+доверительное\s+управление|сменил[аи]?\s+(?:владельц|собственник|хозяин)|нов\w+\s+(?:владелец|собственник|владельца|собственника)|продан[аоы]?\b|продаж[аеуи]\s+(?:доли|пакета|акций|контрольного|завода|компании|предприятия)|"
                        r"продал[аи]?\s+(?:долю|пакет|акции|завод|компанию|предприятие|бизнес)|купил[аи]?\s+(?:долю|пакет|акции|завод|компанию|предприятие)|"
                        r"приобр[её]л[аи]?\s+(?:долю|пакет|акции|контроль|завод|компанию)|выкупил[аи]?|поглоти\w+|поглощени|слияни|объединя\w+ся\s+с|объединени[ея]\s+с|"
@@ -574,7 +574,9 @@ def temporary_airport_reopening(title, summary=""):
 # An action must apply to a leader, not to a list of names or an elected
 # cleaning method. Do not use a government agency mentioned as a commentator.
 RANKING_HEAD = re.compile(
-    r"\bвозглавил[аи]?\s+(?:рейтинг|топ|список|таблиц\w*|перечень)\w*\b", re.I)
+    r"\bвозглавил[аи]?\s+(?:(?:федеральн|региональн|всероссийск|национальн|"
+    r"общероссийск|международн|оперативн|ежедневн)\w*\s+){0,2}"
+    r"(?:рейтинг|топ|список|таблиц\w*|перечень)\w*\b", re.I)
 CHOSEN_METHOD = re.compile(
     r"\bизбрали\s+(?:для\s+себя\s+)?(?:\S+\s+){0,9}?"
     r"(?:способ|метод|путь|вариант)\w*\b", re.I)
@@ -1499,7 +1501,12 @@ def central_federal_head_decision(title, detection):
 
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
-    if non_personnel_lexical_match(title, summary) or routine_sports_result(title, summary):
+    # Ranking leadership is NOT a staff appointment, but may be evaluated
+    # under the existing status criteria. The lexical guard should reject
+    # only personnel false positives, not a correctly classified status.
+    if ((detection.get("type") in ("appointment", "leave")
+         and non_personnel_lexical_match(title, summary))
+            or routine_sports_result(title, summary)):
         return False, "not_a_personnel_or_state_award_event"
     if temporary_airport_reopening(title, summary):
         return False, "temporary_airport_reopening_not_facility_launch"
@@ -1883,6 +1890,7 @@ def telegram_post_title(text):
 
     Не склеиваем обычную новостную шапку с началом следующего абзаца.
     """
+    text = strip_telegram_greeting(text)
     lines = text.split("\n")
     first = lines[0].strip() if lines else ""
     if len(lines) > 1 and lines[1].strip():
@@ -1919,6 +1927,21 @@ def telegram_post_title(text):
     # 160 символов — ограничение короткой аннотации, а не заголовка
     # исходного Telegram-поста. На странице сохраняем длинные заголовки.
     return post_title(first, limit=260)
+
+
+# Greetings are channel etiquette, not part of the news. Apply before title
+# extraction AND to archived Telegram cards; never remove meaningful words
+# without a complete greeting and its closing punctuation.
+TELEGRAM_GREETING = re.compile(
+    r"^\s*(?:доброе\s+утро|добрый\s+день|добрый\s+вечер|"
+    r"здравствуйте|приветствую\s+вас|всем\s+привет)"
+    r"(?:\s*,\s*(?:друзья|коллеги|подписчики|дорогие\s+друзья))?"
+    r"\s*[!！.]+\s*", re.I)
+
+
+def strip_telegram_greeting(text):
+    """Remove an introductory greeting, preserving the complete news text."""
+    return TELEGRAM_GREETING.sub("", text or "", count=1).lstrip()
 
 
 # Telegram weekly roundups are collections of unrelated events, not one news item.
@@ -1965,10 +1988,14 @@ def parse_telegram(page_html):
         text = html_module.unescape(re.sub(r"<br\s*/?>", "\n", text_m.group(1)))
         text = strip_tags(text)
         text = re.sub(r"[ \t]+", " ", text).strip()
+        text = strip_telegram_greeting(text)
         if not text:
             continue
+        title = telegram_post_title(text)
+        if not title:
+            continue
         time_m = TG_TIME_RE.search(block)
-        items.append({"title": telegram_post_title(text), "link": f"https://t.me/{post.group(1)}",
+        items.append({"title": title, "link": f"https://t.me/{post.group(1)}",
                       "date": time_m.group(1) if time_m else "", "summary": text[:800]})
     return items
 
@@ -2778,6 +2805,55 @@ def launch_object(ev):
     return ""
 
 
+# Unlike a person/company, a regional ranking is a periodically refreshed
+# indicator. Do not merge different rating categories or reporting quarters.
+_NATIONAL_PROJECTS_TOPIC = re.compile(
+    r"\b(?:нацпроект\w*|национальн\w*\s+проект\w*)\b", re.I)
+_RANKING_EVENT = re.compile(
+    r"\b(?:рейтинг\w*|возглавил\w*|занял\w*\s+\w+\s+место|"
+    r"вош\w*\s+в\s+(?:число|тройку|топ)|эффективност\w*\s+реализац\w*)\b", re.I)
+_RANKING_QUARTER = re.compile(
+    r"\b(?:(?:за|по\s+итогам)\s+)?(первого|второго|третьего|четв[её]ртого|[1-4])"
+    r"(?:[- ]?(?:го|й))?\s+квартал\w*\b", re.I)
+_RANKING_YEAR = re.compile(r"\b20\d{2}\b")
+_RANKING_ORDINAL_IN_HEADLINE = re.compile(
+    r"\b(первое|второе|третье|четв[её]ртое|[1-9][0-9]?[- ]?е)\s+место\b", re.I)
+
+def national_projects_ranking_identity(ev):
+    """(specific metric, report quarter, year) for a *headline* about NPs.
+
+    An additional QR/GASU ranking mentioned only in the summary is not the
+    headline's subject. For vague releases, missing period is a wildcard only
+    within the 21-day window, never across different known report periods.
+    """
+    if ev.get("type") != "status":
+        return None
+    title = strip_telegram_greeting(ev.get("title", ""))
+    if not (_NATIONAL_PROJECTS_TOPIC.search(title) and _RANKING_EVENT.search(title)):
+        return None
+    if re.search(r"брендирован|QR[- ]?кодирован|куар[- ]?кодирован", title, re.I):
+        metric = "np_branding"
+    elif re.search(r"ГАСУ|ГАС\s*«?Управление|автоматизированн\w*\s+систем\w*", title, re.I):
+        metric = "np_gasu"
+    elif re.search(r"проектн\w*\s+офис\w*", title, re.I):
+        metric = "np_project_offices"
+    elif re.search(r"(?:дорожн|транспортн|инфраструктурн)\w*\s+(?:част|направлен|проект)", title, re.I):
+        metric = "np_transport"
+    else:
+        metric = "np_realization"
+    # A report may have its period only in the first factual lead sentence.
+    text = title + " " + (ev.get("summary", "") or "")[:260]
+    quarter = _RANKING_QUARTER.search(text)
+    period = ({"первого":"Q1", "второго":"Q2", "третьего":"Q3",
+               "четвертого":"Q4", "четвёртого":"Q4", "1":"Q1", "2":"Q2",
+               "3":"Q3", "4":"Q4"}.get(quarter.group(1).lower())
+              if quarter else None)
+    # Only attach an explicit year, not the publication year: an older
+    # ranking may be repeated this December without creating a new result.
+    year = _RANKING_YEAR.search(text)
+    return (metric, period, year.group(0) if year else None)
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
     if honorary_citizen_key(a) or honorary_citizen_key(b):
@@ -2804,6 +2880,25 @@ def similar(a, b):
         days_apart = abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days)
     except (KeyError, ValueError, TypeError):
         return False
+    # Repeated publication of the same ranking result is not another event.
+    # Compare the metric and reporting period; different rankings or quarters
+    # must remain independent, even for the same region and organization.
+    if a["type"] == b["type"] == "status":
+        aa, bb = national_projects_ranking_identity(a), national_projects_ranking_identity(b)
+        if aa and bb:
+            if aa[0] != bb[0] or days_apart > 21:
+                return False
+            if aa[1] and bb[1] and aa[1] != bb[1]:
+                return False
+            if aa[2] and bb[2] and aa[2] != bb[2]:
+                return False
+            # A *confirmed numeric position change* is a new ranking result.
+            # Do not infer a new rank from broad promotional "возглавила" alone.
+            r1 = _RANKING_ORDINAL_IN_HEADLINE.search(a.get("title", ""))
+            r2 = _RANKING_ORDINAL_IN_HEADLINE.search(b.get("title", ""))
+            if r1 and r2 and r1.group(1).lower() != r2.group(1).lower():
+                return False
+            return True
     # Different confirmed offices and different physical objects are never
     # duplicates, even if the person/company and date match.
     if a["type"] == b["type"] == "appointment":
@@ -2914,9 +3009,13 @@ def event_keys(ev):
     # не должен блокировать арест после задержания или предъявление обвинения.
     if ev["type"] in ("workforce", "proceeding", "launch"):
         return keys
-    pk = position_key(ev)
-    if pk:
-        keys.append(pk)
+    # A commentator named in a ranking summary (e.g. the governor) does
+    # not make every ranking an appointment of the same person/position.
+    # Only actual personnel changes may use an additional position key.
+    if ev["type"] in ("appointment", "leave"):
+        pk = position_key(ev)
+        if pk:
+            keys.append(pk)
     return keys
 
 
@@ -2951,7 +3050,11 @@ def event_key(ev):
         if not obj:
             obj = re.sub(r"[^а-яёa-z0-9 ]", "", ev.get("title", "").casefold())[:75]
         return f"launch:{ev['region']}:{org}:{obj}:{ev.get('date', '')}"
-    if ev["type"] in ("visit", "anniversary", "award", "status", "ownership") and ev.get("orgs"):
+    if ev["type"] == "status" and ev.get("orgs"):
+        # A single organization can win DIFFERENT rankings in one month.
+        short = re.sub(r"[^а-яёa-z0-9 ]", "", ev.get("title", "").lower())[:70]
+        return f"status:{ev['region']}:{ev['orgs'][0].lower()}:{short}"
+    if ev["type"] in ("visit", "anniversary", "award", "ownership") and ev.get("orgs"):
         return f"{ev['type']}:{ev['region']}:{ev['orgs'][0].lower()}:{ev['date'][:7]}"
     if person:
         office = appointment_role(ev)
@@ -2989,10 +3092,13 @@ def reconcile(events, cfg):
     # Otherwise skipped entries would still be revisited below.
     events = [ev for ev in events if not multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))]
     for ev in events:
-        raw_summary = ev.get("summary", "")
-        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])))
         is_telegram = (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
                        or urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"))
+        raw_summary = ev.get("summary", "")
+        if is_telegram:
+            raw_summary = strip_telegram_greeting(raw_summary)
+            ev["title"] = strip_telegram_greeting(ev["title"])
+        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])))
         if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
             # Preserve newlines until the Telegram headline is reconstructed.
             ev["title"] = clean_news_text(telegram_post_title(raw_summary))
@@ -3159,7 +3265,10 @@ def run(today=None, verbose=True):
     departure_cut = (today - timedelta(days=10)).isoformat()
     proceeding_cut = (today - timedelta(days=7)).isoformat()
     honor_cut = (today - timedelta(days=HONOR_REPEAT_DAYS)).isoformat()
+    status_cut = (today - timedelta(days=21)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= status_cut and national_projects_ranking_identity(e)
+    ) or (
         e.get("date", "") >= departure_cut
         and (regional_governor_stage(e) == "governor_departure"
              or governor_stage(e) == "governor_departure")

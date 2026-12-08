@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
+<title>Мониторинг наградных указов СЗФО</title>
+<style>
+
+:root {
+  color-scheme: light dark;
+  --bg: #f7f3ec; --card: #ffffff; --soft: #faf7f1; --line: #ebe4d6;
+  --ink: #1d1a17; --muted: #6f685f; --faint: #9c9488;
+  --accent: #7d1e2a; --accent-deep: #5c1620; --on-accent: #ffffff;
+  --gold: #b08a3e; --gold-ink: #8a6a2a; --gold-soft: rgba(176,138,62,.14);
+  --dot-empty: #ebe4d6; --dot-award: #d6b263; --btn: #7d1e2a; --btn-hover: #5c1620;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120f; --card: #1d1915; --soft: #231e19; --line: #322b24;
+    --ink: #ece6dc; --muted: #a8a094; --faint: #7d756a;
+    --accent: #e0969a; --accent-deep: #f0c4c0; --on-accent: #1d1915;
+    --gold: #c9a258; --gold-ink: #d4b06a; --gold-soft: rgba(201,162,88,.16);
+    --dot-empty: #322b24; --dot-award: #a8853c; --btn: #9a3040; --btn-hover: #b03a4b;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink);
+       font-size: 15px; line-height: 1.55; min-height: 100vh;
+       -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.shell { max-width: 880px; margin: 0 auto; padding: 40px 20px 72px; }
+.nav { margin-bottom: 22px; font-size: 14px; }
+.nav a { color: var(--muted); text-decoration: none; transition: color .15s; }
+.nav a:hover { color: var(--accent); }
+
+.report { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 52px 60px 40px; }
+.report-head { text-align: center; margin-bottom: 30px; }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .14em;
+           text-transform: uppercase; color: var(--gold-ink); margin-bottom: 12px; }
+.report-head h1 { font-family: var(--serif); font-size: 30px; font-weight: 400;
+                  line-height: 1.2; color: var(--accent-deep); }
+.period { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.rule { position: relative; width: 64px; height: 1px; background: var(--gold);
+        margin: 24px auto 0; }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+               background: var(--card); border: 1px solid var(--gold);
+               transform: translate(-50%, -50%) rotate(45deg); }
+
+.report-stats { display: flex; margin-bottom: 34px;
+                border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat { flex: 1; text-align: center; padding: 18px 10px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-value { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent);
+              font-variant-numeric: lining-nums tabular-nums; }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase;
+              letter-spacing: .08em; margin-top: 8px; }
+
+.region-block { margin-bottom: 36px; }
+.region-header { display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px;
+                 border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.region-header h2,
+.region-header a.region-link { font-family: var(--serif); font-size: 21px; font-weight: 400;
+                               color: var(--accent-deep); text-decoration: none; flex: 1; }
+.region-header a.region-link:hover { color: var(--accent); }
+.region-header a.region-link::after { content: ""; display: inline-block; width: 8px; height: 8px;
+      margin-left: 10px; vertical-align: 3px; border-top: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold); transform: rotate(45deg); }
+.region-header .count { font-size: 12px; color: var(--accent); background: var(--gold-soft);
+                        padding: 1px 9px; border-radius: 999px;
+                        font-variant-numeric: tabular-nums; }
+.award-group { margin-top: 18px; }
+.award-title { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; line-height: 1.45;
+               color: var(--gold-ink); text-transform: uppercase; margin-bottom: 2px; }
+.awardee { padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
+.awardee:last-child { border-bottom: none; }
+.fio { font-weight: 600; font-size: 15.5px; color: var(--ink); }
+.position { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.decree { font-size: 12px; color: var(--faint); margin-top: 4px; }
+.source-link { color: var(--accent); text-decoration: none; white-space: nowrap;
+               border-bottom: 1px solid var(--gold-soft); transition: border-color .15s; }
+.source-link:hover { border-bottom-color: var(--accent); }
+.kind-badge { display: inline-block; margin-left: 6px; padding: 1px 8px;
+              font-size: 10.5px; font-weight: 500; color: var(--gold-ink);
+              background: var(--gold-soft); border-radius: 999px; vertical-align: 2px; }
+
+.no-results { text-align: center; padding: 36px 20px 44px; color: var(--muted);
+              font-family: var(--serif); font-size: 17px; }
+.report-footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+                 text-align: center; font-size: 12px; line-height: 1.7; color: var(--faint); }
+.report-footer a { color: var(--muted); }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+              margin: -8px 0 26px; }
+.filter-bar .filter-label { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                            letter-spacing: .08em; padding-right: 4px; }
+.filter-btn { font: inherit; font-size: 13px; padding: 5px 12px; cursor: pointer;
+              border: 1px solid var(--line); background: var(--card); color: var(--ink);
+              border-radius: 999px; transition: border-color .15s, background .15s; }
+.filter-btn:hover { border-color: var(--gold); }
+.filter-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.filter-btn .badge { margin-left: 6px; color: var(--faint); font-size: 12px;
+                     font-variant-numeric: tabular-nums; }
+.filter-btn.active .badge { color: var(--on-accent); opacity: .75; }
+
+.region-nav { margin-bottom: 30px; }
+.region-nav .title { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                     letter-spacing: .08em; margin-bottom: 8px; }
+.region-nav .pills { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                     column-gap: 28px; }
+.region-pill { display: flex; align-items: baseline; gap: 10px;
+               padding: 9px 4px 9px 2px; border-bottom: 1px solid var(--line);
+               color: var(--ink); text-decoration: none; font-size: 14.5px;
+               -webkit-tap-highlight-color: transparent;
+               transition: color .15s, background .15s; }
+.region-pill .name { flex: 1; }
+.region-pill::after { content: ""; width: 7px; height: 7px; flex-shrink: 0; margin-right: 3px;
+                      border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold);
+                      align-self: center; transform: rotate(45deg); transition: transform .15s; }
+.region-pill:hover { color: var(--accent); }
+.region-pill:hover::after { transform: translateX(3px) rotate(45deg); }
+.region-pill:active { background: var(--soft); }
+.region-pill.active { color: var(--accent); font-weight: 600; }
+.region-pill .badge { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
+.region-pill:hover .badge, .region-pill.active .badge { color: var(--accent); }
+
+.timeline-item { display: grid; grid-template-columns: 132px 1fr; column-gap: 24px;
+                 padding: 16px 0; border-bottom: 1px solid var(--line); }
+.timeline-item:last-of-type { border-bottom: none; }
+.timeline-item > * { grid-column: 2; }
+.timeline-date { grid-column: 1; grid-row: 1 / span 4; padding-top: 1px;
+                 font-family: var(--serif); font-size: 15px; }
+.timeline-date a { color: var(--muted); text-decoration: none; }
+.timeline-date a:hover { color: var(--accent); }
+.timeline-item .award-name { font-size: 11.5px; font-weight: 600; letter-spacing: .08em;
+                             color: var(--gold-ink); text-transform: uppercase; margin-bottom: 3px; }
+
+@media (max-width: 640px) {
+  body { font-size: 14.5px; }
+  .shell { padding: 22px 14px 48px; }
+  .report { padding: 30px 20px 24px; border-radius: 12px; }
+  .report-head h1 { font-size: 25px; }
+  .stat { padding: 14px 4px; }
+  .stat-value { font-size: 24px; }
+  .stat-label { font-size: 10px; letter-spacing: .04em; }
+  .region-nav .pills { grid-template-columns: 1fr; }
+  .region-pill { padding: 12px 4px 12px 2px; font-size: 15px; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-date { grid-column: 1; grid-row: auto; font-size: 14px; margin-bottom: 4px; }
+  .timeline-item > * { grid-column: 1; }
+}
+
+.hero { text-align: center; padding: 28px 0 40px; }
+.hero h1 { font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1.15;
+           color: var(--accent-deep); letter-spacing: -.01em; }
+.hero .sub { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.hero .sub a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.hero .sub a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.hero .rule::after { background: var(--bg); }
+.summary { display: flex; justify-content: center; gap: 0; margin-top: 26px; }
+.summary .stat { flex: 0 1 220px; padding: 2px 16px; }
+.summary .stat-value { font-size: 34px; }
+.subscribe-btn { display: inline-flex; align-items: center; gap: 9px; margin-top: 28px;
+                  padding: 11px 22px; border-radius: 999px; background: var(--btn);
+                  color: #fff; font-size: 14.5px; font-weight: 500; text-decoration: none;
+                  transition: background .15s, transform .15s; }
+.subscribe-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+.subscribe-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.subscribe-btn svg { width: 18px; height: 18px; }
+.subscribe-note { font-size: 12.5px; color: var(--faint); margin-top: 9px; }
+.entries { display: flex; flex-direction: column; gap: 10px; }
+.month { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+         overflow: hidden; }
+.month.hidden { display: none; }
+.month > summary { list-style: none; cursor: pointer; display: grid;
+                   grid-template-columns: auto 1fr auto; align-items: center;
+                   gap: 8px 14px; padding: 16px 20px; user-select: none;
+                   transition: background .15s; }
+.month > summary::-webkit-details-marker { display: none; }
+.month > summary:hover { background: var(--soft); }
+.month > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.month[open] > summary { border-bottom: 1px solid var(--line); }
+.month-chevron { width: 16px; height: 16px; color: var(--gold);
+                  transition: transform .2s; flex-shrink: 0; }
+.month[open] .month-chevron { transform: rotate(90deg); }
+.month-name { font-family: var(--serif); font-size: 19px; color: var(--accent-deep); }
+.month-stats { display: flex; flex-wrap: wrap; justify-content: flex-end;
+                gap: 4px 14px; font-size: 12.5px; color: var(--muted); }
+.month-stats b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.month-stats .muted { color: var(--faint); }
+.month-strip { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 3px; }
+.month-strip i, .month-legend i { width: 8px; height: 8px; border-radius: 50%;
+                                   background: var(--dot-empty); }
+.month-strip i.award, .month-legend i.award { background: var(--dot-award); }
+.month-strip i.szfo, .month-legend i.szfo { background: var(--accent); }
+.month-strip i.nodata { background: transparent; box-shadow: inset 0 0 0 1px var(--dot-empty); }
+.month-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px;
+                 color: var(--muted); margin: 0 2px 12px; }
+.month-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.months-toolbar { display: flex; justify-content: flex-end; margin: -4px 0 4px; }
+.months-toggle { border: none; background: none; color: var(--muted); font: inherit;
+                  font-size: 13px; cursor: pointer; padding: 4px 2px; }
+.months-toggle:hover { color: var(--accent); }
+.entry { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+         padding: 12px 20px 12px 50px; border-bottom: 1px solid var(--line);
+         color: inherit; text-decoration: none; transition: background .15s; }
+.entry:hover { background: var(--soft); }
+.entry:last-child { border-bottom: none; }
+.entry-date { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.entry-stats { display: flex; align-items: center; gap: 12px; font-size: 13px;
+               color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry-stats .chip { color: var(--on-accent); background: var(--accent); font-weight: 600;
+                      font-size: 12px; padding: 2px 10px; border-radius: 999px; }
+.entry-stats .nil { color: var(--faint); }
+.entry.nil { padding-top: 8px; padding-bottom: 8px; }
+.entry.nil .entry-date { font-size: 14.5px; color: var(--faint); }
+.entry.empty:not(.nil) .entry-date { color: var(--muted); }
+.entry.hidden { display: none; }
+.updated { text-align: center; font-size: 12px; color: var(--faint); margin-top: 26px; }
+
+/* Баннер второго потока */
+.news-banner { display: grid; grid-template-columns: 1fr auto; gap: 24px; margin: 0 0 30px;
+                padding: 22px 26px; background: var(--card); border: 1px solid var(--line);
+                border-radius: 14px; color: inherit; text-decoration: none; position: relative; overflow: hidden;
+                transition: border-color .2s, box-shadow .2s; }
+.news-banner::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gold);
+                        transform: scaleY(.35); transform-origin: top; transition: transform .35s ease; }
+.news-banner:hover { border-color: var(--gold); box-shadow: 0 8px 24px -16px rgba(0,0,0,.35); }
+.news-banner:hover::before { transform: scaleY(1); }
+.news-banner .eyebrow { margin-bottom: 6px; }
+.news-banner-body { min-width: 0; }
+.news-banner-title { font-family: var(--serif); font-size: 23px; line-height: 1.2; color: var(--accent-deep); margin-bottom: 14px; }
+.nb-stage { position: relative; height: 50px; }
+.nb-slide { position: absolute; inset: 0; font-size: 14px; line-height: 1.45; color: var(--ink); opacity: 0;
+             overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nb-slide small { display: block; color: var(--faint); font-size: 12px; margin-top: 3px; }
+.nb-static .nb-slide { opacity: 1; color: var(--muted); font-size: 13.5px; }
+.nb-n1 .nb-slide { opacity: 1; }
+.nb-n2 .nb-slide { animation: nb-flip 10s infinite; }
+.nb-n3 .nb-slide { animation: nb-flip 15s infinite; }
+.nb-n2 .nb-slide:nth-child(2), .nb-n3 .nb-slide:nth-child(2) { animation-delay: 5s; }
+.nb-n3 .nb-slide:nth-child(3) { animation-delay: 10s; }
+.nb-n2 .nb-slide { animation-name: nb-flip2; }
+@keyframes nb-flip { 0% { opacity: 0; transform: translateY(8px); } 4%, 30% { opacity: 1; transform: none; }
+                      34%, 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes nb-flip2 { 0% { opacity: 0; transform: translateY(8px); } 6%, 45% { opacity: 1; transform: none; }
+                       51%, 100% { opacity: 0; transform: translateY(-8px); } }
+.nb-dots { display: flex; gap: 6px; margin-top: 12px; }
+.nb-dots i { width: 18px; height: 2px; background: var(--line); border-radius: 1px; position: relative; overflow: hidden; }
+.nb-dots i::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: translateX(-100%); }
+.nb-n3.nb-dots i::after { animation: nb-bar3 15s infinite; }
+.nb-n2.nb-dots i::after { animation: nb-bar2 10s infinite; }
+.nb-dots i:nth-child(2)::after { animation-delay: 5s; }
+.nb-dots i:nth-child(3)::after { animation-delay: 10s; }
+@keyframes nb-bar3 { 0% { transform: translateX(-100%); } 33.3% { transform: translateX(0); } 33.4%, 100% { transform: translateX(100%); } }
+@keyframes nb-bar2 { 0% { transform: translateX(-100%); } 50% { transform: translateX(0); } 50.1%, 100% { transform: translateX(100%); } }
+.nb-stats { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding-left: 24px;
+             border-left: 1px solid var(--line); min-width: 128px; }
+.nb-num { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.nb-cap { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .nb-slide, .nb-dots i::after { animation: none !important; }
+  .nb-slide:first-child { opacity: 1; }
+  .news-banner::before { transition: none; }
+}
+
+/* Сегментированный фильтр списка дней */
+.index-filter { display: flex; gap: 4px; margin-bottom: 12px; padding: 4px;
+                 background: var(--soft); border: 1px solid var(--line); border-radius: 999px; }
+.index-filter-btn { flex: 1; min-width: 100px; padding: 8px 14px; border: none;
+                     background: transparent; color: var(--muted); font: inherit;
+                     font-size: 13.5px; border-radius: 999px; cursor: pointer;
+                     transition: background .15s, color .15s; display: inline-flex;
+                     align-items: center; justify-content: center; gap: 8px; white-space: nowrap; }
+.index-filter-btn:hover { color: var(--ink); }
+.index-filter-btn.active { background: var(--card); color: var(--accent-deep); font-weight: 600;
+                             box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 0 0 1px var(--line); }
+.index-filter-btn .badge { font-size: 12px; color: var(--faint); font-weight: 400;
+                            font-variant-numeric: tabular-nums; }
+.index-filter-btn.active .badge { color: var(--accent); }
+.index-filter-empty { text-align: center; padding: 30px 20px; color: var(--muted); font-size: 14px;
+                       background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
+@media (max-width: 640px) {
+  .hero { padding: 16px 0 30px; }
+  .news-banner { grid-template-columns: 1fr; padding: 18px 18px; gap: 14px; margin-bottom: 22px; }
+  .news-banner-title { font-size: 20px; }
+  .nb-stage { height: 60px; }
+  .nb-slide { -webkit-line-clamp: 3; }
+  .nb-stats { flex-direction: row; gap: 22px; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 14px; }
+  .nb-num { font-size: 26px; }
+  .hero h1 { font-size: 27px; }
+  .hero .wide { display: none; }
+  .month-strip { gap: 2px; }
+  .month-strip i { width: 7px; height: 7px; }
+  .summary .stat-value { font-size: 28px; }
+  .index-filter { flex-direction: column; gap: 2px; border-radius: 14px; }
+  .index-filter-btn { min-width: 0; padding: 9px 14px; justify-content: space-between;
+                       white-space: normal; border-radius: 10px; }
+  .month > summary { grid-template-columns: auto 1fr; padding: 14px 16px; }
+  .month-stats { grid-column: 2; justify-content: flex-start; }
+  .month-strip { grid-column: 2; }
+  .entry { padding: 11px 16px 11px 46px; }
+  .entry-date { font-size: 15px; }
+  .entry-stats { gap: 8px; font-size: 12px; }
+  .entry-stats > span:first-child:not(:only-child) { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="hero">
+    <div class="eyebrow">Северо-Западный федеральный округ<span class="wide"> · 10 регионов</span></div>
+    <h1>Мониторинг наградных указов СЗФО</h1>
+    <div class="sub">Указы и распоряжения Президента с
+      <a href="http://publication.pravo.gov.ru/documents/daily" target="_blank"
+         rel="noopener">publication.pravo.gov.ru</a></div>
+    <div class="rule"></div>
+    <div class="summary">
+      <div class="stat"><div class="stat-value">164</div>
+        <div class="stat-label">дня в архиве</div></div>
+      <div class="stat"><div class="stat-value">426</div>
+        <div class="stat-label">награждённых из СЗФО</div></div>
+    </div>
+    
+    <a class="subscribe-btn" href="https://t.me/+1z-0tPO6OZ00YTYy" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.6 2.9 11.7c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9.9.9.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.4-1.6zM9.6 14.4l-.4 4-1.5-4.6 10.6-6.7-8.7 7.3z" fill="currentColor"/></svg>
+      Подписаться на уведомления
+    </a>
+    <div class="subscribe-note">Ежедневная сводка о награждённых из СЗФО — в Telegram</div>
+  </div>
+  
+  <a class="news-banner" href="news.html" aria-label="Перейти к новостям: Значимые события">
+    <div class="news-banner-body">
+      <div class="eyebrow">Второй поток · новости регионов</div>
+      <div class="news-banner-title">Значимые события</div>
+      <div class="nb-stage nb-n3"><div class="nb-slide">Суд арестовал губернатора Мурманской области Чибиса<small>Мурманская область · Ведомости · 25 ноября 2026</small></div><div class="nb-slide">Мурманскому губернатору Андрею Чибису предъявили обвинение в растрате и получении взятки<small>Мурманская область · Коммерсантъ Санкт-Петербург · 25 ноября 2026</small></div><div class="nb-slide">Петербург увеличил промышленное производство и открыл 13 новых предприятий<small>Санкт-Петербург · АБН24 · 25 ноября 2026</small></div></div>
+      <div class="nb-dots nb-n3" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="nb-stats"><div class="nb-stat"><div class="nb-num" data-count="27">27</div><div class="nb-cap">назначений за 30 дней</div></div><div class="nb-stat"><div class="nb-num" data-count="4">4</div><div class="nb-cap">звания за 30 дней</div></div><div class="nb-stat"><div class="nb-num" data-count="14">14</div><div class="nb-cap">других событий за 30 дней</div></div></div>
+  </a>
+  
+    <div class="region-nav">
+      <div class="title">Регионы · награждённых за всё время</div>
+      <div class="pills"><a class="region-pill" href="regions/sankt-peterburg.html"><span class="name">Санкт-Петербург</span><span class="badge">146</span></a><a class="region-pill" href="regions/leningradskaya-oblast.html"><span class="name">Ленинградская область</span><span class="badge">12</span></a><a class="region-pill" href="regions/arhangelskaya-oblast.html"><span class="name">Архангельская область</span><span class="badge">43</span></a><a class="region-pill" href="regions/vologodskaya-oblast.html"><span class="name">Вологодская область</span><span class="badge">18</span></a><a class="region-pill" href="regions/kaliningradskaya-oblast.html"><span class="name">Калининградская область</span><span class="badge">64</span></a><a class="region-pill" href="regions/murmanskaya-oblast.html"><span class="name">Мурманская область</span><span class="badge">21</span></a><a class="region-pill" href="regions/respublika-kareliya.html"><span class="name">Республика Карелия</span><span class="badge">17</span></a><a class="region-pill" href="regions/pskovskaya-oblast.html"><span class="name">Псковская область</span><span class="badge">28</span></a><a class="region-pill" href="regions/respublika-komi.html"><span class="name">Республика Коми</span><span class="badge">27</span></a><a class="region-pill" href="regions/novgorodskaya-oblast.html"><span class="name">Новгородская область</span><span class="badge">50</span></a></div>
+    </div>
+  
+    <div class="index-filter" role="tablist" aria-label="Фильтр дней">
+      <button class="index-filter-btn active" data-filter="all" role="tab" aria-selected="true">
+        Все<span class="badge">164</span>
+      </button>
+      <button class="index-filter-btn" data-filter="awarding" role="tab" aria-selected="false">
+        С наградными указами<span class="badge">26</span>
+      </button>
+      <button class="index-filter-btn" data-filter="szfo" role="tab" aria-selected="false">
+        С награждёнными СЗФО<span class="badge">23</span>
+      </button>
+    </div>
+    <div class="index-filter-empty" hidden>В этом фильтре нет дней.</div>
+    <div class="months-toolbar">
+      <button type="button" class="months-toggle" id="months-toggle">Развернуть все месяцы</button>
+    </div>
+    
+  <div class="entries" id="entries-list"><div class="month-legend"><span><i class="szfo"></i>есть награждённые из СЗФО</span><span><i class="award"></i>указы без СЗФО</span><span><i></i>наградных указов нет</span></div>
+      <details class="month" data-month="2026-11" open>
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Ноябрь 2026</span>
+          <span class="month-stats"><span><b>25</b> дней</span><span><b>4</b> дня с указами</span><span><b>25</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="" title="1 — указов нет"></i><i class="szfo" title="2 — из СЗФО: 7"></i><i class="" title="3 — указов нет"></i><i class="" title="4 — указов нет"></i><i class="" title="5 — указов нет"></i><i class="" title="6 — указов нет"></i><i class="" title="7 — указов нет"></i><i class="" title="8 — указов нет"></i><i class="szfo" title="9 — из СЗФО: 8"></i><i class="award" title="10 — указы без СЗФО"></i><i class="" title="11 — указов нет"></i><i class="" title="12 — указов нет"></i><i class="" title="13 — указов нет"></i><i class="" title="14 — указов нет"></i><i class="" title="15 — указов нет"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="" title="18 — указов нет"></i><i class="" title="19 — указов нет"></i><i class="" title="20 — указов нет"></i><i class="" title="21 — указов нет"></i><i class="" title="22 — указов нет"></i><i class="" title="23 — указов нет"></i><i class="szfo" title="24 — из СЗФО: 10"></i><i class="" title="25 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-25.html">
+            <div class="entry-date">25 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-11-24.html">
+            <div class="entry-date">24 ноября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">10 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-23.html">
+            <div class="entry-date">23 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-22.html">
+            <div class="entry-date">22 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-21.html">
+            <div class="entry-date">21 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-20.html">
+            <div class="entry-date">20 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-19.html">
+            <div class="entry-date">19 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-18.html">
+            <div class="entry-date">18 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-17.html">
+            <div class="entry-date">17 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-16.html">
+            <div class="entry-date">16 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-15.html">
+            <div class="entry-date">15 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-14.html">
+            <div class="entry-date">14 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-13.html">
+            <div class="entry-date">13 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-12.html">
+            <div class="entry-date">12 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-11.html">
+            <div class="entry-date">11 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty" data-awarding="1"
+             data-szfo="0" href="reports/2026-11-10.html">
+            <div class="entry-date">10 ноября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="nil">без СЗФО</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-11-09.html">
+            <div class="entry-date">9 ноября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">8 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-08.html">
+            <div class="entry-date">8 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-07.html">
+            <div class="entry-date">7 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-06.html">
+            <div class="entry-date">6 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-05.html">
+            <div class="entry-date">5 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-04.html">
+            <div class="entry-date">4 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-03.html">
+            <div class="entry-date">3 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-11-02.html">
+            <div class="entry-date">2 ноября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">7 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-11-01.html">
+            <div class="entry-date">1 ноября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details>
+      <details class="month" data-month="2026-10">
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Октябрь 2026</span>
+          <span class="month-stats"><span><b>31</b> день</span><span><b>5</b> дней с указами</span><span><b>93</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="" title="1 — указов нет"></i><i class="" title="2 — указов нет"></i><i class="" title="3 — указов нет"></i><i class="" title="4 — указов нет"></i><i class="" title="5 — указов нет"></i><i class="" title="6 — указов нет"></i><i class="" title="7 — указов нет"></i><i class="" title="8 — указов нет"></i><i class="" title="9 — указов нет"></i><i class="" title="10 — указов нет"></i><i class="" title="11 — указов нет"></i><i class="szfo" title="12 — из СЗФО: 26"></i><i class="" title="13 — указов нет"></i><i class="" title="14 — указов нет"></i><i class="szfo" title="15 — из СЗФО: 20"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="" title="18 — указов нет"></i><i class="" title="19 — указов нет"></i><i class="" title="20 — указов нет"></i><i class="" title="21 — указов нет"></i><i class="szfo" title="22 — из СЗФО: 23"></i><i class="szfo" title="23 — из СЗФО: 19"></i><i class="" title="24 — указов нет"></i><i class="" title="25 — указов нет"></i><i class="" title="26 — указов нет"></i><i class="" title="27 — указов нет"></i><i class="" title="28 — указов нет"></i><i class="" title="29 — указов нет"></i><i class="szfo" title="30 — из СЗФО: 5"></i><i class="" title="31 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-31.html">
+            <div class="entry-date">31 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-10-30.html">
+            <div class="entry-date">30 октября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">5 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-29.html">
+            <div class="entry-date">29 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-28.html">
+            <div class="entry-date">28 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-27.html">
+            <div class="entry-date">27 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-26.html">
+            <div class="entry-date">26 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-25.html">
+            <div class="entry-date">25 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-24.html">
+            <div class="entry-date">24 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-10-23.html">
+            <div class="entry-date">23 октября 2026</div>
+            <div class="entry-stats"><span>2 указа</span><span class="chip">19 из СЗФО</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-10-22.html">
+            <div class="entry-date">22 октября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">23 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-21.html">
+            <div class="entry-date">21 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-20.html">
+            <div class="entry-date">20 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-19.html">
+            <div class="entry-date">19 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-18.html">
+            <div class="entry-date">18 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-17.html">
+            <div class="entry-date">17 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-16.html">
+            <div class="entry-date">16 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-10-15.html">
+            <div class="entry-date">15 октября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">20 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-14.html">
+            <div class="entry-date">14 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-13.html">
+            <div class="entry-date">13 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-10-12.html">
+            <div class="entry-date">12 октября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">26 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-11.html">
+            <div class="entry-date">11 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-10.html">
+            <div class="entry-date">10 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-09.html">
+            <div class="entry-date">9 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-08.html">
+            <div class="entry-date">8 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-07.html">
+            <div class="entry-date">7 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-06.html">
+            <div class="entry-date">6 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-05.html">
+            <div class="entry-date">5 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-04.html">
+            <div class="entry-date">4 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-03.html">
+            <div class="entry-date">3 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-02.html">
+            <div class="entry-date">2 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-10-01.html">
+            <div class="entry-date">1 октября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details>
+      <details class="month" data-month="2026-09">
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Сентябрь 2026</span>
+          <span class="month-stats"><span><b>30</b> дней</span><span><b>7</b> дней с указами</span><span><b>102</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="" title="1 — указов нет"></i><i class="" title="2 — указов нет"></i><i class="" title="3 — указов нет"></i><i class="" title="4 — указов нет"></i><i class="szfo" title="5 — из СЗФО: 12"></i><i class="" title="6 — указов нет"></i><i class="szfo" title="7 — из СЗФО: 32"></i><i class="" title="8 — указов нет"></i><i class="" title="9 — указов нет"></i><i class="" title="10 — указов нет"></i><i class="" title="11 — указов нет"></i><i class="" title="12 — указов нет"></i><i class="" title="13 — указов нет"></i><i class="" title="14 — указов нет"></i><i class="" title="15 — указов нет"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="szfo" title="18 — из СЗФО: 10"></i><i class="award" title="19 — указы без СЗФО"></i><i class="" title="20 — указов нет"></i><i class="szfo" title="21 — из СЗФО: 6"></i><i class="" title="22 — указов нет"></i><i class="" title="23 — указов нет"></i><i class="" title="24 — указов нет"></i><i class="" title="25 — указов нет"></i><i class="" title="26 — указов нет"></i><i class="" title="27 — указов нет"></i><i class="szfo" title="28 — из СЗФО: 25"></i><i class="szfo" title="29 — из СЗФО: 17"></i><i class="" title="30 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-30.html">
+            <div class="entry-date">30 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-29.html">
+            <div class="entry-date">29 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">17 из СЗФО</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-28.html">
+            <div class="entry-date">28 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">25 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-27.html">
+            <div class="entry-date">27 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-26.html">
+            <div class="entry-date">26 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-25.html">
+            <div class="entry-date">25 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-24.html">
+            <div class="entry-date">24 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-23.html">
+            <div class="entry-date">23 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-22.html">
+            <div class="entry-date">22 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-21.html">
+            <div class="entry-date">21 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">6 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-20.html">
+            <div class="entry-date">20 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty" data-awarding="1"
+             data-szfo="0" href="reports/2026-09-19.html">
+            <div class="entry-date">19 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="nil">без СЗФО</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-18.html">
+            <div class="entry-date">18 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">10 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-17.html">
+            <div class="entry-date">17 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-16.html">
+            <div class="entry-date">16 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-15.html">
+            <div class="entry-date">15 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-14.html">
+            <div class="entry-date">14 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-13.html">
+            <div class="entry-date">13 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-12.html">
+            <div class="entry-date">12 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-11.html">
+            <div class="entry-date">11 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-10.html">
+            <div class="entry-date">10 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-09.html">
+            <div class="entry-date">9 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-08.html">
+            <div class="entry-date">8 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-07.html">
+            <div class="entry-date">7 сентября 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">32 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-06.html">
+            <div class="entry-date">6 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-09-05.html">
+            <div class="entry-date">5 сентября 2026</div>
+            <div class="entry-stats"><span>2 указа</span><span class="chip">12 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-04.html">
+            <div class="entry-date">4 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-03.html">
+            <div class="entry-date">3 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-02.html">
+            <div class="entry-date">2 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-09-01.html">
+            <div class="entry-date">1 сентября 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details>
+      <details class="month" data-month="2026-08">
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Август 2026</span>
+          <span class="month-stats"><span><b>31</b> день</span><span><b>5</b> дней с указами</span><span><b>109</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="" title="1 — указов нет"></i><i class="" title="2 — указов нет"></i><i class="" title="3 — указов нет"></i><i class="szfo" title="4 — из СЗФО: 23"></i><i class="" title="5 — указов нет"></i><i class="szfo" title="6 — из СЗФО: 28"></i><i class="" title="7 — указов нет"></i><i class="" title="8 — указов нет"></i><i class="" title="9 — указов нет"></i><i class="" title="10 — указов нет"></i><i class="" title="11 — указов нет"></i><i class="szfo" title="12 — из СЗФО: 22"></i><i class="" title="13 — указов нет"></i><i class="" title="14 — указов нет"></i><i class="" title="15 — указов нет"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="" title="18 — указов нет"></i><i class="" title="19 — указов нет"></i><i class="" title="20 — указов нет"></i><i class="award" title="21 — указы без СЗФО"></i><i class="" title="22 — указов нет"></i><i class="" title="23 — указов нет"></i><i class="szfo" title="24 — из СЗФО: 36"></i><i class="" title="25 — указов нет"></i><i class="" title="26 — указов нет"></i><i class="" title="27 — указов нет"></i><i class="" title="28 — указов нет"></i><i class="" title="29 — указов нет"></i><i class="" title="30 — указов нет"></i><i class="" title="31 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-31.html">
+            <div class="entry-date">31 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-30.html">
+            <div class="entry-date">30 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-29.html">
+            <div class="entry-date">29 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-28.html">
+            <div class="entry-date">28 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-27.html">
+            <div class="entry-date">27 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-26.html">
+            <div class="entry-date">26 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-25.html">
+            <div class="entry-date">25 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-08-24.html">
+            <div class="entry-date">24 августа 2026</div>
+            <div class="entry-stats"><span>2 указа</span><span class="chip">36 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-23.html">
+            <div class="entry-date">23 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-22.html">
+            <div class="entry-date">22 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty" data-awarding="1"
+             data-szfo="0" href="reports/2026-08-21.html">
+            <div class="entry-date">21 августа 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="nil">без СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-20.html">
+            <div class="entry-date">20 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-19.html">
+            <div class="entry-date">19 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-18.html">
+            <div class="entry-date">18 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-17.html">
+            <div class="entry-date">17 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-16.html">
+            <div class="entry-date">16 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-15.html">
+            <div class="entry-date">15 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-14.html">
+            <div class="entry-date">14 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-13.html">
+            <div class="entry-date">13 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-08-12.html">
+            <div class="entry-date">12 августа 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">22 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-11.html">
+            <div class="entry-date">11 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-10.html">
+            <div class="entry-date">10 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-09.html">
+            <div class="entry-date">9 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-08.html">
+            <div class="entry-date">8 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-07.html">
+            <div class="entry-date">7 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-08-06.html">
+            <div class="entry-date">6 августа 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">28 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-05.html">
+            <div class="entry-date">5 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-08-04.html">
+            <div class="entry-date">4 августа 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">23 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-03.html">
+            <div class="entry-date">3 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-02.html">
+            <div class="entry-date">2 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-08-01.html">
+            <div class="entry-date">1 августа 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details>
+      <details class="month" data-month="2026-07">
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Июль 2026</span>
+          <span class="month-stats"><span><b>31</b> день</span><span><b>3</b> дня с указами</span><span><b>51</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="" title="1 — указов нет"></i><i class="" title="2 — указов нет"></i><i class="" title="3 — указов нет"></i><i class="" title="4 — указов нет"></i><i class="" title="5 — указов нет"></i><i class="" title="6 — указов нет"></i><i class="" title="7 — указов нет"></i><i class="" title="8 — указов нет"></i><i class="szfo" title="9 — из СЗФО: 24"></i><i class="" title="10 — указов нет"></i><i class="" title="11 — указов нет"></i><i class="" title="12 — указов нет"></i><i class="szfo" title="13 — из СЗФО: 14"></i><i class="" title="14 — указов нет"></i><i class="" title="15 — указов нет"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="" title="18 — указов нет"></i><i class="" title="19 — указов нет"></i><i class="szfo" title="20 — из СЗФО: 13"></i><i class="" title="21 — указов нет"></i><i class="" title="22 — указов нет"></i><i class="" title="23 — указов нет"></i><i class="" title="24 — указов нет"></i><i class="" title="25 — указов нет"></i><i class="" title="26 — указов нет"></i><i class="" title="27 — указов нет"></i><i class="" title="28 — указов нет"></i><i class="" title="29 — указов нет"></i><i class="" title="30 — указов нет"></i><i class="" title="31 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-31.html">
+            <div class="entry-date">31 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-30.html">
+            <div class="entry-date">30 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-29.html">
+            <div class="entry-date">29 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-28.html">
+            <div class="entry-date">28 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-27.html">
+            <div class="entry-date">27 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-26.html">
+            <div class="entry-date">26 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-25.html">
+            <div class="entry-date">25 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-24.html">
+            <div class="entry-date">24 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-23.html">
+            <div class="entry-date">23 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-22.html">
+            <div class="entry-date">22 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-21.html">
+            <div class="entry-date">21 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-07-20.html">
+            <div class="entry-date">20 июля 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">13 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-19.html">
+            <div class="entry-date">19 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-18.html">
+            <div class="entry-date">18 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-17.html">
+            <div class="entry-date">17 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-16.html">
+            <div class="entry-date">16 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-15.html">
+            <div class="entry-date">15 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-14.html">
+            <div class="entry-date">14 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-07-13.html">
+            <div class="entry-date">13 июля 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">14 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-12.html">
+            <div class="entry-date">12 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-11.html">
+            <div class="entry-date">11 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-10.html">
+            <div class="entry-date">10 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-07-09.html">
+            <div class="entry-date">9 июля 2026</div>
+            <div class="entry-stats"><span>2 указа</span><span class="chip">24 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-08.html">
+            <div class="entry-date">8 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-07.html">
+            <div class="entry-date">7 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-06.html">
+            <div class="entry-date">6 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-05.html">
+            <div class="entry-date">5 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-04.html">
+            <div class="entry-date">4 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-03.html">
+            <div class="entry-date">3 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-02.html">
+            <div class="entry-date">2 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-07-01.html">
+            <div class="entry-date">1 июля 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details>
+      <details class="month" data-month="2026-06">
+        <summary>
+          <svg class="month-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="month-name">Июнь 2026</span>
+          <span class="month-stats"><span><b>16</b> дней</span><span><b>2</b> дня с указами</span><span><b>46</b> из СЗФО</span></span>
+          <span class="month-strip" aria-hidden="true"><i class="nodata" title="1 — нет данных"></i><i class="nodata" title="2 — нет данных"></i><i class="nodata" title="3 — нет данных"></i><i class="nodata" title="4 — нет данных"></i><i class="nodata" title="5 — нет данных"></i><i class="nodata" title="6 — нет данных"></i><i class="nodata" title="7 — нет данных"></i><i class="nodata" title="8 — нет данных"></i><i class="nodata" title="9 — нет данных"></i><i class="nodata" title="10 — нет данных"></i><i class="nodata" title="11 — нет данных"></i><i class="nodata" title="12 — нет данных"></i><i class="nodata" title="13 — нет данных"></i><i class="nodata" title="14 — нет данных"></i><i class="" title="15 — указов нет"></i><i class="" title="16 — указов нет"></i><i class="" title="17 — указов нет"></i><i class="" title="18 — указов нет"></i><i class="" title="19 — указов нет"></i><i class="" title="20 — указов нет"></i><i class="szfo" title="21 — из СЗФО: 17"></i><i class="" title="22 — указов нет"></i><i class="" title="23 — указов нет"></i><i class="" title="24 — указов нет"></i><i class="" title="25 — указов нет"></i><i class="szfo" title="26 — из СЗФО: 29"></i><i class="" title="27 — указов нет"></i><i class="" title="28 — указов нет"></i><i class="" title="29 — указов нет"></i><i class="" title="30 — указов нет"></i></span>
+        </summary>
+        <div class="month-days">
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-30.html">
+            <div class="entry-date">30 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-29.html">
+            <div class="entry-date">29 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-28.html">
+            <div class="entry-date">28 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-27.html">
+            <div class="entry-date">27 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-06-26.html">
+            <div class="entry-date">26 июня 2026</div>
+            <div class="entry-stats"><span>2 указа</span><span class="chip">29 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-25.html">
+            <div class="entry-date">25 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-24.html">
+            <div class="entry-date">24 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-23.html">
+            <div class="entry-date">23 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-22.html">
+            <div class="entry-date">22 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry" data-awarding="1"
+             data-szfo="1" href="reports/2026-06-21.html">
+            <div class="entry-date">21 июня 2026</div>
+            <div class="entry-stats"><span>1 указ</span><span class="chip">17 из СЗФО</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-20.html">
+            <div class="entry-date">20 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-19.html">
+            <div class="entry-date">19 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-18.html">
+            <div class="entry-date">18 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-17.html">
+            <div class="entry-date">17 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-16.html">
+            <div class="entry-date">16 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+          <a class="entry empty nil" data-awarding="0"
+             data-szfo="0" href="reports/2026-06-15.html">
+            <div class="entry-date">15 июня 2026</div>
+            <div class="entry-stats"><span class="nil">указов нет</span></div>
+          </a>
+        </div>
+      </details></div>
+  <div class="updated">Обновлено 26 ноября 2026, 01:27 МСК · автоматически каждый день</div>
+</div>
+<script>
+(function(){
+  // Баннер новостей: главная пересобирается только по указам, а events.json обновляется новостным прогоном
+  // каждые 3 часа — поэтому при открытии страницы подтягиваем свежие события прямо из файла.
+  const banner = document.querySelector('.news-banner');
+  if (!banner || !window.fetch) return;
+  const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  const fmt = function(iso){ const p = (iso || '').split('-'); return p.length === 3 ? parseInt(p[2],10) + ' ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0] : iso; };
+  const plural = function(n, one, few, many){ const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? one : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? few : many; };
+  const today = new Date(Date.now() + 3 * 3600 * 1000), ago = new Date(today.getTime() - 30 * 86400 * 1000).toISOString().slice(0, 10);
+  fetch('data/news/events.json?v=' + Math.floor(Date.now() / 600000), { cache: 'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(ev){
+    if (!Array.isArray(ev)) return;
+    const recent = ev.filter(function(e){ return (e.date || '') >= ago; });
+    const app = recent.filter(function(e){ return e.type === 'appointment' || e.type === 'leave'; }).length;
+    const ttl = recent.filter(function(e){ return e.type === 'title'; }).length;
+    const other = recent.length - app - ttl;
+    const latest = ev.slice().sort(function(a, b){ return (b.date || '').localeCompare(a.date || '') || (a.rank || 9) - (b.rank || 9); }).slice(0, 3);
+    const body = banner.querySelector('.news-banner-body');
+    const oldStage = body.querySelector('.nb-stage'), oldDots = body.querySelector('.nb-dots');
+    if (latest.length) {
+      const n = latest.length;
+      const stage = document.createElement('div'); stage.className = 'nb-stage nb-n' + n;
+      stage.innerHTML = latest.map(function(e){
+        const meta = [e.region, e.source, e.date ? fmt(e.date) : ''].filter(Boolean).map(esc).join(' · ');
+        return '<div class="nb-slide">' + esc(e.title) + '<small>' + meta + '</small></div>';
+      }).join('');
+      oldStage.replaceWith(stage);
+      if (oldDots) oldDots.remove();
+      if (n > 1) { const d = document.createElement('div'); d.className = 'nb-dots nb-n' + n; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i></i>'.repeat(n); stage.after(d); }
+    }
+    const stats = banner.querySelector('.nb-stats');
+    const stat = function(n, one, few, many){ return '<div class="nb-stat"><div class="nb-num" data-count="' + n + '">' + n + '</div><div class="nb-cap">' + plural(n, one, few, many) + ' за 30 дней</div></div>'; };
+    let h = stat(app, 'назначение', 'назначения', 'назначений') + stat(ttl, 'звание', 'звания', 'званий');
+    if (other) h += stat(other, 'другое событие', 'других события', 'других событий');
+    stats.innerHTML = h;
+    banner.dispatchEvent(new Event('nb-refreshed'));
+  }).catch(function(){});
+})();
+(function(){
+  // живые счётчики баннера новостей: число «отсчитывается» при появлении на экране
+  const banner = document.querySelector('.news-banner');
+  if (banner) banner.addEventListener('nb-refreshed', setup);
+  setup();
+  function setup(){
+  const nums = document.querySelectorAll('.nb-num[data-count]:not([data-done])');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (nums.length && 'IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        const el = en.target, target = parseInt(el.dataset.count, 10) || 0, t0 = performance.now();
+        el.textContent = '0';
+        (function step(t){
+          const p = Math.min(1, (t - t0) / 900), k = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * k));
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+        io.unobserve(el);
+      });
+    }, { threshold: .6 });
+    nums.forEach(function(el){ el.dataset.done = '1'; io.observe(el); });
+  }
+  }
+})();
+(function(){
+  const buttons = document.querySelectorAll('.index-filter-btn');
+  const entries = document.querySelectorAll('.entries .entry');
+  const emptyMsg = document.querySelector('.index-filter-empty');
+  const entriesList = document.getElementById('entries-list');
+  const months = document.querySelectorAll('.month');
+  const toggle = document.getElementById('months-toggle');
+  const KEY = 'szfo-open-months';
+  let current = 'all';
+
+  // Какие месяцы раскрыты (только для фильтра «Все»), запоминаем в браузере
+  function loadOpen(){
+    try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : null; }
+    catch (e) { return null; }
+  }
+  function saveOpen(){
+    if (current !== 'all') return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(
+        [...months].filter(m => m.open).map(m => m.dataset.month)));
+    } catch (e) {}
+  }
+  function updateToggle(){
+    const shown = [...months].filter(m => !m.classList.contains('hidden'));
+    const allOpen = shown.length && shown.every(m => m.open);
+    toggle.textContent = allOpen ? 'Свернуть все месяцы' : 'Развернуть все месяцы';
+    toggle.parentElement.hidden = shown.length < 2;
+  }
+  function restoreOpen(){
+    const saved = loadOpen();
+    months.forEach((m, i) => {
+      m.open = saved ? saved.includes(m.dataset.month) : i === 0;
+    });
+  }
+
+  function applyFilter(name){
+    current = name;
+    let visible = 0;
+    entries.forEach(el => {
+      let show = true;
+      if (name === 'awarding')  show = el.dataset.awarding === '1';
+      else if (name === 'szfo') show = el.dataset.szfo === '1';
+      el.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    months.forEach(m => {
+      const any = m.querySelector('.entry:not(.hidden)');
+      m.classList.toggle('hidden', !any);
+    });
+    if (name === 'all') restoreOpen();
+    else months.forEach(m => { m.open = !m.classList.contains('hidden'); });
+    updateToggle();
+    buttons.forEach(b => {
+      const isActive = b.dataset.filter === name;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    emptyMsg.hidden = visible > 0;
+    entriesList.style.display = visible > 0 ? '' : 'none';
+  }
+
+  function readFromUrl(){
+    const p = new URLSearchParams(window.location.search).get('filter');
+    return (p === 'awarding' || p === 'szfo') ? p : 'all';
+  }
+
+  function writeToUrl(name){
+    const url = new URL(window.location.href);
+    if (name === 'all') url.searchParams.delete('filter');
+    else url.searchParams.set('filter', name);
+    history.replaceState({}, '', url);
+  }
+
+  months.forEach(m => m.addEventListener('toggle', () => { saveOpen(); updateToggle(); }));
+  toggle.addEventListener('click', () => {
+    const shown = [...months].filter(m => !m.classList.contains('hidden'));
+    const open = !shown.every(m => m.open);
+    shown.forEach(m => { m.open = open; });
+    saveOpen(); updateToggle();
+  });
+
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const name = btn.dataset.filter;
+    applyFilter(name);
+    writeToUrl(name);
+  }));
+
+  // Инициализация из URL при загрузке
+  applyFilter(readFromUrl());
+})();
+</script>
+</body>
+</html>

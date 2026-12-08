@@ -2,80 +2,75 @@
  "date": "2026-12-08",
  "new": [
   {
-   "type": "obituary",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Умер депутат Мурманской областной думы",
-   "summary": "В Мурманске на 72-м году жизни умер действующий депутат областной думы, почетный гражданин города и региона Виктор Сайгин. О его смерти сообщил глава Мурманска в своем Telegram-канале.",
-   "link": "https://www.kommersant.ru/doc/9165909",
-   "date": "2026-12-08",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "Виктор Сайгин",
-   "orgs": []
-  },
-  {
    "type": "appointment",
    "level": "head",
-   "org_class": "force",
-   "region": "Архангельская область",
-   "title": "11:21 В Архангельской области назначили нового начальника регионального управления ФСБ",
-   "summary": "",
-   "link": "https://region29.ru/2026/12/08/6b17bdc02bdf18e0be0739be.html",
+   "org_class": "gov",
+   "region": "Вологодская область",
+   "title": "Вологодский медицинский десант приступил к работе в зоне СВО",
+   "summary": "Вместе с гуманитарным конвоем прибыли три специалиста - кардиолог, врач общей практики и травматолог-ортопед, сообщил губернатор области Георгий Филимонов",
+   "link": "https://tass.ru/obschestvo/28396357",
    "date": "2026-12-08",
-   "source": "Регион 29",
-   "source_id": "region29",
-   "rank": 3,
+   "source": "ТАСС",
+   "source_id": "tass",
+   "rank": 2,
    "person": "",
    "orgs": []
   },
   {
-   "type": "appointment",
+   "type": "launch",
    "level": "head",
-   "org_class": "force",
-   "region": "Архангельская область",
-   "title": "Александр Катков возглавил подразделение ФСБ Архангельской области",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVE1DRTFSQ21pQWJQNG42OHQxYWp3LUtKRDBCZFpiR3B0bF9Yb05Ea3NnTnJZV29selRwUm9IdkNIeTEyNE9yd00yOVJROVIxeEpONnplTDIyV0FJT3UwMV9FNkdjS19tRmwyNVJKTjN4QTJMZy1KdlU4QVdBYVZzTkUxbXI1c3BqZ0ZleVNHVVV5cWtmRXJwRFJTeE1BUHV0cHJn?oc=5",
+   "org_class": "gov",
+   "region": "Ленинградская область",
+   "title": "Александр Дрозденко: Открытие Ломоносовского завода точной механики — прорывной шаг для России",
+   "summary": "Александр Дрозденко: Открытие Ломоносовского завода точной механики — прорывной шаг для России Губернатор Александр Дрозденко после экскурсии по Ломоносовскому заводу точной механики отметил, насколько современное оборудование используется на производственной площадке: “Хочу выразить большую признательности компании «Интер РАО – Машиностроение» за то, что в Ленобласти появился современный завод, н",
+   "link": "https://t.me/online47news/99312",
    "date": "2026-12-08",
-   "source": "Google Новости · Архангельская область",
-   "source_id": "gnews_arh",
-   "rank": 4,
-   "person": "Александр Катков",
+   "source": "Online47 (Telegram)",
+   "source_id": "online47_tg",
+   "rank": 3,
+   "person": "Открытие Ломоносовского",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Псковская область",
+   "title": "«Портал в Новый год» открыт в центре Пскова!",
+   "summary": "«Портал в Новый год» открыт в центре Пскова! Светящийся тоннель из искусственной еловой хвои и гирлянд появился в центре Пскова. Праздничную атмосферу создали в арке у Дома Брылкина Объект, расположенный на улице Советской, напротив главного почтамта , теперь встречает горожан и гостей Пскова нарядным новогодним убранством Арку отделали искусственной хвоей как изнутри, так и снаружи. Дополнительно",
+   "link": "https://t.me/informpskov/99789",
+   "date": "2026-12-08",
+   "source": "ПАИ (Telegram)",
+   "source_id": "informpskov_tg",
+   "rank": 3,
+   "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3462,
-  "items_fresh": 3169,
-  "detected": 44,
-  "relevance_accepted": 35,
-  "relevance_rejected": 10,
+  "items_received": 3322,
+  "items_fresh": 3068,
+  "detected": 47,
+  "relevance_accepted": 37,
+  "relevance_rejected": 11,
   "region_rejected": 0,
-  "candidates": 35,
+  "candidates": 37,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "missing_regional_event_anchor": 4,
+   "missing_regional_event_anchor": 6,
+   "foreign_event_geography_overrides_org_dictionary": 3,
    "regional_deputy_appointee_not_identified": 1,
    "multi_story_roundup": 1
   },
   "rejected_examples": [
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Министр обороны Молдавии объявил об уходе в отставку на фоне скандала",
-    "source": "РИА Новости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Глава Минобороны Молдавии подал в отставку на фоне коррупционного расследования",
+    "reason": "missing_regional_event_anchor",
+    "title": "Фокин избран ректором ГИТИСа",
     "source": "Интерфакс"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Российская компания заняла третье место в мировом рейтинге производителей оружия",
-    "source": "Деловой Петербург"
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр обороны Молдавии подал в отставку на фоне коррупционного расследования",
+    "source": "Ведомости"
    },
    {
     "reason": "regional_deputy_appointee_not_identified",
@@ -83,9 +78,19 @@
     "source": "47news"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Легенда «Зенита» Кержаков станет министром, в НХЛ дебютировал еще один россиянин",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Басков возглавил киргизскую компанию по продаже жилья в России",
     "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Владимир Путин принял участие в церемонии спуска на воду ледокола «Ленинград»",
+    "source": "Google Новости · Ленинградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -108,8 +113,8 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3124,
-  "duplicates": 32,
+  "not_detected": 3020,
+  "duplicates": 34,
   "new_events": 3,
   "sources": [
    {
@@ -129,13 +134,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -144,8 +149,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 104",
-    "items": 104
+    "status": "rss 122",
+    "items": 122
    },
    {
     "id": "vedomosti",
@@ -194,8 +199,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 71",
-    "items": 71
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "genproc_78",
@@ -209,8 +214,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lo_zaks",
@@ -219,13 +224,13 @@
    },
    {
     "id": "47news",
-    "status": "html 117",
-    "items": 117
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -244,13 +249,13 @@
    },
    {
     "id": "region29",
-    "status": "html 80",
-    "items": 80
+    "status": "html 86",
+    "items": 86
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -259,8 +264,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "newsvo",
@@ -289,8 +294,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 104",
+    "items": 104
    },
    {
     "id": "genproc_39",
@@ -309,8 +314,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "severpost",
@@ -334,8 +339,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 29",
-    "items": 29
+    "status": "html 47",
+    "items": 47
    },
    {
     "id": "genproc_10",
@@ -344,8 +349,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 67",
+    "items": 67
    },
    {
     "id": "informpskov",
@@ -354,8 +359,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "genproc_60",
@@ -384,8 +389,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 80",
-    "items": 80
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -409,8 +414,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
@@ -419,13 +424,13 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "dp_tg",
@@ -434,8 +439,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lentv24_tg",
@@ -449,8 +454,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "komiinform_tg",
@@ -464,8 +469,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mchs_10_tg",
@@ -484,33 +489,33 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_lo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_arh",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_klg",
-    "status": "rss 65",
-    "items": 65
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_kar",
@@ -519,8 +524,8 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_komi",
@@ -529,8 +534,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "rosbalt",
@@ -546,12 +551,27 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 4,
  "failed": [
+  {
+   "id": "spbdnevnik",
+   "name": "Петербургский дневник",
+   "status": "error: ConnectionError"
+  },
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
+  },
+  {
+   "id": "bport",
+   "name": "Б-порт",
+   "status": "error: ReadTimeout"
+  },
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
   }
  ]
 }

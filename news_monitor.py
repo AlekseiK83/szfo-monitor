@@ -1839,6 +1839,45 @@ def post_title(text, limit=160):
     return text[:cut if cut > 0 else limit].rstrip(" ,;:—-") + "…"
 
 
+
+# Telegram editors sometimes omit the full stop between a standalone headline
+# and its explanatory second sentence, even when both are on the SAME line.
+# Only unmistakable explanatory starts qualify; do not split on generic capitals
+# (organization names, personal names, place names), or lowercase "по итогам".
+_TELEGRAM_EXPLANATION_START = re.compile(
+    r"\s+(?=(?:По\s+итогам|По\s+данным|Об\s+этом|"
+    r"Как\s+(?:сообщил[аи]?|рассказал[аи]?|уточнил[аи]?|отметил[аи]?)|"
+    r"При\s+этом|Согласно|Напомним|Ранее|В\s+оперативном\s+рейтинге)\b)"
+)
+_TELEGRAM_INCOMPLETE_CLAUSE = re.compile(
+    r"\b(?:в|во|на|из|для|от|по|о|об|при|и|или|а|но|к|с|со|что|"
+    r"включая|согласно)\s*$", re.I
+)
+
+
+def telegram_implicit_lead(text):
+    """Trim a missing-dot explanatory sentence from a Telegram headline.
+
+    Keep the original post in summary. An ordinary headline need not end in a
+    full stop; this helper only finds a strong *implicit* sentence boundary.
+    """
+    text = text or ""
+    for m in _TELEGRAM_EXPLANATION_START.finditer(text):
+        lead = text[:m.start()].rstrip()
+        if len(lead) < 65 or len(lead.split()) < 8:
+            continue
+        if lead.endswith((",", ";", ":", "—", "-")):
+            continue
+        if _TELEGRAM_INCOMPLETE_CLAUSE.search(lead):
+            continue
+        # The start of a quoted title such as «По итогам года» is not a new
+        # explanatory paragraph; do not cut inside a still-open quotation.
+        if lead.count("«") > lead.count("»"):
+            continue
+        return lead
+    return text
+
+
 def telegram_post_title(text):
     """Первая осмысленная строка/заголовок Telegram, включая перенос посреди фразы.
 
@@ -1874,6 +1913,9 @@ def telegram_post_title(text):
             first = first + " " + continuation
     if len(first) < 20 and "\n" in text:
         return post_title(text)
+    # Telegram may omit the stop before the explanatory lead on the same line:
+    # «... национальных проектов По итогам третьего квартала ...».
+    first = telegram_implicit_lead(first)
     # 160 символов — ограничение короткой аннотации, а не заголовка
     # исходного Telegram-поста. На странице сохраняем длинные заголовки.
     return post_title(first, limit=260)
@@ -2949,10 +2991,15 @@ def reconcile(events, cfg):
     for ev in events:
         raw_summary = ev.get("summary", "")
         ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])))
-        if (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
-                and clean_news_text(raw_summary).startswith(ev["title"][:40])):
+        is_telegram = (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
+                       or urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"))
+        if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
             # Preserve newlines until the Telegram headline is reconstructed.
             ev["title"] = clean_news_text(telegram_post_title(raw_summary))
+        if is_telegram:
+            # Also repair an old saved card when its summary was shortened and
+            # no longer starts with the original, excessively long headline.
+            ev["title"] = telegram_implicit_lead(ev["title"])
         ev["summary"] = clean_news_text(raw_summary)
         if len(ev["title"]) > 260:                       # только очевидно слипшийся заголовок с аннотацией
             ev["title"], tail = split_anchor(html_module.escape(ev["title"]))

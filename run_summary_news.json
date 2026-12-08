@@ -1,36 +1,25 @@
 {
  "date": "2026-12-08",
- "new": [
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "Доброе утро! Вологодская область возглавила федеральный рейтинг по реализации национальных проектов.",
-   "summary": "Доброе утро! Вологодская область возглавила федеральный рейтинг по реализации национальных проектов. По оперативным данным проектного офиса Правительства России по состоянию на 7 декабря занимаем 1 место в стране по уровню достижения показателей и результатов национальных проектов. Обеспечиваем стопроцентное достижение показателей по всем 13 нацпроектам, которые реализуем на территории Вологодчины",
-   "link": "https://t.me/filimonov_official/49774",
-   "date": "2026-12-08",
-   "source": "Георгий Филимонов (Telegram)",
-   "source_id": "vol_gub_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3325,
-  "items_fresh": 2977,
-  "detected": 33,
+  "items_received": 3332,
+  "items_fresh": 2988,
+  "detected": 34,
   "relevance_accepted": 27,
-  "relevance_rejected": 8,
-  "region_rejected": 1,
-  "candidates": 26,
+  "relevance_rejected": 9,
+  "region_rejected": 0,
+  "candidates": 27,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 5,
+   "missing_regional_event_anchor": 6,
    "regional_deputy_appointee_not_identified": 1,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Алжирца Беррафа избрали главой Ассоциации национальных олимпийских комитетов",
+    "source": "ТАСС"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Сын основателей сети \"Четыре лапы\" стал генеральным директором компании",
@@ -62,9 +51,9 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2942,
-  "duplicates": 25,
-  "new_events": 1,
+  "not_detected": 2952,
+  "duplicates": 27,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -98,8 +87,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 83",
-    "items": 83
+    "status": "rss 85",
+    "items": 85
    },
    {
     "id": "vedomosti",
@@ -148,8 +137,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 79",
-    "items": 79
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -288,8 +277,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 7",
-    "items": 7
+    "status": "html 9",
+    "items": 9
    },
    {
     "id": "genproc_10",
@@ -298,8 +287,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 4",
-    "items": 4
+    "status": "rss 8",
+    "items": 8
    },
    {
     "id": "informpskov",
@@ -373,8 +362,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "first_arctic_tg",
@@ -438,8 +427,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_lo",
@@ -448,13 +437,13 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_vol",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_klg",
@@ -463,13 +452,13 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_kar",
-    "status": "rss 23",
-    "items": 23
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "gnews_psk",
@@ -478,8 +467,8 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_nov",

@@ -2474,3 +2474,157 @@ class TestTelegramGreetingsAndNationalProjectRanking20261208(unittest.TestCase):
                        'по эффективности реализации национальных проектов',
                        summary=self.NEW_DETAIL)
         self.assertFalse(nm.similar(a, b))
+
+
+class TestRegionalFSBDirectorateDedup20261208(unittest.TestCase):
+    """December Arkhangelsk duplicate: appointment with and without the name."""
+    UNNAMED = ('11:21 В Архангельской области назначили нового начальника '
+               'регионального управления ФСБ')
+    NAMED = 'Александр Катков возглавил подразделение ФСБ Архангельской области'
+
+    @staticmethod
+    def ev(title, when='2026-12-08', region='Архангельская область', source_id='source'):
+        return {
+            'title': title, 'summary': '', 'date': when, 'region': region,
+            'type': 'appointment', 'level': 'head', 'org_class': 'force',
+            'person': nm.extract_person(title), 'orgs': [], 'rank': 2,
+            'source_id': source_id, 'source': source_id,
+            'link': f'https://example.org/{source_id}'
+        }
+
+    def test_01_exact_two_headlines_classified_as_appointments(self):
+        for title in (self.UNNAMED, self.NAMED):
+            with self.subTest(title=title):
+                d = nm.detect_all(title, '', ORGS)
+                self.assertIsNotNone(d)
+                self.assertEqual(d['type'], 'appointment')
+                self.assertEqual(d['level'], 'head')
+
+    def test_02_named_unnamed_same_regional_chief_is_duplicate(self):
+        a, b = self.ev(self.UNNAMED), self.ev(self.NAMED)
+        self.assertTrue(nm.same_unique_regional_force_office(a, b))
+        self.assertTrue(nm.similar(a, b))
+        self.assertTrue(nm.similar(b, a))
+
+    def test_03_same_event_different_source_same_date_reconciles(self):
+        a = self.ev(self.UNNAMED, source_id='region29')
+        b = self.ev(self.NAMED, source_id='google_arkh')
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'region29', 'type': 'rss', 'rank': 2, 'region': 'Архангельская область'},
+            {'id': 'google_arkh', 'type': 'rss', 'rank': 2, 'region': 'Архангельская область'},
+        ]}
+        kept, _ = nm.reconcile([a, b], cfg)
+        self.assertEqual(len(kept), 1)
+        self.assertIn('Александр Катков', kept[0]['title'])
+
+    def test_04_same_appointment_next_day(self):
+        self.assertTrue(nm.similar(self.ev(self.UNNAMED, '2026-12-08'),
+                                   self.ev(self.NAMED, '2026-12-09')))
+
+    def test_05_not_merged_after_ambiguous_four_day_window(self):
+        self.assertFalse(nm.similar(self.ev(self.UNNAMED, '2026-12-04'),
+                                    self.ev(self.NAMED, '2026-12-08')))
+
+    def test_06_different_region_not_merged(self):
+        self.assertFalse(nm.similar(self.ev(self.UNNAMED),
+                                    self.ev('Александр Катков возглавил подразделение ФСБ Вологодской области',
+                                            region='Вологодская область')))
+
+    def test_07_two_confirmed_different_leaders_not_merged(self):
+        first = self.ev('Александр Катков возглавил УФСБ России по Архангельской области')
+        second = self.ev('Сергей Петров назначен начальником УФСБ Архангельской области')
+        self.assertFalse(nm.similar(first, second))
+
+    def test_08_deputy_not_merged_with_chief(self):
+        leader = self.ev(self.UNNAMED)
+        deputy = self.ev('Александр Катков назначен заместителем начальника '
+                         'регионального управления ФСБ Архангельской области')
+        deputy['level'] = 'deputy'
+        self.assertFalse(nm.similar(leader, deputy))
+
+    def test_09_city_fsb_office_not_the_regional_directorate(self):
+        a = self.ev(self.UNNAMED)
+        b = self.ev('Александр Катков возглавил районное подразделение ФСБ '
+                    'Архангельской области')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_10_city_head_with_same_person_does_not_merge(self):
+        a = self.ev('Александр Катков возглавил УФСБ Архангельской области')
+        b = self.ev('Александр Катков возглавил отдел ФСБ в Северодвинске')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_11_generic_without_regional_scope_not_matched(self):
+        a = self.ev(self.UNNAMED)
+        b = self.ev('Александр Катков возглавил подразделение ФСБ')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_12_two_generic_offices_not_matched_without_unique_office(self):
+        a = self.ev('Александр Катков возглавил подразделение ФСБ Архангельской области')
+        b = self.ev('Новое подразделение ФСБ Архангельской области возглавил командир')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_13_same_family_two_named_explicit_regional_office(self):
+        a = self.ev('Александр Катков назначен начальником УФСБ Архангельской области')
+        b = self.ev('Александр Катков возглавил региональное управление ФСБ')
+        self.assertTrue(nm.similar(a, b))
+
+    def test_14_different_organization_appointment_not_merged(self):
+        a = self.ev(self.UNNAMED)
+        b = self.ev('Александр Катков возглавил областное управление Росгвардии')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_15_cross_run_preserves_one_notification(self):
+        import datetime as dt
+        import tempfile
+        old = self.ev(self.UNNAMED, source_id='region29')
+        incoming = {
+            'title': self.NAMED,
+            'summary': 'Александр Катков назначен новым начальником регионального управления ФСБ.',
+            'date': '2026-12-08T12:00:00+03:00',
+            'link': 'https://news.google.com/rss/articles/another',
+        }
+        cfg = {'organizations': ORGS, 'sources': [{
+            'id': 'google_arkh', 'name': 'Google Новости · Архангельская область',
+            'region': 'Архангельская область', 'type': 'rss', 'url': 'https://example.org/rss',
+            'rank': 3, 'enabled': True,
+        }, {
+            'id': 'region29', 'name': 'Регион 29', 'region': 'Архангельская область',
+            'type': 'rss', 'url': 'https://example.org/feed', 'rank': 2,
+            'enabled': True,
+        }]}
+        names = ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                 'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source')
+        saved = tuple(getattr(nm, n) for n in names)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            try:
+                nm.DATA_DIR = root / 'news'; nm.DATA_DIR.mkdir()
+                nm.SOURCES_FILE = root / 'sources.json'
+                nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+                nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+                nm.FEEDS_CACHE = nm.DATA_DIR / 'feeds.json'
+                nm.RUN_SUMMARY = root / 'run_summary.json'
+                nm.PAGE_FILE = root / 'news.html'
+                nm.fetch_source = (lambda src, cache:
+                                   ([incoming], 'ok') if src['id'] == 'google_arkh'
+                                   else ([], 'ok'))
+                nm.save_json(nm.SOURCES_FILE, cfg)
+                nm.save_json(nm.EVENTS_FILE, [old])
+                with patch('news_diagnostics.TRACE_FILE', root / 'trace.json'):
+                    newly_reported, _statuses = nm.run(today=dt.date(2026, 12, 8), verbose=False)
+                self.assertEqual(newly_reported, [])
+                self.assertEqual(len(nm.load_json(nm.EVENTS_FILE, [])), 1)
+                self.assertGreaterEqual(nm.load_json(nm.RUN_SUMMARY, {})
+                                        ['diagnostics']['duplicates'], 1)
+            finally:
+                for name, value in zip(names, saved):
+                    setattr(nm, name, value)
+
+    def test_16_head_of_regional_fsb_is_not_acting_governor(self):
+        ev = self.ev('Александр Катков возглавил региональное управление ФСБ')
+        self.assertEqual(nm.governor_stage(ev), '')
+
+    def test_17_real_governor_appointment_remains(self):
+        ev = self.ev('Мурманскую область возглавил новый губернатор',
+                     region='Мурманская область')
+        self.assertEqual(nm.governor_stage(ev), 'acting_governor')

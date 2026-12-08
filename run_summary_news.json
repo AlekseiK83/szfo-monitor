@@ -1,21 +1,41 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "new": [],
  "diagnostics": {
-  "items_received": 3510,
-  "items_fresh": 3261,
-  "detected": 45,
-  "relevance_accepted": 35,
-  "relevance_rejected": 11,
+  "items_received": 3460,
+  "items_fresh": 3137,
+  "detected": 50,
+  "relevance_accepted": 37,
+  "relevance_rejected": 14,
   "region_rejected": 0,
-  "candidates": 35,
+  "candidates": 37,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 3,
+   "missing_regional_event_anchor": 8,
+   "foreign_event_geography_overrides_org_dictionary": 4,
    "regional_deputy_appointee_not_identified": 1,
-   "multi_story_roundup": 1,
-   "missing_regional_event_anchor": 6
+   "multi_story_roundup": 1
   },
   "rejected_examples": [
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин запросил дополнительную информацию по вопросам, волнующим граждан",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Футболист Виверос прилетел в Москву для подписания контракта с ЦСКА",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "ФСБ опубликовала документы главы бригады партизан в тылу врага под Ленинградом",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Столкновения протестующих и полиции произошли в столице Албании",
+    "source": "Интерфакс"
+   },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Министр обороны Молдавии подал в отставку на фоне коррупционного расследования",
@@ -43,18 +63,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Министр обороны Молдовы подал в отставку на фоне крупного коррупционного скандала",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "ФСБ Поморья возглавил уроженец Перми",
     "source": "Google Новости · Архангельская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Беспрозванных возглавил туристическую комиссию Госсовета",
-    "source": "Google Новости · Калининградская область"
+    "title": "Владимир Путин принял участие в церемонии спуска на воду ледокола «Ленинград»",
+    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -67,8 +82,8 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3215,
-  "duplicates": 35,
+  "not_detected": 3086,
+  "duplicates": 37,
   "new_events": 0,
   "sources": [
    {
@@ -88,13 +103,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 91",
-    "items": 91
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -103,8 +118,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 122",
-    "items": 122
+    "status": "rss 112",
+    "items": 112
    },
    {
     "id": "vedomosti",
@@ -118,8 +133,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_tg",
@@ -128,8 +143,8 @@
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "rosguard",
@@ -143,8 +158,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -153,8 +168,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 54",
+    "items": 54
    },
    {
     "id": "genproc_78",
@@ -163,13 +178,13 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 81",
-    "items": 81
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "lo_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lo_zaks",
@@ -178,8 +193,8 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
@@ -203,13 +218,13 @@
    },
    {
     "id": "region29",
-    "status": "html 86",
-    "items": 86
+    "status": "html 85",
+    "items": 85
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -218,13 +233,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "krassever",
@@ -248,8 +263,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 104",
-    "items": 104
+    "status": "rss 111",
+    "items": 111
    },
    {
     "id": "genproc_39",
@@ -278,8 +293,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_51",
@@ -293,8 +308,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 49",
-    "items": 49
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -303,8 +318,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 69",
-    "items": 69
+    "status": "html 88",
+    "items": 88
    },
    {
     "id": "informpskov",
@@ -368,8 +383,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -388,18 +403,18 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "stolicaonego_tg",
@@ -408,8 +423,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -433,8 +448,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mvd_53_tg",
@@ -443,38 +458,38 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_lo",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_arh",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_vol",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_klg",
-    "status": "rss 63",
-    "items": 63
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_mur",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_kar",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "gnews_psk",
@@ -483,8 +498,8 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_nov",

@@ -2,8 +2,8 @@
  "date": "2026-12-08",
  "new": [],
  "diagnostics": {
-  "items_received": 3268,
-  "items_fresh": 3018,
+  "items_received": 3510,
+  "items_fresh": 3261,
   "detected": 45,
   "relevance_accepted": 35,
   "relevance_rejected": 11,
@@ -67,7 +67,7 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2972,
+  "not_detected": 3215,
   "duplicates": 35,
   "new_events": 0,
   "sources": [
@@ -93,8 +93,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 91",
+    "items": 91
    },
    {
     "id": "interfax",
@@ -153,8 +153,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -213,8 +213,8 @@
    },
    {
     "id": "genproc_29",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "vol_gub_tg",
@@ -268,8 +268,8 @@
    },
    {
     "id": "bport",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
@@ -303,8 +303,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 68",
-    "items": 68
+    "status": "rss 69",
+    "items": 69
    },
    {
     "id": "informpskov",
@@ -343,8 +343,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "nov_official_tg",
@@ -443,8 +443,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_lo",
@@ -453,8 +453,8 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_vol",
@@ -468,8 +468,8 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_kar",
@@ -478,13 +478,13 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_komi",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_nov",
@@ -505,32 +505,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 5,
+ "sources_failed": 1,
  "failed": [
-  {
-   "id": "spbdnevnik",
-   "name": "Петербургский дневник",
-   "status": "error: ConnectionError"
-  },
-  {
-   "id": "genproc_29",
-   "name": "Прокуратура Архангельской области",
-   "status": "error: ReadTimeout"
-  },
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "bport",
-   "name": "Б-порт",
-   "status": "error: ReadTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
   }
  ]
 }

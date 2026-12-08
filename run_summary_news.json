@@ -5,32 +5,37 @@
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Футболист Александр Кержаков возглавит комитет по физкультуре и спорту Ленобласти",
-   "summary": "",
-   "link": "https://47news.ru/articles/296793/",
+   "region": "Вологодская область",
+   "title": "Доброе утро! Вологодская область возглавила федеральный рейтинг по реализации национальных проектов.",
+   "summary": "Доброе утро! Вологодская область возглавила федеральный рейтинг по реализации национальных проектов. По оперативным данным проектного офиса Правительства России по состоянию на 7 декабря занимаем 1 место в стране по уровню достижения показателей и результатов национальных проектов. Обеспечиваем стопроцентное достижение показателей по всем 13 нацпроектам, которые реализуем на территории Вологодчины",
+   "link": "https://t.me/filimonov_official/49774",
    "date": "2026-12-08",
-   "source": "47news",
-   "source_id": "47news",
-   "rank": 3,
-   "person": "Футболист Александр",
+   "source": "Георгий Филимонов (Telegram)",
+   "source_id": "vol_gub_tg",
+   "rank": 1,
+   "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3438,
-  "items_fresh": 3075,
-  "detected": 30,
-  "relevance_accepted": 25,
-  "relevance_rejected": 7,
+  "items_received": 3325,
+  "items_fresh": 2977,
+  "detected": 33,
+  "relevance_accepted": 27,
+  "relevance_rejected": 8,
   "region_rejected": 1,
-  "candidates": 24,
+  "candidates": 26,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 4,
+   "missing_regional_event_anchor": 5,
    "regional_deputy_appointee_not_identified": 1,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын основателей сети \"Четыре лапы\" стал генеральным директором компании",
+    "source": "РИА Новости"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Российская компания заняла третье место в мировом рейтинге производителей оружия",
@@ -57,8 +62,8 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3043,
-  "duplicates": 23,
+  "not_detected": 2942,
+  "duplicates": 25,
   "new_events": 1,
   "sources": [
    {
@@ -83,8 +88,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -93,8 +98,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 77",
-    "items": 77
+    "status": "rss 83",
+    "items": 83
    },
    {
     "id": "vedomosti",
@@ -143,8 +148,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 74",
-    "items": 74
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "genproc_78",
@@ -258,8 +263,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "error: ConnectTimeout",
+    "items": 0
    },
    {
     "id": "severpost",
@@ -283,8 +288,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 7",
+    "items": 7
    },
    {
     "id": "genproc_10",
@@ -293,8 +298,8 @@
    },
    {
     "id": "pln",
-    "status": "html 91",
-    "items": 91
+    "status": "rss 4",
+    "items": 4
    },
    {
     "id": "informpskov",
@@ -358,8 +363,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "bport_tg",
@@ -368,8 +373,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
@@ -433,18 +438,18 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_lo",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_arh",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_vol",
@@ -458,13 +463,13 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_kar",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "gnews_psk",
@@ -473,13 +478,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_nov",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "rosbalt",
@@ -495,12 +500,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
+  },
+  {
+   "id": "bport",
+   "name": "Б-порт",
+   "status": "error: ConnectTimeout"
   }
  ]
 }

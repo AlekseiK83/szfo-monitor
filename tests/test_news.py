@@ -2259,3 +2259,218 @@ class TestMissingTelegramSentenceBoundary20261208(unittest.TestCase):
               'rank': 1, 'person': '', 'orgs': []}
         other = dict(ev, title=self.HEAD + ' ' + self.DETAIL, link='https://t.me/another/123')
         self.assertTrue(nm.similar(ev, other) or bool(set(nm.event_keys(ev)) & set(nm.event_keys(other))))
+
+
+class TestTelegramGreetingsAndNationalProjectRanking20261208(unittest.TestCase):
+    """Greetings are not headlines; re-reported ranking facts are not new."""
+
+    OLD = ('Вологодская область заняла второе место в России по эффективности '
+           'реализации национальных проектов')
+    NEW = ('Доброе утро! Вологодская область возглавила федеральный рейтинг '
+           'по реализации национальных проектов.')
+    OLD_DETAIL = ('По итогам третьего квартала регион занял второе место '
+                  'по уровню достижения показателей нацпроектов с результатом 99,99%. '
+                  'Об этом сообщил губернатор Георгий Филимонов.')
+    NEW_DETAIL = ('По итогам третьего квартала 2026 года показатель региона '
+                  'составил 99,99%. Об этом сообщил губернатор Георгий Филимонов.')
+
+    @staticmethod
+    def tg_html(text, post='filimonov_official/49774'):
+        return ('<div class="tgme_widget_message_wrap js-widget_message_wrap">'
+                f'<div class="tgme_widget_message" data-post="{post}">'
+                '<div class="tgme_widget_message_text js-message_text">'
+                + text.replace('\n', '<br>') +
+                '</div><time datetime="2026-12-08T07:00:00+03:00"></time>'
+                '</div></div>')
+
+    @classmethod
+    def event(cls, title=None, summary=None, date='2026-12-08',
+              region='Вологодская область', source_id='filimonov_tg',
+              orgs=None):
+        return {'type': 'status', 'level': 'head', 'org_class': 'gov',
+                'region': region, 'title': title or cls.NEW,
+                'summary': summary if summary is not None else cls.NEW_DETAIL,
+                'date': date, 'source_id': source_id,
+                'source': 'Георгий Филимонов (Telegram)',
+                'link': f'https://t.me/{source_id}/49774',
+                'person': '', 'orgs': orgs if orgs is not None else [],
+                'rank': 1}
+
+    @classmethod
+    def cfg(cls):
+        return {'organizations': ORGS,
+                'sources': [{'id': 'filimonov_tg', 'type': 'telegram',
+                             'region': 'Вологодская область', 'rank': 1},
+                            {'id': 'vologdaoblast', 'type': 'telegram',
+                             'region': 'Вологодская область', 'rank': 1}]}
+
+    def test_01_exact_telegram_greeting_removed_before_title_generation(self):
+        self.assertEqual(nm.telegram_post_title(self.NEW), self.NEW[len('Доброе утро! '):])
+
+    def test_02_greeting_on_a_separate_line_removed(self):
+        text = 'Доброе утро!\nВологодская область заняла второе место в России по нацпроектам.'
+        self.assertEqual(nm.telegram_post_title(text), text.split('\n')[1])
+
+    def test_03_other_formal_greetings_removed(self):
+        title = 'В Пскове назначили нового начальника областного управления'
+        for greet in ('Добрый день!', 'Добрый вечер, друзья!',
+                      'Здравствуйте, коллеги!', 'Приветствую вас!'):
+            with self.subTest(greeting=greet):
+                self.assertEqual(nm.telegram_post_title(greet + ' ' + title), title)
+
+    def test_04_news_headlines_about_morning_are_not_stripped(self):
+        sentence = 'Доброе утро начинается с запуска нового цеха в Петербурге'
+        self.assertEqual(nm.strip_telegram_greeting(sentence), sentence)
+        self.assertEqual(nm.strip_telegram_greeting('«Доброе утро!» — название новой программы'),
+                         '«Доброе утро!» — название новой программы')
+
+    def test_05_telegram_html_clean_title_and_summary(self):
+        item = nm.parse_telegram(self.tg_html(self.NEW + '\n' + self.NEW_DETAIL))[0]
+        self.assertEqual(item['title'], self.NEW.split('! ', 1)[1])
+        self.assertFalse(item['summary'].startswith('Доброе утро'))
+        self.assertIn('99,99%', item['summary'])
+
+    def test_06_greeting_only_is_not_an_event(self):
+        self.assertEqual(nm.parse_telegram(self.tg_html('Доброе утро!')), [])
+
+    def test_07_ranking_with_adjective_is_status_not_appointment(self):
+        title = self.NEW.split('! ', 1)[1]
+        d = nm.detect_all(title, self.NEW_DETAIL, ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'status')
+        self.assertTrue(nm.non_personnel_lexical_match(title, self.NEW_DETAIL))
+
+    def test_08_previous_and_new_ranking_are_same_event(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04', source_id='vologdaoblast')
+        b = self.event()
+        self.assertTrue(nm.similar(a, b))
+
+    def test_09_one_source_omits_reporting_quarter(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04')
+        b = self.event(title=self.NEW, summary='Об этом сообщил губернатор Георгий Филимонов.')
+        self.assertTrue(nm.similar(a, b))
+
+    def test_10_other_quarter_is_distinct(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04')
+        b = self.event(summary=self.NEW_DETAIL.replace('третьего квартала', 'четвёртого квартала'))
+        self.assertFalse(nm.similar(a, b))
+
+    def test_11_other_reporting_year_is_distinct(self):
+        a = self.event(summary=self.NEW_DETAIL, date='2026-12-04')
+        b = self.event(summary=self.NEW_DETAIL.replace('2026 года', '2025 года'))
+        self.assertFalse(nm.similar(a, b))
+
+    def test_12_other_region_is_distinct(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL)
+        b = self.event(region='Архангельская область')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_13_other_ranking_dimension_is_distinct(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL)
+        b = self.event(title='Вологодская область возглавила федеральный рейтинг '
+                       'по брендированию объектов национальных проектов')
+        self.assertFalse(nm.similar(a, b))
+
+    def test_14_other_ranking_dimension_does_not_share_org_month_key(self):
+        a = self.event(title=self.OLD, orgs=['Правительство Вологодской области'])
+        b = self.event(title='Вологодская область возглавила рейтинг ГАСУ '
+                       '«Управление» по национальным проектам',
+                       orgs=['Правительство Вологодской области'])
+        self.assertFalse(set(nm.event_keys(a)) & set(nm.event_keys(b)))
+
+    def test_15_next_reporting_cycle_can_be_news(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL, date='2026-11-04')
+        b = self.event()
+        self.assertFalse(nm.similar(a, b))
+
+    def test_16_existing_telegram_greeting_removed_in_reconcile(self):
+        old = self.event(title=self.NEW, summary=self.NEW + ' ' + self.NEW_DETAIL)
+        kept, _seen = nm.reconcile([old], self.cfg())
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['title'], self.NEW.split('! ', 1)[1])
+        self.assertFalse(kept[0]['summary'].startswith('Доброе утро'))
+
+    def test_17_archive_across_days_keeps_only_original_event(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04', source_id='vologdaoblast')
+        b = self.event(title=self.NEW, summary=self.NEW_DETAIL)
+        kept, _seen = nm.reconcile([a, b], self.cfg())
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['date'], '2026-12-04')
+        self.assertNotIn('Доброе утро', kept[0]['title'])
+
+    def test_18_positive_real_appointment_still_detected(self):
+        title = 'Михаил Иванов возглавил комитет по транспорту Санкт-Петербурга'
+        d = nm.detect_all(title, 'Новым председателем стал Михаил Иванов.', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'appointment')
+
+    def test_19_repeated_status_does_not_make_a_new_run_notification(self):
+        import datetime as dt
+        import tempfile
+        source = dict(self.cfg()['sources'][0], name='Георгий Филимонов (Telegram)',
+                      url='filimonov_official')
+        item = {
+            'title': self.NEW.split('! ', 1)[1], 'summary': self.NEW_DETAIL,
+            'date': '2026-12-08T07:00:00+03:00',
+            'link': 'https://t.me/filimonov_official/49774',
+        }
+        previous = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                              source_id='vologdaoblast', date='2026-12-04')
+        names = ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                 'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source')
+        saved = tuple(getattr(nm, n) for n in names)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)
+            try:
+                nm.DATA_DIR = path / 'news'
+                nm.DATA_DIR.mkdir()
+                nm.SOURCES_FILE = path / 'sources.json'
+                nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+                nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+                nm.FEEDS_CACHE = nm.DATA_DIR / 'feed_cache.json'
+                nm.RUN_SUMMARY = path / 'summary.json'
+                nm.PAGE_FILE = path / 'news.html'
+                nm.fetch_source = lambda _src, _cache: ([item], 'telegram 1')
+                nm.save_json(nm.SOURCES_FILE, {
+                    'sources': [source, dict(self.cfg()['sources'][1], name='Правительство Вологодской области', url='vologdaoblast')],
+                    'organizations': ORGS,
+                })
+                nm.save_json(nm.EVENTS_FILE, [previous])
+                # Return no candidates from the other Telegram source.
+                nm.fetch_source = (lambda src, cache:
+                                   ([item], 'telegram 1') if src['id'] == 'filimonov_tg'
+                                   else ([], 'telegram 0'))
+                with patch('news_diagnostics.TRACE_FILE', path / 'trace.json'):
+                    fresh, _ = nm.run(today=dt.date(2026, 12, 8), verbose=False)
+                self.assertEqual(fresh, [])
+                stored = nm.load_json(nm.EVENTS_FILE, [])
+                self.assertEqual(len(stored), 1)
+                self.assertEqual(stored[0]['date'], '2026-12-04')
+                self.assertNotIn('Доброе утро', stored[0]['title'])
+                self.assertGreaterEqual(nm.load_json(nm.RUN_SUMMARY, {})
+                                        ['diagnostics']['duplicates'], 1)
+            finally:
+                for name, value in zip(names, saved):
+                    setattr(nm, name, value)
+
+    def test_20_different_status_rankings_for_same_region_both_remain(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04', source_id='vologdaoblast')
+        b = self.event(title='Вологодская область возглавила рейтинг '
+                       'по брендированию объектов национальных проектов',
+                       summary='Об этом сообщил губернатор Георгий Филимонов.',
+                       date='2026-12-08')
+        kept, _ = nm.reconcile([a, b], self.cfg())
+        self.assertEqual(len(kept), 2)
+
+    def test_21_real_change_in_explicit_ranking_place_is_a_new_result(self):
+        a = self.event(title=self.OLD, summary=self.OLD_DETAIL,
+                       date='2026-12-04')
+        b = self.event(title='Вологодская область заняла первое место в России '
+                       'по эффективности реализации национальных проектов',
+                       summary=self.NEW_DETAIL)
+        self.assertFalse(nm.similar(a, b))

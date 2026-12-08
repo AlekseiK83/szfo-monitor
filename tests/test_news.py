@@ -2152,3 +2152,110 @@ class TestNonPersonnelPenaltyAppointments20261207(unittest.TestCase):
         old_keys = set(nm.event_keys(event))
         self.assertTrue(old_keys)
         self.assertTrue(old_keys.issubset(nm.discarded_false_positive_keys([event])))
+
+
+class TestMissingTelegramSentenceBoundary20261208(unittest.TestCase):
+    """A missing full stop must not glue a Telegram explanation to the title."""
+
+    HEAD = ('Вологодская область заняла второе место в России по эффективности '
+            'реализации национальных проектов')
+    DETAIL = ('По итогам третьего квартала регион занял второе место в стране '
+              'по уровню достижения показателей нацпроектов с результатом 99,99%.')
+    EXTRA = 'Об этом сообщил губернатор Георгий Филимонов.'
+
+    @classmethod
+    def telegram_html(cls, text):
+        return (f'<div class="tgme_widget_message_wrap js-widget_message_wrap">'
+                f'<div class="tgme_widget_message" data-post="vologdaoblast/26878">'
+                f'<div class="tgme_widget_message_text js-message_text">'
+                + text.replace('\n', '<br>') +
+                '</div><time datetime="2026-12-04T10:00:00+03:00"></time>'
+                '</div></div>')
+
+    def test_01_exact_long_heading_shortened_without_inventing_punctuation(self):
+        post = self.HEAD + ' ' + self.DETAIL + ' ' + self.EXTRA
+        self.assertEqual(nm.telegram_post_title(post), self.HEAD)
+        self.assertFalse(nm.telegram_post_title(post).endswith('.'))
+
+    def test_02_original_explanation_is_preserved_in_summary(self):
+        post = self.HEAD + ' ' + self.DETAIL + ' ' + self.EXTRA
+        item = nm.parse_telegram(self.telegram_html(post))[0]
+        self.assertEqual(item['title'], self.HEAD)
+        self.assertIn(self.DETAIL, item['summary'])
+        self.assertEqual(item['link'], 'https://t.me/vologdaoblast/26878')
+
+    def test_03_normal_lowercase_phrase_is_not_a_sentence_break(self):
+        post = ('Вологодская область вошла в число лучших регионов '
+                'по итогам третьего квартала 2026 года')
+        self.assertEqual(nm.telegram_post_title(post), post)
+
+    def test_04_starting_with_explanation_is_not_split(self):
+        post = 'По итогам третьего квартала Вологодская область вошла в топ-3 регионов'
+        self.assertEqual(nm.telegram_post_title(post), post)
+
+    def test_05_quoted_title_not_split(self):
+        post = ('В Петербурге представили документ «По итогам года» '
+                'о развитии региональных предприятий')
+        self.assertEqual(nm.telegram_post_title(post), post)
+
+    def test_06_explicit_period_still_wins(self):
+        post = self.HEAD + '. ' + self.DETAIL
+        self.assertEqual(nm.telegram_post_title(post), self.HEAD + '.')
+
+    def test_07_long_capitalized_proper_names_do_not_cause_split(self):
+        post = ('В Архангельске на судоремонтном заводе «Красная Кузница» '
+                'введён в эксплуатацию новый плавучий док ПД-01')
+        self.assertEqual(nm.telegram_post_title(post), post)
+
+    def test_08_existing_saved_telegram_card_is_repaired(self):
+        post = self.HEAD + ' ' + self.DETAIL + ' ' + self.EXTRA
+        ev = {'type': 'status', 'level': 'head', 'org_class': 'gov',
+              'region': 'Вологодская область', 'title': self.HEAD + ' ' + self.DETAIL,
+              'summary': post, 'link': 'https://t.me/vologdaoblast/26878',
+              'date': '2026-12-04', 'source': 'Вологодская область (Telegram)',
+              'source_id': 'vologda_tg', 'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'vologda_tg', 'type': 'telegram',
+             'region': 'Вологодская область', 'rank': 1}]}
+        saved, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(len(saved), 1)
+        self.assertEqual(saved[0]['title'], self.HEAD)
+        self.assertIn(self.DETAIL, saved[0]['summary'])
+
+    def test_09_old_card_repaired_even_if_summary_does_not_start_with_title(self):
+        ev = {'type': 'status', 'level': 'head', 'org_class': 'gov',
+              'region': 'Вологодская область', 'title': self.HEAD + ' ' + self.DETAIL,
+              'summary': self.EXTRA, 'link': 'https://t.me/vologdaoblast/26878',
+              'date': '2026-12-04', 'source': 'Вологодская область (Telegram)',
+              'source_id': 'vologda_tg', 'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'vologda_tg', 'type': 'telegram',
+             'region': 'Вологодская область', 'rank': 1}]}
+        saved, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(saved[0]['title'], self.HEAD)
+
+    def test_10_page_has_short_title_and_separate_explanation(self):
+        import tempfile
+        post = self.HEAD + ' ' + self.DETAIL + ' ' + self.EXTRA
+        ev = {'type': 'status', 'level': 'head', 'org_class': 'gov',
+              'region': 'Вологодская область', 'title': self.HEAD,
+              'summary': post, 'link': 'https://t.me/vologdaoblast/26878',
+              'date': '2026-12-04', 'source': 'Вологодская область (Telegram)',
+              'source_id': 'vologda_tg', 'rank': 1, 'person': '', 'orgs': []}
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'news.html'
+            with patch.object(nm, 'PAGE_FILE', page):
+                nm.render_page([ev], nm.g.msk_today())
+            output = page.read_text(encoding='utf-8')
+        self.assertIn(f'>{self.HEAD}</a>', output)
+        self.assertIn(f'<div class="ev-sum">{self.DETAIL}', output)
+        self.assertNotIn(f'>{self.HEAD} {self.DETAIL}', output)
+
+    def test_11_dedup_still_identifies_shortened_version_of_same_story(self):
+        ev = {'type': 'status', 'level': 'head', 'org_class': 'gov',
+              'region': 'Вологодская область', 'title': self.HEAD, 'summary': self.DETAIL,
+              'link': 'https://t.me/vologdaoblast/26878', 'date': '2026-12-04',
+              'source': 'Вологодская область (Telegram)', 'source_id': 'vologda_tg',
+              'rank': 1, 'person': '', 'orgs': []}
+        other = dict(ev, title=self.HEAD + ' ' + self.DETAIL, link='https://t.me/another/123')
+        self.assertTrue(nm.similar(ev, other) or bool(set(nm.event_keys(ev)) & set(nm.event_keys(other))))

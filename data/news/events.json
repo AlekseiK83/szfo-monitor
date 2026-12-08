@@ -1,5 +1,20 @@
 [
  {
+  "type": "obituary",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Мурманская область",
+  "title": "Умер депутат Мурманской областной думы",
+  "summary": "В Мурманске на 72-м году жизни умер действующий депутат областной думы, почетный гражданин города и региона Виктор Сайгин. О его смерти сообщил глава Мурманска в своем Telegram-канале.",
+  "link": "https://www.kommersant.ru/doc/9165909",
+  "date": "2026-12-08",
+  "source": "Коммерсантъ Санкт-Петербург",
+  "source_id": "kommersant_spb",
+  "rank": 2,
+  "person": "Виктор Сайгин",
+  "orgs": []
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "gov",
@@ -12,6 +27,36 @@
   "source_id": "47news",
   "rank": 3,
   "person": "Футболист Александр",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "force",
+  "region": "Архангельская область",
+  "title": "Александр Катков возглавил подразделение ФСБ Архангельской области",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVE1DRTFSQ21pQWJQNG42OHQxYWp3LUtKRDBCZFpiR3B0bF9Yb05Ea3NnTnJZV29selRwUm9IdkNIeTEyNE9yd00yOVJROVIxeEpONnplTDIyV0FJT3UwMV9FNkdjS19tRmwyNVJKTjN4QTJMZy1KdlU4QVdBYVZzTkUxbXI1c3BqZ0ZleVNHVVV5cWtmRXJwRFJTeE1BUHV0cHJn?oc=5",
+  "date": "2026-12-08",
+  "source": "Google Новости · Архангельская область",
+  "source_id": "gnews_arh",
+  "rank": 4,
+  "person": "Александр Катков",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "force",
+  "region": "Архангельская область",
+  "title": "11:21 В Архангельской области назначили нового начальника регионального управления ФСБ",
+  "summary": "",
+  "link": "https://region29.ru/2026/12/08/6b17bdc02bdf18e0be0739be.html",
+  "date": "2026-12-08",
+  "source": "Регион 29",
+  "source_id": "region29",
+  "rank": 3,
+  "person": "",
   "orgs": []
  },
  {

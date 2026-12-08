@@ -1,29 +1,76 @@
 {
  "date": "2026-12-08",
- "new": [],
+ "new": [
+  {
+   "type": "obituary",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "Умер депутат Мурманской областной думы",
+   "summary": "В Мурманске на 72-м году жизни умер действующий депутат областной думы, почетный гражданин города и региона Виктор Сайгин. О его смерти сообщил глава Мурманска в своем Telegram-канале.",
+   "link": "https://www.kommersant.ru/doc/9165909",
+   "date": "2026-12-08",
+   "source": "Коммерсантъ Санкт-Петербург",
+   "source_id": "kommersant_spb",
+   "rank": 2,
+   "person": "Виктор Сайгин",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Архангельская область",
+   "title": "11:21 В Архангельской области назначили нового начальника регионального управления ФСБ",
+   "summary": "",
+   "link": "https://region29.ru/2026/12/08/6b17bdc02bdf18e0be0739be.html",
+   "date": "2026-12-08",
+   "source": "Регион 29",
+   "source_id": "region29",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Архангельская область",
+   "title": "Александр Катков возглавил подразделение ФСБ Архангельской области",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVE1DRTFSQ21pQWJQNG42OHQxYWp3LUtKRDBCZFpiR3B0bF9Yb05Ea3NnTnJZV29selRwUm9IdkNIeTEyNE9yd00yOVJROVIxeEpONnplTDIyV0FJT3UwMV9FNkdjS19tRmwyNVJKTjN4QTJMZy1KdlU4QVdBYVZzTkUxbXI1c3BqZ0ZleVNHVVV5cWtmRXJwRFJTeE1BUHV0cHJn?oc=5",
+   "date": "2026-12-08",
+   "source": "Google Новости · Архангельская область",
+   "source_id": "gnews_arh",
+   "rank": 4,
+   "person": "Александр Катков",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3332,
-  "items_fresh": 2988,
-  "detected": 34,
-  "relevance_accepted": 27,
-  "relevance_rejected": 9,
+  "items_received": 3462,
+  "items_fresh": 3169,
+  "detected": 44,
+  "relevance_accepted": 35,
+  "relevance_rejected": 10,
   "region_rejected": 0,
-  "candidates": 27,
+  "candidates": 35,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 6,
+   "foreign_event_geography_overrides_org_dictionary": 4,
+   "missing_regional_event_anchor": 4,
    "regional_deputy_appointee_not_identified": 1,
-   "multi_story_roundup": 2
+   "multi_story_roundup": 1
   },
   "rejected_examples": [
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Алжирца Беррафа избрали главой Ассоциации национальных олимпийских комитетов",
-    "source": "ТАСС"
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр обороны Молдавии объявил об уходе в отставку на фоне скандала",
+    "source": "РИА Новости"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Сын основателей сети \"Четыре лапы\" стал генеральным директором компании",
-    "source": "РИА Новости"
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Глава Минобороны Молдавии подал в отставку на фоне коррупционного расследования",
+    "source": "Интерфакс"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -36,13 +83,23 @@
     "source": "47news"
    },
    {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Басков возглавил киргизскую компанию по продаже жилья в России",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "ФСБ Поморья возглавил уроженец Перми",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
     "reason": "missing_regional_event_anchor",
     "title": "Беспрозванных возглавил туристическую комиссию Госсовета",
     "source": "Google Новости · Калининградская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил губернатора Беспрозванных председателем комиссии Госсовета по туризму",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Александр Журавлёв назначен исполняющим обязанности председателя правительства Удмуртии",
     "source": "Google Новости · Калининградская область"
    },
    {
@@ -51,9 +108,9 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 2952,
-  "duplicates": 27,
-  "new_events": 0,
+  "not_detected": 3124,
+  "duplicates": 32,
+  "new_events": 3,
   "sources": [
    {
     "id": "kremlin",
@@ -72,8 +129,8 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "ria",
@@ -87,8 +144,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 85",
-    "items": 85
+    "status": "rss 104",
+    "items": 104
    },
    {
     "id": "vedomosti",
@@ -137,8 +194,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 77",
-    "items": 77
+    "status": "html 71",
+    "items": 71
    },
    {
     "id": "genproc_78",
@@ -147,13 +204,13 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 80",
-    "items": 80
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "lo_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lo_zaks",
@@ -167,8 +224,8 @@
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -182,13 +239,13 @@
    },
    {
     "id": "29ru",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 75",
-    "items": 75
+    "status": "html 80",
+    "items": 80
    },
    {
     "id": "news29",
@@ -202,13 +259,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "newsvo",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -232,8 +289,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 70",
-    "items": 70
+    "status": "rss 92",
+    "items": 92
    },
    {
     "id": "genproc_39",
@@ -242,8 +299,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 52",
-    "items": 52
+    "status": "html 53",
+    "items": 53
    },
    {
     "id": "mur_gub_tg",
@@ -252,8 +309,8 @@
    },
    {
     "id": "bport",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
@@ -262,8 +319,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_51",
@@ -277,8 +334,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 9",
-    "items": 9
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_10",
@@ -287,8 +344,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 8",
-    "items": 8
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "informpskov",
@@ -297,8 +354,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "genproc_60",
@@ -367,13 +424,13 @@
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "online47_tg",
@@ -392,8 +449,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -407,8 +464,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "mchs_10_tg",
@@ -427,33 +484,33 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_lo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_arh",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_vol",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_klg",
-    "status": "rss 63",
-    "items": 63
+    "status": "rss 65",
+    "items": 65
    },
    {
     "id": "gnews_mur",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_kar",
@@ -462,18 +519,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_komi",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_nov",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "rosbalt",
@@ -489,17 +546,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "bport",
-   "name": "Б-порт",
-   "status": "error: ConnectTimeout"
   }
  ]
 }

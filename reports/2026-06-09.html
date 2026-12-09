@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)">
+<title>Дайджест СЗФО за 2026-06-09</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f7f3ec; --card: #ffffff; --soft: #faf7f1; --line: #ebe4d6;
+  --ink: #1d1a17; --muted: #6f685f; --faint: #9c9488;
+  --accent: #7d1e2a; --accent-deep: #5c1620; --on-accent: #ffffff;
+  --gold: #b08a3e; --gold-ink: #8a6a2a; --gold-soft: rgba(176,138,62,.14);
+  --dot-empty: #ebe4d6; --dot-award: #d6b263; --btn: #7d1e2a; --btn-hover: #5c1620;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15120f; --card: #1d1915; --soft: #231e19; --line: #322b24;
+    --ink: #ece6dc; --muted: #a8a094; --faint: #7d756a;
+    --accent: #e0969a; --accent-deep: #f0c4c0; --on-accent: #1d1915;
+    --gold: #c9a258; --gold-ink: #d4b06a; --gold-soft: rgba(201,162,88,.16);
+    --dot-empty: #322b24; --dot-award: #a8853c; --btn: #9a3040; --btn-hover: #b03a4b;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink);
+       font-size: 15px; line-height: 1.55; min-height: 100vh;
+       -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.shell { max-width: 880px; margin: 0 auto; padding: 40px 20px 72px; }
+.nav { margin-bottom: 22px; font-size: 14px; }
+.nav a { color: var(--muted); text-decoration: none; transition: color .15s; }
+.nav a:hover { color: var(--accent); }
+
+.report { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+          padding: 52px 60px 40px; }
+.report-head { text-align: center; margin-bottom: 30px; }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .14em;
+           text-transform: uppercase; color: var(--gold-ink); margin-bottom: 12px; }
+.report-head h1 { font-family: var(--serif); font-size: 30px; font-weight: 400;
+                  line-height: 1.2; color: var(--accent-deep); }
+.period { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.rule { position: relative; width: 64px; height: 1px; background: var(--gold);
+        margin: 24px auto 0; }
+.rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+               background: var(--card); border: 1px solid var(--gold);
+               transform: translate(-50%, -50%) rotate(45deg); }
+
+.report-stats { display: flex; margin-bottom: 34px;
+                border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stat { flex: 1; text-align: center; padding: 18px 10px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat-value { font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent);
+              font-variant-numeric: lining-nums tabular-nums; }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase;
+              letter-spacing: .08em; margin-top: 8px; }
+
+.region-block { margin-bottom: 36px; }
+.region-header { display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px;
+                 border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.region-header h2,
+.region-header a.region-link { font-family: var(--serif); font-size: 21px; font-weight: 400;
+                               color: var(--accent-deep); text-decoration: none; flex: 1; }
+.region-header a.region-link:hover { color: var(--accent); }
+.region-header a.region-link::after { content: ""; display: inline-block; width: 8px; height: 8px;
+      margin-left: 10px; vertical-align: 3px; border-top: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold); transform: rotate(45deg); }
+.region-header .count { font-size: 12px; color: var(--accent); background: var(--gold-soft);
+                        padding: 1px 9px; border-radius: 999px;
+                        font-variant-numeric: tabular-nums; }
+.award-group { margin-top: 18px; }
+.award-title { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; line-height: 1.45;
+               color: var(--gold-ink); text-transform: uppercase; margin-bottom: 2px; }
+.awardee { padding: 10px 0 11px; border-bottom: 1px solid var(--line); }
+.awardee:last-child { border-bottom: none; }
+.fio { font-weight: 600; font-size: 15.5px; color: var(--ink); }
+.position { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.decree { font-size: 12px; color: var(--faint); margin-top: 4px; }
+.source-link { color: var(--accent); text-decoration: none; white-space: nowrap;
+               border-bottom: 1px solid var(--gold-soft); transition: border-color .15s; }
+.source-link:hover { border-bottom-color: var(--accent); }
+.kind-badge { display: inline-block; margin-left: 6px; padding: 1px 8px;
+              font-size: 10.5px; font-weight: 500; color: var(--gold-ink);
+              background: var(--gold-soft); border-radius: 999px; vertical-align: 2px; }
+
+.no-results { text-align: center; padding: 36px 20px 44px; color: var(--muted);
+              font-family: var(--serif); font-size: 17px; }
+.report-footer { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line);
+                 text-align: center; font-size: 12px; line-height: 1.7; color: var(--faint); }
+.report-footer a { color: var(--muted); }
+
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+              margin: -8px 0 26px; }
+.filter-bar .filter-label { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                            letter-spacing: .08em; padding-right: 4px; }
+.filter-btn { font: inherit; font-size: 13px; padding: 5px 12px; cursor: pointer;
+              border: 1px solid var(--line); background: var(--card); color: var(--ink);
+              border-radius: 999px; transition: border-color .15s, background .15s; }
+.filter-btn:hover { border-color: var(--gold); }
+.filter-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.filter-btn .badge { margin-left: 6px; color: var(--faint); font-size: 12px;
+                     font-variant-numeric: tabular-nums; }
+.filter-btn.active .badge { color: var(--on-accent); opacity: .75; }
+
+.region-nav { margin-bottom: 30px; }
+.region-nav .title { font-size: 11px; color: var(--muted); text-transform: uppercase;
+                     letter-spacing: .08em; margin-bottom: 8px; }
+.region-nav .pills { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                     column-gap: 28px; }
+.region-pill { display: flex; align-items: baseline; gap: 10px;
+               padding: 9px 4px 9px 2px; border-bottom: 1px solid var(--line);
+               color: var(--ink); text-decoration: none; font-size: 14.5px;
+               -webkit-tap-highlight-color: transparent;
+               transition: color .15s, background .15s; }
+.region-pill .name { flex: 1; }
+.region-pill::after { content: ""; width: 7px; height: 7px; flex-shrink: 0; margin-right: 3px;
+                      border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold);
+                      align-self: center; transform: rotate(45deg); transition: transform .15s; }
+.region-pill:hover { color: var(--accent); }
+.region-pill:hover::after { transform: translateX(3px) rotate(45deg); }
+.region-pill:active { background: var(--soft); }
+.region-pill.active { color: var(--accent); font-weight: 600; }
+.region-pill .badge { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; }
+.region-pill:hover .badge, .region-pill.active .badge { color: var(--accent); }
+
+.timeline-item { display: grid; grid-template-columns: 132px 1fr; column-gap: 24px;
+                 padding: 16px 0; border-bottom: 1px solid var(--line); }
+.timeline-item:last-of-type { border-bottom: none; }
+.timeline-item > * { grid-column: 2; }
+.timeline-date { grid-column: 1; grid-row: 1 / span 4; padding-top: 1px;
+                 font-family: var(--serif); font-size: 15px; }
+.timeline-date a { color: var(--muted); text-decoration: none; }
+.timeline-date a:hover { color: var(--accent); }
+.timeline-item .award-name { font-size: 11.5px; font-weight: 600; letter-spacing: .08em;
+                             color: var(--gold-ink); text-transform: uppercase; margin-bottom: 3px; }
+
+@media (max-width: 640px) {
+  body { font-size: 14.5px; }
+  .shell { padding: 22px 14px 48px; }
+  .report { padding: 30px 20px 24px; border-radius: 12px; }
+  .report-head h1 { font-size: 25px; }
+  .stat { padding: 14px 4px; }
+  .stat-value { font-size: 24px; }
+  .stat-label { font-size: 10px; letter-spacing: .04em; }
+  .region-nav .pills { grid-template-columns: 1fr; }
+  .region-pill { padding: 12px 4px 12px 2px; font-size: 15px; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-date { grid-column: 1; grid-row: auto; font-size: 14px; margin-bottom: 4px; }
+  .timeline-item > * { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="nav"><a href="../index.html">← Все дайджесты</a></div>
+  <div class="report">
+    <div class="report-head">
+      <div class="eyebrow">Дайджест наградных указов СЗФО</div>
+      <h1>9 июня 2026</h1>
+      <div class="period">вторник</div>
+      <div class="rule"></div>
+    </div>
+    <div class="report-stats"><div class="stat"><div class="stat-value">7</div><div class="stat-label">Документов за день</div></div><div class="stat"><div class="stat-value">1</div><div class="stat-label">Наградных указов</div></div><div class="stat"><div class="stat-value">32</div><div class="stat-label">Награждённых СЗФО</div></div></div>
+    
+        <div class="filter-bar">
+          <span class="filter-label">Регион:</span>
+          <button class="filter-btn active" data-region="all">Все<span class="badge">32</span></button><button class="filter-btn" data-region="sankt-peterburg">Санкт-Петербург<span class="badge">14</span></button><button class="filter-btn" data-region="leningradskaya-oblast">Ленинградская область<span class="badge">2</span></button><button class="filter-btn" data-region="arhangelskaya-oblast">Архангельская область<span class="badge">10</span></button><button class="filter-btn" data-region="kaliningradskaya-oblast">Калининградская область<span class="badge">1</span></button><button class="filter-btn" data-region="respublika-komi">Республика Коми<span class="badge">2</span></button><button class="filter-btn" data-region="novgorodskaya-oblast">Новгородская область<span class="badge">3</span></button>
+        </div>
+    <div class="region-block" data-region="sankt-peterburg"><div class="region-header"><a class="region-link" href="../regions/sankt-peterburg.html">Санкт-Петербург</a><span class="count">14</span></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Лотцан-медведеву Анатолию Казимировичу</div><div class="position">главному врачу — Санкт-Петербургского — государственного — бюджетного учреждения здравоохранения &quot;Городская поликлиника № 4&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=2" target="_blank" rel="noopener">PDF-оригинал, стр. 2&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Апыхтину Валерию Владимировичу</div><div class="position">советнику общества с — ограниченной — ответственностью — &quot;ПЛ-Север&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=8" target="_blank" rel="noopener">PDF-оригинал, стр. 8&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Мельникову Кириллу Григорьевичу</div><div class="position">начальнику управления дирекции по строительству общества с ограниченной ответственностью &quot;ПЛ-Север&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=13" target="_blank" rel="noopener">PDF-оригинал, стр. 13&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Сергееву Алексею Юрьевичу</div><div class="position">старшему мастеру электродепо слесарно-механического отделения участка ремонта электродепо &quot;Московское&quot; Санкт-Петербургского государственного унитарного предприятия &quot;Петербургский метрополитен&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=15" target="_blank" rel="noopener">PDF-оригинал, стр. 15&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Щагину Александру Юрьевичу</div><div class="position">начальнику группы Дирекции по — строительству общества с ограниченной ответственностью &quot;ПЛ-Север&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=17" target="_blank" rel="noopener">PDF-оригинал, стр. 17&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Егорову Руслану Михайловичу</div><div class="position">скульптору автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=23" target="_blank" rel="noopener">PDF-оригинал, стр. 23&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Зайкову Сергею Александровичу</div><div class="position">художнику автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=23" target="_blank" rel="noopener">PDF-оригинал, стр. 23&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Зенцову Сергею Алексеевичу</div><div class="position">художнику автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=23" target="_blank" rel="noopener">PDF-оригинал, стр. 23&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Кудимову Андрею Игоревичу</div><div class="position">техническому директору автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=24" target="_blank" rel="noopener">PDF-оригинал, стр. 24&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Моисееву Сергею Сергеевичу</div><div class="position">художнику автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=24" target="_blank" rel="noopener">PDF-оригинал, стр. 24&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Мухориной Марине Юрьевне</div><div class="position">директору автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=24" target="_blank" rel="noopener">PDF-оригинал, стр. 24&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Поштаренко Дмитрию Александровичу</div><div class="position">генеральному директору общества с ограниченной ответственностью &quot;Прорыв&quot;, руководителю творческой мастерской автономной некоммерческой организации &quot;Историко-художественная творческая мастерская &quot;Невский баталист&quot;, город Санкт-Петербург</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=24" target="_blank" rel="noopener">PDF-оригинал, стр. 24&nbsp;↗</a></div></div></div><div class="award-group"><div class="award-title">Почётная грамота Президента Российской Федерации</div><div class="awardee"><div class="fio">Полинову Татьяну Александровну</div><div class="position">председателя Пушкинского районного суда города Санкт-Петербурга</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=19" target="_blank" rel="noopener">PDF-оригинал, стр. 19&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Галкина Валерия Николаевича</div><div class="position">дизайнера, члена правления общественной творческой региональной организации &quot;Санкт-Петербургский Союз дизайнеров&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=20" target="_blank" rel="noopener">PDF-оригинал, стр. 20&nbsp;↗</a></div></div></div></div><div class="region-block" data-region="leningradskaya-oblast"><div class="region-header"><a class="region-link" href="../regions/leningradskaya-oblast.html">Ленинградская область</a><span class="count">2</span></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Тирону Евгению Владимировичу</div><div class="position">депутату Законодательного собрания Ленинградской области.</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=20" target="_blank" rel="noopener">PDF-оригинал, стр. 20&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Шляеву Алексею Витальевичу</div><div class="position">заместителю командира поискового отряда &quot;Форпост&quot; регионального отделения Общероссийского общественного движения по увековечению памяти погибших при защите Отечества &quot;Поисковое движение России&quot; в Ленинградской области.</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=25" target="_blank" rel="noopener">PDF-оригинал, стр. 25&nbsp;↗</a></div></div></div></div><div class="region-block" data-region="arhangelskaya-oblast"><div class="region-header"><a class="region-link" href="../regions/arhangelskaya-oblast.html">Архангельская область</a><span class="count">10</span></div><div class="award-group"><div class="award-title">Почётная грамота Президента Российской Федерации</div><div class="awardee"><div class="fio">Кислякову Людмилу Николаевну</div><div class="position">учителя государственного бюджетного общеобразовательного учреждения Ненецкого автономного округа &quot;Средняя школа № 5&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=4" target="_blank" rel="noopener">PDF-оригинал, стр. 4&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Рочеву Татьяну Викторовну</div><div class="position">учителя государственного бюджетного общеобразовательного учреждения Ненецкого автономного округа &quot;Средняя школа №1 г.Нарьян-Мара с углубленным изучением отдельных предметов имени П.М.Спирихина&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=5" target="_blank" rel="noopener">PDF-оригинал, стр. 5&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Портянко Николая Михайловича</div><div class="position">председателя комиссии по вопросам помилования на территории Архангельской области</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=7" target="_blank" rel="noopener">PDF-оригинал, стр. 7&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Чабдарова Альберта Маратовича</div><div class="position">действительного государственного советника Ненецкого автономного округа 1 класса</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=8" target="_blank" rel="noopener">PDF-оригинал, стр. 8&nbsp;↗</a></div></div></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Бодровой Ирине Эннановне</div><div class="position">заместителю директора по воспитательной работе государственного бюджетного профессионального образовательного учреждения Ненецкого автономного округа &quot;Нарьян-Марский  социально-гуманитарный колледж имени И.П.Выучейского&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=5" target="_blank" rel="noopener">PDF-оригинал, стр. 5&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Лукьянчиковой Марине Александровне</div><div class="position">учителю государственного бюджетного общеобразовательного учреждения Ненецкого автономного округа &quot;Средняя школа № 5&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=5" target="_blank" rel="noopener">PDF-оригинал, стр. 5&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Хатанзейской Гаюне Роландовне</div><div class="position">учителю государственного бюджетного общеобразовательного учреждения Ненецкого автономного округа &quot;Средняя школа № 1 г.Нарьян-Мара с углубленным изучением отдельных предметов имени П.М.Спирихина&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=5" target="_blank" rel="noopener">PDF-оригинал, стр. 5&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Чупровой Людмиле Игоревне</div><div class="position">учителю государственного бюджетного общеобразовательного учреждения — Ненецкого автономного округа &quot;Средняя школа № 5&quot;.</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=6" target="_blank" rel="noopener">PDF-оригинал, стр. 6&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Лику Андрею Владимировичу</div><div class="position">заместителю руководителя Аппарата Администрации Ненецкого автономного округа</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=13" target="_blank" rel="noopener">PDF-оригинал, стр. 13&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Ружниковой Марине Анатольевне</div><div class="position">повару государственного бюджетного общеобразовательного учреждения Ненецкого автономного округа &quot;Средняя школа № 1 г.Нарьян-Мара с углубленным изучением отдельных предметов имени П.М.Спирихина&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=15" target="_blank" rel="noopener">PDF-оригинал, стр. 15&nbsp;↗</a></div></div></div></div><div class="region-block" data-region="kaliningradskaya-oblast"><div class="region-header"><a class="region-link" href="../regions/kaliningradskaya-oblast.html">Калининградская область</a><span class="count">1</span></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Осипчук Наталье Викторовне</div><div class="position">начальнику службы пути акционерного общества &quot;Калининград-ГорТранс&quot;, Калининградская область</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=14" target="_blank" rel="noopener">PDF-оригинал, стр. 14&nbsp;↗</a></div></div></div></div><div class="region-block" data-region="respublika-komi"><div class="region-header"><a class="region-link" href="../regions/respublika-komi.html">Республика Коми</a><span class="count">2</span></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Кошкаровой Ларисе Сергеевне</div><div class="position">инженеру Сосногорского отдела материально-технического обеспечения Северной дирекции снабжения Центральной дирекции закупок и снабжения - филиала открытого акционерного общества &quot;Российские железные дороги&quot;, Республика Коми</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=12" target="_blank" rel="noopener">PDF-оригинал, стр. 12&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Хохлову Сергею Александровичу</div><div class="position">первому заместителю начальника Сосногорского центра организации работы железнодорожных станций Северной дирекции управления движением Центральной дирекции управления движением - филиала открытого акционерного общества &quot;Российские железные дороги&quot;, Республика Коми</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=16" target="_blank" rel="noopener">PDF-оригинал, стр. 16&nbsp;↗</a></div></div></div></div><div class="region-block" data-region="novgorodskaya-oblast"><div class="region-header"><a class="region-link" href="../regions/novgorodskaya-oblast.html">Новгородская область</a><span class="count">3</span></div><div class="award-group"><div class="award-title">Почётная грамота Президента Российской Федерации</div><div class="awardee"><div class="fio">Николаеву Наталью Алексеевну</div><div class="position">фельдшера Старорусской подстанции скорой медицинской помощи государственного областного бюджетного учреждения здравоохранения &quot;Новгородская станция скорой медицинской помощи&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=1" target="_blank" rel="noopener">PDF-оригинал, стр. 1&nbsp;↗</a></div></div></div><div class="award-group"><div class="award-title">Благодарность Президента Российской Федерации</div><div class="awardee"><div class="fio">Кутузовой Анне Ивановне</div><div class="position">старшей медицинской сестре поликлиники государственного областного бюджетного учреждения здравоохранения &quot;Центральная городская клиническая больница&quot;, Новгородская область</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=2" target="_blank" rel="noopener">PDF-оригинал, стр. 2&nbsp;↗</a></div></div><div class="awardee"><div class="fio">Петровой Наталье Анатольевне</div><div class="position">фельдшеру Старорусской подстанции скорой медицинской помощи государственного областного бюджетного учреждения здравоохранения &quot;Новгородская станция скорой медицинской помощи&quot;</div><div class="decree">Распоряжение № 204-рп от 09.06.2026 · <a class="source-link" href="http://publication.pravo.gov.ru/file/pdf?eoNumber=0001202606090032#page=3" target="_blank" rel="noopener">PDF-оригинал, стр. 3&nbsp;↗</a></div></div></div></div>
+    <div class="report-footer">
+      Источник: <a href="http://publication.pravo.gov.ru/documents/daily"
+                    target="_blank" rel="noopener">publication.pravo.gov.ru</a> ·
+      всего в документах награждённых: 191, из них по 10 регионам СЗФО: 32<br>
+      Обновлено 9 декабря 2026, 08:07 МСК
+    </div>
+  </div>
+</div>
+
+    <script>
+    (function(){
+      const btns = document.querySelectorAll('.filter-btn');
+      const blocks = document.querySelectorAll('.region-block');
+      btns.forEach(btn => btn.addEventListener('click', () => {
+        const target = btn.dataset.region;
+        btns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        blocks.forEach(block => {
+          block.style.display = (target === 'all' || block.dataset.region === target) ? '' : 'none';
+        });
+      }));
+    })();
+    </script>
+</body>
+</html>

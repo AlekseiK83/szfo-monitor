@@ -1,40 +1,185 @@
 {
  "date": "2026-12-09",
- "new": [],
+ "new": [
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Вологодская область",
+   "title": "Ансамбль «Русский Север» получил грант Минкультуры России на постановку к 880-летию Вологды",
+   "summary": "Ансамбль «Русский Север» получил грант Минкультуры России на постановку к 880-летию Вологды Вологодская областная филармония имени Валерия Гаврилина стала победителем федерального грантового конкурса. Поддержку получат только 14 из 89 заявленных проектов. Единственным победителем от Северо-Западного федерального округа стал ансамбль песни и танца «Русский Север». «Поздравляю артистов с заслуженным",
+   "link": "https://t.me/vologdaoblast/26909",
+   "date": "2026-12-09",
+   "source": "Вологодская область (Telegram)",
+   "source_id": "vol_gov2_tg",
+   "rank": 1,
+   "person": "Русский Север",
+   "orgs": []
+  },
+  {
+   "type": "title",
+   "level": "head",
+   "org_class": "force",
+   "region": "Ленинградская область",
+   "title": "Герой России Евгений Никифоров. Что известно о командующем \"Севером\"",
+   "summary": "Президент Владимир Путин 9 декабря 2026 года присвоил звание Героя России командующему группировкой войск \"Север\" и Ленинградским военным округом",
+   "link": "https://tass.ru/info/28399235",
+   "date": "2026-12-09",
+   "source": "ТАСС",
+   "source_id": "tass",
+   "rank": 2,
+   "person": "Евгений Никифоров",
+   "orgs": [
+    "Ленинградский военный округ"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Светлану Агапитову переизбрали уполномоченным по правам человека в Петербурге",
+   "summary": "Депутаты Законодательного собрания Петербурга на пленарном заседании 9 декабря 2026 года переизбрали Светлану Агапитову на должность уполномоченного по правам человека. Срок её полномочий истёк 1 декабря текущего года. Помимо неё на пост претендовали директор \"Центра социально-правовой защиты населения\" Станислав Давыдов и представитель АНО \"Добростар\" Станислав Федотов. В первом туре Светлана Ага",
+   "link": "https://www.dp.ru/a/2026/12/09/svetlanu-agapitovu-pereizbrali",
+   "date": "2026-12-09",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "Светлану Агапитову",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "Сергей Дубовой: имя врио губернатора Мурманской области станет сюрпризом",
+   "summary": "",
+   "link": "https://b-port.com/news/370425",
+   "date": "2026-12-09",
+   "source": "Б-порт",
+   "source_id": "bport",
+   "rank": 3,
+   "person": "Сергей Дубовой",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Карелия",
+   "title": "Алексей Бахилин переизбран главой Центризбиркома Карелии до 2031 года",
+   "summary": "Центральная избирательная комиссия поддержала продление полномочий Алексея Бахилина на посту председателя Избиркома Карелии.",
+   "link": "https://stolicaonego.ru/news/aleksej-bahilin-pereizbran-glavoj-tsentrizbirkoma-karelii-do-2031-goda/",
+   "date": "2026-12-09",
+   "source": "Столица на Onego",
+   "source_id": "stolicaonego",
+   "rank": 3,
+   "person": "Алексей Бахилин",
+   "orgs": []
+  },
+  {
+   "type": "ownership",
+   "level": "head",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Участки застройщика-банкрота на намыве и Пулковском шоссе выставили на торги",
+   "summary": "На торги выставлены два участка под застройку в Петербурге, принадлежащих обанкротившемуся ООО \"Стройкорпорация “Элис”\". Суммарная начальная стоимость активов составляет 917,2 млн рублей. Торги пройдут на электронной площадке Российского аукционного дома (РАД). Более крупный и дорогой лот — участок площадью 8589 м2 на намывных территориях Васильевского острова (ул. Гончарова, з/у 7, рядом с ЖК \"Мо",
+   "link": "https://www.dp.ru/a/2026/12/08/uchastki-zastrojshhika-bankrota",
+   "date": "2026-12-09",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Пулково"
+   ]
+  },
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Ведомственной охране железнодорожного транспорта РФ исполнилось 105 лет",
+   "summary": "Ведомственной охране железнодорожного транспорта Российской Федерации в 2026 году исполнилось 105 лет. Информация о празднике размещена на сайте Федерального агентства железнодорожного транспорта. История службы отсчитывается с 9 декабря 1921 года, когда был подписан декрет Всероссийского центрального исполнительного комитета и Совета труда и обороны «Об охране складов, пакгаузов и кладовых, а рав",
+   "link": "https://informpskov.ru/news/524868.html",
+   "date": "2026-12-09",
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Мурманская область",
+   "title": "Майор Александр Ноговицын возглавил полицию Печенги в Мурманской области",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1Wa3p1eHR0S1Bya2xueWMwQ0VIVThlUjJCYm5iMHVYR1l2Rm5hWmFOdzBHa1BBY0lCZ1pxNEV0M0NEc0w5Sl9vYlBKblZoWjlvdjFCWGhqUm1FdzZZQ3F4bXZOZURTV2JMc1cyTUk2aw?oc=5",
+   "date": "2026-12-09",
+   "source": "Google Новости · Мурманская область",
+   "source_id": "gnews_mur",
+   "rank": 4,
+   "person": "Александр Ноговицын",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Архангельская область",
+   "title": "Путин назначил пермяка с почти 30-летним стажем в органах безопасности главой ФСБ в Архангельской области",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yY1NSRnNTZEJwUGliaFotU2RxTGNmaUhrLS1NUTVDczZvaDkydUNYQmNta0dvdWx1V1VTaGFvWWdWcVFhVnFDeUZGMjVtT29WWE1FNXBYM2Q?oc=5",
+   "date": "2026-12-09",
+   "source": "Google Новости · Архангельская область",
+   "source_id": "gnews_arh",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3460,
-  "items_fresh": 3137,
-  "detected": 50,
-  "relevance_accepted": 37,
-  "relevance_rejected": 14,
+  "items_received": 3448,
+  "items_fresh": 3195,
+  "detected": 53,
+  "relevance_accepted": 42,
+  "relevance_rejected": 12,
   "region_rejected": 0,
-  "candidates": 37,
+  "candidates": 42,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 8,
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "regional_deputy_appointee_not_identified": 1,
+   "missing_regional_event_anchor": 7,
+   "generic_federal_without_local_anchor": 1,
+   "foreign_event_geography_overrides_org_dictionary": 3,
    "multi_story_roundup": 1
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Путин запросил дополнительную информацию по вопросам, волнующим граждан",
+    "title": "В кабинете Путина во время встречи с Герасимовым раздался звонок",
     "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Главу МИД Швейцарии Иньяцио Кассиса избрали президентом страны на 2027 год",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "generic_federal_without_local_anchor",
+    "title": "Пономарев объяснил, почему Газзаев не возглавит ЦСКА",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Максим Токаренко назначен новым директором МегаФона в СЗФО",
+    "source": "Коммерсантъ Санкт-Петербург"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Футболист Виверос прилетел в Москву для подписания контракта с ЦСКА",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "ФСБ опубликовала документы главы бригады партизан в тылу врага под Ленинградом",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Столкновения протестующих и полиции произошли в столице Албании",
-    "source": "Интерфакс"
+    "title": "На Нерюнгринской ГРЭС в Якутии запустили в работу энергоблок № 1",
+    "source": "Ведомости"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -42,9 +187,9 @@
     "source": "Ведомости"
    },
    {
-    "reason": "regional_deputy_appointee_not_identified",
-    "title": "В Ленобласти – новый вице-губернатор",
-    "source": "47news"
+    "reason": "missing_regional_event_anchor",
+    "title": "Директор Росгвардии Герой России генерал армии Виктор Золотов вручил государственные награды артистам Академического ансамбля песни и пляски войск национальной гвардии (видео)",
+    "source": "Росгвардия"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -53,38 +198,23 @@
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Басков возглавил киргизскую компанию по продаже жилья в России",
+    "title": "Назначен руководитель аппарата акима Алматинской области",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Владимир Путин принял участие в церемонии спуска на воду ледокола «Ленинград»",
-    "source": "Google Новости · Ленинградская область"
+    "title": "Александр Катков из Перми стал новым главой регуправления ФСБ в Архангельской области",
+    "source": "Google Новости · Архангельская область"
    },
    {
     "reason": "missing_regional_event_anchor",
     "title": "ФСБ Поморья возглавил уроженец Перми",
     "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Владимир Путин принял участие в церемонии спуска на воду ледокола «Ленинград»",
-    "source": "Google Новости · Вологодская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Александр Журавлёв назначен исполняющим обязанности председателя правительства Удмуртии",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Премьер-министр Швеции объявил новый состав правительства",
-    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3086,
-  "duplicates": 37,
-  "new_events": 0,
+  "not_detected": 3141,
+  "duplicates": 33,
+  "new_events": 9,
   "sources": [
    {
     "id": "kremlin",
@@ -108,8 +238,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -118,8 +248,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 112",
-    "items": 112
+    "status": "rss 143",
+    "items": 143
    },
    {
     "id": "vedomosti",
@@ -133,18 +263,18 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "rosguard",
@@ -168,8 +298,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 54",
-    "items": 54
+    "status": "html 53",
+    "items": 53
    },
    {
     "id": "genproc_78",
@@ -188,8 +318,8 @@
    },
    {
     "id": "lo_zaks",
-    "status": "html 43",
-    "items": 43
+    "status": "html 44",
+    "items": 44
    },
    {
     "id": "47news",
@@ -198,8 +328,8 @@
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -208,23 +338,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "29ru",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "region29",
-    "status": "html 85",
-    "items": 85
+    "status": "html 80",
+    "items": 80
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -233,13 +363,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "newsvo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "krassever",
@@ -263,8 +393,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 111",
-    "items": 111
+    "status": "rss 102",
+    "items": 102
    },
    {
     "id": "genproc_39",
@@ -273,8 +403,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 53",
-    "items": 53
+    "status": "html 56",
+    "items": 56
    },
    {
     "id": "mur_gub_tg",
@@ -283,8 +413,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "html 35",
+    "items": 35
    },
    {
     "id": "severpost",
@@ -293,8 +423,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "genproc_51",
@@ -308,8 +438,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 33",
+    "items": 33
    },
    {
     "id": "genproc_10",
@@ -318,8 +448,8 @@
    },
    {
     "id": "pln",
-    "status": "html 88",
-    "items": 88
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "informpskov",
@@ -328,8 +458,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "genproc_60",
@@ -383,8 +513,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "bport_tg",
@@ -393,28 +523,28 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 11",
-    "items": 11
-   },
-   {
-    "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
-   },
-   {
-    "id": "online47_tg",
     "status": "telegram 12",
     "items": 12
    },
    {
+    "id": "dp_tg",
+    "status": "telegram 16",
+    "items": 16
+   },
+   {
+    "id": "online47_tg",
+    "status": "telegram 13",
+    "items": 13
+   },
+   {
     "id": "lentv24_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "stolicaonego_tg",
@@ -423,8 +553,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "komiinform_tg",
@@ -438,8 +568,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "mchs_10_tg",
@@ -458,43 +588,43 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_lo",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_arh",
+    "status": "rss 47",
+    "items": 47
+   },
+   {
+    "id": "gnews_vol",
     "status": "rss 42",
     "items": 42
    },
    {
-    "id": "gnews_vol",
-    "status": "rss 39",
-    "items": 39
-   },
-   {
     "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_mur",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_kar",
-    "status": "rss 25",
-    "items": 25
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_psk",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_komi",
@@ -503,8 +633,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 23",
-    "items": 23
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "rosbalt",
@@ -520,12 +650,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
+  },
+  {
+   "id": "gnews_kar",
+   "name": "Google Новости · Республика Карелия",
+   "status": "error: HTTP 429"
   }
  ]
 }

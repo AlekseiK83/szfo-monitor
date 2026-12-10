@@ -1931,6 +1931,30 @@ _TELEGRAM_INCOMPLETE_CLAUSE = re.compile(
     r"\b(?:в|во|на|из|для|от|по|о|об|при|и|или|а|но|к|с|со|что|"
     r"включая|согласно)\s*$", re.I
 )
+# In some Telegram previews a newline between the headline and a new sentence
+# is flattened to a space.  A new named institution plus its own predicate is
+# stronger evidence of a sentence boundary than a capital letter alone.
+# Examples: "... к 880-летию Вологды Вологодская областная филармония ... стала ...".
+_TELEGRAM_FOLLOWUP_ORG = re.compile(
+    r"\s+(?=(?:[А-ЯЁ][а-яё-]+\s+(?:[а-яё-]+\s+){0,2}"
+    r"(?:филармония|театр|университет|институт|музей|завод|компания|"
+    r"предприятие|больница|организация|колледж|оркестр|корпорация|"
+    r"министерство|правительство|администрация|комитет)\b|"
+    r"(?:Филармония|Театр|Университет|Институт|Музей|Завод|Компания|"
+    r"Предприятие|Больница|Организация|Колледж|Оркестр|Корпорация|"
+    r"Министерство|Правительство|Администрация|Комитет)\b))"
+)
+_TELEGRAM_COMPLETED_ACTION = re.compile(
+    r"\b(?:получил[аио]?|завоевал[аи]?|выиграл[аи]?|победил[аи]?|"
+    r"стал[аио]?|открыл[аи]?|запустил[аи]?|назначил[аи]?|"
+    r"подписал[аи]?|представил[аи]?|ввели|введ[её]н[аоы]?|"
+    r"утвердил[аи]?)\b", re.I
+)
+_TELEGRAM_FOLLOWUP_ACTION = re.compile(
+    r"\b(?:стал[аио]?|получил[аио]?|выиграл[аи]?|победил[аи]?|"
+    r"возглавил[аи]?|открыл[аи]?|запустил[аи]?|подписал[аи]?|"
+    r"представил[аи]?|назначил[аи]?|утвердил[аи]?)\b", re.I
+)
 
 
 def telegram_implicit_lead(text):
@@ -1942,7 +1966,7 @@ def telegram_implicit_lead(text):
     text = text or ""
     for m in _TELEGRAM_EXPLANATION_START.finditer(text):
         lead = text[:m.start()].rstrip()
-        if len(lead) < 65 or len(lead.split()) < 8:
+        if len(lead) < 55 or len(lead.split()) < 8:
             continue
         if lead.endswith((",", ";", ":", "—", "-")):
             continue
@@ -1951,6 +1975,27 @@ def telegram_implicit_lead(text):
         # The start of a quoted title such as «По итогам года» is not a new
         # explanatory paragraph; do not cut inside a still-open quotation.
         if lead.count("«") > lead.count("»"):
+            continue
+        return lead
+    # Less frequent case: a second complete sentence starts with a named
+    # institution, not a stereotypical lead-in ("По итогам", "Об этом").
+    # Require an action in BOTH clauses; never split solely at a proper name.
+    for m in _TELEGRAM_FOLLOWUP_ORG.finditer(text):
+        lead = text[:m.start()].rstrip()
+        followup = text[m.end():]
+        if len(lead) < 55 or len(lead.split()) < 8:
+            continue
+        if lead.endswith((",", ";", ":", "—", "-")):
+            continue
+        if _TELEGRAM_INCOMPLETE_CLAUSE.search(lead):
+            continue
+        if lead.count("«") > lead.count("»"):
+            continue
+        if not _TELEGRAM_COMPLETED_ACTION.search(lead):
+            continue
+        # A fresh predicate must belong to the second institution, not to a
+        # distant later paragraph. The 110-char window covers names/"имени".
+        if not _TELEGRAM_FOLLOWUP_ACTION.search(followup[:110]):
             continue
         return lead
     return text

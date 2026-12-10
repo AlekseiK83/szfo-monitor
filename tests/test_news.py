@@ -2919,3 +2919,266 @@ class TestTelegramInstitutionFollowupWithoutPunctuation20261210(unittest.TestCas
         title = ('Ансамбль «Русский Север» представил проект нового концерта '
                  'Вологодская областная филармония имени Валерия Гаврилина')
         self.assertEqual(nm.telegram_post_title(title), title)
+
+
+class TestUnplannedEditorialAuditRelease20261210(unittest.TestCase):
+    """Archive-driven failures from the 10 December full-repository review."""
+
+    @staticmethod
+    def ev(title, region="Республика Коми", day="2026-12-03",
+           person="", summary="", event_type="appointment"):
+        return {
+            "title": title, "summary": summary, "person": person,
+            "type": event_type, "level": "head", "org_class": "gov",
+            "region": region, "date": day, "source_id": "test", "source": "Тест",
+            "link": "https://example.org/" + str(abs(hash(title))),
+            "orgs": [], "rank": 3,
+        }
+
+    def test_01_archive_comment_on_unknown_governor_is_not_appointment(self):
+        t = "Сергей Дубовой: имя врио губернатора Мурманской области станет сюрпризом"
+        self.assertIsNone(nm.detect_all(t, "", ORGS))
+
+    def test_02_archive_medical_team_started_work_not_staff_appointment(self):
+        t = "Вологодский медицинский десант приступил к работе в зоне СВО"
+        s = "Об этом сообщил губернатор области Георгий Филимонов"
+        self.assertIsNone(nm.detect_all(t, s, ORGS))
+
+    def test_03_archive_social_network_followers_not_staff_appointment(self):
+        t = "Ленобласть освоила лайк, шер и репост"
+        s = "Глава Ленинградской области Александр Дрозденко стал первым руководителем региона по числу подписчиков"
+        self.assertIsNone(nm.detect_all(t, s, ORGS))
+
+    def test_04_future_sports_leadership_without_confirmed_order_is_speculation(self):
+        t = "Футболист Александр Кержаков возглавит комитет по физкультуре и спорту Ленобласти"
+        self.assertIsNone(nm.detect_all(t, "", ORGS))
+        self.assertIsNone(nm.detect_all(
+            "В ожидании легенды футбола. Ленобласть эффектно меняет спортивный кадр",
+            "Губернатор заявил, что нового руководителя комитета могут представить позднее", ORGS))
+
+    def test_05_real_executive_start_of_work_is_preserved(self):
+        t = "Новый начальник Карельской таможни приступил к работе"
+        self.assertEqual(nm.detect_all(t, "", ORGS)["type"], "appointment")
+
+    def test_06_real_management_change_can_have_vague_headline(self):
+        t = '«МегаФон» сменил руководство офиса на Северо-Западе'
+        s = ('Максим Токаренко назначен директором по региональному развитию МегаФона '
+             'в Северо-Западном федеральном округе вместо Анны Часовенной, ' 
+             'сообщили в компании.')
+        self.assertEqual(nm.detect_all(t, s, ORGS)["type"], "appointment")
+
+    def test_07_real_completed_role_with_speculation_in_background_survives(self):
+        t = "В Псковской области назначили нового начальника управления"
+        s = "Ранее СМИ обсуждали возможные кандидатуры"
+        self.assertEqual(nm.detect_all(t, s, ORGS)["type"], "appointment")
+
+    def test_08_kkomi_veterinary_same_office_aliases(self):
+        a = self.ev("Назначен новый начальник Управления ветеринарии Коми")
+        b = self.ev("В Управлении ветеринарии Коми сменился руководитель")
+        self.assertEqual(nm.unique_regional_office(a), "vet_chief")
+        self.assertTrue(nm.similar(a, b))
+
+    def test_09_murmansk_arbitration_court_same_office_aliases(self):
+        a = self.ev("Смирников возглавил арбитражный суд Мурманской области по указу Путина",
+                    region="Мурманская область", day="2026-11-26")
+        b = self.ev("Путин назначил председателя Арбитражного суда Заполярья",
+                    region="Мурманская область", day="2026-11-26",
+                    person="Алексей Смирников",
+                    summary="Назначен председателем Арбитражного суда Мурманской области")
+        self.assertTrue(nm.similar(a, b))
+        merged, _ = nm.reconcile([a, b], {"organizations": ORGS, "sources": []})
+        self.assertEqual(len(merged), 1)
+
+    def test_10_different_named_heads_are_not_merged(self):
+        a = self.ev("Иванов возглавил Арбитражный суд Мурманской области",
+                    region="Мурманская область", person="Алексей Иванов")
+        b = self.ev("Петров назначен председателем Арбитражного суда Мурманской области",
+                    region="Мурманская область", person="Андрей Петров")
+        self.assertFalse(nm.similar(a, b))
+        self.assertFalse(set(nm.event_keys(a)) & set(nm.event_keys(b)))
+
+    def test_11_deputy_is_not_head_of_unique_office(self):
+        chief = self.ev("Назначен начальник Управления ветеринарии Коми")
+        deputy = self.ev("Назначен заместитель начальника Управления ветеринарии Коми")
+        self.assertEqual(nm.unique_regional_office(deputy), "")
+        self.assertFalse(nm.similar(chief, deputy))
+
+    def test_12_different_regions_are_distinct(self):
+        a = self.ev("Назначен начальник Управления ветеринарии Коми")
+        b = self.ev("Назначен начальник Управления ветеринарии Карелии", region="Республика Карелия")
+        self.assertFalse(nm.similar(a, b))
+
+    def test_13_office_appointment_later_than_ten_days_is_new(self):
+        a = self.ev("Назначен начальник Управления ветеринарии Коми", day="2026-11-01")
+        b = self.ev("В Управлении ветеринарии Коми сменился руководитель", day="2026-12-03")
+        self.assertFalse(nm.similar(a, b))
+
+    def test_14_single_unique_office_pair_reconciles(self):
+        a = self.ev("Назначен новый начальник Управления ветеринарии Коми")
+        b = self.ev("В Управлении ветеринарии Коми сменился руководитель")
+        merged, _ = nm.reconcile([a, b], {"organizations": ORGS, "sources": []})
+        self.assertEqual(len(merged), 1)
+
+    def test_15_archive_leading_timestamp_removed(self):
+        from unittest.mock import patch
+        old = self.ev("11:21 В Архангельской области назначили нового начальника регионального управления ФСБ",
+                      region="Архангельская область", day="2026-12-08")
+        kept, _ = nm.reconcile([old], {"organizations": ORGS, "sources": []})
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["title"],
+                         "В Архангельской области назначили нового начальника регионального управления ФСБ")
+
+    def test_16_publication_rubrics_removed_only_from_known_sources(self):
+        self.assertEqual(
+            nm.remove_source_tail("Анжелика Гуденко возглавит комитет мэрии Петрозаводска Фактор", "gnews_kar"),
+            "Анжелика Гуденко возглавит комитет мэрии Петрозаводска")
+        self.assertEqual(
+            nm.remove_source_tail("Заксобрание Ленобласти утвердило заместителя губернатора СМИ о нас", "lo_zaks"),
+            "Заксобрание Ленобласти утвердило заместителя губернатора")
+        self.assertEqual(nm.remove_source_tail("Важный Фактор", "another_source"), "Важный Фактор")
+
+    def test_17_url_allowlist_valid_sites(self):
+        for value in ("https://t.me/informpskov/99789", "http://news.example.ru/1?x=2&y=4",
+                      "https://news.google.com/rss/articles/abc?oc=5"):
+            with self.subTest(value=value):
+                self.assertEqual(nm.safe_news_url(value), value)
+
+    def test_18_url_allowlist_blocks_unsafe_schemes_and_controls(self):
+        for value in ("javascript:alert(1)", "data:text/html,x", "file:///etc/passwd",
+                      "//evil.example/a", "https://example.org/a\r\nX:bad",
+                      "https://example.org/a b", "https://example.org\\@host.invalid/a",
+                      "https://u:p@example.org/a", "https://example.org:garbage/a", ""):
+            with self.subTest(value=value):
+                self.assertFalse(nm.safe_news_url(value))
+
+    def test_19_renderer_never_renders_unsafe_href(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as td:
+            file = Path(td) / "news.html"
+            ev = self.ev("Назначен начальник Управления ветеринарии Коми")
+            ev["link"] = 'javascript:alert(1)'
+            with patch.object(nm, "PAGE_FILE", file):
+                nm.render_page([ev], nm.g.msk_today())
+            page = file.read_text(encoding="utf-8")
+            self.assertNotIn('href="javascript:', page)
+            self.assertIn('Назначен начальник Управления ветеринарии Коми', page)
+
+    def test_20_rebuild_removes_ghost_seen_key(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as td:
+            root = Path(td)
+            sources, events, seen = (root / "sources.json", root / "events.json", root / "seen.json")
+            sources.write_text(json.dumps({"sources": [], "organizations": ORGS}, ensure_ascii=False), encoding="utf-8")
+            false = self.ev("Ленобласть освоила лайк, шер и репост", region="Ленинградская область",
+                            day="2026-12-01", summary="Губернатор Дрозденко стал первым руководителем по числу подписчиков")
+            events.write_text(json.dumps([false], ensure_ascii=False), encoding="utf-8")
+            ghost = nm.event_keys(false)[0]
+            seen.write_text(json.dumps({ghost: "2026-12-01", "unrelated:ghost": "2026-12-01"}), encoding="utf-8")
+            with patch.object(nm, "SOURCES_FILE", sources), patch.object(nm, "EVENTS_FILE", events), \
+                 patch.object(nm, "SEEN_FILE", seen), patch.object(nm, "render_page", return_value=None), \
+                 patch("sys.argv", ["news_monitor.py", "--rebuild"]):
+                nm.main()
+            self.assertEqual(json.loads(events.read_text(encoding="utf-8")), [])
+            self.assertEqual(json.loads(seen.read_text(encoding="utf-8")), {})
+
+    def test_21_reconcile_discards_unsafe_saved_links(self):
+        false = self.ev("Назначен начальник Управления ветеринарии Коми")
+        false["link"] = "javascript:alert(1)"
+        kept, _ = nm.reconcile([false], {"organizations": ORGS, "sources": []})
+        self.assertEqual(kept, [])
+
+    def test_22_safe_article_links_preserve_html_escaping(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as td:
+            page_file = Path(td) / "news.html"
+            ev = self.ev("Назначен начальник Управления ветеринарии Коми")
+            ev["link"] = "https://example.org/news?id=123&lang=ru"
+            with patch.object(nm, "PAGE_FILE", page_file):
+                nm.render_page([ev], nm.g.msk_today())
+            page = page_file.read_text(encoding="utf-8")
+            self.assertIn('href="https://example.org/news?id=123&amp;lang=ru"', page)
+
+    def test_23_positive_source_title_remains_intact(self):
+        t = "Путин назначил нового председателя Арбитражного суда Мурманской области"
+        det = nm.detect_all(t, "", ORGS)
+        self.assertIsNotNone(det)
+        self.assertEqual(det["type"], "appointment")
+
+    def test_24_an_ordinary_gov_decree_is_not_lost(self):
+        t = "В Мурманской области назначили нового начальника регионального управления ФСБ"
+        self.assertEqual(nm.detect_all(t, "", ORGS)["type"], "appointment")
+
+
+class TestSeasonalLocalOpeningAudit20261210(unittest.TestCase):
+    def test_01_holiday_light_display_is_not_regional_launch(self):
+        t = '«Портал в Новый год» открыт в центре Пскова!'
+        s = ('Светящийся тоннель из искусственной еловой хвои и гирлянд '
+             'появился у Дома Брылкина в Пскове.')
+        det = nm.detect_all(t, s, ORGS)
+        self.assertIsNotNone(det)
+        self.assertEqual(det["type"], "launch")
+        ok, reason = nm.event_relevance(t, s, det, {"region": "Псковская область"}, ORGS)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "routine_seasonal_decoration_not_significant_launch")
+
+    def test_02_industrial_opening_not_suppressed_by_holiday_words(self):
+        t = 'В Ленинградской области открыли новый производственный комплекс компании Севен'
+        s = 'Проект завершили накануне новогодних праздников.'
+        det = nm.detect_all(t, s, ORGS)
+        self.assertIsNotNone(det)
+        self.assertFalse(nm.routine_seasonal_display(t, s))
+
+
+class TestUnplannedAuditEndToEnd20261210(unittest.TestCase):
+    """A new run must respect earlier editorial decisions and URL controls."""
+
+    def _run_in_isolation(self, source_item, stored=None, day="2026-12-08"):
+        import tempfile
+        from datetime import date
+        names = ('SOURCES_FILE', 'DATA_DIR', 'EVENTS_FILE', 'SEEN_FILE',
+                 'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source')
+        original = tuple(getattr(nm, n) for n in names)
+        src = {'id': 'test_komi', 'name': 'Источник Коми', 'region': 'Республика Коми',
+               'type': 'rss', 'url': 'https://example.org/rss.xml', 'rank': 3, 'enabled': True}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            try:
+                nm.DATA_DIR = root / 'news'
+                nm.DATA_DIR.mkdir()
+                nm.SOURCES_FILE = root / 'sources.json'
+                nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+                nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+                nm.FEEDS_CACHE = nm.DATA_DIR / 'feeds.json'
+                nm.RUN_SUMMARY = root / 'summary.json'
+                nm.PAGE_FILE = root / 'news.html'
+                nm.save_json(nm.SOURCES_FILE, {'sources': [src], 'organizations': ORGS})
+                nm.save_json(nm.EVENTS_FILE, stored or [])
+                nm.fetch_source = lambda source, cache: ([source_item], 'ok') if source['id'] == 'test_komi' else ([], 'ok')
+                with patch('news_diagnostics.TRACE_FILE', root / 'trace.json'):
+                    fresh, _ = nm.run(today=date.fromisoformat(day), verbose=False)
+                return fresh, nm.load_json(nm.EVENTS_FILE, []), nm.load_json(nm.RUN_SUMMARY, {})
+            finally:
+                for name, value in zip(names, original):
+                    setattr(nm, name, value)
+
+    def test_01_same_office_five_days_later_is_not_resent(self):
+        previous = TestUnplannedEditorialAuditRelease20261210.ev(
+            'Назначен новый начальник Управления ветеринарии Коми',
+            day='2026-12-03')
+        previous['source_id'] = 'test_komi'
+        incoming = {'title': 'В Управлении ветеринарии Коми сменился руководитель',
+                    'summary': '', 'link': 'https://example.org/new-post',
+                    'date': '2026-12-08'}
+        fresh, stored, summary = self._run_in_isolation(incoming, [previous])
+        self.assertEqual(fresh, [])
+        self.assertEqual(len(stored), 1)
+        self.assertGreaterEqual(summary['diagnostics']['duplicates'], 1)
+
+    def test_02_external_script_link_is_not_saved_or_sent(self):
+        incoming = {'title': 'Назначен новый начальник Управления ветеринарии Коми',
+                    'summary': '', 'link': 'javascript:alert(1)',
+                    'date': '2026-12-08'}
+        fresh, stored, summary = self._run_in_isolation(incoming)
+        self.assertEqual(fresh, [])
+        self.assertEqual(stored, [])
+        self.assertEqual(summary['diagnostics']['rejection_reasons']['invalid_article_url'], 1)

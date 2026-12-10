@@ -33,8 +33,8 @@
   },
   {
    "id": "kommersant_spb",
-   "status": "rss 140",
-   "items": 140
+   "status": "rss 144",
+   "items": 144
   },
   {
    "id": "vedomosti",
@@ -83,8 +83,8 @@
   },
   {
    "id": "spbdnevnik",
-   "status": "html 55",
-   "items": 55
+   "status": "html 54",
+   "items": 54
   },
   {
    "id": "genproc_78",
@@ -98,8 +98,8 @@
   },
   {
    "id": "lo_tg",
-   "status": "telegram 7",
-   "items": 7
+   "status": "telegram 10",
+   "items": 10
   },
   {
    "id": "lo_zaks",
@@ -108,8 +108,8 @@
   },
   {
    "id": "47news",
-   "status": "html 117",
-   "items": 117
+   "status": "html 116",
+   "items": 116
   },
   {
    "id": "online47",
@@ -133,8 +133,8 @@
   },
   {
    "id": "region29",
-   "status": "html 74",
-   "items": 74
+   "status": "html 73",
+   "items": 73
   },
   {
    "id": "news29",
@@ -148,8 +148,8 @@
   },
   {
    "id": "vol_gub_tg",
-   "status": "telegram 7",
-   "items": 7
+   "status": "telegram 8",
+   "items": 8
   },
   {
    "id": "newsvo",
@@ -178,8 +178,8 @@
   },
   {
    "id": "newkaliningrad",
-   "status": "rss 107",
-   "items": 107
+   "status": "rss 106",
+   "items": 106
   },
   {
    "id": "genproc_39",
@@ -223,8 +223,8 @@
   },
   {
    "id": "stolicaonego",
-   "status": "html 17",
-   "items": 17
+   "status": "html 18",
+   "items": 18
   },
   {
    "id": "genproc_10",
@@ -323,13 +323,13 @@
   },
   {
    "id": "online47_tg",
-   "status": "telegram 8",
-   "items": 8
+   "status": "telegram 9",
+   "items": 9
   },
   {
    "id": "lentv24_tg",
-   "status": "telegram 15",
-   "items": 15
+   "status": "telegram 13",
+   "items": 13
   },
   {
    "id": "stolicaonego_tg",
@@ -353,8 +353,8 @@
   },
   {
    "id": "vol_gov2_tg",
-   "status": "telegram 5",
-   "items": 5
+   "status": "telegram 6",
+   "items": 6
   },
   {
    "id": "mchs_10_tg",
@@ -373,13 +373,13 @@
   },
   {
    "id": "gnews_spb",
-   "status": "rss 54",
-   "items": 54
+   "status": "rss 53",
+   "items": 53
   },
   {
    "id": "gnews_lo",
-   "status": "rss 42",
-   "items": 42
+   "status": "rss 41",
+   "items": 41
   },
   {
    "id": "gnews_arh",
@@ -398,13 +398,13 @@
   },
   {
    "id": "gnews_mur",
-   "status": "rss 53",
-   "items": 53
+   "status": "rss 52",
+   "items": 52
   },
   {
    "id": "gnews_kar",
-   "status": "rss 22",
-   "items": 22
+   "status": "rss 23",
+   "items": 23
   },
   {
    "id": "gnews_psk",
@@ -413,13 +413,13 @@
   },
   {
    "id": "gnews_komi",
-   "status": "rss 33",
-   "items": 33
+   "status": "rss 32",
+   "items": 32
   },
   {
    "id": "gnews_nov",
-   "status": "rss 19",
-   "items": 19
+   "status": "rss 20",
+   "items": 20
   },
   {
    "id": "rosbalt",
@@ -725,6 +725,76 @@
   },
   "4cfacd5c118439d465e8": {
    "source": "government",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "fa3e4b500ad8a7891be2": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "d97a3a00ad74bb1591bd": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "2df74b59ef3b0aaa9889": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "6b57e4fca75c2648257c": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "5522214d8f7d7265d2a3": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "8a064b681d16076f7d28": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "df5cd2750c669cee9425": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "e5e9d13e2c1ba577e9e0": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "0b7e3eed064ab7447d01": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "6ff0d1c3c62c6e7ea352": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "1da34c6a759e8b3e926a": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "b4a9fc8ad84befb66134": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "b4ffb432ca96e8ab7087": {
+   "source": "tass",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "6f9ea1b63b908e29dcc5": {
+   "source": "tass",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -1158,73 +1228,83 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "01afedfa5ce9940d1146": {
-   "source": "tass",
+  "63254c12479d0c56e6f5": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "3e0e277ff5db188781d4": {
-   "source": "tass",
+  "54340dd156a1f9738df6": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "b646fc9ee17dc07cdb1c": {
-   "source": "tass",
+  "ef0e7c2363badc891812": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "76dc331b7a02b8435fcd": {
-   "source": "tass",
+  "6cd9f73efefbf1630b69": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "a424e1849a99f1d1f7ec": {
-   "source": "tass",
+  "9bd3a503020800e36a30": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "bb3989ed276060f25e8b": {
-   "source": "tass",
+  "14ca347625f26407f1ca": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "94a4c3cf7b9f1e0344ba": {
-   "source": "tass",
+  "59855ae9da0289f3e211": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "03519c25f3a799afe9fa": {
-   "source": "tass",
+  "b43f38fa50361e641d9d": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "5efe19298d960d994a02": {
-   "source": "tass",
+  "047cfed98cf01ff21144": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "1c69d9ef611c8f86150d": {
-   "source": "tass",
+  "d865c656e4b501f76929": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "390797a918b13b260243": {
-   "source": "tass",
+  "3c0449eefa98e5a313be": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "11bbe7e1ac0876d97a8c": {
-   "source": "tass",
+  "9a5ea8110af7072d02e5": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "7ae82f37b687bb644a5e": {
-   "source": "tass",
+  "17b56d6cc741f4e3d42d": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "962e9d9f01ab98df1556": {
-   "source": "tass",
+  "0bd9d441f065e5709523": {
+   "source": "ria",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "08aed52fd0cc73906f18": {
+   "source": "ria",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "541f91949a77d3230b2b": {
+   "source": "ria",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -1608,83 +1688,23 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "c50194058a82cea113e0": {
-   "source": "ria",
+  "934e8e4092180dcaaef7": {
+   "source": "interfax",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "2f003a0a894fe772874b": {
-   "source": "ria",
+  "ee212b9f6fb49ea6a6e6": {
+   "source": "interfax",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "dca16ba4978c5f7d98f7": {
-   "source": "ria",
+  "3cf730395954821d03b4": {
+   "source": "interfax",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "806198f268fbff3eecaf": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "4ad7518cf25d9e1692d4": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "52367516d3fd8f5e15e0": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "82af80030eb2d8d6941f": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "16a241adcaaaf739d917": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "86059c4d054bb4fa1bd9": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "fc9559672b36cf5e12ac": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c88ee4d8c22a71ed363b": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "a89a4fee8ebabf902860": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "96e828ff74eb330c7f6f": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "42720dddcf80d0d75049": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "19d23f38c942ada0b43c": {
-   "source": "ria",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "6e36757f5c858f0362f0": {
-   "source": "ria",
+  "4468d71b951238a20658": {
+   "source": "interfax",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -1793,30 +1813,30 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "935e8cb335a75fc9653c": {
-   "source": "interfax",
+  "260b36249cf7569eecf6": {
+   "source": "kommersant_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "35e1269c1a16b11a2e34": {
-   "source": "interfax",
+  "5a83c4e08189a79b1959": {
+   "source": "kommersant_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "5d336e2f119c15f562c8": {
-   "source": "interfax",
+  "229deb77f12332d31a67": {
+   "source": "kommersant_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "a596ca112408872636cb": {
-   "source": "interfax",
+  "02821f9110a8dcdca9f8": {
+   "source": "kommersant_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "b3812d398169b8fc7022": {
    "source": "kommersant_spb",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   "14b0120923f9283774d8": {
    "source": "kommersant_spb",
@@ -2510,6 +2530,11 @@
   },
   "88a49c0124e577723527": {
    "source": "kommersant_spb",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "1b532b9d8eeb30f909d6": {
+   "source": "vedomosti",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -3508,8 +3533,13 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "e86a138bd2ed4da73b27": {
-   "source": "vedomosti",
+  "2fd8e6bfaa783d1ea3c8": {
+   "source": "abnews",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "328b880110fff5e124e5": {
+   "source": "abnews",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -4003,16 +4033,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "4e346282940881bf1410": {
-   "source": "abnews",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "b9e3edcae3ab9ab12289": {
-   "source": "abnews",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "5b90d50ae4ae15af84af": {
    "source": "sledcom_tg",
    "status": "not_detected",
@@ -4258,12 +4278,12 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "9dddfcbbfce5a3ed2a9d": {
+  "5ca0ec45111247840ba9": {
    "source": "rosguard",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "5ca0ec45111247840ba9": {
+  "9dddfcbbfce5a3ed2a9d": {
    "source": "rosguard",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -4305,11 +4325,6 @@
   },
   "c002f73252958ebd377d": {
    "source": "rosguard",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c5c97fa36c31e67586e9": {
-   "source": "spb_smolny_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -4408,6 +4423,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "d86856990841c10a4cf0": {
+   "source": "spb_smolny_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "2f6fb828402969c3e156": {
    "source": "spb_beglov_tg",
    "status": "not_detected",
@@ -4430,6 +4450,16 @@
   },
   "eb23e3383089f92a6e0d": {
    "source": "spb_beglov_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "69eed8aa1818e1f2c6f9": {
+   "source": "dp",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "ba5d28459a322e28e2e7": {
+   "source": "dp",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -4923,13 +4953,28 @@
    "status": "duplicate",
    "reason": "same_event_existing_or_in_run"
   },
-  "71dfbac233faaf2de42c": {
-   "source": "dp",
+  "3ae25f31662f9251e3a8": {
+   "source": "spbdnevnik",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "1994c97a0ceb92838822": {
-   "source": "dp",
+  "89fdb052fc85fea830ef": {
+   "source": "spbdnevnik",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "0b8499999a67f929a473": {
+   "source": "spbdnevnik",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "a42b6524b646505e6655": {
+   "source": "spbdnevnik",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "99aae1c155fae8600840": {
+   "source": "spbdnevnik",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -5033,27 +5078,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "37184820fdbf99671614": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "d4ce6388579a424fe5cf": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "1626c2b9dd94b5af2d42": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "8ca4aad9f6dc77ab5059": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "dc4e7d6e2a4ef5a926b6": {
+  "085f8af99ebcda322eac": {
    "source": "spbdnevnik",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -5064,11 +5089,6 @@
    "reason": "event_not_recognized"
   },
   "e81c620546e19d5a7c6a": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c73138261c24c6219485": {
    "source": "spbdnevnik",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -5084,11 +5104,6 @@
    "reason": "event_not_recognized"
   },
   "415bb396c7fbf3040f6d": {
-   "source": "spbdnevnik",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "71f53b0aa69446c7cbb3": {
    "source": "spbdnevnik",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -5853,11 +5868,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "0082ce845f386f919df4": {
-   "source": "lo_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "c8ff5396c801ecdf7ace": {
    "source": "lo_tg",
    "status": "not_detected",
@@ -5884,6 +5894,26 @@
    "reason": "event_not_recognized"
   },
   "cd07a4c561dc83da60b8": {
+   "source": "lo_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "dac78a7d67a6f0e4da30": {
+   "source": "lo_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "08147cd5de8d45cf40d3": {
+   "source": "lo_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "b4ce01cf7a30011ddcd7": {
+   "source": "lo_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "f914c0fc77c572adc3fa": {
    "source": "lo_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6109,6 +6139,16 @@
    "reason": "event_not_recognized"
   },
   "6862c312d09bced10d8e": {
+   "source": "47news",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "cbda60dc6c2ed65c93a0": {
+   "source": "47news",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "e0406cc2894f05805d32": {
    "source": "47news",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6598,16 +6638,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "2b94e008b8f7553c7c12": {
-   "source": "47news",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "8ab3e742982ee0867a37": {
-   "source": "47news",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "90ab7882da1f25710466": {
    "source": "47news",
    "status": "not_detected",
@@ -6628,12 +6658,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "436bd740615f6b0ad960": {
-   "source": "47news",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c4660db8de4f03ef86ff": {
+  "aae115b07457e8163f3c": {
    "source": "47news",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6643,12 +6668,12 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "be8f38048ffe14eaf5d6": {
+  "c4660db8de4f03ef86ff": {
    "source": "47news",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "f2dd115192032dfd48cf": {
+  "be8f38048ffe14eaf5d6": {
    "source": "47news",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6703,27 +6728,27 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "9dba2621df251e61cbc7": {
+   "source": "online47",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "bd22554e813351e92b92": {
+   "source": "online47",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "187ffd35a96be9c40818": {
+   "source": "online47",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "c759d2d84ae058a8d1a8": {
    "source": "online47",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "215703bf8c6b709901c2": {
-   "source": "online47",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "342444032d51b7fcdfc6": {
-   "source": "online47",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "2bffebdd899bb9f45a1d": {
-   "source": "online47",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "b0f7d16a3f7a41aaf4ca": {
    "source": "online47",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6818,22 +6843,22 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "aa163defd8f80a24ae46": {
-   "source": "online47",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "16000e4277079aadd36e": {
    "source": "online47",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "4e1838f4faad47d7ea18": {
+  "b2d61c4f1f462087afe6": {
    "source": "online47",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "b2d61c4f1f462087afe6": {
+  "2bffebdd899bb9f45a1d": {
+   "source": "online47",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "4e1838f4faad47d7ea18": {
    "source": "online47",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -6985,6 +7010,11 @@
   },
   "95b41beab84868504d4f": {
    "source": "arh_gub_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "d895472d1674aca6529b": {
+   "source": "29ru",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -7468,11 +7498,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "842d7f2eff7995865fee": {
-   "source": "29ru",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "096ac47e3a81845e1d1e": {
    "source": "region29",
    "status": "not_detected",
@@ -7499,6 +7524,16 @@
    "reason": "event_not_recognized"
   },
   "881421305619cf9fc165": {
+   "source": "region29",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "49457ed43f9f0d2d8586": {
+   "source": "region29",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "72348a089e269b3eb8e6": {
    "source": "region29",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -7544,11 +7579,6 @@
    "reason": "event_not_recognized"
   },
   "314c8c34915743fd2ff8": {
-   "source": "region29",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "fbeb03c6855232fde267": {
    "source": "region29",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -7643,7 +7673,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "ebc5d542a976cf32a075": {
+  "fbeb03c6855232fde267": {
    "source": "region29",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -7679,16 +7709,6 @@
    "reason": "event_not_recognized"
   },
   "66cbee451c380e2cb208": {
-   "source": "region29",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "7268e6ffb12e54149404": {
-   "source": "region29",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "e1512310c02b579b0665": {
    "source": "region29",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -7833,13 +7853,18 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "b514858f47d1719a3f1d": {
+  "7268e6ffb12e54149404": {
    "source": "region29",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "e453ac7dc49a4c39f0d4": {
    "source": "region29",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "3c4c975a2e8e41c24b48": {
+   "source": "news29",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -7859,11 +7884,6 @@
    "reason": "event_not_recognized"
   },
   "d1c29f59d8537d7b3487": {
-   "source": "news29",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "5b914a605cb8a26eb6e6": {
    "source": "news29",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -8084,6 +8104,11 @@
    "reason": "event_not_recognized"
   },
   "ef9f2de26147cf166e3f": {
+   "source": "vol_gub_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "737efd7df2cb18d9c544": {
    "source": "vol_gub_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -8353,6 +8378,16 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "2526ee9a2302d9789975": {
+   "source": "krassever",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "008d659c741fe546fbaf": {
+   "source": "krassever",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "b833eb7a313c2ef2dd56": {
    "source": "krassever",
    "status": "not_detected",
@@ -8589,16 +8624,6 @@
    "reason": "event_not_recognized"
   },
   "2535e955cf38dd464fa1": {
-   "source": "krassever",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "43627210f8c7fd176eb1": {
-   "source": "krassever",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "daa66b8411dacbc13231": {
    "source": "krassever",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -9853,11 +9878,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "747ea6273c537811bcf3": {
-   "source": "newkaliningrad",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "717c599506cb0b00a955": {
    "source": "genproc_39",
    "status": "not_detected",
@@ -10423,6 +10443,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "100cb90b2f9541ed3992": {
+   "source": "severpost",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "bdbfc813d6dd69f00dd8": {
    "source": "severpost",
    "status": "not_detected",
@@ -10564,11 +10589,6 @@
    "reason": "event_not_recognized"
   },
   "0821ba8dc0a552fb34b5": {
-   "source": "severpost",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "414870b26909270d70dc": {
    "source": "severpost",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -10772,6 +10792,11 @@
    "source": "kar_tg",
    "status": "old",
    "reason": "outside_freshness_window"
+  },
+  "0f05fe92f911b25338dc": {
+   "source": "stolicaonego",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
   },
   "ed24ae63d49e1b949a9b": {
    "source": "stolicaonego",
@@ -11388,6 +11413,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "7fabc2b399afbdebb019": {
+   "source": "bnkomi",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "a91e11c9ee60c6cf02ee": {
    "source": "bnkomi",
    "status": "not_detected",
@@ -11415,8 +11445,8 @@
   },
   "5f699600cca6a259ecbc": {
    "source": "bnkomi",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   "b2005a0b47b9dd076392": {
    "source": "bnkomi",
@@ -11480,16 +11510,6 @@
   },
   "d2e9d5d8cee76761776a": {
    "source": "bnkomi",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "b4cbbcf327bb80e40086": {
-   "source": "bnkomi",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "f4d236dd6b884d195e85": {
-   "source": "bnkomi_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -11588,6 +11608,16 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "4d464327ec4f60a88b3e": {
+   "source": "bnkomi_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "7e134db20cedf6e925e2": {
+   "source": "komiinform",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "674c712935383dd0127d": {
    "source": "komiinform",
    "status": "not_detected",
@@ -11620,8 +11650,8 @@
   },
   "5ddf4333fa7ba9171ce1": {
    "source": "komiinform",
-   "status": "new",
-   "reason": ""
+   "status": "relevance_rejected",
+   "reason": "temporary_exhibition_not_significant_facility_launch"
   },
   "8a2648fb92cd2ab9866b": {
    "source": "komiinform",
@@ -11679,11 +11709,6 @@
    "reason": "same_event_existing_or_in_run"
   },
   "a52dd12554240367da15": {
-   "source": "komiinform",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "8f338c99caf5da087795": {
    "source": "komiinform",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -12278,6 +12303,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "57dd2e05f2509348eed3": {
+   "source": "53news",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "d8b9fb7a1d178ca90235": {
    "source": "53news",
    "status": "not_detected",
@@ -12469,11 +12499,6 @@
    "reason": "event_not_recognized"
   },
   "b49377071278c52e0fc3": {
-   "source": "53news",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "ef171595365440516acf": {
    "source": "53news",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -13158,18 +13183,8 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "0de647dcd495bb420e17": {
-   "source": "lentv24_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c9d670ed571e7dfea05d": {
-   "source": "lentv24_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "362be4eb92210a7fb035": {
-   "source": "lentv24_tg",
+  "817f59e75ea276491e2e": {
+   "source": "online47_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -13229,6 +13244,11 @@
    "reason": "event_not_recognized"
   },
   "77545e92adc137e49ae4": {
+   "source": "lentv24_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "d11fd89c9a34cae11c6f": {
    "source": "lentv24_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -13303,21 +13323,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "fee33308944914a3b787": {
-   "source": "informpskov_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "182786e7ae3d4bb10b2e": {
-   "source": "informpskov_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "ae56cb5a92ce2bc6844c": {
-   "source": "informpskov_tg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "d335d1a43454d87bcdc5": {
    "source": "informpskov_tg",
    "status": "not_detected",
@@ -13363,8 +13368,18 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "b4d2759dd4c214f9626c": {
-   "source": "komiinform_tg",
+  "6d013a9c61f26c7b7d1f": {
+   "source": "informpskov_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "39d0992e8adcd8c82361": {
+   "source": "informpskov_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "5fadb3625455a273c409": {
+   "source": "informpskov_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -13430,8 +13445,8 @@
   },
   "246b64069ab75c27ea55": {
    "source": "komiinform_tg",
-   "status": "new",
-   "reason": ""
+   "status": "relevance_rejected",
+   "reason": "temporary_exhibition_not_significant_facility_launch"
   },
   "7eabee04dc087efb6f1f": {
    "source": "komiinform_tg",
@@ -13459,6 +13474,11 @@
    "reason": "event_not_recognized"
   },
   "f9cf2861e6ebdce34f40": {
+   "source": "komiinform_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "42d56d808637e41913a1": {
    "source": "komiinform_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -13584,6 +13604,11 @@
    "reason": "event_not_recognized"
   },
   "6266ff296762574d93bc": {
+   "source": "vol_gov2_tg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "6646f2b8f2b8811cdfcd": {
    "source": "vol_gov2_tg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -13903,10 +13928,10 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "c825984e382ef627c56b": {
-   "source": "gnews_spb",
-   "status": "relevance_rejected",
-   "reason": "missing_regional_event_anchor"
+  "ca31dfdfc55bb9468ab3": {
+   "source": "gnews_psk",
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   "b7b9e2cf3f0adffa5eb9": {
    "source": "gnews_spb",
@@ -13943,10 +13968,10 @@
    "status": "old",
    "reason": "outside_freshness_window"
   },
-  "ca31dfdfc55bb9468ab3": {
-   "source": "gnews_psk",
-   "status": "duplicate",
-   "reason": "same_event_existing_or_in_run"
+  "c825984e382ef627c56b": {
+   "source": "gnews_spb",
+   "status": "relevance_rejected",
+   "reason": "missing_regional_event_anchor"
   },
   "9b8043d9696ecf56aced": {
    "source": "gnews_spb",
@@ -13984,21 +14009,6 @@
    "reason": "outside_freshness_window"
   },
   "4d44fa89351ca0a83062": {
-   "source": "gnews_spb",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "3b9feda0910f286ba314": {
-   "source": "gnews_spb",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "c3f9d57b29080a19ba0f": {
-   "source": "gnews_spb",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "d919ef564e297122126a": {
    "source": "gnews_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14053,15 +14063,20 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "52a0a7b25d1f71cb099f": {
+   "source": "gnews_spb",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "66ae9065a5c53de5c360": {
    "source": "gnews_spb",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "52a0a7b25d1f71cb099f": {
+  "b3c8a385a609ae04a9c8": {
    "source": "gnews_spb",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   "150d08437461bedcab48": {
    "source": "gnews_spb",
@@ -14098,6 +14113,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "697eaaa05c267765b844": {
+   "source": "gnews_spb",
+   "status": "old",
+   "reason": "outside_freshness_window"
+  },
   "a88e9c40bc3009a10566": {
    "source": "gnews_spb",
    "status": "old",
@@ -14133,7 +14153,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "b3c8a385a609ae04a9c8": {
+  "cd166674991c0b1e1ad4": {
    "source": "gnews_lo",
    "status": "duplicate",
    "reason": "same_event_existing_or_in_run"
@@ -14178,16 +14198,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "980668f7072508150a7f": {
-   "source": "gnews_lo",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "62e38b0ecba858055987": {
-   "source": "gnews_lo",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "3c43fda86764764b342e": {
    "source": "gnews_lo",
    "status": "not_detected",
@@ -14195,6 +14205,11 @@
   },
   "cf871d538ecc4393e41c": {
    "source": "gnews_vol",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "62e38b0ecba858055987": {
+   "source": "gnews_lo",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -14209,6 +14224,11 @@
    "reason": "event_not_recognized"
   },
   "825ca7980d1a62dd6ddb": {
+   "source": "gnews_lo",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "980668f7072508150a7f": {
    "source": "gnews_lo",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14285,11 +14305,6 @@
   },
   "b08365562fe619575106": {
    "source": "gnews_lo",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "369fd2844fe633e30ab2": {
-   "source": "gnews_psk",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -14408,8 +14423,8 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "4e1595ec3348c8b4339e": {
-   "source": "gnews_arh",
+  "6a2cf1c13a955d30d823": {
+   "source": "gnews_komi",
    "status": "old",
    "reason": "outside_freshness_window"
   },
@@ -14417,6 +14432,11 @@
    "source": "gnews_arh",
    "status": "not_detected",
    "reason": "event_not_recognized"
+  },
+  "4e1595ec3348c8b4339e": {
+   "source": "gnews_arh",
+   "status": "old",
+   "reason": "outside_freshness_window"
   },
   "25516d11c1416f582511": {
    "source": "gnews_arh",
@@ -14444,11 +14464,6 @@
    "reason": "event_not_recognized"
   },
   "2d6dc5782435ba6732a4": {
-   "source": "gnews_arh",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "46d2eec4f1f5e982cde6": {
    "source": "gnews_arh",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14487,6 +14502,11 @@
    "source": "gnews_arh",
    "status": "old",
    "reason": "outside_freshness_window"
+  },
+  "46999ca13f872cfe63ab": {
+   "source": "gnews_arh",
+   "status": "relevance_rejected",
+   "reason": "missing_regional_event_anchor"
   },
   "31b2fc70ae623de9e060": {
    "source": "gnews_arh",
@@ -14549,11 +14569,6 @@
    "reason": "event_not_recognized"
   },
   "06584863d9aeeec31834": {
-   "source": "gnews_arh",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "a6ed84d44bc9a9c8f39f": {
    "source": "gnews_arh",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14628,12 +14643,12 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "e8b528b6b7007fbe4a1a": {
+  "107440a5841fd881a339": {
    "source": "gnews_vol",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "8b2b74229cb9610c2c22": {
+  "e8b528b6b7007fbe4a1a": {
    "source": "gnews_vol",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14649,6 +14664,11 @@
    "reason": "event_not_recognized"
   },
   "56f2c2b4350a3c881e57": {
+   "source": "gnews_vol",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "8b2b74229cb9610c2c22": {
    "source": "gnews_vol",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14729,11 +14749,6 @@
    "reason": "event_not_recognized"
   },
   "4d7479ce901be126c3e7": {
-   "source": "gnews_vol",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "6e17b7ae557e5f0d0e29": {
    "source": "gnews_vol",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14898,17 +14913,17 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "a5202eda73b53c24c23f": {
-   "source": "gnews_klg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "5b0b25704b202caf97f6": {
    "source": "gnews_klg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "c61beda743438e67d1d7": {
+   "source": "gnews_klg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "a5202eda73b53c24c23f": {
    "source": "gnews_klg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -14968,17 +14983,17 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "d4f47fead881aa45bffb": {
+   "source": "gnews_klg",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "d208b04bdad51e1c575c": {
    "source": "gnews_klg",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "a27262feef03931bfd5c": {
-   "source": "gnews_klg",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "5740a02863d4c6d02fb2": {
    "source": "gnews_klg",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15083,6 +15098,11 @@
    "status": "old",
    "reason": "outside_freshness_window"
   },
+  "52cea5580acbe4578fbf": {
+   "source": "gnews_mur",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "3689f59ffad5ce0e3769": {
    "source": "gnews_mur",
    "status": "not_detected",
@@ -15103,22 +15123,17 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "9d0ef4a355fa7c0b7d96": {
-   "source": "gnews_mur",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
   "86d54eb405cd7f8fe216": {
    "source": "gnews_mur",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "e72b80daf789813453f9": {
+  "9d0ef4a355fa7c0b7d96": {
    "source": "gnews_mur",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "52cea5580acbe4578fbf": {
+  "e72b80daf789813453f9": {
    "source": "gnews_mur",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15152,11 +15167,6 @@
    "source": "gnews_mur",
    "status": "not_detected",
    "reason": "event_not_recognized"
-  },
-  "50c1a21175a37d63faf1": {
-   "source": "gnews_mur",
-   "status": "old",
-   "reason": "outside_freshness_window"
   },
   "5e31444ce4cbaea9bbcf": {
    "source": "gnews_mur",
@@ -15233,7 +15243,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "cf54fca434241458b330": {
+  "c2052e687aaa6296b815": {
    "source": "gnews_kar",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15243,7 +15253,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "c2052e687aaa6296b815": {
+  "cf54fca434241458b330": {
    "source": "gnews_kar",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15264,6 +15274,11 @@
    "reason": "event_not_recognized"
   },
   "f451f3b9e84b05ccbc58": {
+   "source": "gnews_kar",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  "d594211b75478381b586": {
    "source": "gnews_kar",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15343,6 +15358,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "369fd2844fe633e30ab2": {
+   "source": "gnews_psk",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "d4dd7150c2a9e1315c42": {
    "source": "gnews_psk",
    "status": "not_detected",
@@ -15394,11 +15414,6 @@
    "reason": "event_not_recognized"
   },
   "7c980a180860383eeb2e": {
-   "source": "gnews_psk",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "fcfd2ae9cb520394e178": {
    "source": "gnews_psk",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15508,6 +15523,11 @@
    "status": "old",
    "reason": "outside_freshness_window"
   },
+  "5ca9f82d93a707be683e": {
+   "source": "gnews_psk",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "c68d63f58422e394a01e": {
    "source": "gnews_psk",
    "status": "not_detected",
@@ -15558,6 +15578,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "a101659cce09202a0306": {
+   "source": "gnews_komi",
+   "status": "old",
+   "reason": "outside_freshness_window"
+  },
   "b01d0c833b31a487451c": {
    "source": "gnews_komi",
    "status": "not_detected",
@@ -15567,11 +15592,6 @@
    "source": "gnews_komi",
    "status": "old",
    "reason": "outside_freshness_window"
-  },
-  "d8355ec705b61d431872": {
-   "source": "gnews_komi",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
   },
   "f9d2389733db97359a6a": {
    "source": "gnews_komi",
@@ -15583,11 +15603,6 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "6a2cf1c13a955d30d823": {
-   "source": "gnews_komi",
-   "status": "old",
-   "reason": "outside_freshness_window"
-  },
   "aae73d473e9e0c4f70e4": {
    "source": "gnews_komi",
    "status": "old",
@@ -15597,6 +15612,11 @@
    "source": "gnews_komi",
    "status": "not_detected",
    "reason": "event_not_recognized"
+  },
+  "b0a5ef8239023ba52cac": {
+   "source": "gnews_komi",
+   "status": "old",
+   "reason": "outside_freshness_window"
   },
   "666847d1e0a7e783e7a4": {
    "source": "gnews_komi",
@@ -15622,16 +15642,6 @@
    "source": "gnews_komi",
    "status": "not_detected",
    "reason": "event_not_recognized"
-  },
-  "d65505bc440aa0b8a909": {
-   "source": "gnews_komi",
-   "status": "old",
-   "reason": "outside_freshness_window"
-  },
-  "b0a5ef8239023ba52cac": {
-   "source": "gnews_komi",
-   "status": "old",
-   "reason": "outside_freshness_window"
   },
   "b7926ecef59fec577e90": {
    "source": "gnews_komi",
@@ -15758,12 +15768,12 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "ab843511cab1c0942b00": {
+  "1604fbdbc97024e6fb4f": {
    "source": "gnews_nov",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "ffdd06990d8599451c02": {
+  "ab843511cab1c0942b00": {
    "source": "gnews_nov",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15798,6 +15808,11 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "bbeea7e4a4220405e25e": {
+   "source": "gnews_nov",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "a524a87fdf4f178e6d84": {
    "source": "gnews_nov",
    "status": "not_detected",
@@ -15828,17 +15843,17 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
+  "7c935bab11b5fbbcf041": {
+   "source": "rosbalt",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
   "8c748e4dfb1cd5b01de5": {
    "source": "rosbalt",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   "594396413e85d93b40da": {
-   "source": "rosbalt",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  "7c935bab11b5fbbcf041": {
    "source": "rosbalt",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -15898,7 +15913,7 @@
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
-  "db717c4cfcb0d4acc51d": {
+  "6e46ffc73e9b0a819b06": {
    "source": "rosbalt",
    "status": "not_detected",
    "reason": "event_not_recognized"
@@ -16379,6 +16394,118 @@
   },
   {
    "source": "tass",
+   "url": "https://tass.ru/nedvizhimost/28402695",
+   "url_hash": "fa3e4b500ad8a7891be2",
+   "title": "В Сбере видят вызов в снижении спроса на жилье",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/armiya-i-opk/28402759",
+   "url_hash": "d97a3a00ad74bb1591bd",
+   "title": "МО РФ: освобождение Зеленой Долины создает угрозу позициям ВСУ в районе Покровского",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/armiya-i-opk/28402757",
+   "url_hash": "2df74b59ef3b0aaa9889",
+   "title": "Главком ВМФ: морские стратегические ядерные силы России находятся в полной готовности",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/obschestvo/28402729",
+   "url_hash": "6b57e4fca75c2648257c",
+   "title": "Делегация учащихся и преподавателей донецких школ искусств посетила Москву",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/obschestvo/28402739",
+   "url_hash": "5522214d8f7d7265d2a3",
+   "title": "Калининградский янтарный комбинат впервые добыл самоцвет с рисунком в виде цифр",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/obschestvo/28402689",
+   "url_hash": "8a064b681d16076f7d28",
+   "title": "Несколько журналистов из регионов приехали задать Путину вопросы в нацкостюмах",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/proisshestviya/28402733",
+   "url_hash": "df5cd2750c669cee9425",
+   "title": "В Иванове более 3 тыс. человек остались без тепла",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/politika/28402701",
+   "url_hash": "e5e9d13e2c1ba577e9e0",
+   "title": "Песков рассказал, о чем бы он спросил Путина",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/mezhdunarodnaya-panorama/28402687",
+   "url_hash": "0b7e3eed064ab7447d01",
+   "title": "В Ереване из-за проблем с энергоснабжением прервалось заседание парламента",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/proisshestviya/28402731",
+   "url_hash": "6ff0d1c3c62c6e7ea352",
+   "title": "ТАСС: два человека пострадали при пожаре на складе на юге Москвы",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/politika/28402721",
+   "url_hash": "1da34c6a759e8b3e926a",
+   "title": "Главком ВМФ: ВС РФ выступают гарантами целостности территории РФ в Арктике",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/sport/28402713",
+   "url_hash": "b4a9fc8ad84befb66134",
+   "title": "The Guardian: Премию мира ФИФА не вручат в 2026 году",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/ekonomika/28402699",
+   "url_hash": "b4ffb432ca96e8ab7087",
+   "title": "МЭЦ и Федерация торгово промышленных палат Пакистана подписали соглашение о сотрудничестве",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
+   "url": "https://tass.ru/mezhdunarodnaya-panorama/28402697",
+   "url_hash": "6f9ea1b63b908e29dcc5",
+   "title": "Ле Пен объяснила свое нежелание видеть Украину в ЕС",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "tass",
    "url": "https://tass.ru/mezhdunarodnaya-panorama/28402597",
    "url_hash": "355c52e6a0181b7b8a95",
    "title": "Экс-аналитик ЦРУ призвал журналистов США чаще приезжать в Россию",
@@ -16405,7 +16532,7 @@
    "source": "tass",
    "url": "https://tass.ru/proisshestviya/28402669",
    "url_hash": "5992c2ae824171f562b5",
-   "title": "ТАСС: на тушение пожара склада на юге Москвы прибыла авиация",
+   "title": "ТАСС: к тушению пожара склада на юге Москвы привлекли авиацию",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -16429,7 +16556,7 @@
    "source": "tass",
    "url": "https://tass.ru/mezhdunarodnaya-panorama/28402665",
    "url_hash": "3aa83ee0cd755d928f74",
-   "title": "Пашинян отправится 10 декабря в РФ для участия во встречах в рамках ЕАЭС и СНГ",
+   "title": "Пашинян отправится 10 декабря в Россию на заседание межправсовета ЕАЭС",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -16533,7 +16660,7 @@
    "source": "tass",
    "url": "https://tass.ru/proisshestviya/28402571",
    "url_hash": "087cd432502e1ac5d2db",
-   "title": "В здании может находиться человек. Главное о пожаре на складе на юге Москвы",
+   "title": "Третий ранг сложности. Главное о пожаре на складе на юге Москвы",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -16541,7 +16668,7 @@
    "source": "tass",
    "url": "https://tass.ru/politika/28402607",
    "url_hash": "bc3f7ca92e205280f95d",
-   "title": "Главком ВМФ указал на рост в темпов строительства кораблей ледового класса НАТО",
+   "title": "Главком ВМФ указал на ускорение строительства ледоколов в странах НАТО",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -17066,114 +17193,130 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/obschestvo/28402365",
-   "url_hash": "01afedfa5ce9940d1146",
-   "title": "В СФ назвали хорошим результатом снижение угроз пожаров в 2026 году",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/sberbank-2137431322.html",
+   "url_hash": "63254c12479d0c56e6f5",
+   "title": "Сбербанк снизит ставки по рыночной ипотеке",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/proisshestviya/28402403",
-   "url_hash": "3e0e277ff5db188781d4",
-   "title": "ТАСС: в горящем на юге Москвы ангаре находятся баллоны с пропаном",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/snegopad-2137430557.html",
+   "url_hash": "54340dd156a1f9738df6",
+   "title": "Городские службы Москвы ликвидировали последствия снегопада",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/nedvizhimost/28400505",
-   "url_hash": "b646fc9ee17dc07cdb1c",
-   "title": "НОСТРОЙ предложил включать специалистов стройконтроля заказчика в нацреестр",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/katok-2137430160.html",
+   "url_hash": "ef0e7c2363badc891812",
+   "title": "В Москве заработали более 240 катков с искусственным льдом",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/proisshestviya/28402387",
-   "url_hash": "76dc331b7a02b8435fcd",
-   "title": "В Югре руководитель стройфирм обвиняется в хищении 120 млн рублей",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/poddubnyj-2137429978.html",
+   "url_hash": "6cd9f73efefbf1630b69",
+   "title": "Поддубный рассказал, какой вопрос планирует задать Путину",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/mezhdunarodnaya-panorama/28402345",
-   "url_hash": "a424e1849a99f1d1f7ec",
-   "title": "МВД завело дело из-за драки грузинских и сербских болельщиков в Тбилиси",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/gazoprovod-2137429644.html",
+   "url_hash": "9bd3a503020800e36a30",
+   "title": "В Москве завершили строительство газопровода в районе Вороново",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/ekonomika/28402355",
-   "url_hash": "bb3989ed276060f25e8b",
-   "title": "Акции \"Яндекса\" на Мосбирже росли на 4,3%",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/gosduma-2137429410.html",
+   "url_hash": "14ca347625f26407f1ca",
+   "title": "В Госдуму внесли проект об ограничении выплат по ОСАГО в 400 тысяч рублей",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/proisshestviya/28402383",
-   "url_hash": "94a4c3cf7b9f1e0344ba",
-   "title": "В двух округах Пермского края произошло отключение электроэнергии",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/pozhar-2137429267.html",
+   "url_hash": "59855ae9da0289f3e211",
+   "title": "В Москве при пожаре на территории бывшего завода пострадали два человека",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/proisshestviya/28402385",
-   "url_hash": "03519c25f3a799afe9fa",
-   "title": "В Кизилюрте из-за прорыва трубы без воды остались более 8 тыс. человек",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/sarov-2137427755.html",
+   "url_hash": "b43f38fa50361e641d9d",
+   "title": "В Сарове простились с погибшими сотрудниками ядерного центра",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/ekonomika/28402343",
-   "url_hash": "5efe19298d960d994a02",
-   "title": "В Киргизии заявили о стремлении довести товарооборот с Россией до $5 млрд",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/pozhar-2137427456.html",
+   "url_hash": "047cfed98cf01ff21144",
+   "title": "Площадь пожара на юге Москвы увеличилась до 1,5 тысячи квадратных метров",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/obschestvo/28402367",
-   "url_hash": "1c69d9ef611c8f86150d",
-   "title": "В Екатеринбурге замгендиректора \"Водоканала\" уволился после коммунальной аварии",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/peskov-2137426881.html",
+   "url_hash": "d865c656e4b501f76929",
+   "title": "Песков рассказал, какой бы вопрос задал Путину в ходе прямой линии",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/ekonomika/28402339",
-   "url_hash": "390797a918b13b260243",
-   "title": "\"Турпомощь\" анонсировала создание системы безопасности туризма в СНГ",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/zvuki-2137426720.html",
+   "url_hash": "3c0449eefa98e5a313be",
+   "title": "Из горящего ангара на юге Москвы доносились звуки хлопков",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/obschestvo/28402371",
-   "url_hash": "11bbe7e1ac0876d97a8c",
-   "title": "В Москве провели первую в России дистанционную роботическую операцию",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/putin-2137426466.html",
+   "url_hash": "9a5ea8110af7072d02e5",
+   "title": "Блогеры Аня Покров и Алексей Столяров пришли на прямую линию с Путиным",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/mezhdunarodnaya-panorama/28402333",
-   "url_hash": "7ae82f37b687bb644a5e",
-   "title": "В Японии утверждают, что КНДР запустила, вероятно, баллистическую ракету",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/gotovnost-2137426288.html",
+   "url_hash": "17b56d6cc741f4e3d42d",
+   "title": "Гглавком ВМФ заявил о полной готовности морских стратегических ядерных сил",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "tass",
-   "url": "https://tass.ru/nauka/28402331",
-   "url_hash": "962e9d9f01ab98df1556",
-   "title": "Karar: смоделированы три сценария возможных сильных землетрясений в Стамбуле",
+   "source": "ria",
+   "url": "https://ria.ru/20261210/mnevniki-2137426053.html",
+   "url_hash": "0bd9d441f065e5709523",
+   "title": "Мневники станут одним из новых центров экономической активности Москвы",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "ria",
+   "url": "https://ria.ru/20261210/frg-2137425723.html",
+   "url_hash": "08aed52fd0cc73906f18",
+   "title": "Глава Саксонии-Анхальт раскритиковал правительство ФРГ за траты на Украину",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "ria",
+   "url": "https://ria.ru/20261210/moskva-2137425637.html",
+   "url_hash": "541f91949a77d3230b2b",
+   "title": "К тушению ангара на юге Москвы привлекли пожарные вертолеты",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -17786,130 +17929,34 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/god-2137396111.html",
-   "url_hash": "c50194058a82cea113e0",
-   "title": "Следующий год может стать самым жарким за всю историю наблюдений",
+   "source": "interfax",
+   "url": "https://www.interfax.ru/russia/1134629",
+   "url_hash": "934e8e4092180dcaaef7",
+   "title": "В Сочи готовятся к сбору красных и голубых бананов",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/novorossiysk-2137395790.html",
-   "url_hash": "2f003a0a894fe772874b",
-   "title": "Новороссийск занял первое место по развитию предпринимательства на Кубани",
+   "source": "interfax",
+   "url": "https://www.interfax.ru/russia/1134628",
+   "url_hash": "ee212b9f6fb49ea6a6e6",
+   "title": "В Москве площадь пожара на заводе Михельсона увеличилась до 1,5 тысяч кв. метров",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/putin-2137395603.html",
-   "url_hash": "dca16ba4978c5f7d98f7",
-   "title": "Журналистов, участвующих в пресс-конференции Путина, угощают пирожками",
+   "source": "interfax",
+   "url": "https://www.interfax.ru/world/1134627",
+   "url_hash": "3cf730395954821d03b4",
+   "title": "Пашинян в четверг отправится в РФ, встреча с Путиным не запланирована",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/putin--2137395262.html",
-   "url_hash": "806198f268fbff3eecaf",
-   "title": "Путин назвал фестиваль \"Площадь искусств\" украшением культурной жизни",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/guseva-2137395036.html",
-   "url_hash": "4ad7518cf25d9e1692d4",
-   "title": "Пара из России выиграла короткую программу в Финале юниорского Гран-при",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/gostinyy-dvor-2137394860.html",
-   "url_hash": "52367516d3fd8f5e15e0",
-   "title": "Журналисты прибывают в Гостиный двор, где пройдет прямая линия с Путиным",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/ukraina-2137394736.html",
-   "url_hash": "82af80030eb2d8d6941f",
-   "title": "Ле Пен раскрыла, как Украина угрожает Франции",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/bespilotniki-2137394180.html",
-   "url_hash": "16a241adcaaaf739d917",
-   "title": "В Брянской области при атаках дронов ВСУ пострадали четыре мирных жителя",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/drony-2137393506.html",
-   "url_hash": "86059c4d054bb4fa1bd9",
-   "title": "Над Белгородской областью уничтожили 115 украинских дронов за сутки",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/elka-2137393392.html",
-   "url_hash": "fc9559672b36cf5e12ac",
-   "title": "Сергей Ситников дал старт акции \"Елка желаний\" в Костромской области",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/bpla-2137392716.html",
-   "url_hash": "c88ee4d8c22a71ed363b",
-   "title": "Над Брянской областью сбили 11 украинских дронов за сутки",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/saburov--2137392288.html",
-   "url_hash": "a89a4fee8ebabf902860",
-   "title": "СМИ: Сабуров стал получать меньше заказов на фоне скандалов с комиками",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/zapad-2137392095.html",
-   "url_hash": "96e828ff74eb330c7f6f",
-   "title": "Запад использует права человека как инструмент давления, заявила Захарова",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/bryanskaya-2137391827.html",
-   "url_hash": "42720dddcf80d0d75049",
-   "title": "В Брянской области пожарный погиб при тушении огня после атаки ВСУ",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/kursk-2137391367.html",
-   "url_hash": "19d23f38c942ada0b43c",
-   "title": "Над Курской областью сбили свыше 75 украинских беспилотников за сутки",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "ria",
-   "url": "https://ria.ru/20261210/polsha-2137391197.html",
-   "url_hash": "6e36757f5c858f0362f0",
-   "title": "Минобороны Польши раскрыло принадлежность обломков БПЛА, найденных на пляже",
+   "source": "interfax",
+   "url": "https://www.interfax.ru/russia/1134626",
+   "url_hash": "4468d71b951238a20658",
+   "title": "Главком ВМФ РФ отметил, что США получили полный военный контроль над Гренландией",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -18082,34 +18129,34 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "interfax",
-   "url": "https://www.interfax.ru/russia/1134604",
-   "url_hash": "935e8cb335a75fc9653c",
-   "title": "Кабмин обеспечит аналитическое сопровождение поступающих на прямую линию с Путиным вопросов",
+   "source": "kommersant_spb",
+   "url": "https://www.kommersant.ru/doc/9167830",
+   "url_hash": "260b36249cf7569eecf6",
+   "title": "Главгосэкспертиза не одобрила проект второго этапа КАД-2",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "interfax",
-   "url": "https://www.interfax.ru/world/1134603",
-   "url_hash": "35e1269c1a16b11a2e34",
-   "title": "Военные Йемена сообщили о нанесении 133 ударов по хуситам в Сане за сутки",
+   "source": "kommersant_spb",
+   "url": "https://www.kommersant.ru/doc/9167828",
+   "url_hash": "5a83c4e08189a79b1959",
+   "title": "Ленинградскому военному округу передали партию «Кречетов» для борьбы с БПЛА",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "interfax",
-   "url": "https://www.interfax.ru/business/1134602",
-   "url_hash": "5d336e2f119c15f562c8",
-   "title": "Дефицит консолидированного бюджета РФ в январе-октябре составил 4,14 трлн рублей",
+   "source": "kommersant_spb",
+   "url": "https://www.kommersant.ru/doc/9167817",
+   "url_hash": "229deb77f12332d31a67",
+   "title": "С 12 декабря в двух районах Петербурга ограничат движение",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "interfax",
-   "url": "https://www.interfax.ru/world/1134601",
-   "url_hash": "a596ca112408872636cb",
-   "title": "В Сербии пока не определились с кандидатурой нового премьера страны",
+   "source": "kommersant_spb",
+   "url": "https://www.kommersant.ru/doc/9167815",
+   "url_hash": "02821f9110a8dcdca9f8",
+   "title": "В Мурманске две женщины предстанут перед судом за похищение ребенка",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -18118,8 +18165,8 @@
    "url": "https://www.kommersant.ru/doc/9167797",
    "url_hash": "b3812d398169b8fc7022",
    "title": "Девелопер из Ленобласти заложил 31 га сельхозземель под кредит на строительство",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "kommersant_spb",
@@ -19230,6 +19277,14 @@
    "url": "https://www.kommersant.ru/doc/9165549",
    "url_hash": "88a49c0124e577723527",
    "title": "Капитан, капитан, оплатите",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "vedomosti",
+   "url": "https://www.vedomosti.ru/politics/news/2026/12/10/1419625-chislo-zhertv-ataki",
+   "url_hash": "1b532b9d8eeb30f909d6",
+   "title": "Число жертв атаки ВСУ на Таганрог выросло до девяти, в регионе объявлен траур",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -20826,10 +20881,18 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "vedomosti",
-   "url": "https://www.vedomosti.ru/investments/news/2026/12/08/1419063-tsena-brent",
-   "url_hash": "e86a138bd2ed4da73b27",
-   "title": "Цена на нефть Brent поднялась выше $90 за баррель",
+   "source": "abnews",
+   "url": "https://abnews.ru/szfo/news/velikiy-novgorod/2026/12/10/v-novgorodskom-okruge-otremontiruyut-most-cherez-ruchej-bezymyannyj",
+   "url_hash": "2fd8e6bfaa783d1ea3c8",
+   "title": "В Новгородском округе отремонтируют мост через ручей Безымянный",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "abnews",
+   "url": "https://abnews.ru/center/news/yaroslavl/2026/12/10/na-rezinotehnike-v-yaroslavle-snova-ne-nashlos-zastrojshhika-vosmietazhek",
+   "url_hash": "328b880110fff5e124e5",
+   "title": "На Резинотехнике в Ярославле снова не нашлось застройщика восьмиэтажек",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -21618,22 +21681,6 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "abnews",
-   "url": "https://abnews.ru/center/news/mosreg/2026/12/9/iz-podmoskovya-v-kreml-otpravili-glavnuyu-novogodnyuyu-elku",
-   "url_hash": "4e346282940881bf1410",
-   "title": "Из Подмосковья в Кремль отправили главную новогоднюю елку",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "abnews",
-   "url": "https://abnews.ru/szfo/news/velikiy-novgorod/2026/12/9/zhitelej-novgorodchiny-priglashayut-projti-medobsledovanie-v-czentrah-zdorovya",
-   "url_hash": "b9e3edcae3ab9ab12289",
-   "title": "Жителей Новгородчины приглашают пройти медобследование в Центрах здоровья",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
    "source": "sledcom_tg",
    "url": "https://t.me/sledcom_press/33674",
    "url_hash": "5b90d50ae4ae15af84af",
@@ -22027,17 +22074,17 @@
   },
   {
    "source": "rosguard",
-   "url": "https://rosguard.gov.ru/News/Article/oficery-rosgvardii--geroi-rossii-prinyali-uchastie-v-torzhestvennom-prime-v-kremle-1",
-   "url_hash": "9dddfcbbfce5a3ed2a9d",
-   "title": "Офицеры Росгвардии – Герои России приняли участие в торжественном приёме в Кремле",
+   "url": "https://rosguard.gov.ru/News/Article/v-severokavkazskom-okruge-rosgvardii-proshli-meropriyatiya-posvyashhennye-dnyu-geroev-otechestva",
+   "url_hash": "5ca0ec45111247840ba9",
+   "title": "В Северо-Кавказском округе Росгвардии прошли мероприятия, посвященные Дню Героев Отечества",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
    "source": "rosguard",
-   "url": "https://rosguard.gov.ru/News/Article/v-severokavkazskom-okruge-rosgvardii-proshli-meropriyatiya-posvyashhennye-dnyu-geroev-otechestva",
-   "url_hash": "5ca0ec45111247840ba9",
-   "title": "В Северо-Кавказском округе Росгвардии прошли мероприятия, посвященные Дню Героев Отечества",
+   "url": "https://rosguard.gov.ru/News/Article/oficery-rosgvardii--geroi-rossii-prinyali-uchastie-v-torzhestvennom-prime-v-kremle-1",
+   "url_hash": "9dddfcbbfce5a3ed2a9d",
+   "title": "Офицеры Росгвардии – Герои России приняли участие в торжественном приёме в Кремле",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -22102,14 +22149,6 @@
    "url": "https://rosguard.gov.ru/News/Article/semya-geroya-rossii-marata-tibilova-prinyala-uchastie-v-torzhestvennom-otkrytii-allei-geroev-v-kurske",
    "url_hash": "c002f73252958ebd377d",
    "title": "Семья Героя России Марата Тибилова приняла участие в торжественном открытии Аллеи Героев в Курске",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spb_smolny_tg",
-   "url": "https://t.me/smolnypress/5767",
-   "url_hash": "c5c97fa36c31e67586e9",
-   "title": "Информация Аппарата вице-губернатора Санкт-Петербурга В.Н.Княгинина",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -22266,6 +22305,14 @@
    "reason": "event_not_recognized"
   },
   {
+   "source": "spb_smolny_tg",
+   "url": "https://t.me/smolnypress/5787",
+   "url_hash": "d86856990841c10a4cf0",
+   "title": "10 декабря – Международный день прав человека",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
    "source": "spb_beglov_tg",
    "url": "https://t.me/a_beglov/15755",
    "url_hash": "2f6fb828402969c3e156",
@@ -22302,6 +22349,22 @@
    "url": "https://t.me/a_beglov/15774",
    "url_hash": "eb23e3383089f92a6e0d",
    "title": "Сегодня состоится очень значимое для всей страны событие – традиционная прямая линия Президента России Владимира Путина.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "dp",
+   "url": "https://www.dp.ru/a/2026/12/10/chislo-pogibshih-pri-vozdushnoj",
+   "url_hash": "69eed8aa1818e1f2c6f9",
+   "title": "Число погибших при воздушной атаке на Таганрог возросло до 9",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "dp",
+   "url": "https://www.dp.ru/a/2026/12/10/mincifri-predlozhilo-perenesti",
+   "url_hash": "ba5d28459a322e28e2e7",
+   "title": "Минцифры предложило перенести объекты связи в защищённые сооружения",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -23090,18 +23153,42 @@
    "reason": "same_event_existing_or_in_run"
   },
   {
-   "source": "dp",
-   "url": "https://www.dp.ru/a/2026/12/08/budushhemu-novoizmajlovskomu",
-   "url_hash": "71dfbac233faaf2de42c",
-   "title": "Будущему Новоизмайловскому проспекту добавят две полосы",
+   "source": "spbdnevnik",
+   "url": "https://spbdnevnik.ru/news/2026-12-10/foto-atmosfera-v-zale-za-neskolko-minut-do-nacala-priamoi-linii-s-putinym",
+   "url_hash": "3ae25f31662f9251e3a8",
+   "title": "Фото: атмосфера в зале за несколько минут до начала прямой линии с Путиным",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
-   "source": "dp",
-   "url": "https://www.dp.ru/a/2026/12/08/bankovskie-dolgi-zastrojshhikov",
-   "url_hash": "1994c97a0ceb92838822",
-   "title": "Банковские долги застройщиков Петербурга и Ленобласти превысили 1 трлн рублей",
+   "source": "spbdnevnik",
+   "url": "https://spbdnevnik.ru/news/2026-12-10/v-peterburge-ogranicat-dvizenie-transporta-v-vasileostrovskom-i-puskinskom-raionax",
+   "url_hash": "89fdb052fc85fea830ef",
+   "title": "В Петербурге ограничат движение транспорта в Василеостровском и Пушкинском районах",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "spbdnevnik",
+   "url": "https://spbdnevnik.ru/news/2026-12-10/zakliucitelnyi-vecer-festivalia-folklor-kak-beskonecnost-posviatiat-40-letiiu-tvorceskoi-deiatelnosti-zasluzennogo-artista-rossii-mixaila-dziudze",
+   "url_hash": "0b8499999a67f929a473",
+   "title": "Заключительный вечер фестиваля «Фольклор как бесконечность» посвятят 40-летию творческой деятельности заслуженного артиста России Михаила Дзюдзе",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "spbdnevnik",
+   "url": "https://spbdnevnik.ru/news/2026-12-10/dva-zdaniia-byvsei-gosudarstvennoi-tipografii-na-petrogradskoi-storone-priznali-pamiatnikami",
+   "url_hash": "a42b6524b646505e6655",
+   "title": "Два здания бывшей Государственной типографии на Петроградской стороне признали памятниками",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "spbdnevnik",
+   "url": "https://spbdnevnik.ru/news/2026-12-10/byvaet-vse-na-svete-xoroso-v-peterburge-proxodit-xx-detskii-kompozitorsko-ispolnitelskii-konkurs-imeni-andreia-petrova",
+   "url_hash": "99aae1c155fae8600840",
+   "title": "«Бывает все на свете хорошо»: в Петербурге проходит XX детский композиторско-исполнительский конкурс имени Андрея Петрова",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -23267,41 +23354,9 @@
   },
   {
    "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/ekspert-po-etiketu-bogaceva-nazvala-podarki-kotorye-ne-stoit-darit-nacalniku-na-novyi-god",
-   "url_hash": "37184820fdbf99671614",
-   "title": "Эксперт по этикету Богачева назвала подарки, которые не стоит дарить начальнику на Новый год",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/ekspert-zotockin-rasskazal-cto-delat-esli-zastrial-v-lifte",
-   "url_hash": "d4ce6388579a424fe5cf",
-   "title": "Эксперт Зоточкин рассказал, что делать, если застрял в лифте",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/veterinar-seliakov-rasskazal-cem-nelzia-ugoshhat-pitomcev-s-prazdnicnogo-stola",
-   "url_hash": "1626c2b9dd94b5af2d42",
-   "title": "Ветеринар Шеляков рассказал, чем нельзя угощать питомцев с праздничного стола",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-09/avito-avto-oseniu-peterburzcy-stali-na-18-procentov-cashhe-iskat-avtomobili-s-probegom",
-   "url_hash": "8ca4aad9f6dc77ab5059",
-   "title": "Авито Авто: осенью петербуржцы стали на 18 процентов чаще искать автомобили с пробегом",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/sinoptik-kolesov-novaia-dekada-v-peterburge-nacnetsia-so-snega-kotoryi-budet-idti-neskolko-dnei",
-   "url_hash": "dc4e7d6e2a4ef5a926b6",
-   "title": "Синоптик Колесов: новая декада в Петербурге начнется со снега, который будет идти несколько дней",
+   "url": "https://spbdnevnik.ru/news/2026-12-09/general-maior-lipovoi-poobeshhal-kievu-zestkii-otvet-na-ataku-na-taganrog-v-tecenie-sutok",
+   "url_hash": "085f8af99ebcda322eac",
+   "title": "Генерал-майор Липовой пообещал Киеву жесткий ответ на атаку на Таганрог в течение суток",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -23318,14 +23373,6 @@
    "url": "https://spbdnevnik.ru/news/2026-12-08/avito-nedvizimost-2026-stal-godom-rassireniia-vybora-na-rynke-arendy-kommerceskoi-nedvizimosti-peterburga-i-lenoblasti",
    "url_hash": "e81c620546e19d5a7c6a",
    "title": "Авито Недвижимость: 2026 стал годом расширения выбора на рынке аренды коммерческой недвижимости Петербурга и Ленобласти",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/biolog-glazkov-nasel-pod-peterburgom-losinyi-rog-kotoryi-prolezal-v-lesu-ne-menee-desiati-let",
-   "url_hash": "c73138261c24c6219485",
-   "title": "Биолог Глазков нашел под Петербургом лосиный рог, который пролежал в лесу не менее десяти лет",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -23350,14 +23397,6 @@
    "url": "https://spbdnevnik.ru/news/2026-12-10/serbiia-ekstradiruet-denisa-kitonova-po-trebovaniiu-genprokuratury-rf",
    "url_hash": "415bb396c7fbf3040f6d",
    "title": "Сербия экстрадирует Дениса Китонова по требованию Генпрокуратуры РФ",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "spbdnevnik",
-   "url": "https://spbdnevnik.ru/news/2026-12-10/za-sutki-v-leningradskoi-oblasti-likvidirovali-sem-pozarov",
-   "url_hash": "71f53b0aa69446c7cbb3",
-   "title": "За сутки в Ленинградской области ликвидировали семь пожаров",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -24587,14 +24626,6 @@
   },
   {
    "source": "lo_tg",
-   "url": "https://t.me/lenobladminka/31216",
-   "url_hash": "0082ce845f386f919df4",
-   "title": "В День Героев Отечества сотрудники Представительства Губернатора и Правительства Ленинградской области в Донецкой Народной Республике совместно с активистами Всероссийского общественного движения «Вол",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "lo_tg",
    "url": "https://t.me/lenobladminka/31220",
    "url_hash": "c8ff5396c801ecdf7ace",
    "title": "Где в Выборге появится самая красивая выездная площадка — та самая, с грифонами и стеклянным потолком?",
@@ -24638,6 +24669,38 @@
    "url": "https://t.me/lenobladminka/31236",
    "url_hash": "cd07a4c561dc83da60b8",
    "title": "Губернатор Александр Дрозденко в День Героев Отечества поздравил Героев Советского Союза, России, ветеранов боевых действий и участников специальной военной операции на торжественном мероприятии в Тос",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "lo_tg",
+   "url": "https://t.me/lenobladminka/31237",
+   "url_hash": "dac78a7d67a6f0e4da30",
+   "title": "Александр Дрозденко вручил новогодние подарки с #ЁлкаЖеланий десятилетней Ульяне.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "lo_tg",
+   "url": "https://t.me/lenobladminka/31238",
+   "url_hash": "08147cd5de8d45cf40d3",
+   "title": "Пять звёздочек на белых коньках — такая мечта из детства Анны Данилюк.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "lo_tg",
+   "url": "https://t.me/lenobladminka/31239",
+   "url_hash": "b4ce01cf7a30011ddcd7",
+   "title": "СНТ \"Возрождение\" в Кингисеппе подключено к природному газу.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "lo_tg",
+   "url": "https://t.me/lenobladminka/31240",
+   "url_hash": "f914c0fc77c572adc3fa",
+   "title": "Леноблводоканал запустил новую станцию водоподготовки в поселке Громово Приозерского района",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -24998,6 +25061,22 @@
    "url": "https://47news.ru/articles/296894",
    "url_hash": "6862c312d09bced10d8e",
    "title": "Путин в прямом эфире ответит на вопросы россиян и журналистов",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "47news",
+   "url": "https://47news.ru/articles/296906",
+   "url_hash": "cbda60dc6c2ed65c93a0",
+   "title": "На Воронцовском бульваре в Мурино мужчина получил удар ножом в спину на улице",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "47news",
+   "url": "https://47news.ru/articles/296903",
+   "url_hash": "e0406cc2894f05805d32",
+   "title": "Цэ ж церий, а также книги на русском и пропан. Что из РФ продолжает идти в Эстонию",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -25779,22 +25858,6 @@
   },
   {
    "source": "47news",
-   "url": "https://47news.ru/articles/296798",
-   "url_hash": "2b94e008b8f7553c7c12",
-   "title": "Петербуржец задержан при попытке продать пистолет Макарова",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "47news",
-   "url": "https://47news.ru/articles/296797",
-   "url_hash": "8ab3e742982ee0867a37",
-   "title": "17 похищенных авто и 223 млн ущерба. В Петербурге расследуют мошенничество с автокредитами",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "47news",
    "url": "https://47news.ru/articles/296879",
    "url_hash": "90ab7882da1f25710466",
    "title": "Настя Феерия. Как она крутилась от Ленфильма до Ленобласти, от бильярда до отеля",
@@ -25827,17 +25890,9 @@
   },
   {
    "source": "47news",
-   "url": "https://47news.ru/articles/295701",
-   "url_hash": "436bd740615f6b0ad960",
-   "title": "«Нормальных нет, но удобно». Чем угощает модный чат знакомств",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "47news",
-   "url": "https://47news.ru/articles/296779",
-   "url_hash": "c4660db8de4f03ef86ff",
-   "title": "Вызывает кайф, разрушает тело. Каким ИИ накормят школьников",
+   "url": "https://47news.ru/articles/296333",
+   "url_hash": "aae115b07457e8163f3c",
+   "title": "Запретил ино-фильм – спас Чебурашку. Кто будет следить за кинотеатрами",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -25851,17 +25906,17 @@
   },
   {
    "source": "47news",
-   "url": "https://47news.ru/articles/296701",
-   "url_hash": "be8f38048ffe14eaf5d6",
-   "title": "Поперек контейнером. Под Выборгом запломбировали поселок",
+   "url": "https://47news.ru/articles/296779",
+   "url_hash": "c4660db8de4f03ef86ff",
+   "title": "Вызывает кайф, разрушает тело. Каким ИИ накормят школьников",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
    "source": "47news",
-   "url": "https://47news.ru/articles/296638",
-   "url_hash": "f2dd115192032dfd48cf",
-   "title": "Крендель-бум в Выборге. Теперь точно всем хватит",
+   "url": "https://47news.ru/articles/296701",
+   "url_hash": "be8f38048ffe14eaf5d6",
+   "title": "Поперек контейнером. Под Выборгом запломбировали поселок",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -25947,6 +26002,30 @@
   },
   {
    "source": "online47",
+   "url": "https://online47.ru/2026/12/10/aleksandr-drozdenko-poprosil-mcs-i-minenergo-pomoc-s-tuseniem-terrikona-v-slancax-249273",
+   "url_hash": "9dba2621df251e61cbc7",
+   "title": "Александр Дрозденко попросил МЧС и Минэнерго помочь с тушением террикона в Сланцах",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "online47",
+   "url": "https://online47.ru/2026/12/10/do-15-santimetrov-snega-vypadet-v-peterburge-k-seredine-dekabrya-249270",
+   "url_hash": "bd22554e813351e92b92",
+   "title": "До 15 сантиметров снега выпадет в Петербурге к середине декабря",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "online47",
+   "url": "https://online47.ru/2026/12/10/v-lenoblasti-za-desyat-mesyacev-proveli-bolee-14-tysyaci-operacii-po-stentirovaniyu-koronarnyx-arterii-249268",
+   "url_hash": "187ffd35a96be9c40818",
+   "title": "В Ленобласти за десять месяцев провели более 1,4 тысячи операций по стентированию коронарных артерий",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "online47",
    "url": "https://online47.ru/2026/12/10/konkurs-videorolikov-o-protivodeistvii-korrupcii-startoval-v-lenoblasti-249262",
    "url_hash": "c759d2d84ae058a8d1a8",
    "title": "Конкурс видеороликов о противодействии коррупции стартовал в Ленобласти",
@@ -25958,30 +26037,6 @@
    "url": "https://online47.ru/2026/12/10/lesnoi-art-obekt-pod-vsevolozskom-nasli-losinyi-rog-kotoromu-okolo-desyati-let-249254",
    "url_hash": "215703bf8c6b709901c2",
    "title": "Лесной арт-объект: под Всеволожском нашли лосиный рог, которому около десяти лет",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "online47",
-   "url": "https://online47.ru/2026/12/10/obem-otpravki-gruzov-s-zeleznodoroznyx-stancii-lenoblasti-za-11-mesyacev-sokratilsya-na-9-249256",
-   "url_hash": "342444032d51b7fcdfc6",
-   "title": "Объем отправки грузов с железнодорожных станций Ленобласти за 11 месяцев сократился на 9%",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "online47",
-   "url": "https://online47.ru/2026/12/10/leningradskii-voennyi-okrug-polucil-novuyu-partiyu-teplovizionnyx-kompleksov-krecet-249271",
-   "url_hash": "2bffebdd899bb9f45a1d",
-   "title": "Ленинградский военный округ получил новую партию тепловизионных комплексов «Кречет»",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "online47",
-   "url": "https://online47.ru/2026/12/10/yurist-obyasnil-kto-mozet-rabotat-31-dekabrya-nesmotrya-na-oficialnyi-vyxodnoi-249248",
-   "url_hash": "b0f7d16a3f7a41aaf4ca",
-   "title": "Юрист объяснил, кто может работать 31 декабря, несмотря на официальный выходной",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -26131,14 +26186,6 @@
   },
   {
    "source": "online47",
-   "url": "https://online47.ru/2026/08/21/strategiya-bolshikh-peremen-kak-lenoblast-realizuet-natsproekty-i-zadaet-novye-standarty-razvitiya-242149",
-   "url_hash": "aa163defd8f80a24ae46",
-   "title": "Стратегия больших перемен: как Ленобласть реализует нацпроекты и задает новые стандарты развития",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "online47",
    "url": "https://online47.ru/2026/07/29/formirovanie-novoy-sistemy-obrashcheniya-s-otkhodami-kak-v-lenoblasti-realizuetsya-reforma-chistoty-240522",
    "url_hash": "16000e4277079aadd36e",
    "title": "Формирование новой системы обращения с отходами: как в Ленобласти реализуется «реформа чистоты»",
@@ -26147,17 +26194,25 @@
   },
   {
    "source": "online47",
-   "url": "https://online47.ru/2026/05/08/ostavalsya-na-palube-kogda-rvalis-trosy-istoriya-moryaka-gennadiya-volkova-priblizhavshego-pobedu-v-ledyanom-more-235376",
-   "url_hash": "4e1838f4faad47d7ea18",
-   "title": "Оставался на палубе, когда рвались тросы: история моряка Геннадия Волкова, приближавшего Победу в ледяном море",
+   "url": "https://online47.ru/2025/09/18/prokuratura-lenoblasti-preduprezhdaet-o-novoy-skheme-moshennichestva-napravlennoy-na-uchashchikhsya-shkol-ikh-roditeley-i-pedagogov-221615",
+   "url_hash": "b2d61c4f1f462087afe6",
+   "title": "Прокуратура Ленобласти предупреждает о новой схеме мошенничества, направленной на учащихся школ, их родителей и педагогов",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
    "source": "online47",
-   "url": "https://online47.ru/2025/09/18/prokuratura-lenoblasti-preduprezhdaet-o-novoy-skheme-moshennichestva-napravlennoy-na-uchashchikhsya-shkol-ikh-roditeley-i-pedagogov-221615",
-   "url_hash": "b2d61c4f1f462087afe6",
-   "title": "Прокуратура Ленобласти предупреждает о новой схеме мошенничества, направленной на учащихся школ, их родителей и педагогов",
+   "url": "https://online47.ru/2026/12/10/leningradskii-voennyi-okrug-polucil-novuyu-partiyu-teplovizionnyx-kompleksov-krecet-249271",
+   "url_hash": "2bffebdd899bb9f45a1d",
+   "title": "Ленинградский военный округ получил новую партию тепловизионных комплексов «Кречет»",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "online47",
+   "url": "https://online47.ru/2026/05/08/ostavalsya-na-palube-kogda-rvalis-trosy-istoriya-moryaka-gennadiya-volkova-priblizhavshego-pobedu-v-ledyanom-more-235376",
+   "url_hash": "4e1838f4faad47d7ea18",
+   "title": "Оставался на палубе, когда рвались тросы: история моряка Геннадия Волкова, приближавшего Победу в ледяном море",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -26646,6 +26701,14 @@
    "url": "https://t.me/Tsybulskiy_A/22779",
    "url_hash": "95b41beab84868504d4f",
    "title": "В Няндоме продолжаем капитальный ремонт сетей водоотведения.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "29ru",
+   "url": "https://29.ru/text/incidents/2026/12/10/76822984",
+   "url_hash": "d895472d1674aca6529b",
+   "title": "В Архангельской области такси столкнулось с трактором",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -27418,14 +27481,6 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "29ru",
-   "url": "https://29.ru/text/relations/2026/12/08/76816826",
-   "url_hash": "842d7f2eff7995865fee",
-   "title": "«Нет, что ли, нормальных, обязательно нужна зэчка?» Автослесарь влюбился в заключенную и стал «ждулем»",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
    "source": "region29",
    "url": "https://region29.ru/story/697314f217715d26760cea43.html",
    "url_hash": "096ac47e3a81845e1d1e",
@@ -27470,6 +27525,22 @@
    "url": "https://region29.ru/2026/12/10/6b1a452b06349677a0047fb6.html",
    "url_hash": "881421305619cf9fc165",
    "title": "На железнодорожных переездах в Поморье с начала года произошло четыре ДТП",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "region29",
+   "url": "https://region29.ru/2026/12/10/6b1a686e13c045aa650ff0c6.html",
+   "url_hash": "49457ed43f9f0d2d8586",
+   "title": "Срочно На трассе М-8 в Виноградовском округе столкнулись такси и трактор: пострадал пассажир",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "region29",
+   "url": "https://region29.ru/2026/12/10/6b1a67cb13c045aa650ff0c5.html",
+   "url_hash": "72348a089e269b3eb8e6",
+   "title": "ТВ «Регион 29» следит за прямой линией с президентом России из Гостиного Двора",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -27542,14 +27613,6 @@
    "url": "https://region29.ru/2026/12/09/6b1972c55542b021c20a3d0b.html",
    "url_hash": "314c8c34915743fd2ff8",
    "title": "Общественный совет при главе Архангельска отметил 20-летие работы",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "region29",
-   "url": "https://region29.ru/2026/12/09/6b190f29c3aca41fa90113f7.html",
-   "url_hash": "fbeb03c6855232fde267",
-   "title": "ЖКХ Регион Жители Поморья могут передавать показания счётчиков через «Госуслуги Дом»",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -27699,9 +27762,9 @@
   },
   {
    "source": "region29",
-   "url": "https://region29.ru/2026/11/11/6af39e59d92feac747013a63.html",
-   "url_hash": "ebc5d542a976cf32a075",
-   "title": "ТВ Регион В Архангельске формируют мобильные группы для защиты гражданских объектов от дронов",
+   "url": "https://region29.ru/2026/12/09/6b190f29c3aca41fa90113f7.html",
+   "url_hash": "fbeb03c6855232fde267",
+   "title": "ЖКХ Регион Жители Поморья могут передавать показания счётчиков через «Госуслуги Дом»",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -27758,22 +27821,6 @@
    "url": "https://region29.ru/2026/12/09/6b193ceb06349677a0047fb1.html",
    "url_hash": "66cbee451c380e2cb208",
    "title": "В России почти в 11 раз сократилось число розничных рынков: какие форматы придут им на смену",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "region29",
-   "url": "https://region29.ru/2026/12/09/6b1937fde05db83dc4078208.html",
-   "url_hash": "7268e6ffb12e54149404",
-   "title": "Подозреваемого в покушении на убийство в Виноградовском округе задержали в Петербурге",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "region29",
-   "url": "https://region29.ru/2026/12/09/6b193438d3838f4be50196b0.html",
-   "url_hash": "e1512310c02b579b0665",
-   "title": "Группа Аквилон расселяет аварийные дома и передает государству квартиры для нуждающихся в жилье",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -28003,9 +28050,9 @@
   },
   {
    "source": "region29",
-   "url": "https://region29.ru/2026/12/09/6b1905bc459221cd840b633a.html",
-   "url_hash": "b514858f47d1719a3f1d",
-   "title": "Картина недели Сколько выходных и дней отпуска положено жителям Поморья в 2027 году",
+   "url": "https://region29.ru/2026/12/09/6b1937fde05db83dc4078208.html",
+   "url_hash": "7268e6ffb12e54149404",
+   "title": "Подозреваемого в покушении на убийство в Виноградовском округе задержали в Петербурге",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -28014,6 +28061,14 @@
    "url": "https://region29.ru/legal/cookie.html",
    "url_hash": "e453ac7dc49a4c39f0d4",
    "title": "Политика использования cookie-файлов (куки-файлов) на сайте",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "news29",
+   "url": "https://news29.ru/novosti/obschestvo/Dva_netrezvyh_passazhira_sorvali_sebe_perelet_iz_Arhangelska_v_Moskvu/120796",
+   "url_hash": "3c4c975a2e8e41c24b48",
+   "title": "Два нетрезвых пассажира сорвали себе перелет из Архангельска в Москву",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -28046,14 +28101,6 @@
    "url": "https://news29.ru/novosti/obschestvo/Zhiteli_pomorskoj_glubinki_poprosili_prezidenta_ostanovit_optimizaciju_selskih_shkol/120828",
    "url_hash": "d1c29f59d8537d7b3487",
    "title": "Жители поморской глубинки попросили президента остановить оптимизацию сельских школ",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "news29",
-   "url": "https://news29.ru/novosti/ekonomika/Sanitarnaja_aviacija_i_bolnicy_Pomorja_poluchat_dopolnitelnoe_finansirovanie/120820",
-   "url_hash": "5b914a605cb8a26eb6e6",
-   "title": "Санитарная авиация и больницы получат дополнительное финансирование в Поморье",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -28666,6 +28713,14 @@
    "reason": "event_not_recognized"
   },
   {
+   "source": "vol_gub_tg",
+   "url": "https://t.me/filimonov_official/49930",
+   "url_hash": "737efd7df2cb18d9c544",
+   "title": "Через 15 минут начнётся Прямая линия и большая пресс-конференция Президента Российской Федерации Владимира Владимировича Путина.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
    "source": "newsvo",
    "url": "https://newsvo.ru/proisshestviya/7564287-pod-sheksnoy-jenshchina-pogibla-pod-kolesami-poezda",
    "url_hash": "f68a1f8fe41daf796ee3",
@@ -29091,6 +29146,22 @@
   },
   {
    "source": "krassever",
+   "url": "https://krassever.ru/news/tri-vologodskikh-zhurnalista-uchastvuyut-v-programme-itogi-goda-s-putinym",
+   "url_hash": "2526ee9a2302d9789975",
+   "title": "Три вологодских журналиста участвуют в программе «Итоги года с Путиным»",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "krassever",
+   "url": "https://krassever.ru/news/v-kremlevskom-dvortse-nagradu-luchshemu-povaru-rossii-vruchili-cherepovchanke-natalii-shokhirevoy",
+   "url_hash": "008d659c741fe546fbaf",
+   "title": "В Кремлёвском дворце вручили награду лучшему повару России - череповчанке Наталии Шохиревой",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "krassever",
    "url": "https://krassever.ru/news/skazochnoye-popolneniye-v-votchine-deda-moroza-rodilis-mnogorogiye-yagnyata",
    "url_hash": "b833eb7a313c2ef2dd56",
    "title": "«Сказочное» пополнение: в вотчине Деда Мороза родились многорогие ягнята",
@@ -29470,22 +29541,6 @@
    "url": "https://krassever.ru/news/dorozhnuyu-obstanovku-na-nekrasovskom-mostu-voz-mut-pod-kontrol",
    "url_hash": "2535e955cf38dd464fa1",
    "title": "Дорожную обстановку на Некрасовском мосту возьмут под контроль",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "krassever",
-   "url": "https://krassever.ru/news/vologodskim-fermeram-razreshili-stroit-turisticheskiye-ob-yekty-na-sel-khozzemlyakh",
-   "url_hash": "43627210f8c7fd176eb1",
-   "title": "Вологодским фермерам разрешили строить туристические объекты на сельхозземлях",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "krassever",
-   "url": "https://krassever.ru/news/krasno-zolotaya-skazka-u-tsuma-v-vologde-poyavilas-novaya-prazdnichnaya-fotozona",
-   "url_hash": "daa66b8411dacbc13231",
-   "title": "Красно-золотая сказка у ЦУМа: в Вологде появилась новая праздничная фотозона",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -31738,14 +31793,6 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "newkaliningrad",
-   "url": "https://www.newkaliningrad.ru/news/community/24172289-zamok-shchelkunchika-kulturolog-predlozhila-sformirovat-brend-kaliningrada-vokrug-gofmana.html",
-   "url_hash": "747ea6273c537811bcf3",
-   "title": "Замок «Щелкунчика»: культуролог предложила сформировать бренд Калининграда вокруг Гофмана",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
    "source": "genproc_39",
    "url": "https://epp.genproc.gov.ru/ru/gprf",
    "url_hash": "8693de6b4f13fbf9e156",
@@ -32899,6 +32946,14 @@
   },
   {
    "source": "severpost",
+   "url": "https://severpost.ru/read/217206",
+   "url_hash": "100cb90b2f9541ed3992",
+   "title": "В Мурманске осудили курьера за обманутую на полмиллиона старушку",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "severpost",
    "url": "https://severpost.ru/read/217205",
    "url_hash": "bdbfc813d6dd69f00dd8",
    "title": "В Кировске чиновнику от культуры грозит шесть лет",
@@ -33126,14 +33181,6 @@
    "url": "https://severpost.ru/read/217177",
    "url_hash": "0821ba8dc0a552fb34b5",
    "title": "На проблемы с вывозом мусора вновь жалуются жители Кировска и Апатитов",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "severpost",
-   "url": "https://severpost.ru/read/217176",
-   "url_hash": "414870b26909270d70dc",
-   "title": "Две «Парты Героя» и два мурала открыли в школах Заполярья ко Дню Героев Отечества",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -33704,6 +33751,14 @@
    "title": "На прямой линии прозвучал вопрос из Пудожского района: будет ли новый ФАП в посёлке Онежский?",
    "status": "old",
    "reason": "outside_freshness_window"
+  },
+  {
+   "source": "stolicaonego",
+   "url": "https://stolicaonego.ru/news/artur-parfenchikov-bolee-tysjachi-kvartir-rasselim-do-kontsa-dekabrja",
+   "url_hash": "0f05fe92f911b25338dc",
+   "title": "Артур Парфенчиков: Более тысячи квартир расселим до конца декабря",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
   },
   {
    "source": "stolicaonego",
@@ -35187,6 +35242,14 @@
   },
   {
    "source": "bnkomi",
+   "url": "https://www.bnkomi.ru/data/news/206749",
+   "url_hash": "7fabc2b399afbdebb019",
+   "title": "Предпринимателя и бухгалтера из Сыктывкара осудили за контрабанду леса",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "bnkomi",
    "url": "https://www.bnkomi.ru/data/news/206748",
    "url_hash": "a91e11c9ee60c6cf02ee",
    "title": "Торжество высокого искусства: «Шедевры мировой оперы» прозвучали в Ухте в честь 35-летия ЛУКОЙЛа",
@@ -35230,8 +35293,8 @@
    "url": "https://www.bnkomi.ru/data/news/206743",
    "url_hash": "5f699600cca6a259ecbc",
    "title": "Александр Калинин стал председателем Избиркома Коми",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "bnkomi",
@@ -35334,22 +35397,6 @@
    "url": "https://www.bnkomi.ru/data/news/206725",
    "url_hash": "d2e9d5d8cee76761776a",
    "title": "Какие выплаты предусмотрены за осложнения и смерть после вакцинации",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "bnkomi",
-   "url": "https://www.bnkomi.ru/data/news/206724",
-   "url_hash": "b4cbbcf327bb80e40086",
-   "title": "В Минобороны подсчитали потери ВСУ за сутки",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "bnkomi_tg",
-   "url": "https://t.me/bnkomi/139075",
-   "url_hash": "f4d236dd6b884d195e85",
-   "title": "В Минобороны подсчитали потери ВСУ за сутки https://www.bnkomi.ru/data/news/206724/",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -35506,6 +35553,22 @@
    "reason": "event_not_recognized"
   },
   {
+   "source": "bnkomi_tg",
+   "url": "https://t.me/bnkomi/139095",
+   "url_hash": "4d464327ec4f60a88b3e",
+   "title": "Александр Калинин: «Важно сохранить то, что было наработано в части доверия к избирательной системе» https://www.bnkomi.ru/data/news/206746/",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "komiinform",
+   "url": "https://komiinform.ru/news/303992",
+   "url_hash": "7e134db20cedf6e925e2",
+   "title": "Торжество высокого искусства: \"Шедевры мировой оперы\" прозвучали в Ухте в честь 35-летия ЛУКОЙЛа",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
    "source": "komiinform",
    "url": "https://komiinform.ru/news/303996",
    "url_hash": "674c712935383dd0127d",
@@ -35558,8 +35621,8 @@
    "url": "https://komiinform.ru/news/303971",
    "url_hash": "5ddf4333fa7ba9171ce1",
    "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
-   "status": "new",
-   "reason": ""
+   "status": "relevance_rejected",
+   "reason": "temporary_exhibition_not_significant_facility_launch"
   },
   {
    "source": "komiinform",
@@ -35654,14 +35717,6 @@
    "url": "https://komiinform.ru/news/303961",
    "url_hash": "a52dd12554240367da15",
    "title": "Миннац Коми и редакция \"Войвыв кодзув\" определили победителей первого конкурса библиотек",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "komiinform",
-   "url": "https://komiinform.ru/news/303939",
-   "url_hash": "8f338c99caf5da087795",
-   "title": "Эжвинец вынес из магазина телевизор и купил смартфон",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -36859,6 +36914,14 @@
   },
   {
    "source": "53news",
+   "url": "https://53news.ru/novosti/itogi-goda-s-vladimirom-putinym-pryamaya-translyacziya-2.html",
+   "url_hash": "57dd2e05f2509348eed3",
+   "title": "«Итоги года с Владимиром Путиным»: прямая трансляция",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "53news",
    "url": "https://53news.ru/novosti/v-velikom-novgorode-otkryta-registracziya-na-zabeg-obeshhanij-2027.html",
    "url_hash": "d8b9fb7a1d178ca90235",
    "title": "В Великом Новгороде открыта регистрация на «Забег Обещаний 2027»",
@@ -37166,14 +37229,6 @@
    "url": "https://53news.ru/novosti/chislo-studentov-novgu-uvelichilos-bolee-chem-vdvoe.html",
    "url_hash": "b49377071278c52e0fc3",
    "title": "За несколько лет число студентов НовГУ увеличилось более, чем вдвое",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "53news",
-   "url": "https://53news.ru/novosti/aleksandr-dronov-nazval-vazhnye-sobytiya-2027-goda-v-ramkah-goroda-universiteta.html",
-   "url_hash": "ef171595365440516acf",
-   "title": "Александр Дронов назвал важные события 2027 года в рамках «Города-университета»",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -38514,26 +38569,10 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "lentv24_tg",
-   "url": "https://t.me/lentv24/24121",
-   "url_hash": "0de647dcd495bb420e17",
-   "title": "Разделяют и властвуют: кому нужен новый виток обид в Тегеране и Баку и для чего, - знает Наталья Старичкова, политический обозреватель @lentv24.",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "lentv24_tg",
-   "url": "https://t.me/lentv24/24122",
-   "url_hash": "c9d670ed571e7dfea05d",
-   "title": "Журналисты херсонской «Таврии» побывали в гостях у @lentv24.",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "lentv24_tg",
-   "url": "https://t.me/lentv24/24123",
-   "url_hash": "362be4eb92210a7fb035",
-   "title": "Немецкое, да и глобальное левачьё основательно корежит от избрания представителя «Альтернативы для Германии» главой правительства федеральной земли Саксония-Анхальт.",
+   "source": "online47_tg",
+   "url": "https://t.me/online47news/99403",
+   "url_hash": "817f59e75ea276491e2e",
+   "title": "США установили полный военный контроль над Гренландией и могут использовать остров для давления на арктические морские маршруты, включая Северный морской путь, заявил главком ВМФ России Александр Моис",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -38630,6 +38669,14 @@
    "url": "https://t.me/lentv24/24140",
    "url_hash": "77545e92adc137e49ae4",
    "title": "Зима - это красиво!",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "lentv24_tg",
+   "url": "https://t.me/lentv24/24141",
+   "url_hash": "d11fd89c9a34cae11c6f",
+   "title": "Перед большой пресс-конференцией президента @lentv24 срывает покровы.",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -38747,30 +38794,6 @@
   },
   {
    "source": "informpskov_tg",
-   "url": "https://t.me/informpskov/99841",
-   "url_hash": "fee33308944914a3b787",
-   "title": "Память Героев Отечества почтили в Великих Луках",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "informpskov_tg",
-   "url": "https://t.me/informpskov/99845",
-   "url_hash": "182786e7ae3d4bb10b2e",
-   "title": "Прививку против гриппа в Псковской области сделали 210 593 человека (по состоянию на 4 декабря).",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "informpskov_tg",
-   "url": "https://t.me/informpskov/99846",
-   "url_hash": "ae56cb5a92ce2bc6844c",
-   "title": "В День Героев Отечества губернатор Псковской области Михаил Ведерников передал ордена Мужества семьям военнослужащих, погибших при выполнении боевых задач в ходе специальной военной операции.",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "informpskov_tg",
    "url": "https://t.me/informpskov/99847",
    "url_hash": "d335d1a43454d87bcdc5",
    "title": "В Пскове зажгли огни на главной ёлке на Октябрьской площади.",
@@ -38842,10 +38865,26 @@
    "reason": "event_not_recognized"
   },
   {
-   "source": "komiinform_tg",
-   "url": "https://t.me/komiinform/105109",
-   "url_hash": "b4d2759dd4c214f9626c",
-   "title": "Эжвинец вынес из магазина телевизор и купил смартфон",
+   "source": "informpskov_tg",
+   "url": "https://t.me/informpskov/99864",
+   "url_hash": "6d013a9c61f26c7b7d1f",
+   "title": "Стали известны полуфиналисты Кубка Пскова по волейболу среди мужских команд",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "informpskov_tg",
+   "url": "https://t.me/informpskov/99865",
+   "url_hash": "39d0992e8adcd8c82361",
+   "title": "По традиции многие журналисты приезжают на большую пресс-конференцию с Владимиром Путиным в национальных костюмах.",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "informpskov_tg",
+   "url": "https://t.me/informpskov/99867",
+   "url_hash": "5fadb3625455a273c409",
+   "title": "До начала \"Итогов года с Владимиром Путиным\" осталось несколько минут.",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -38950,8 +38989,8 @@
    "url": "https://t.me/komiinform/105122",
    "url_hash": "246b64069ab75c27ea55",
    "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
-   "status": "new",
-   "reason": ""
+   "status": "relevance_rejected",
+   "reason": "temporary_exhibition_not_significant_facility_launch"
   },
   {
    "source": "komiinform_tg",
@@ -38998,6 +39037,14 @@
    "url": "https://t.me/komiinform/105128",
    "url_hash": "f9cf2861e6ebdce34f40",
    "title": "Члены Избиркома Республики Коми единогласно выбрали нового председателя",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "komiinform_tg",
+   "url": "https://t.me/komiinform/105129",
+   "url_hash": "42d56d808637e41913a1",
+   "title": "Торжество высокого искусства: \"Шедевры мировой оперы\" прозвучали в Ухте в честь 35-летия ЛУКОЙЛа",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -39198,6 +39245,14 @@
    "url": "https://t.me/vologdaoblast/26938",
    "url_hash": "6266ff296762574d93bc",
    "title": "Продолжаем рубрику «Губернатор решает».",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "vol_gov2_tg",
+   "url": "https://t.me/vologdaoblast/26942",
+   "url_hash": "6646f2b8f2b8811cdfcd",
+   "title": "Уже через 10 минут начнётся программа «Итоги года с Владимиром Путиным»",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -39707,11 +39762,11 @@
   },
   {
    "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRDdFN1RyNi1qWkIwQ3BwQi1LaVNqM3BaZU9rQVlKQ1R1YjhPcS1kUzZoQnJBZnI4TnQ5VlNjX0laMTBxOXNhdUtFc1pCVkZST2hDYURlOWdVVUlkbkdGa1VVNnhzcl95RU9FeGxWM3E4YjZudVF0V0xRdUhkZlFDeXV3N3ppRWR6TVJZOFlfNzAyZkFGZGtJdTF1dEw4emdG",
-   "url_hash": "c825984e382ef627c56b",
-   "title": "Легенда «Зенита» Кержаков станет министром, в НХЛ дебютировал еще один россиянин",
-   "status": "relevance_rejected",
-   "reason": "missing_regional_event_anchor"
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWDFKTjN5Q0ZIWE9Dejl4bnAxMnl5NEh1Sk5OQnlXRkxjdzNVS0lhSUlSX3EzZkVWSkgyc0FvY2ZXSndFT1BWbGpFQ0Z0V1FvS1djejZfSmpMWUZhdXppd3Fvd25RTl9Vc0JkMTNBTFNaaFh4b3p1allSbVF1ZFZtSXczNC1NNnFWVnFzYmUwTkY5ajEyREpfZGJhQy1xUVVzU0RmSjBZVERGbXM",
+   "url_hash": "ca31dfdfc55bb9468ab3",
+   "title": "Леонида Кротова назначили вице-губернатором Ленобласти по сельскому хозяйству",
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "gnews_spb",
@@ -39771,11 +39826,11 @@
   },
   {
    "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQWDFKTjN5Q0ZIWE9Dejl4bnAxMnl5NEh1Sk5OQnlXRkxjdzNVS0lhSUlSX3EzZkVWSkgyc0FvY2ZXSndFT1BWbGpFQ0Z0V1FvS1djejZfSmpMWUZhdXppd3Fvd25RTl9Vc0JkMTNBTFNaaFh4b3p1allSbVF1ZFZtSXczNC1NNnFWVnFzYmUwTkY5ajEyREpfZGJhQy1xUVVzU0RmSjBZVERGbXM",
-   "url_hash": "ca31dfdfc55bb9468ab3",
-   "title": "Леонида Кротова назначили вице-губернатором Ленобласти по сельскому хозяйству",
-   "status": "duplicate",
-   "reason": "same_event_existing_or_in_run"
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQRDdFN1RyNi1qWkIwQ3BwQi1LaVNqM3BaZU9rQVlKQ1R1YjhPcS1kUzZoQnJBZnI4TnQ5VlNjX0laMTBxOXNhdUtFc1pCVkZST2hDYURlOWdVVUlkbkdGa1VVNnhzcl95RU9FeGxWM3E4YjZudVF0V0xRdUhkZlFDeXV3N3ppRWR6TVJZOFlfNzAyZkFGZGtJdTF1dEw4emdG",
+   "url_hash": "c825984e382ef627c56b",
+   "title": "Легенда «Зенита» Кержаков станет министром, в НХЛ дебютировал еще один россиянин",
+   "status": "relevance_rejected",
+   "reason": "missing_regional_event_anchor"
   },
   {
    "source": "gnews_spb",
@@ -39838,30 +39893,6 @@
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPejROeldwUEs4Rk1wZHI0WHV5ZkItUG51bzVOdDRnbXp1czlZTGdWYjZpZUNXNTB5d05xTkRlT2NSLUVNZllDQ2RTd1NTbkxaUXd2bzUtaHVkMHZWdXVMNDAxWWFmVHVpTi1ScmlGbEJYVGJRV0M3OGl5bnNFeTFNdDdhbVRNTUJiWWhycTltMHRlQUFoWXhKaWFpLTN5R2lWRmRYeUxqa1RqTGlPMXBUQk04eVFMb2sxNzBfTVRIRFE0TTBFa3c",
    "url_hash": "4d44fa89351ca0a83062",
    "title": "Новый приговор по делу о донатах ФБК огласили в Петербурге",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZy1ObU9KYkJvb21JSWVMZ1BMdFRNYXRBNExQcTNzb1VQV3Zhb1p4ZDRxU2xaeGx5blFuMy1falN3U1hXdFVQSXRIUGVOVXBxTkVMRXdJdmx4SHVaYlE5UXIxR0FKcV9WMEJzM0lEcnRDVktFODBZMS1JSEpMaTg4VWYxZHdqWHZCMkx3ZWNPOEVIbDh2NDZ3Y1Ftby1UM3NJQy1ubHVHUk1LcWtkWU4wcA",
-   "url_hash": "3b9feda0910f286ba314",
-   "title": "«Блистательная актриса»: Александр Беглов поздравил Алису Фрейндлих с 92-летием",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRkhrR0VqRXE2ektPMDhRNXJtcVpJXy1VVGhhZ2N5R3dwbll2UDdMTDZmcGFCZUNHTFdNb0RnQXZhbVpLMldTM2M4aG9iT2VVcEtobUhDZ0czQldxb0FST1pGc09vY2ttcXNDMWtwX3NQd1FIMjFrWDk4a3ZrWUhla083a0RyejhsWHlhTlVBWFJoMnp0LTdYcUJ5LXhIVDBhenBlOUxoTjFyLWpFWkllXzNjd2hEUnMy0gG-AUFVX3lxTE9XYnB1TE5LX1FjMkpZYnBWV3Jab0pVRDR3TWpDRUl4ZVVDZ1dqblR0aVliX09qcFNyVkRQa2w3dXMzbVNjSUVpWm5oQkNWd0RtVHFnT0JJa3FNa2VnRGx5My1GckZreXJYZERtY3RQRWFsYnNxVmpXR1FzeWp3OG9Iazd3SFlqNF9HMm1wTHpGR3ZLMjRGa2FLZ3MyRTdkejUwMmQtVEpQNVF3VGVCUEV2UC1IU2MzTFFSTEFkSnc",
-   "url_hash": "c3f9d57b29080a19ba0f",
-   "title": "В Петербурге осудили мужчину, готовившего диверсию по заданию украинских спецслужб",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZmpyYkxYbU5aMVZpSTVTZkNlMkNPVmVDNndpNlp6eFZncEUyMmNGTm40MU82RGI1bnFSVjhjQkNDdy1yZ0tWQ0YxYWhZcV9IcC1ETnZ0dTNOZzBKWDFGVTktbFJPN0pURkFGbktqQkpTNzFUQUtlMkpJLUN5OUkwcEdNRGtVaE9FTkxhcWNPNTlXUUtwX0Qw",
-   "url_hash": "d919ef564e297122126a",
-   "title": "Ивана Есипова избрали вице-спикером петербургского ЗакСа",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -39947,6 +39978,14 @@
   },
   {
    "source": "gnews_spb",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQ1JESmhOd2p3UnN0LVEyQkZ1RmdUSEZvWHpVTExyMXRXU0hWaTlsUXF3aHQ4WTBNcktBRVBNbjJTZ1Znd2JiWjhudHN6RDYzVERYS0ZlbWdlZG1Id1hWV1RVcmZoc05wNmxXN0c3UVg3eTZiZlNGZkJxajA1SDQ1ZWJtSTRLemJEVXNXUWpkbWdfS3VsdTEzUDNVc2loU3hoenZkMkFaV19pWmlVTEVR",
+   "url_hash": "52a0a7b25d1f71cb099f",
+   "title": "Жителя Петербурга отправили в колонию-поселение за пьяную езду",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_spb",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRE5kM2RpV2FYMGNwbFhLMVlGSmVzbHYxRGlSMUFHb0VrR1VURHhnQnExMGZtTUwtZFlqZThfZVl1Z2kwXzRHRmVnN1ZHMXRESXVUbF93UktMMy04Mi11azItanlDM2VvSUY5MHZ6QUx4QWppNUVRY1A1ZWRvLVJfeWFaWjFVVnZjR0oyNGxQWDU3a01sNW9aN2xYRF9WekxmdEk1SA",
    "url_hash": "66ae9065a5c53de5c360",
    "title": "Александр Беглов поздравил Михаила Пиотровского с днем рождения",
@@ -39955,11 +39994,11 @@
   },
   {
    "source": "gnews_spb",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQ1JESmhOd2p3UnN0LVEyQkZ1RmdUSEZvWHpVTExyMXRXU0hWaTlsUXF3aHQ4WTBNcktBRVBNbjJTZ1Znd2JiWjhudHN6RDYzVERYS0ZlbWdlZG1Id1hWV1RVcmZoc05wNmxXN0c3UVg3eTZiZlNGZkJxajA1SDQ1ZWJtSTRLemJEVXNXUWpkbWdfS3VsdTEzUDNVc2loU3hoenZkMkFaV19pWmlVTEVR",
-   "url_hash": "52a0a7b25d1f71cb099f",
-   "title": "Жителя Петербурга отправили в колонию-поселение за пьяную езду",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92MW5YYk9NRG9LaU1acXYzT2hTNENMTXlGLTRqcndUZlRuMHBLQ0NjaV96aWdEUmdWRDAyMy1iTUJzclVRdDY0VjdUWmNTRDhWendydFlRQ3FRRzRfYmFOY0c1bVA5UDA2TWlKS1lNWVZSSkU",
+   "url_hash": "b3c8a385a609ae04a9c8",
+   "title": "Леонида Кротова назначили вице-губернатором Ленобласти по сельскому хозяйству",
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "gnews_spb",
@@ -40016,6 +40055,14 @@
    "title": "Как наказали петербургского бутлегера за незаконный алкоголь на десятки миллионов рублей?",
    "status": "not_detected",
    "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_spb",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9KZDBUbDdjUmgzNVZzUGxZcm45MnBHMllNaVZCb0dLRTN5REV5REhpOWlkbVJ2ZmE3VTNpckhxXzJGbUluUDluek4xVTVDOU5Ba0FNWFd0bzdvZDZ4b25BaGJTbDN5WjJ0VUJtdHpkTdIBdEFVX3lxTE9OOUR4ZTNQeDZEbWdfcUtrYXp2SGl6cW01Q29xUko1WWxyc0o0UFZJU0FZZUdUbVlJeXo1cHpZSHFhTGRnMFp3OHZjcXdfaXNRaVpNSXdQdGZiakZtUnNIYWZsVXRGVFBoZlFUMFkweVh6Smht",
+   "url_hash": "697eaaa05c267765b844",
+   "title": "Путин возглавил заседание попечительского совета «Сириуса»",
+   "status": "old",
+   "reason": "outside_freshness_window"
   },
   {
    "source": "gnews_spb",
@@ -40083,8 +40130,8 @@
   },
   {
    "source": "gnews_lo",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE92MW5YYk9NRG9LaU1acXYzT2hTNENMTXlGLTRqcndUZlRuMHBLQ0NjaV96aWdEUmdWRDAyMy1iTUJzclVRdDY0VjdUWmNTRDhWendydFlRQ3FRRzRfYmFOY0c1bVA5UDA2TWlKS1lNWVZSSkU",
-   "url_hash": "b3c8a385a609ae04a9c8",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1UeHlnTGlucEZ6Um0zTEJzaDRZTzlOR3haZmhXSzBoUGVXVnZVUE9OOS1VYXpSWnk4QTJPcTdzMU1zOE9TbHZfb1cyY2xGLXhyWkZPbU0zLWhzcXZtMFVqaHRPU1NaVVlG",
+   "url_hash": "cd166674991c0b1e1ad4",
    "title": "Леонида Кротова назначили вице-губернатором Ленобласти по сельскому хозяйству",
    "status": "duplicate",
    "reason": "same_event_existing_or_in_run"
@@ -40155,22 +40202,6 @@
   },
   {
    "source": "gnews_lo",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaWR3amR3TzZxLW1hQ0tYX1ZKMXF1YlR4eTRLN3g5TTNwU2Q1ejVtUFhWdmlxNmw5MWhlN3RvZGtiNzVXTW5pelBjd2xuYjA4cW5zYWF4MG1ZejVPekprOFViZDZzMnd1ZU1sTzZSWGdwb1JRT1VENE1rNlBoX2FEVmFwdjBhVVVZQjNsUktCY1FGSXRqYWc",
-   "url_hash": "980668f7072508150a7f",
-   "title": "АПК и не только: в Ленобласти новые лица в руководстве",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_lo",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBGaXJkUE54MjhGYUVwMm5tcmJ0bk9kNmFMbVJsUHk0Rk04Z1hKUGkwUWRHcXF2U1FiXzk2TW1NOERyWmE0UjJRcXVTc21LU1BFb2lQc2NlaTZlTVRXUzlZQm9QQW5vNVFDQkxjeWduWnhnUdIBfEFVX3lxTE1zWlpQQWlaRXRvZkd1dkFva1loRTJ3cVF5bXZQTnFLWEpuRWt2TE9SWmxfSl80TVFpM3ZxVHF1MkRwejAySTIxU2FuN0FlV3owS1pqQlY5QkYzY3NoZ0loWjRGaU45dG4wa2J6YVg5Z0s0cHJSVUFGT0EtMmo",
-   "url_hash": "62e38b0ecba858055987",
-   "title": "Дегтярёв подтвердил кандидатуру Кержакова на пост главы Комспорта Ленобласти",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_lo",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOWUc2c0tKRnZxUWxnYTV3V3gxbUJadWRGT0dNQm1VcU8yZUpTZU92NU91YjRLQkJZdGNMSE1Fdk1CYUNrRW5JZ0J4VV80ai13YS1ZYmVfOGZHQzVpcjF6S3VCZVF1U2FlTHhFY3dTaFQ5cjh5TWppZm9XUXp5aFMyTkxKNXB1X3p2TDZjUVBkeG55UmVzY2xwR3Z6UTBLZGd3RzM0NkxXRm5hTG9r",
    "url_hash": "3c43fda86764764b342e",
    "title": "В Ленобласти изменили правила избрания глав муниципалитетов",
@@ -40182,6 +40213,14 @@
    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZjJSWFAxYURDNG4xVHFpUl9VZDg5WnF0WDRhWks2WUhxVFJKd0tQdHVrYnp1bFZZNEVLdUNaai1zblg3ODNCbERESUNYZkxFV1pXWEg2aUtYVHotMWxsSjl1ZlFXNEFoUVFCTzU4ejQ2Ti1LOU9ha1F2NEduQlJVamFJQjhJTEl3cVpzVi0xZEFzUXh2MllEVFJxOWE1SlhnTnVtN2Rkd3pkSWQ2bVBIN3FBNXBqUEdWenNhQmItVjVpMGd0SGlEbm5WQ2NBblRCQ1ljZ2hkYlAzTXdjMk5Eek0zTy1HcEMwWmlodmdn",
    "url_hash": "cf871d538ecc4393e41c",
    "title": "«Один из ценных подарков уверенность в завтрашнем дне для близких»",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_lo",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBGaXJkUE54MjhGYUVwMm5tcmJ0bk9kNmFMbVJsUHk0Rk04Z1hKUGkwUWRHcXF2U1FiXzk2TW1NOERyWmE0UjJRcXVTc21LU1BFb2lQc2NlaTZlTVRXUzlZQm9QQW5vNVFDQkxjeWduWnhnUdIBfEFVX3lxTE1zWlpQQWlaRXRvZkd1dkFva1loRTJ3cVF5bXZQTnFLWEpuRWt2TE9SWmxfSl80TVFpM3ZxVHF1MkRwejAySTIxU2FuN0FlV3owS1pqQlY5QkYzY3NoZ0loWjRGaU45dG4wa2J6YVg5Z0s0cHJSVUFGT0EtMmo",
+   "url_hash": "62e38b0ecba858055987",
+   "title": "Дегтярёв подтвердил кандидатуру Кержакова на пост главы Комспорта Ленобласти",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -40206,6 +40245,14 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DbFIwckNCVTlGQkJ5LUlCYUdwOGk5bjU4QnZiYWxXajlUVklmXzlfbThnNDR4LWdhdjB5VDduaWJ2WWNwWWFUOXl4cDZZaVlDaG5fd2FNWXNoMGgxMzhrbVZEVzV5UFU4eFVwTGh3b9IBekFVX3lxTE40WE84ZHM2MjFZZnhwVGFyZTRQSVFYOW1PR3VIRzZZQlNuemthc0dFdUFaV25JcGhtNUpnOGVYNTZmNHJYUEdmWnFxb1pjSW5tQ0cwUUJMVkl0QktqTmQtR1VVdlJjNGNlU2M0bER5YXQya29NQ2VZMDRR",
    "url_hash": "825ca7980d1a62dd6ddb",
    "title": "Банковские долги застройщиков Петербурга и Ленобласти превысили 1 трлн рублей",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_lo",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaWR3amR3TzZxLW1hQ0tYX1ZKMXF1YlR4eTRLN3g5TTNwU2Q1ejVtUFhWdmlxNmw5MWhlN3RvZGtiNzVXTW5pelBjd2xuYjA4cW5zYWF4MG1ZejVPekprOFViZDZzMnd1ZU1sTzZSWGdwb1JRT1VENE1rNlBoX2FEVmFwdjBhVVVZQjNsUktCY1FGSXRqYWc",
+   "url_hash": "980668f7072508150a7f",
+   "title": "АПК и не только: в Ленобласти новые лица в руководстве",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -40334,14 +40381,6 @@
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdFhBckk1N0c5RlhaRnNkZ2ZjQzdidUVqLVBiSzdVaWhVRUtxbUVlMzdacGtnbng5VW9TNGxmNXpLSXNWWWphX1NYaGNOdS1KcEhBT0E4UldUb2tCOHdOWG1hcUJ0Nkw1ZVg5c1hkUzdKanozZHNpNFo0V3YzRWFzOXZuN1B3WVBIbjhsaEIyVzJjTU10a2w2M0RTRi01d3RFcFNhOThJRQ",
    "url_hash": "b08365562fe619575106",
    "title": "Жителя Ивангорода оштрафовали за ложный донос об угоне автомобиля · EIA",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_lo",
-   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFA2d0lyWl83NWNFZUsxUHlibVcxbGNyMkowOUVaMk95OVFwaG05NjkxaHRaTTQ2Q3BuTEtEZElTOERWQQ",
-   "url_hash": "369fd2844fe633e30ab2",
-   "title": "Суд в Пскове назначил петербуржцу 21 год за госизмену и подготовку диверсии",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -40531,9 +40570,9 @@
   },
   {
    "source": "gnews_arh",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd2QyT0tNRkJSZ051SUVGaGZyX1FYc1BPc09STzl5cUtXbTRqWlJjNDdVZVdadENvLWY4N2FKRWdtVUJoMWtrWmNleDlNa09ST1lTdXVFRkgzYmJWVWtjMDVJWkhudFhYNmROaDF4dW9EdzFlR0FtcllyX0ZJR213WktrZmJxancxd3d5VGVDNTBwNExLT1YzeDZPaU1wNVU1aVRVNEZlZDBjWnBSM294b3J6b2hLemQ5WF8tMFQ5Vkc",
-   "url_hash": "4e1595ec3348c8b4339e",
-   "title": "Профессионалы индустрии предлагают сменить вектор туризма в Архангельской области",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1aNTJEZXhkTmo1OGdWSWw0OU1IYlFhM29xTEtGMUdNcW0wd09Uei0ybkNfMVJKblNWNnZvcDVsWTBUNXBORkNEb1d1WnBjbXB6",
+   "url_hash": "6a2cf1c13a955d30d823",
+   "title": "Руководитель управления Следственного комитета по Коми избавился от приставки «и. о.»",
    "status": "old",
    "reason": "outside_freshness_window"
   },
@@ -40544,6 +40583,14 @@
    "title": "Новости: Архив материалов за 08 декабря 2026",
    "status": "not_detected",
    "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_arh",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd2QyT0tNRkJSZ051SUVGaGZyX1FYc1BPc09STzl5cUtXbTRqWlJjNDdVZVdadENvLWY4N2FKRWdtVUJoMWtrWmNleDlNa09ST1lTdXVFRkgzYmJWVWtjMDVJWkhudFhYNmROaDF4dW9EdzFlR0FtcllyX0ZJR213WktrZmJxancxd3d5VGVDNTBwNExLT1YzeDZPaU1wNVU1aVRVNEZlZDBjWnBSM294b3J6b2hLemQ5WF8tMFQ5Vkc",
+   "url_hash": "4e1595ec3348c8b4339e",
+   "title": "Профессионалы индустрии предлагают сменить вектор туризма в Архангельской области",
+   "status": "old",
+   "reason": "outside_freshness_window"
   },
   {
    "source": "gnews_arh",
@@ -40595,14 +40642,6 @@
   },
   {
    "source": "gnews_arh",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTExhQjJRQktHakxaaDZ0djhNMVZUT3p2SW1VTzJlS25CQkMwNWZ6WFFmREdCTm5TT0VDdTZIZUEyRTlhNGsxNTNUaHFjYUd2UlRvNWVXNjViTVBTRFBQaVJJVmEtN1hxN09mXzRhczhBTkVtcHpPZFZQcFBCUU8ydDRqTFNCNmFpSjBjc1NKUjdUc3RabGJ3aU1Jd1ZVazlpYUNhM2VVQWlKZw",
-   "url_hash": "46d2eec4f1f5e982cde6",
-   "title": "Сильный снег и гололед ожидаются в Архангельской области 8 декабря · EIA",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_arh",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdEhaTGxqVmxJYUtKaXpWMF9qalFoOFV3Y19ZSllaTVVOWFBnZzAzd2FSdXVHb3Joem5SZjduM1NIdy1lTFVwdHhSRGdfd3dYQ20tQnlHWDNWZndIc09PczFOS0wxaDFJT0JpbU9YTFlMREtETmpJYmhiYV9sVEhnOE9qa3VINXNtWTh3cldWRG9jX3hYdVVtdnZhOEd5RVBsSnZJNA",
    "url_hash": "e698d780833f25c8537b",
    "title": "Якутия заняла первое место в рейтинге устойчивого развития «Полярный индекс 2026",
@@ -40638,8 +40677,8 @@
    "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1fNHYzNGlPU0dmLWFsZUl2V016RGo4Z1I1REJuWHU3Q0Vvb3R2anB2N2Eyb21NSHFxWEVDTkd6cU1zTExxLW9RdTA5WkkwSnRwbjFtV2FB",
    "url_hash": "2963c0d02a4bca658bac",
    "title": "Михаил Нибараков официально возглавил Следственное управление СКР по Коми",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "gnews_arh",
@@ -40656,6 +40695,14 @@
    "title": "Серпухович Умар Кремлёв вновь возглавил Международную ассоциацию бокса · EIA",
    "status": "old",
    "reason": "outside_freshness_window"
+  },
+  {
+   "source": "gnews_arh",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRy1vMDhYU1RENzAxVVZrZWxZSURIRHlTckpnSjhVSG5GeG51VTFJUWlhcXBsWF9SdW9IYXVvNDcxSTk2RDZ4amYzV2FaQXZvY2FEU29jcGIycWh1aUVCN0w3VTd5ZzR6RXE2X0JtQmFCZFF6dy04UXB4OEgzMEZsdzRMaUh3Z2U4MVg2OTZiLU9XVzcyTkJZN2ZwNDlBNTV1MjYxMl9TN2t4STRp",
+   "url_hash": "46999ca13f872cfe63ab",
+   "title": "Верховный суд России возглавил бывший генпрокурор Игорь Краснов",
+   "status": "relevance_rejected",
+   "reason": "missing_regional_event_anchor"
   },
   {
    "source": "gnews_arh",
@@ -40758,14 +40805,6 @@
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTXpIWW1LX1JxVFVTQTRjd1FfQ2Q0RlRRdWZhVWV2cE1lNGkxUGYtTGx5OUJMU3lWQWNQWmFJWDg4YmJhbDRSUS1wd2M0Q0xoQWtaZV9XR21VdGZwdFhVWlRLVlZEakZibWw3dFZFWmw0SjJJSElyd0FPRndOdzBMeXdaT0MxTWZmendhYkxOaGVBaENUV0lmaEwwUUNzcFlpTXlzSm9aY3E",
    "url_hash": "06584863d9aeeec31834",
    "title": "Бишкек возглавил антирейтинг городов мира по качеству воздуха",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_arh",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObFRhZjk0U1Z6R1hkZEplRDUzbW9JS1NXb0M3azhDYm1ZOUZUbV9UaW1JUEpfdGlQaGZGU1N0cGdUMk5IWm1UYlI1ZmZ1ZHhfNWVkU3pJY3hNVVlJYWJXZDM1VVlqZXBaWXc3b2lLRU4xRDdjRUJDNDZsS01LX2llbjlzcjMtVHZzWHcyY2xBR1BKSmJyRTdvOFhkdlZLN1BPY1FTZTItSDZ4RHBXcHg0LUpn",
-   "url_hash": "a6ed84d44bc9a9c8f39f",
-   "title": "Жители Брянской области смогут встретить Поезд Деда Мороза в Смоленске",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -40891,6 +40930,14 @@
   },
   {
    "source": "gnews_vol",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZmpOeWY1ckNDeDZLdnpidjRIZmk1RFdzQ1Y0cXQ4MzFGOVNKVmhCWTRQeVUwdlBLamFQemlJOEx3V29LR3dVNld4dl9MenU5SHFsMU1ITmhUZUJBMUdTbDRuWUpaUk5hN1pqWDN0U2h5UjRSelk0UWFxWk1VZXdxU3JMTlZDdXliQ3BfbjN2blp5MklCZWtSOFZJaWEyWXdrMTZncWxGcXVfSmZld2tXRktUQ2puMjljNEh2UWRFQThUeFFpZkFrcE5NMDQ5a0xLdFduTzA4SQ",
+   "url_hash": "107440a5841fd881a339",
+   "title": "Жители Вологодской области смогут увидеть ежегодную программу «Итоги года с Владимиром Путиным»",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_vol",
    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZjJSWFAxYURDNG4xVHFpUl9VZDg5WnF0WDRhWks2WUhxVFJKd0tQdHVrYnp1bFZZNEVLdUNaai1zblg3ODNCbERESUNYZkxFV1pXWEg2aUtYVHotMWxsSjl1ZlFXNEFoUVFCTzU4ejQ2Ti1LOU9ha1F2NEduQlJVamFJQjhJTEl3cVpzVi0xZEFzUXh2MllEVFJxOWE1SlhnTnVtN2Rkd3pkSWQ2bVBIN3FBNXBqUEdWenNhQmItVjVpMGd0SGlEbm5WQ2NBblRCQ1ljZ2hkYlAzTXdjMk5Eek0zTy1HcEMwWmlodmdn",
    "url_hash": "cf871d538ecc4393e41c",
    "title": "«Один из ценных подарков уверенность в завтрашнем дне для близких»",
@@ -40902,22 +40949,6 @@
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNXJ5V0wxd3k0NFdmTW9uV1ZCaGdBWDM2ZHByS3BkNjZxVHpyYWF6U2tDMHd3cDd5bFF0bGRLS2lNdktFOURrQ24yMnRGUXhrb0FFWFZNZ2hxVWc5RER6RnYzeV9CakZXbkNsOGNDM1g3S0pOUy1kRkdYblFCWVBqRGxQRTZReFEtQWRXcURwYWlRS3BIWnI0UkFIRkxUMjZfd0oyaWlhaEp4a2tUS2c3NWZsanB5bWlSOTR3",
    "url_hash": "e8b528b6b7007fbe4a1a",
    "title": "Делегация Вологодской области приняла участие в съезде «Единой России» в Москве",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_vol",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcEJURk5mUktqWXd6Z1BCeDRMTzRXRG9MM1NKakpNZlhVdjdDd1JuaUlsQnpOaTlCdlY3T2RYX2FadFZZUnpfSTBwU0s3UXRSWnVnLWRxUkVHaGdOSW5IZTdSYy1EOTlmOVFUazBGeUxNV2JUQnh0V1BCNXhCaHc5RUdWeVJpT2doUUdKcVJnYmswRFdCRzJVWXgyd2MxaTZQMkpBT3hhWHBNZzFaWnpXTDJqUm9QUzBqWmYyRGpCRnoxNVExaURycFRESXhHczkxNEJ5SGY5Yw",
-   "url_hash": "fdc348e47445441054df",
-   "title": "Научно-технический совет «Верхнекамской Калийной Компании» прошел в рамках ПИПФ-2026",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_vol",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUXdsVDRVbVFHWWtrUXJ3RTUxYWtWZjlsbGQzcTNBeERCbDJWcXNRWHJTOFk5VUVIZ2FYdEhZSEpNMDdvMVlxNGdqb1ZkVUJta3FHelRESGQzM0Z5M0tTcHR3NUdHZG5RX0ktbHdad1BPYmdEQmc3YkZzMV8zRVEydTl0V2JTcTQ3bHdwM2x0TWhoWDRWczhwZDMtMW5seTZQUXVJRDFTQ3FkNUxzeG9PbFpVQUhmZVh2bkEzOQ",
-   "url_hash": "8b2b74229cb9610c2c22",
-   "title": "Георгий Филимонов представил итоги демографической политики Вологодской области",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -40947,9 +40978,25 @@
   },
   {
    "source": "gnews_vol",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOUXdsVDRVbVFHWWtrUXJ3RTUxYWtWZjlsbGQzcTNBeERCbDJWcXNRWHJTOFk5VUVIZ2FYdEhZSEpNMDdvMVlxNGdqb1ZkVUJta3FHelRESGQzM0Z5M0tTcHR3NUdHZG5RX0ktbHdad1BPYmdEQmc3YkZzMV8zRVEydTl0V2JTcTQ3bHdwM2x0TWhoWDRWczhwZDMtMW5seTZQUXVJRDFTQ3FkNUxzeG9PbFpVQUhmZVh2bkEzOQ",
+   "url_hash": "8b2b74229cb9610c2c22",
+   "title": "Георгий Филимонов представил итоги демографической политики Вологодской области",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_vol",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQY19nNTlRZ29PTWZ4aTlBOUY1bUFIY0N5OFhkTm1tSHVPcVlDT0Q4SURmcFBMNEFtQmRHRk1yblVoZmlYbHo4TkoyS3UtZUc3bGRPc0s4WnpDQ2xYcmxKTkFIcGtiVXM1eVA2YXdYNU9ScktBOVEyY2Y2YUdaZWZjV3RoeWZqcnBDcFd4c0dTZTNtanoxLWstMmt6SUNuX05odzVycjE1MV9CNWhBZFF2b29yLV9OXzM3NDJrRGVoeGc",
    "url_hash": "e35ccad52b1f851920b3",
    "title": "В Вологде из глаза 70-летней пациентки извлекли паразита длиной около 10 сантиметров",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_vol",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcEJURk5mUktqWXd6Z1BCeDRMTzRXRG9MM1NKakpNZlhVdjdDd1JuaUlsQnpOaTlCdlY3T2RYX2FadFZZUnpfSTBwU0s3UXRSWnVnLWRxUkVHaGdOSW5IZTdSYy1EOTlmOVFUazBGeUxNV2JUQnh0V1BCNXhCaHc5RUdWeVJpT2doUUdKcVJnYmswRFdCRzJVWXgyd2MxaTZQMkpBT3hhWHBNZzFaWnpXTDJqUm9QUzBqWmYyRGpCRnoxNVExaURycFRESXhHczkxNEJ5SGY5Yw",
+   "url_hash": "fdc348e47445441054df",
+   "title": "Научно-технический совет «Верхнекамской Калийной Компании» прошел в рамках ПИПФ-2026",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -41078,14 +41125,6 @@
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPMjgtMHo3cklBZFNILTBieTNIR2FxV2NlZlVXZGo1ejl0YWtVN29nWExmNElvb2NyeFN2UEhpZi1lc05GalhlWVltYkN3UXV0TU50WWszaGpXSmJRRG1wY0N2RFlfdy1FdW82dHlNN0lDNEFaVlVRQ0VpM3d2MVhmcFhDbDNRZV9BTE1KTXhYaXcwWFVZWG9ZLXhLOS1CeW83ZHdOVExKTW5yYnA5TkUzNmt3",
    "url_hash": "4d7479ce901be126c3e7",
    "title": "Брянский губернатор поучаствовал в XXIV съезде партии «Единая Россия»",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_vol",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNTFNSU5ycWRBNi1MYzJhZ0kxNDdTNEFOcmRfZmw0NEJJVGNGYWV4MWpEaG9QR2wxT0xEZ0tLY0JWdVdQT3hZV0VCcFlteGhIdFg0QkZuWWZDem1oWV9rZ3kwY3hHenp5QnRJQkFBU0cwVlJmRktDWDJNbk9SX2QxcU9iYWJNUzl6ZDFTaEdnVDhlamswaDRLVVNZUHl2SzJkbldqY0YybGU",
-   "url_hash": "6e17b7ae557e5f0d0e29",
-   "title": "Ставропольцы участвовали в работе съезда «Единой России» в Москве",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -41347,14 +41386,6 @@
   },
   {
    "source": "gnews_klg",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9teXUxeEh1ZW1PMkJ4WW5pV0w4bnJUcWVhUkFpN3d4Zi1iMzllX0hrZ2dZb2Qzck5VTF9CdVF1WTRGbDhKVlVab0dUSGlBWGhxWUg3TFdhaGFfeHhvQl9ZMXczcFdxLWxrTWhReGR1NA",
-   "url_hash": "a5202eda73b53c24c23f",
-   "title": "В Калининградской области продают дрова дешевле рынка для посёлков без газа",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_klg",
    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5wM3J2ZVZ5dUgwNXE4b2YyeXpBb1VtUHZuRlR6RUtLal80d3ExR25JM2NFX0JXVDljeVB3V0w4blY4UUw3blJmSkdoU016SmVQeTBlZ2VmOVZCOFBCSmV5VWkwQk9oOW41T1M3ZmppUDVsQ0U",
    "url_hash": "5b0b25704b202caf97f6",
    "title": "Шендерюк-Жидков стал полпредом Совета Федерации в правительстве России",
@@ -41366,6 +41397,14 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0xaEZTNnZPc3lWeUlSZ0IxbnRfSzFJNnppX0JjNVZ5S1dnQ2RCXzZNa2N2X0I1cDA3TmJ6WVNaQmRuY3FLQWdTUk5fcXkzd2NEaUNjRms0V1FqOFhCdEpMVzVXYkc5amltSl9VbzZsTQ",
    "url_hash": "c61beda743438e67d1d7",
    "title": "В Калининградской области инспекторы напомнили школьникам правила на дорогах",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_klg",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9teXUxeEh1ZW1PMkJ4WW5pV0w4bnJUcWVhUkFpN3d4Zi1iMzllX0hrZ2dZb2Qzck5VTF9CdVF1WTRGbDhKVlVab0dUSGlBWGhxWUg3TFdhaGFfeHhvQl9ZMXczcFdxLWxrTWhReGR1NA",
+   "url_hash": "a5202eda73b53c24c23f",
+   "title": "В Калининградской области продают дрова дешевле рынка для посёлков без газа",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -41459,6 +41498,14 @@
   },
   {
    "source": "gnews_klg",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSUtKdmhIOW9lQTVuakdfak9OVFBxOVNnXzl1eTdLc1drNHdvTkFrblBCTm9uWVpOcEZlYXhWM21rWnEtOGNZMHUweDh6cVRCZExzRnB4aXQyYnNmMExzNXQyVkNBMEJCem1qR0xuRGl2azBtOXotNUNiRjh3U0tvWGtFSERBOUtuV2R6NmxSV056N0xfX0FBUE5NM1ZCUWpqZ3BJUy12SElVckhHSzJvZzVSV2phQ2pNdE13SVpxTGFoUW02OENSZi12OHRfR1pfM0lWUGpYV0vSAeMBQVVfeXFMT01ZbnJ1MFc4R2trU3NfR3d5S1VkY1A0b1hwUEZUZEJldGpZVW5EaFp4Nzkwb3hNVExCdlFyb2xUZTlGTXlLc3NwLUtFWFQ3ZDk5SVN4UGhHUVN0Mjlvb1RNaEZ2dWxLM0wtUHFyM3ZGV0NISXRXY1plaENIRkdxbVBxMFowZGZpeEFoZ0FYeTJ6bExJR3ZqSDFXSEdxQ256V1cwZllxZVRoLWxoczNrc2R1ZWRPWVN1RU1hNnA1dVh0ZkNjdGx",
+   "url_hash": "d4f47fead881aa45bffb",
+   "title": "Зеленоградск возглавил рейтинг малых городов России для зимнего отдыха",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_klg",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBYUk5aZWV4UVJkMkdVN04wTVR2OTF3VEFsdUktTTkzQWM4QUdoSnZlZ25nTFVhd2ZwajY1RUdvcFNVWjB6MDI2cEh5QlFNRHZscHRqVU9Eck9zbVJzOXhubmVn",
    "url_hash": "d208b04bdad51e1c575c",
    "title": "После вмешательства прокурора фельдшерско-акушерский пункт в Крылове подключили к централизованному водоснабжению",
@@ -41470,14 +41517,6 @@
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5jb1M5ejNmSmtwMlZvT0t0YmdXb19SNWVsdkk5ZjhaY1BIUUNpXzNrZi1YRVU5dEtqdUJZZmhfMlV4YjFpYmJ0YTR4Tk11Qi1Ic3EzMm02cGRkVFRVdHlqMTRYd1BRU25aWVdZbjAwONIBdEFVX3lxTE5XZVJubnVTb2NwcGRQNGxfOVVVRFBkS0dxNmdEUW50VTNlN0xUck1BYkVYU3ZPTkRXczBmbEFUUXBfMDZJUlZMT1k0dGJZZksxU1ltSl9lNndIMGVmT3QxWUNZZjc4ZExGMVlBWEZ0Z0wtY0lB",
    "url_hash": "a27262feef03931bfd5c",
    "title": "Жительница Калининградской области получила 6 лет за покушение на сбыт наркотиков",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_klg",
-   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBYRjFCeU10cE9vQlQ1d3hWTEZvZVhNamlMeDJXc2xBNXExYVRFSC1WQnQtT0RvbEhnV0lmNE5zbVFZQUFDcmc",
-   "url_hash": "5740a02863d4c6d02fb2",
-   "title": "Экстрим для мужчин и традиции для женщин: в Дагестане запустят раздельные туры",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -41526,8 +41565,8 @@
    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQWEVQWjVudldQb2pLQkJtS1ZOeTdoeXZxUWZQdVJpUkxBME5BUGVqdWQtLUJjUmNzWThNSDlPLS1xa2dTbUVUZUlvbkYtSkFkbGhPaDJnNnB6YzZOYlVSSzNCZmxrOW5UbDVnVFllWXV2SDVBSXBJQ1ZMQTF0ZWU3dGpTbzZNTEEwaGktY1ZzM0d4TW1JMGI1eXNBMHFjUEFHOXdiMkFna1o5Um5nbDAzRUo5Y19oVF9GemhtVXVjd1lCODlEVXR1eXRBbF93bS1sVWRKSDNoWU96ak1ORF9yTF9rTWl1a0JfZEk4cWdnbEJGQ1ctUFdMM2NtNWw",
    "url_hash": "37ffd8ed0e81be5ae55e",
    "title": "Полпред в СЗФО Руденя пообещал, что врио губернатора Мурманской области будет назначен в ближайшее время",
-   "status": "new",
-   "reason": ""
+   "status": "duplicate",
+   "reason": "same_event_existing_or_in_run"
   },
   {
    "source": "gnews_klg",
@@ -41715,6 +41754,14 @@
   },
   {
    "source": "gnews_mur",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMWI2RmZ5NkVwMHB6VXBJQlp3TndoMVR3SU11RS1CeUQzSTlyQmhzbHJ5QXJhdkRpQ2doVHQ5MW5xM3JwZlBaVkVpQURVMlNNODkybXVLZFVRVVF1YmdJNkdCaGstLUw0a2xzS1pSTFY2bXk3OF9HWi1VdmdueHFrZUNOYlFtNzMyMWlDYkxlc2hRcFp5SzNiVUJjUDJuUmNGa2tJOS04RDFEZFJSNE92eVB1NDJJbFNPejFzUA",
+   "url_hash": "52cea5580acbe4578fbf",
+   "title": "\"Мурман глазами летописца\": вышла новая книга заполярного писателя Василия Белоусова",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_mur",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5OczFDemdFTnVtcFpKNl9WQ0x0eEJUaHFqZExETnVxTlNRT2FEc284OFBDM2VoZlMwWmVVWk1EN1RGM0xSckpRc0pHdmZpM0RnQXlGWjhFRzJVN3paLWNrWUVR",
    "url_hash": "3689f59ffad5ce0e3769",
    "title": "Умер Виктор Сайгин",
@@ -41747,14 +41794,6 @@
   },
   {
    "source": "gnews_mur",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA4ZWlhblJYRGhOSmF2RkJUZUZ2X1RXcHVPYUYwbEpiZzRPWWlMUGFSc1Y4UktTaTI1Rkk0MTc0SDN5Y3VpWW85UlBrX3R6RHIxb2hDZHBTbU5jM3VUVEstbXQ0UXBYZXZK",
-   "url_hash": "9d0ef4a355fa7c0b7d96",
-   "title": "Мурманский летописец Василий Белоусов выпустил книгу о тружениках области",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_mur",
    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sODJNZmIyOWZIUkFWTTdhSk1BQ3pHdVVBcjloTGRmUVZhS2xNRGRZRkMyX3ZQTDBkQmRudTNzU1NYVzNjMmN3NXRtSmNHLVJRdmdOWHY0NnNRWFhKNFdRZW1za05XUVdyM3l3",
    "url_hash": "86d54eb405cd7f8fe216",
    "title": "В Мурманской области выписка Соцфонда с 2027 года сохранит коэффициенты пенсии",
@@ -41763,17 +41802,17 @@
   },
   {
    "source": "gnews_mur",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdDVhT3Ntajc2WWpLaUNtRkNDVWFOQURiQ1hKa3ZtYjFzZTBFUWlBTHlNRFBjN3ZJZ2FkclU5N2NzQ3NJRmFLNFFFSzRNcmJQTlZoTTNIMjh0OEdiLWY4ZFJYZE9Ca1R3dTJDdk5RZw",
-   "url_hash": "e72b80daf789813453f9",
-   "title": "ФССП оштрафовала коллекторскую компанию в Мурманской области на 60 тысяч рублей",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA4ZWlhblJYRGhOSmF2RkJUZUZ2X1RXcHVPYUYwbEpiZzRPWWlMUGFSc1Y4UktTaTI1Rkk0MTc0SDN5Y3VpWW85UlBrX3R6RHIxb2hDZHBTbU5jM3VUVEstbXQ0UXBYZXZK",
+   "url_hash": "9d0ef4a355fa7c0b7d96",
+   "title": "Мурманский летописец Василий Белоусов выпустил книгу о тружениках области",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
    "source": "gnews_mur",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPMWI2RmZ5NkVwMHB6VXBJQlp3TndoMVR3SU11RS1CeUQzSTlyQmhzbHJ5QXJhdkRpQ2doVHQ5MW5xM3JwZlBaVkVpQURVMlNNODkybXVLZFVRVVF1YmdJNkdCaGstLUw0a2xzS1pSTFY2bXk3OF9HWi1VdmdueHFrZUNOYlFtNzMyMWlDYkxlc2hRcFp5SzNiVUJjUDJuUmNGa2tJOS04RDFEZFJSNE92eVB1NDJJbFNPejFzUA",
-   "url_hash": "52cea5580acbe4578fbf",
-   "title": "\"Мурман глазами летописца\": вышла новая книга заполярного писателя Василия Белоусова",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAzdDVhT3Ntajc2WWpLaUNtRkNDVWFOQURiQ1hKa3ZtYjFzZTBFUWlBTHlNRFBjN3ZJZ2FkclU5N2NzQ3NJRmFLNFFFSzRNcmJQTlZoTTNIMjh0OEdiLWY4ZFJYZE9Ca1R3dTJDdk5RZw",
+   "url_hash": "e72b80daf789813453f9",
+   "title": "ФССП оштрафовала коллекторскую компанию в Мурманской области на 60 тысяч рублей",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -41832,14 +41871,6 @@
    "title": "Поправить здоровье поможет государство",
    "status": "not_detected",
    "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_mur",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5FU2dHZWFBdDcxYTJmX0FvY1I1Q0l1RFJwUUNJMU1RbXI1TFhOaEhmc3hBSjdNS0k0SG9PMXVwTUJFdm03WFFGNkxoNVRWamtLYk1zQkJwX0JvcFR6a2hNY3ZXY0JzQlYt",
-   "url_hash": "50c1a21175a37d63faf1",
-   "title": "Проект Александры Гапанович из Мурманска вышел в финал национальной премии",
-   "status": "old",
-   "reason": "outside_freshness_window"
   },
   {
    "source": "gnews_mur",
@@ -42011,9 +42042,9 @@
   },
   {
    "source": "gnews_kar",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQODVTUDRqMjVXU1ZvaTlLTDFBOWhybF84eGZLcVN1OG5xR1NxUklRbHpHTHBGY1RBZlJnelFtOV9LRGN5clNkeTZiU3VBT09BUU0xTzdmc1RwZFVHcU5BN3NNWVBpdUstcTRmTkgzYm44YTdUeE4zbFdKbHpwQ3YwUGJMZ19JUmpyUHZrN0xaeVFDMFZmTWZTTVpnalVMNlJ4aFFXMmNkY09XLWROMTNHck9B",
-   "url_hash": "cf54fca434241458b330",
-   "title": "Двух браконьеров в Карелии выпустили из колонии, заменив наказание на штраф",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE10cElOOENZTjYxckY2eHlhLTYyQ1RmZTFkWmVSbG00cEhIemtJdVRsdWF3UW1tdXYzVU13VDc1eE9jRUdVTmhSTzBXNzdidFBYSjVtc1pBUENGOUozbmhILWpuMTdrZ0tkXzBIZEppNlUtZjls",
+   "url_hash": "c2052e687aaa6296b815",
+   "title": "Самое важное за сегодня",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -42027,9 +42058,9 @@
   },
   {
    "source": "gnews_kar",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE10cElOOENZTjYxckY2eHlhLTYyQ1RmZTFkWmVSbG00cEhIemtJdVRsdWF3UW1tdXYzVU13VDc1eE9jRUdVTmhSTzBXNzdidFBYSjVtc1pBUENGOUozbmhILWpuMTdrZ0tkXzBIZEppNlUtZjls",
-   "url_hash": "c2052e687aaa6296b815",
-   "title": "Самое важное за сегодня",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQODVTUDRqMjVXU1ZvaTlLTDFBOWhybF84eGZLcVN1OG5xR1NxUklRbHpHTHBGY1RBZlJnelFtOV9LRGN5clNkeTZiU3VBT09BUU0xTzdmc1RwZFVHcU5BN3NNWVBpdUstcTRmTkgzYm44YTdUeE4zbFdKbHpwQ3YwUGJMZ19JUmpyUHZrN0xaeVFDMFZmTWZTTVpnalVMNlJ4aFFXMmNkY09XLWROMTNHck9B",
+   "url_hash": "cf54fca434241458b330",
+   "title": "Двух браконьеров в Карелии выпустили из колонии, заменив наказание на штраф",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -42062,6 +42093,14 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOG1TdXZjakVNRXNXOTJ5VkVBWVl2NkRLMUxxSkdGWFNJOHQ0Unk0MTVoNmdpemdYTXQyblY2RHFPNU1sY3o3cF9jdHgza3h2WkFQSnZaVkt2Mm5kdWp4Q0ZQMm9PZzlya3VITVlJelJMVGZHYTNvODR1d0RBOTl5OVJiYkI5ZXg0aDFKSzUzVm1fM3dFbWdRaUM1Z0RUdw",
    "url_hash": "f451f3b9e84b05ccbc58",
    "title": "Из окопа в кресло губернатора: кто заменит Чибиса в Мурманске",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_kar",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVnNXTnpaT2xvZ21xdHRXVHJpLURRQlAwQXM0bEZNeHhWbjlGemdEZHBYZ2w2MjFEcjg1UlNzUW00VkpGc1I4d2dpN1c1Umo2eFlKZGdDSGlCR3FVWTJ5bGdndFZ1VzQ3QUV1MGpuOWxBQ2MwREdhYkVKZ2NlY3laMFRlR2VuM1BqUTI4VTBiT29OaGlxMEtoa1IyUjI",
+   "url_hash": "d594211b75478381b586",
+   "title": "Карельский город попал в список самых популярных направлений зимой",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -42283,14 +42322,6 @@
   },
   {
    "source": "gnews_psk",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB5eXNsWl8yRXNDYVVSZ1lZcHBFNFpTYjdkcjZqWGx5bmhRZWhndlVlMUY4dHpKb2ltWUxZbmdjVU9qZW5YZVZJUnVyZFZoYjNJUVVv",
-   "url_hash": "fcfd2ae9cb520394e178",
-   "title": "Делегация Псковской области работает на съезде «Единой России» в Москве",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_psk",
    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE96R0s0YzU3U1N4RlI2UHMtdHFVUzVRNlFSLS15YXFJRm1TTGs5a1N0RVljdkxlcFZicVNLMFRlZkhjZjFPTUFNMW5xaGpwbkN6bnc",
    "url_hash": "93e4d9d7b92ca0dc0113",
    "title": "В Псковской области готовы 70 из 88 объектов, строящихся по нацпроектам",
@@ -42483,6 +42514,14 @@
   },
   {
    "source": "gnews_psk",
+   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBCaUR4eXRBcFFFWDc4M3ZDUTh3QUc1NDFici1hYWJyQWJTel9SX1FUOXdHcTBWdGhJYTc0UnB5S1Btdw",
+   "url_hash": "5ca9f82d93a707be683e",
+   "title": "Жителя Новосокольнического района приговорили к пяти годам колонии за выращивание конопли",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_psk",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQTjBQQkN0M0pVRk4yWWtuRk1mY2loNllKV0hmNE54NkpkaTRrcXl0SXI0X2ZNb2FHRElkZzZPM2Z6OEpXTHR0dlhVQ1hHRWF3bjl6NnBxaEZ2TE1pTmczQzU1NEdMRGc1SnB2Q3Y1cWNhZ3Y4UWt1TkR3bG1OSFdxWUM4RjBiZUVIZ05YY0lrQmVqdw",
    "url_hash": "c68d63f58422e394a01e",
    "title": "В Псковской области наградили юристов региона",
@@ -42603,6 +42642,14 @@
   },
   {
    "source": "gnews_komi",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAyeDIyalJ1TGhQZU1oR1F5ZUFSeUFib2FwT3JQY2dTSlBBT3h4cDJnV0hBb2x3VGZNcTdYNmlLMFVPRGhKT1ZfTFdnZnQxdWUxbmZoLW9R",
+   "url_hash": "a101659cce09202a0306",
+   "title": "Молодёжь Коми",
+   "status": "old",
+   "reason": "outside_freshness_window"
+  },
+  {
+   "source": "gnews_komi",
    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSUlTTkRET1VDUlZHUTZuZEx3RDVVXzNlaXRQSWdPMGpJSWdYU01MZXk5eTBOR0xiYnRlWVdxdGtzelJNYXJ6RFY0WFU4ZEJ4VjZlbUE4ejhrdFF4R1p4RVJLUmtoM3NvdGFnYVZsdnN0MUl1XzRBRlN2eTlvWl9kV2J3TmI4cHk3aVk5SWp4eWViU0Q0VkdxcjZHeXRIcEpOaFpkMWdmME8tTXhrWlpma3MtbEI2ekt1azAzWmxfdUNwR2R5aVk2ZjVIWQ",
    "url_hash": "b01d0c833b31a487451c",
    "title": "Отделение Соцфонда по Коми без заявления предоставит выплаты в случае поствакцинального осложнения",
@@ -42616,14 +42663,6 @@
    "title": "В Управлении ветеринарии Коми сменился руководитель",
    "status": "old",
    "reason": "outside_freshness_window"
-  },
-  {
-   "source": "gnews_komi",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9HenFzLXFieGdwS0tzV2o3ZThURHdmNnFYN1lLMVNKblFtVGtsaElpejNySmVFaGUxVVpXSFp5UEJfclUwelRDY0NRTQ",
-   "url_hash": "d8355ec705b61d431872",
-   "title": "Сегодня Россия отмечает День Героев Отечества",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
   },
   {
    "source": "gnews_komi",
@@ -42667,6 +42706,14 @@
   },
   {
    "source": "gnews_komi",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrVlhrel8yYTRsdVEyT1NkbHV4Y2Fpc0hKVnBneUpZNzFkOEI0Tlc4bkcydF9yOEh5cUdOWjRqc3lidGlHMVRrS0lscmxJM25L",
+   "url_hash": "b0a5ef8239023ba52cac",
+   "title": "Эдуард Петров",
+   "status": "old",
+   "reason": "outside_freshness_window"
+  },
+  {
+   "source": "gnews_komi",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1NbGdUMzl5bUExdmdheFpFSVh4VGJBUHRiRVNpSjdpdWFDX0RkNWN3SmRCVmpXWWF1UjllMGdlT2JNTTU3X1pMWEZxSGhBT3FL",
    "url_hash": "666847d1e0a7e783e7a4",
    "title": "Александр Калинин стал председателем Избиркома Коми",
@@ -42704,22 +42751,6 @@
    "title": "Лидер старообрядцев в Сыктывкаре: «Сейчас все бегут к психологам, а мы за душевным спокойствием идем в храм»",
    "status": "not_detected",
    "reason": "event_not_recognized"
-  },
-  {
-   "source": "gnews_komi",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBMMnNQMHdmaS1PSV9mS3h1UkV1SVFoWEVERmJXQ2U5Y2pFdkFLQ2g5RnN6Rm1wZlplbjh4N043b3l5ZlhkbEpCd1IxbHM0c0Ut",
-   "url_hash": "d65505bc440aa0b8a909",
-   "title": "Суд взыскал с отца расходы на съемную квартиру для ребенка",
-   "status": "old",
-   "reason": "outside_freshness_window"
-  },
-  {
-   "source": "gnews_komi",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrVlhrel8yYTRsdVEyT1NkbHV4Y2Fpc0hKVnBneUpZNzFkOEI0Tlc4bkcydF9yOEh5cUdOWjRqc3lidGlHMVRrS0lscmxJM25L",
-   "url_hash": "b0a5ef8239023ba52cac",
-   "title": "Эдуард Петров",
-   "status": "old",
-   "reason": "outside_freshness_window"
   },
   {
    "source": "gnews_komi",
@@ -42931,17 +42962,17 @@
   },
   {
    "source": "gnews_nov",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5wRlpGcklYUXZuTy1pUE5RWEdyb0xZdE92VjAzdWZtaDFwWEtsek5KR1dVdGZJLVRNeXc3X3Z4T1ZzbDBrc0E0Y0FPQUM4ZnE1OU1kYlNKZw",
-   "url_hash": "ab843511cab1c0942b00",
-   "title": "Новгородский спектакль «Как папа был маленьким» побывал на гастролях в Санкт-Петербурге",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNczBrQW9kZlRNZktnRmtSQVotd0lzcC1FMW1manNCXzk1UWwxRV9XRUM0djUyMG9OS1JxSUlBY0o2eWZRcTdxZVExSnBEd1dzY0dJSFkydVRVMVVvRkllM0lYLV9QMDBZZ2xYdVA5aGxUU1VTRlNpakRYa3NRU1dZRXlpSnJiR21YLXNGYnRLa0ctYklhLVVYVWFjNlY5WkI5Mmk2ekdtenBuaW1KUUlV",
+   "url_hash": "1604fbdbc97024e6fb4f",
+   "title": "В Горынево подключили первые дома к газу по озвученным Дроновым планам · EIA",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
   {
    "source": "gnews_nov",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxONDVsRFNrZGI0cFFtaXpGVnNsRWdsTHFKWS1zaFlKZ3dmbjJUM1N6d2h5REdZSjQ0MGZncXU2Q0drdlR2SlJBXzBGRU9RQ2hjVTBCd19EdjZldExqY0ZOQkY2SDBtcWNlNjQxY2dubU11M1FsbUE2d2NJOEhoMnlmMHM3bXRUNGZCWW5VSXhQVGxZR005NmlhblA0OHZrV3lSMzQ2VkRYWHRnaXl3ZnIzWkpR",
-   "url_hash": "ffdd06990d8599451c02",
-   "title": "Трое рыбаков погибли в провалившемся по лед снегоходе на озере Великое · EIA",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5wRlpGcklYUXZuTy1pUE5RWEdyb0xZdE92VjAzdWZtaDFwWEtsek5KR1dVdGZJLVRNeXc3X3Z4T1ZzbDBrc0E0Y0FPQUM4ZnE1OU1kYlNKZw",
+   "url_hash": "ab843511cab1c0942b00",
+   "title": "Новгородский спектакль «Как папа был маленьким» побывал на гастролях в Санкт-Петербурге",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -42995,6 +43026,14 @@
   },
   {
    "source": "gnews_nov",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1mUlp1aFdySVkzQklLZl9tQmQzcUtvcnJhdGMyVmJrdmhNWGdOdElqdlNfTVVaS0NSS1pKaDVBbUJqcDJIRk81RzNFbw",
+   "url_hash": "bbeea7e4a4220405e25e",
+   "title": "Встречайте!",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "gnews_nov",
    "url": "https://news.google.com/rss/articles/CBMiOkFVX3lxTFBwSnM2VnZ3OXJlNVpNbEJ4OFBYc3A0aEJjVFJoclBzY3hqQzNnSl93YzI1MFFyQzJxZkE",
    "url_hash": "a524a87fdf4f178e6d84",
    "title": "Лесничий из Холмского района Александр Батраков оштрафован за взятку",
@@ -43043,6 +43082,14 @@
   },
   {
    "source": "rosbalt",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd29tS09rdXNLTkF1Mk9YYjY3SEFxMURwbGh3S1p1N3hTblBmcGhCbmJMOG9XTHgybEUySUgwSmFvcTlJVnN2T2hxamR5eWpaNHhkcXBXQ3BBZDA1aFppTXJWdHdRMkdyM0dvUDNvWnNTTDd0WWx6UlVhZnltMjJPUzFycG9laVg0bk9TTGNSSG0zeG5oeDZQWTl2dVRYSEFIYTNJZWRCNUFkM01BYTdmRXNURnllMEFwY2NUM0xR",
+   "url_hash": "7c935bab11b5fbbcf041",
+   "title": "Заболеваемость ОРВИ в Петербурге и Ленобласти растет третью неделю подряд - rosbalt.ru",
+   "status": "not_detected",
+   "reason": "event_not_recognized"
+  },
+  {
+   "source": "rosbalt",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUW41ZWFJNi1Kd1dlZ0ItUndqQ3VrbzlaRFZNeTNDR1hyUU5RRy1LSTFnNVctV09XUlF3bmxBZTlZVXZscE5IdVlGQkYxQkhrTEVHTkI4SnlMb2RfaGExdTlWOWkwdWw4Z3VRUHdQWUpOTGxkWUtKS2xOQVNzQWxqakhNc3FrajItM1duQ01GUURESW56SkNjdkowMjhHRThmSW1kN1FUaTNHRnN0MTMxLVNOa0hsaGlHb2RWSFR6MDdWYi1ndGVkdGFtX24",
    "url_hash": "8c748e4dfb1cd5b01de5",
    "title": "Львы, путти и лошадиная голова: в Петербурге дому XIX века вернули исторический облик - rosbalt.ru",
@@ -43054,14 +43101,6 @@
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQQlgtTkt6X0hlNllfRjRrSXdLbzM1RzlNQXJLVnZiQTVuMHdPWFpqVGpFeEdUc1ZFdGZHUGM4amQ4cUx2cGhXb0prR3pDU0xxc2l5SHVfMmhodllOZmRVV2g3S1otcEIyTlIyU05Maml4SXRsVWFvN3kzSnBsMEhiSDIyS0lKbm9KOEE0aE40ajBKcmk1akhCVk1pQjRRQ3FlUk1vVUlNbWJGcWxuS0dJUFBjWkVVeEFESEllYk84dmNMZE9O",
    "url_hash": "594396413e85d93b40da",
    "title": "Петербург меняет новогодний стиль: 70 обновленных адресов и новые елки в районах - rosbalt.ru",
-   "status": "not_detected",
-   "reason": "event_not_recognized"
-  },
-  {
-   "source": "rosbalt",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd29tS09rdXNLTkF1Mk9YYjY3SEFxMURwbGh3S1p1N3hTblBmcGhCbmJMOG9XTHgybEUySUgwSmFvcTlJVnN2T2hxamR5eWpaNHhkcXBXQ3BBZDA1aFppTXJWdHdRMkdyM0dvUDNvWnNTTDd0WWx6UlVhZnltMjJPUzFycG9laVg0bk9TTGNSSG0zeG5oeDZQWTl2dVRYSEFIYTNJZWRCNUFkM01BYTdmRXNURnllMEFwY2NUM0xR",
-   "url_hash": "7c935bab11b5fbbcf041",
-   "title": "Заболеваемость ОРВИ в Петербурге и Ленобласти растет третью неделю подряд - rosbalt.ru",
    "status": "not_detected",
    "reason": "event_not_recognized"
   },
@@ -43155,14 +43194,14 @@
   },
   {
    "source": "rosbalt",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNQVVjZnRQS0I0S0wwcGIzaW40VDVMXzdvazZRalM1cFhpVERZU0RLWjhyX0RGYnBKb0RpYmpMOUZRZkxFelNiYnZIdDY2LVdSbk1SN0dLYmNjX1dNVGVBQ3ptUTdnM19aT1dmV0taenZtTXE3MlFxYnV2WTA4eEl2aUNEdW5hMnpHNTFKZ2hibTZCVV9qTVBrdGw4ZXlzTU1SYy1xQmZQZ3BDdjdmSEFKUg",
-   "url_hash": "db717c4cfcb0d4acc51d",
-   "title": "БПЛА атаковали сухогруз с мандаринами для России в Черном море - rosbalt.ru",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQNTU1NnRpdC1UMlUwZDdGc254S2xXVHROdTNuWVhXdFZLUm5QdVJBbWRXSzdEcGhnbHlVM0pBZ0NyMDhyb0FSaEtKZlBpWlFGaUxBQ1dOU3pBdm13eHVuNHZod1p6U0xUMGtHRkxLVlY5WVV2ZTJfNV9oZDF3dzhXQnpULXFCUUlCZl82LVlnTHNKZ2JWX0RONGd0a0tQTGJoMHc",
+   "url_hash": "6e46ffc73e9b0a819b06",
+   "title": "Казахстан остановил процесс заморозки Армении в ЕАЭС - rosbalt.ru",
    "status": "not_detected",
    "reason": "event_not_recognized"
   }
  ],
- "record_count": 3407,
+ "record_count": 3410,
  "legend": {
   "old": "старше окна свежести",
   "not_detected": "не распознано событие",

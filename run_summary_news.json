@@ -2,16 +2,17 @@
  "date": "2026-12-10",
  "new": [],
  "diagnostics": {
-  "items_received": 3370,
-  "items_fresh": 3107,
-  "detected": 54,
-  "relevance_accepted": 41,
-  "relevance_rejected": 15,
+  "items_received": 3318,
+  "items_fresh": 3057,
+  "detected": 50,
+  "relevance_accepted": 37,
+  "relevance_rejected": 18,
   "region_rejected": 0,
-  "candidates": 41,
+  "candidates": 37,
   "rejection_reasons": {
    "missing_regional_event_anchor": 11,
    "foreign_event_geography_overrides_org_dictionary": 2,
+   "invalid_article_url": 3,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
@@ -81,8 +82,8 @@
     "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 3051,
-  "duplicates": 41,
+  "not_detected": 3005,
+  "duplicates": 37,
   "new_events": 0,
   "sources": [
    {
@@ -107,8 +108,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -117,8 +118,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 127",
-    "items": 127
+    "status": "rss 128",
+    "items": 128
    },
    {
     "id": "vedomosti",
@@ -167,8 +168,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 61",
-    "items": 61
+    "status": "html 58",
+    "items": 58
    },
    {
     "id": "genproc_78",
@@ -217,8 +218,8 @@
    },
    {
     "id": "region29",
-    "status": "html 74",
-    "items": 74
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
@@ -232,13 +233,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "krassever",
@@ -262,8 +263,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 109",
-    "items": 109
+    "status": "rss 110",
+    "items": 110
    },
    {
     "id": "genproc_39",
@@ -272,8 +273,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 56",
-    "items": 56
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "mur_gub_tg",
@@ -307,8 +308,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 5",
-    "items": 5
+    "status": "html 8",
+    "items": 8
    },
    {
     "id": "genproc_10",
@@ -317,8 +318,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 3",
-    "items": 3
+    "status": "rss 8",
+    "items": 8
    },
    {
     "id": "informpskov",
@@ -407,8 +408,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lentv24_tg",
@@ -437,8 +438,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "mchs_10_tg",
@@ -457,8 +458,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_lo",
@@ -482,18 +483,18 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_kar",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_psk",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_komi",
@@ -519,12 +520,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
+  },
+  {
+   "id": "mur_gov",
+   "name": "Правительство Мурманской области",
+   "status": "error: ReadTimeout"
   }
  ]
 }

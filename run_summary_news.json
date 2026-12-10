@@ -2,13 +2,13 @@
  "date": "2026-12-10",
  "new": [],
  "diagnostics": {
-  "items_received": 3300,
-  "items_fresh": 3036,
-  "detected": 55,
-  "relevance_accepted": 42,
+  "items_received": 3370,
+  "items_fresh": 3107,
+  "detected": 54,
+  "relevance_accepted": 41,
   "relevance_rejected": 15,
   "region_rejected": 0,
-  "candidates": 42,
+  "candidates": 41,
   "rejection_reasons": {
    "missing_regional_event_anchor": 11,
    "foreign_event_geography_overrides_org_dictionary": 2,
@@ -81,8 +81,8 @@
     "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 2979,
-  "duplicates": 42,
+  "not_detected": 3051,
+  "duplicates": 41,
   "new_events": 0,
   "sources": [
    {
@@ -107,8 +107,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -167,8 +167,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 63",
-    "items": 63
+    "status": "html 61",
+    "items": 61
    },
    {
     "id": "genproc_78",
@@ -232,8 +232,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "newsvo",
@@ -307,8 +307,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 4",
-    "items": 4
+    "status": "html 5",
+    "items": 5
    },
    {
     "id": "genproc_10",
@@ -317,8 +317,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 2",
-    "items": 2
+    "status": "rss 3",
+    "items": 3
    },
    {
     "id": "informpskov",
@@ -357,8 +357,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -467,8 +467,8 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_vol",
@@ -497,8 +497,8 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_nov",
@@ -519,17 +519,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
   }
  ]
 }

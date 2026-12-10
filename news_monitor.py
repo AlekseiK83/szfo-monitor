@@ -403,6 +403,35 @@ def normalize(text):
                   .replace("\u00ad", "").replace("\xa0", " "))
 
 
+# Editorial RSS/HTML headings often carry the standfirst after a literal " // ".
+# It is not part of the headline. Never split an unspaced slash in a URL.
+_EDITORIAL_STANDFIRST_SEPARATOR = re.compile(r"\s+//\s+")
+
+
+def split_editorial_headline(title, summary=""):
+    """Return a clean headline and preserve the subheading as an annotation.
+
+    If the feed already supplies an annotation, prefer its complete wording
+    over an often truncated editorial subtitle ending in an ellipsis.
+    """
+    title = normalize(title or "").strip()
+    summary = normalize(summary or "").strip()
+    match = _EDITORIAL_STANDFIRST_SEPARATOR.search(title)
+    if not match:
+        return title, summary
+    main = title[:match.start()].strip(" \t—-;:")
+    subtitle = title[match.end():].strip()
+    if len(main) < 20 or len(subtitle) < 12:
+        return title, summary
+    # Editorial decks cut off with an ellipsis are fragments, not suitable
+    # annotations.  Preserve a full article summary when one is available.
+    if summary:
+        return main, summary
+    if re.search(r"(?:…|\.{3})\s*$", subtitle):
+        return main, ""
+    return main, subtitle
+
+
 def first_sentence(text, limit=180):
     text = text.strip()
     m = re.search(r"[.!?]\s", text)
@@ -660,18 +689,55 @@ def nonpersonnel_penalty_appointment(title):
     return penalty and not _EXPLICIT_OFFICE_APPOINTMENT.search(title)
 
 
+# A discussion of a POSSIBLE staffing change is not the staffing decision.
+# Check the primary headline only: a background reference in a summary must
+# not suppress an independently confirmed appointment in the headline.
+_SPECULATIVE_OFFICE_HEADLINE = re.compile(
+    r"\b(?:(?:возможн\w*|вероятн\w*|предполагаем\w*|потенциальн\w*|"
+    r"ожидаем\w*|планируем\w*|гипотетическ\w*)\s+(?:[\w-]+\s+){0,3}?"
+    r"(?:назначени\w*|отставк\w*|кадров\w+\s+(?:решени\w*|перестановк\w*))|"
+    r"(?:назначени\w*|отставк\w*)(?:\s+[\w-]+){0,4}\s+(?:под\s+вопросом|(?:пока\s+)?не\s+подтвержден\w*)|"
+    r"перспектив\w+\s+(?:[\w-]+\s+){0,2}назначени\w*|"
+    r"обсуждени\w+\s+(?:[\w-]+\s+){0,2}назначени\w*)\b",
+    re.I,
+)
+_CONFIRMED_OFFICE_ACTION = re.compile(
+    r"\b(?:назначен[аоы]?|назначил[аио]?|назначили|избран[аы]?|избрали|"
+    r"возглавил[аи]?|утвержд[её]н[аы]?|вступил[аи]?\s+в\s+должность)\b",
+    re.I,
+)
+
+
+def speculative_office_story(title):
+    """Reject unconfirmed appointment talk, retain a definite completed action."""
+    headline = split_editorial_headline(title)[0]
+    m = _SPECULATIVE_OFFICE_HEADLINE.search(headline)
+    if not m:
+        return False
+    # "Иванов назначен министром; ранее обсуждали возможное назначение" is
+    # a verified appointment, not speculation about an unfilled position.
+    return not bool(_CONFIRMED_OFFICE_ACTION.search(headline[:m.start()]))
+
+
 def detect(title, summary, organizations):
     """Возвращает описание события или None.
 
     {"type": "appointment"|"title"|"leave", "level": "head"|"deputy",
      "org_class": ..., "orgs": [...], "hints": [...]}"""
-    title = normalize(title)
-    summary = normalize(summary or "")
+    title, summary = split_editorial_headline(title, summary)
+    if speculative_office_story(title):
+        return None
     text = f"{title}\n{summary}"
     head = title + " " + summary[:300]            # должность и организация — заголовок и начало текста
     lead = title + " " + first_sentence(summary)  # глагол события — только заголовок и первая фраза
 
-    if UNCERTAIN.search(head) or NOT_OUR_SCOPE.search(head):
+    # An explicit, completed appointment in the headline is not a rumour merely
+    # because its annotation recalls earlier candidate speculation.  Doubt in
+    # the headline itself always wins ("возможное назначение", "кто станет").
+    if (UNCERTAIN.search(title)
+            or (UNCERTAIN.search(summary[:300])
+                and not _CONFIRMED_OFFICE_ACTION.search(title))
+            or NOT_OUR_SCOPE.search(head)):
         return None
     # Лидерство имени в списке и выбор метода работы — не кадровые решения.
     if non_personnel_lexical_match(title, summary):
@@ -1084,6 +1150,9 @@ PERSONAL_FAMILY_TITLE = re.compile(r"\bмать[\s-]+героин[яеию]\b", 
 
 
 def detect_all(title, summary, organizations):
+    title, summary = split_editorial_headline(title, summary)
+    if speculative_office_story(title):
+        return None
     if (PERSONAL_FAMILY_TITLE.search(title or "")
             and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
         return None
@@ -1715,6 +1784,7 @@ def parse_feed(xml_text):
             if len(parts) > 1 and len(parts[-1]) <= 50:
                 it["title"] = " ".join(parts[:-1]).strip()
             it["summary"] = ""                           # в аннотации Google дублирует другие заголовки
+        it["title"], it["summary"] = split_editorial_headline(it["title"], it["summary"])
     return [it for it in items if it["title"]]
 
 
@@ -1808,6 +1878,7 @@ def parse_html_news(page_html, page_url):
         title = TIME_STAMP.sub("", title).strip()          # «09:09, 17.11.2026» в конце, «13:27 18.11.2026» в начале
         title = DATE_WORDS.sub("", title).strip()          # «… 28 октября 2026» в конце карточки
         title = RUBRICS.sub("", title).strip()             # «Общество Регион Архангельская больница…» — рубрики-хлебные крошки
+        title, summary = split_editorial_headline(title, summary)
         if len(title) < 28 or len(title) > 300 or not re.search(r"[а-яё]", title, re.I):
             continue
         if not re.search(r"\s", title):        # одно слово — это меню
@@ -3140,6 +3211,8 @@ def reconcile(events, cfg):
     # Otherwise skipped entries would still be revisited below.
     events = [ev for ev in events if not multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))]
     for ev in events:
+        ev["title"], ev["summary"] = split_editorial_headline(
+            ev.get("title", ""), ev.get("summary", ""))
         is_telegram = (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
                        or urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"))
         raw_summary = ev.get("summary", "")
@@ -3197,7 +3270,8 @@ def discarded_false_positive_keys(events):
     """Отпечатки карточек, которые новые правила исключают из истории."""
     return {key for ev in events
             if (multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))
-                or nonpersonnel_penalty_appointment(ev.get("title", "")))
+                or nonpersonnel_penalty_appointment(ev.get("title", ""))
+                or speculative_office_story(ev.get("title", "")))
             for key in event_keys(ev)}
 
 
@@ -3245,7 +3319,10 @@ def run(today=None, verbose=True):
         statuses.append((src["id"], src["name"], status, round(time.time() - t0, 1)))
         if verbose:
             print(f"  {src['id']:<16} {status:<40} {time.time() - t0:4.1f}s", flush=True)
-        for it in items:
+        for raw_it in items:
+            it = dict(raw_it)
+            it["title"], it["summary"] = split_editorial_headline(
+                it.get("title", ""), it.get("summary", ""))
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
             diagnostics["items_received"] += 1
             d = parse_date(it.get("date"))

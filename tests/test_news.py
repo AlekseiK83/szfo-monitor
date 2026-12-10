@@ -2822,3 +2822,100 @@ class TestKommersantHeadlineAndSpeculativeAppointments20261210(unittest.TestCase
                 'region': 'Санкт-Петербург', 'person': 'Александр Кержаков',
                 'source_id': 'kommersant_spb', 'source': 'Коммерсантъ Санкт-Петербург',
                 'rank': 2, 'date': '2026-12-09', 'orgs': []}
+
+
+class TestTelegramInstitutionFollowupWithoutPunctuation20261210(unittest.TestCase):
+    """Missing newline after a grant headline must not glue two clauses."""
+
+    HEAD = ('Ансамбль «Русский Север» получил грант Минкультуры России '
+            'на постановку к 880-летию Вологды')
+    EXPLANATION = ('Вологодская областная филармония имени Валерия Гаврилина '
+                   'стала победителем федерального грантового конкурса.')
+    EXTRA = 'Поддержку получат только 14 из 89 заявленных проектов.'
+    LINK = 'https://t.me/vologdaoblast/26909'
+
+    def test_01_exact_glued_title_is_shortened(self):
+        self.assertEqual(nm.telegram_post_title(self.HEAD + ' ' + self.EXPLANATION),
+                         self.HEAD)
+
+    def test_02_glued_post_preserves_details_in_summary(self):
+        raw = self.HEAD + ' ' + self.EXPLANATION + '\n' + self.EXTRA
+        markup = ('<div class="tgme_widget_message_wrap"><div data-post="vologdaoblast/26909">'
+                  '<div class="tgme_widget_message_text">' + raw.replace('\n', '<br>') +
+                  '</div><time datetime="2026-12-09T11:00:00+03:00"></time></div></div>')
+        items = nm.parse_telegram(markup)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['title'], self.HEAD)
+        self.assertIn(self.EXPLANATION, items[0]['summary'])
+        self.assertEqual(items[0]['link'], self.LINK)
+
+    def test_03_normal_newline_is_still_supported(self):
+        self.assertEqual(nm.telegram_post_title(self.HEAD + '\n' + self.EXPLANATION), self.HEAD)
+
+    def test_04_preserve_existing_sentence_period(self):
+        self.assertEqual(nm.telegram_post_title(self.HEAD + '. ' + self.EXPLANATION), self.HEAD + '.')
+
+    def test_05_regular_proper_name_does_not_trigger_split(self):
+        title = ('Вологодская областная филармония имени Валерия Гаврилина '
+                 'получила федеральный грант Минкультуры России')
+        self.assertEqual(nm.telegram_post_title(title), title)
+
+    def test_06_second_institution_without_new_action_not_split(self):
+        title = ('Музей современного искусства получил грант на выставку '
+                 'Вологодская областная филармония имени Валерия Гаврилина')
+        self.assertEqual(nm.telegram_post_title(title), title)
+
+    def test_07_first_clause_without_completed_action_not_split(self):
+        title = ('Проект нового культурного центра в центре Вологды '
+                 'Вологодская областная филармония имени Валерия Гаврилина стала партнёром')
+        self.assertEqual(nm.telegram_post_title(title), title)
+
+    def test_08_generic_other_institution_followup(self):
+        title = ('В Петрозаводске открыли новый концертный зал на 500 мест '
+                 'Карельский государственный университет стал партнёром проекта')
+        self.assertEqual(nm.telegram_post_title(title),
+                         'В Петрозаводске открыли новый концертный зал на 500 мест')
+
+    def test_09_old_archive_title_is_repaired(self):
+        title = self.HEAD + ' ' + self.EXPLANATION
+        ev = {'type': 'award', 'level': 'head', 'org_class': 'podved',
+              'region': 'Вологодская область', 'title': title,
+              'summary': title + ' ' + self.EXTRA,
+              'link': self.LINK, 'date': '2026-12-09',
+              'source': 'Вологодская область (Telegram)',
+              'source_id': 'vol_gov2_tg', 'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'vol_gov2_tg', 'type': 'telegram', 'region': 'Вологодская область', 'rank': 1}]}
+        kept, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['title'], self.HEAD)
+        self.assertIn(self.EXPLANATION, kept[0]['summary'])
+
+    def test_10_other_implicit_lead_still_works(self):
+        existing = ('Вологодская область заняла второе место в России по эффективности '
+                    'реализации национальных проектов По итогам третьего квартала '
+                    'регион занял второе место в стране.')
+        self.assertEqual(nm.telegram_post_title(existing),
+                         'Вологодская область заняла второе место в России по эффективности '
+                         'реализации национальных проектов')
+
+    def test_11_reconcile_repairs_title_without_full_post_in_summary(self):
+        ev = {'type': 'status', 'level': 'head', 'org_class': 'podved',
+              'region': 'Вологодская область',
+              'title': self.HEAD + ' ' + self.EXPLANATION,
+              'summary': self.EXPLANATION + ' ' + self.EXTRA,
+              'link': self.LINK, 'date': '2026-12-09',
+              'source': 'Вологодская область (Telegram)',
+              'source_id': 'vol_gov2_tg', 'rank': 1, 'person': '', 'orgs': []}
+        cfg = {'organizations': ORGS, 'sources': [
+            {'id': 'vol_gov2_tg', 'type': 'telegram',
+             'region': 'Вологодская область', 'rank': 1}]}
+        kept, _ = nm.reconcile([ev], cfg)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['title'], self.HEAD)
+        self.assertIn(self.EXPLANATION, kept[0]['summary'])
+
+    def test_12_do_not_split_after_name_without_finite_predicate(self):
+        title = ('Ансамбль «Русский Север» представил проект нового концерта '
+                 'Вологодская областная филармония имени Валерия Гаврилина')
+        self.assertEqual(nm.telegram_post_title(title), title)

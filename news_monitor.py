@@ -68,6 +68,31 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; szfo-monitor/1.0; +https://gi
 esc = html_module.escape
 
 
+def safe_news_url(value):
+    """Only absolute HTTP(S) article links may be used in HTML/Telegram.
+
+    html.escape() protects attribute quoting, but does NOT make javascript:
+    or data: links safe.  Reject controls/whitespace before urlsplit, since
+    some URL parsers silently strip them.  Never auto-prefix a scheme.
+    """
+    if not isinstance(value, str) or not value or len(value) > 4096:
+        return ""
+    if any(ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7f
+           or ch == "\\" for ch in value):
+        return ""
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname:
+            return ""
+        # Credentials in links are misleading and not needed for news sources.
+        if parsed.username is not None or parsed.password is not None:
+            return ""
+        _ = parsed.port  # reject malformed port numbers
+    except (ValueError, TypeError):
+        return ""
+    return value
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # Детекция событий
 # ═══════════════════════════════════════════════════════════════════════
@@ -719,6 +744,49 @@ def speculative_office_story(title):
     return not bool(_CONFIRMED_OFFICE_ACTION.search(headline[:m.start()]))
 
 
+# Staff changes must be reported by the headline itself. A governor's
+# biographical title or comment appearing only in a lead is not an appointment.
+_NONSTAFFING_FUTURE_HEADLINE = re.compile(
+    r"\bимя\b[^.!?]{0,110}\bстанет\s+(?:сюрприз\w*|известн\w*|ясн\w*)\b|"
+    r"\bв\s+ожидани\w*\b[^.!?]{0,100}\b(?:кандидат\w*|назначени\w*|кадров\w*|спортивн\w*)\b",
+    re.I,
+)
+_WORK_START_ONLY = re.compile(r"\bприступил[аи]?\s+к\s+работе\b", re.I)
+_EXPLICIT_STAFFING_HEADLINE = re.compile(
+    r"\b(?:сменил[аи]?\s+руководств\w*|будут\s+управлять|"
+    r"начал[аи]?\s+исполнять\s+обязанности)\b", re.I)
+_SPORTS_FUTURE_ONLY = re.compile(r"\b(?:футболист\w*|экс[- ]?футболист\w*)\b"
+                                  r"[^.!?]{0,110}\bвозглавит\b", re.I)
+_ACTUAL_OFFICE_DECISION = re.compile(
+    r"\b(?:назначен[аоы]?|назначил[аио]?|назначили|подписан\w*\s+указ\w*|"
+    r"вступил[аи]?\s+в\s+должность|утвержд[её]н[аоы]?)\b", re.I)
+
+
+def unconfirmed_personnel_headline(title, summary=""):
+    """Reject non-personnel headlines with incidental personnel words in lead.
+
+    Confirmed appointments with the role in the title are preserved, as are
+    explicitly announced changes of management, even with a generic wording.
+    """
+    title = normalize(title or "")
+    summary = normalize(summary or "")
+    if _NONSTAFFING_FUTURE_HEADLINE.search(title):
+        return True
+    if (_SPORTS_FUTURE_ONLY.search(title)
+            and not _ACTUAL_OFFICE_DECISION.search(title + " " + first_sentence(summary))):
+        return True
+    if (_WORK_START_ONLY.search(title)
+            and not (POSITION.search(title) or INSTRUMENTAL.search(title))):
+        return True
+    if not (APPOINT_VERB.search(title) or LEAVE_VERB.search(title)
+            or (BECOME.search(title) and INSTRUMENTAL.search(title))
+            or dismissed_leader_in_headline(title)
+            or re.search(r"\b(?:снял[аи]?|отстранил[аи]?)\b.{0,90}?\b(?:с\s+(?:поста|должности)|от\s+должности)", title, re.I)
+            or _EXPLICIT_STAFFING_HEADLINE.search(title)):
+        return True
+    return False
+
+
 def detect(title, summary, organizations):
     """Возвращает описание события или None.
 
@@ -769,6 +837,8 @@ def detect(title, summary, organizations):
         return None
 
     # ── Назначение / уход ──
+    if unconfirmed_personnel_headline(title, summary):
+        return None
     if nonpersonnel_penalty_appointment(title):
         return None
     if (CRIMINAL.search(head) and COURT_ROUTINE.search(head)
@@ -1568,6 +1638,24 @@ def central_federal_head_decision(title, detection):
     return False
 
 
+# A seasonal light display or holiday decoration is not a launch of a
+# significant facility.  A genuine transport/industrial opening remains valid.
+_SEASONAL_DECORATIVE_OBJECT = re.compile(
+    r"\b(?:новогодн\w*|праздничн\w*|рождественск\w*)\b[^.!?]{0,105}"
+    r"\b(?:инсталляци\w*|арка|арку|светов\w*\s+(?:тоннел\w*|композици\w*)|"
+    r"украшени\w*|гирлянд\w*|елк\w*|ёлк\w*)\b|"
+    r"[«\"]портал\s+в\s+новый\s+год[»\"]", re.I)
+
+
+def routine_seasonal_display(title, summary=""):
+    title = normalize(title or "")
+    if _SEASONAL_DECORATIVE_OBJECT.search(title):
+        return True
+    lead = first_sentence(normalize(summary or ""))
+    return bool(re.search(r"\b(?:новогодн\w*|праздничн\w*)\b", title, re.I)
+                and _SEASONAL_DECORATIVE_OBJECT.search(title + " " + lead))
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
     # Ranking leadership is NOT a staff appointment, but may be evaluated
@@ -1577,6 +1665,8 @@ def event_relevance(title, summary, detection, source, organizations):
          and non_personnel_lexical_match(title, summary))
             or routine_sports_result(title, summary)):
         return False, "not_a_personnel_or_state_award_event"
+    if detection.get("type") == "launch" and routine_seasonal_display(title, summary):
+        return False, "routine_seasonal_decoration_not_significant_launch"
     if temporary_airport_reopening(title, summary):
         return False, "temporary_airport_reopening_not_facility_launch"
     if future_project_only(title, summary) and detection.get("type") in ("visit", "launch"):
@@ -1819,7 +1909,7 @@ def discover_feed(page_html, base_url):
     return None
 
 
-TIME_STAMP = re.compile(r"(?:^\s*\d{1,2}:\d{2}[,\s]+\d{2}\.\d{2}\.\d{4}\s*|\s*\d{1,2}:\d{2}(?:[,\s]+\d{2}\.\d{2}\.\d{4})?\s*$|^\s*\d{2}\.\d{2}\.\d{4}\s*)")
+TIME_STAMP = re.compile(r"(?:^\s*\d{1,2}:\d{2}\s+(?=[А-ЯЁ])|^\s*\d{1,2}:\d{2}[,\s]+\d{2}\.\d{2}\.\d{4}\s*|\s*\d{1,2}:\d{2}(?:[,\s]+\d{2}\.\d{2}\.\d{4})?\s*$|^\s*\d{2}\.\d{2}\.\d{4}\s*)")
 RUBRICS = re.compile(r"^(?:(?:Общество|Регион|Регионы|Политика|Экономика|Новости|Культура|Спорт|Происшествия|Власть|Город|Главное|Бизнес|Люди|"
                      r"Здоровье|Образование|Наука|Кадры|Назначения|Официально|Важное|Лента|Фото|Видео|Эксклюзив|Интервью|Мнения|Репортаж|"
                      r"Архангельск|Северодвинск|Мурманск|Петрозаводск|Сыктывкар|Вологда|Череповец|Псков|Калининград|Великий\s+Новгород|Санкт-Петербург)\s+){1,3}(?=[А-ЯЁ«\"])")
@@ -2079,6 +2169,20 @@ DECORATIVE_EMOJI = re.compile(
 def clean_news_text(text):
     """Remove decorative emoji and whitespace artifacts from titles and summaries."""
     return re.sub(r"\s+", " ", DECORATIVE_EMOJI.sub(" ", text or "")).strip()
+
+
+def remove_source_tail(title, source_id=""):
+    """Remove navigation/publisher tags, not semantic words from a headline.
+
+    `Фактор` occurs as a trailing Google News publisher name. Do not strip
+    the same word from arbitrary publisher headlines where it may be content.
+    """
+    title = clean_news_text(title)
+    if len(title) > 45:
+        title = re.sub(r"\s+СМИ\s+о\s+нас\s*$", "", title, flags=re.I)
+        if (source_id or "").startswith("gnews_"):
+            title = re.sub(r"\s+Фактор\s*$", "", title, flags=re.I)
+    return title
 
 
 def multi_story_roundup(title, summary=""):
@@ -3009,6 +3113,59 @@ def national_projects_ranking_identity(ev):
     return (metric, period, year.group(0) if year else None)
 
 
+# A regional chief has one seat; surface forms can lack the appointee's
+# name or use a geographical alias (e.g. «Заполярье» for Murmansk Oblast).
+# Limit this to two explicitly identifiable organizations, NOT all agencies.
+_REGIONAL_VET_OFFICE = re.compile(
+    r"\b(?:управлени\w*\s+ветеринари\w*|ветеринарн\w*\s+управлени\w*)\b", re.I)
+_REGIONAL_ARBITRATION = re.compile(r"\bарбитражн\w*\s+суд\w*\b", re.I)
+_REGIONAL_CHIEF_ACTION = re.compile(
+    r"\b(?:начальник\w*|руководител\w*|председател\w*|возглавил[аи]?|"
+    r"сменил(?:ся|ась)\s+руководител\w*|главой)\b", re.I)
+_REGIONAL_DEPUTY_ROLE = re.compile(
+    r"\b(?:заместител\w*|зампред\w*|замначальник\w*|"
+    r"вице[- ]|перв\w*\s+зам)\b", re.I)
+
+
+def unique_regional_office(ev):
+    """A highly specific *single-seat* regional office, never a deputy."""
+    if ev.get("type") != "appointment":
+        return ""
+    title = normalize(ev.get("title", ""))
+    if _REGIONAL_DEPUTY_ROLE.search(title):
+        return ""
+    if _REGIONAL_VET_OFFICE.search(title) and _REGIONAL_CHIEF_ACTION.search(title):
+        return "vet_chief"
+    if (_REGIONAL_ARBITRATION.search(title)
+            and _REGIONAL_CHIEF_ACTION.search(title)):
+        return "arbitration_chair"
+    # Article headline may only say «Арбитражный суд Заполярья», while the
+    # summary specifies that the appointee is its chair.
+    return ""
+
+
+def same_unique_regional_office(a, b, days_apart):
+    ra, rb = unique_regional_office(a), unique_regional_office(b)
+    if not (ra and rb and ra == rb and a.get("region") == b.get("region")):
+        return False
+    if days_apart > 10:
+        return False
+    # Different explicitly named people can be appointed to distinct seats
+    # or represent successive staffing decisions; never collapse them.
+    pa, pb = name_pairs(a.get("person", "")), name_pairs(b.get("person", ""))
+    if pa and pb and not (pa & pb):
+        return False
+    return True
+
+
+def _distinct_named_unique_office(a, b):
+    office = unique_regional_office(a)
+    if not office or office != unique_regional_office(b):
+        return False
+    pa, pb = name_pairs(a.get("person", "")), name_pairs(b.get("person", ""))
+    return bool(pa and pb and not (pa & pb))
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
     if honorary_citizen_key(a) or honorary_citizen_key(b):
@@ -3054,6 +3211,13 @@ def similar(a, b):
             if r1 and r2 and r1.group(1).lower() != r2.group(1).lower():
                 return False
             return True
+    # New reports of the exact same one-seat regional office may use
+    # «сменился руководитель» instead of «назначен начальник».
+    ua, ub = unique_regional_office(a), unique_regional_office(b)
+    if ua or ub:
+        if ua != ub:
+            return False
+        return same_unique_regional_office(a, b, days_apart)
     # Different confirmed offices and different physical objects are never
     # duplicates, even if the person/company and date match.
     if a["type"] == b["type"] == "appointment":
@@ -3176,7 +3340,7 @@ def event_keys(ev):
     # A commentator named in a ranking summary (e.g. the governor) does
     # not make every ranking an appointment of the same person/position.
     # Only actual personnel changes may use an additional position key.
-    if ev["type"] in ("appointment", "leave"):
+    if ev["type"] in ("appointment", "leave") and not unique_regional_office(ev):
         pk = position_key(ev)
         if pk:
             keys.append(pk)
@@ -3258,13 +3422,16 @@ def reconcile(events, cfg):
     for ev in events:
         ev["title"], ev["summary"] = split_editorial_headline(
             ev.get("title", ""), ev.get("summary", ""))
+        archived_link = safe_news_url(ev.get("link", ""))
         is_telegram = (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
-                       or urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"))
+                       or (bool(archived_link) and urlparse(archived_link).hostname
+                           in ("t.me", "www.t.me", "telegram.me")))
         raw_summary = ev.get("summary", "")
         if is_telegram:
             raw_summary = strip_telegram_greeting(raw_summary)
             ev["title"] = strip_telegram_greeting(ev["title"])
-        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", ev["title"])))
+        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", TIME_STAMP.sub("", ev["title"]))))
+        ev["title"] = remove_source_tail(ev["title"], ev.get("source_id", ""))
         if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
             # Preserve newlines until the Telegram headline is reconstructed.
             ev["title"] = clean_news_text(telegram_post_title(raw_summary))
@@ -3281,6 +3448,8 @@ def reconcile(events, cfg):
         ev["rank"] = ranks.get(ev.get("source_id"), ev.get("rank", 3))
         ev["person"] = ev.get("person") or extract_person(ev["title"])
     for ev in sorted(events, key=priority):
+        if ev.get("link") and not safe_news_url(ev["link"]):
+            continue
         if promotional_material_reason(ev.get("link", ""), ev.get("title", ""), ev.get("summary", "")):
             continue
         det = detect_all(ev["title"], ev.get("summary", ""), organizations)
@@ -3343,6 +3512,21 @@ def run(today=None, verbose=True):
     # ошибочно сохранённых ранее как кадровые назначения.
     discarded_keys = discarded_false_positive_keys(archive)
     events, seen_from_events = reconcile(archive, cfg)
+    # Current classifiers can reject old cards for new reasons not yet known
+    # to the narrow legacy fingerprint blacklist. Only purge keys belonging
+    # to rejected (not merely merged) archive cards.
+    kept_ids = {id(e) for e in events}
+    for old in archive:
+        # reconcile mutates retained event objects in place, so identity holds.
+        if id(old) in kept_ids:
+            continue
+        det = detect_all(old.get("title", ""), old.get("summary", ""), organizations)
+        src = next((src for src in cfg.get("sources", []) if src.get("id") == old.get("source_id")),
+                   {"region": old.get("region")})
+        if (not safe_news_url(old.get("link", "")) or not det
+                or not event_relevance(old.get("title", ""), old.get("summary", ""),
+                                       det, src, organizations)[0]):
+            discarded_keys.update(event_keys(old))
     seen = load_json(SEEN_FILE, {})
     for k in discarded_keys - seen_from_events.keys():
         seen.pop(k, None)
@@ -3368,8 +3552,14 @@ def run(today=None, verbose=True):
             it = dict(raw_it)
             it["title"], it["summary"] = split_editorial_headline(
                 it.get("title", ""), it.get("summary", ""))
+            it["title"] = remove_source_tail(TIME_STAMP.sub("", it["title"]), src.get("id", ""))
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
             diagnostics["items_received"] += 1
+            if not safe_news_url(it.get("link", "")):
+                trace.update(trace_index, "relevance_rejected", "invalid_article_url")
+                diagnostics["relevance_rejected"] += 1
+                diagnostics["rejection_reasons"]["invalid_article_url"] = diagnostics["rejection_reasons"].get("invalid_article_url", 0) + 1
+                continue
             d = parse_date(it.get("date"))
             if d and d < fresh_from:
                 trace.update(trace_index, "old", "outside_freshness_window")
@@ -3437,6 +3627,8 @@ def run(today=None, verbose=True):
     honor_cut = (today - timedelta(days=HONOR_REPEAT_DAYS)).isoformat()
     status_cut = (today - timedelta(days=21)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= departure_cut and unique_regional_office(e)
+    ) or (
         e.get("date", "") >= status_cut and national_projects_ranking_identity(e)
     ) or (
         e.get("date", "") >= departure_cut
@@ -3700,12 +3892,13 @@ def render_page(events, today):
                 meta.append(f"<span>{cls}</span>")
             if ev.get("orgs"):
                 meta.append(f"<span>{esc(', '.join(ev['orgs'][:3]))}</span>")
-            link = esc(ev["link"])
+            safe_link = safe_news_url(ev.get("link", ""))
+            link = esc(safe_link, quote=True)
             display_title = clean_news_text(ev["title"])
             summary = clean_news_text(ev.get("summary", ""))
             # Публичный Telegram-пост часто содержит ровно заголовок и URL
             # статьи. Не выводим их второй раз как обрезанную «аннотацию».
-            if urlparse(ev.get("link", "")).hostname in ("t.me", "www.t.me", "telegram.me"):
+            if safe_link and urlparse(safe_link).hostname in ("t.me", "www.t.me", "telegram.me"):
                 if summary.strip().startswith(display_title):
                     summary = summary.strip()[len(display_title):].strip()
                 summary = re.sub(r"https?://[^\s<>]+", "", summary).strip(" \n—-;,.:")
@@ -3715,16 +3908,18 @@ def render_page(events, today):
                     summary = summary[:end if end > 0 else 280].rstrip(" ,;:—-") + "…"
             else:
                 summary = ""
+            display_link = (f'<a href="{link}" target="_blank" rel="noopener noreferrer">'
+                            f'{esc(display_title)}</a>' if safe_link else esc(display_title))
             rows.append(f"""
-      <div class="ev" data-region="{esc(ev['region'])}" data-type="{ev['type']}">
+      <div class="ev" data-region="{esc(ev['region'], quote=True)}" data-type="{esc(ev['type'], quote=True)}">
         <div class="ev-top">{' · '.join(meta)}</div>
-        <div class="ev-title"><a href="{link}" target="_blank" rel="noopener">{esc(display_title)}</a></div>
+        <div class="ev-title">{display_link}</div>
         {f'<div class="ev-sum">{esc(summary)}</div>' if summary else ''}
         <div class="ev-src">{esc(ev['source'])}</div>
       </div>""")
         n = len(by_day[day])
         blocks.append(f"""
-    <details class="day-block" data-day="{day}"{' open' if i < 3 else ''}>
+    <details class="day-block" data-day="{esc(day, quote=True)}"{' open' if i < 3 else ''}>
       <summary>
         <span class="day-chevron"></span>
         <span class="day-head">{esc(g.format_display_date(day))}</span>
@@ -3858,7 +4053,10 @@ def notify():
             if len(title) > 160:
                 cut = title.rfind(" ", 40, 159)
                 title = title[:cut if cut > 0 else 159].rstrip(" ,;:—-") + "…"
-            lines.append(f"{icon.get(ev['type'], '•')} <a href=\"{esc(ev['link'])}\">{esc(title)}</a>"
+            link = safe_news_url(ev.get("link", ""))
+            name = (f'<a href="{esc(link, quote=True)}">{esc(title)}</a>'
+                    if link else esc(title))
+            lines.append(f"{icon.get(ev['type'], '•')} {name}"
                          f" <i>({esc(ev['source'])})</i>")
     if base:
         lines.append(f'\n<a href="{esc(base)}news.html">Все события →</a>')
@@ -4390,7 +4588,10 @@ def main():
         events, seen = reconcile(before, cfg)
         events.sort(key=lambda e: (e["date"], e["region"], e["title"]), reverse=True)
         save_json(EVENTS_FILE, events)
-        save_json(SEEN_FILE, {**load_json(SEEN_FILE, {}), **seen})
+        # A rebuild is an editorial re-audit: keys of discarded cards must
+        # not continue to block genuine reports. Retained events are the
+        # authoritative 120-day archive (seen has only a 45-day horizon).
+        save_json(SEEN_FILE, seen)
         render_page(events, g.msk_today())
         print(f"news.html пересобран: событий было {len(before)}, осталось {len(events)}")
         return 0

@@ -1656,6 +1656,28 @@ def routine_seasonal_display(title, summary=""):
                 and _SEASONAL_DECORATIVE_OBJECT.search(title + " " + lead))
 
 
+# Opening a photo exhibition or temporary exposition is not commissioning a
+# new airport, museum or other permanent facility. Match compound Russian nouns:
+# the old standalone `\bвыставк` check missed `фотовыставка`.
+_ROUTINE_EXHIBITION_OPENING = re.compile(
+    r"\b(?:фото[- ]?выставк\w*|фото[- ]?экспозиц\w*|"
+    r"выставк\w*|экспозиц\w*)\b", re.I)
+_PERMANENT_EXHIBITION_FACILITY = re.compile(
+    r"\b(?:нов\w*\s+)?(?:выставочн\w*|музейн\w*)\s+"
+    r"(?:центр\w*|корпус\w*|павильон\w*|комплекс\w*|здани\w*)\b", re.I)
+
+
+def routine_exhibition_opening(title, summary=""):
+    """Exclude an exhibition itself, not construction of an exhibition venue."""
+    title = normalize(title or "")
+    if not _ROUTINE_EXHIBITION_OPENING.search(title):
+        return False
+    if _PERMANENT_EXHIBITION_FACILITY.search(title):
+        return False
+    return bool(re.search(r"\b(?:открыл\w*|открыти\w*|запустил\w*|"
+                          r"представил\w*)\b", title, re.I))
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
     # Ranking leadership is NOT a staff appointment, but may be evaluated
@@ -1665,6 +1687,8 @@ def event_relevance(title, summary, detection, source, organizations):
          and non_personnel_lexical_match(title, summary))
             or routine_sports_result(title, summary)):
         return False, "not_a_personnel_or_state_award_event"
+    if detection.get("type") == "launch" and routine_exhibition_opening(title, summary):
+        return False, "temporary_exhibition_not_significant_facility_launch"
     if detection.get("type") == "launch" and routine_seasonal_display(title, summary):
         return False, "routine_seasonal_decoration_not_significant_launch"
     if temporary_airport_reopening(title, summary):
@@ -3166,8 +3190,57 @@ def _distinct_named_unique_office(a, b):
     return bool(pa and pb and not (pa & pb))
 
 
+# Stable identity for a named chief of a *regional* Investigative Committee
+# directorate. It is derived from the headline, not from the Google News search
+# region or from a publisher's location. Never collapse different people,
+# deputy appointments or appointments to municipal departments.
+_REGIONAL_SKR_OFFICE = re.compile(
+    r"\b(?:СУ\s*СКР?\b|следственн\w*\s+управлени\w*|"
+    r"следственн\w*\s+комитет\w*)", re.I)
+_REGIONAL_SKR_ACTION = re.compile(
+    r"\b(?:возглавил\w*|назначен\w*|назначили|"
+    r"начальник\w*|руководител\w*|главой)\b", re.I)
+_REGIONAL_SKR_NONCHIEF = re.compile(
+    r"\b(?:заместител\w*|замначальник\w*|замруководител\w*|"
+    r"районн\w*|межрайонн\w*|городск\w*|отделени\w*|отдел\w*)\b", re.I)
+
+
+def regional_skr_chief_identity(ev):
+    """Named appointee + explicitly named region + regional SK office."""
+    if ev.get("type") != "appointment" or ev.get("level") == "deputy":
+        return ""
+    title = normalize(ev.get("title", ""))
+    if not (_REGIONAL_SKR_OFFICE.search(title) and
+            _REGIONAL_SKR_ACTION.search(title) and
+            not _REGIONAL_SKR_NONCHIEF.search(title)):
+        return ""
+    region = news_region(title)  # explicit region in article, NOT source metadata
+    people = name_pairs(title)
+    if not region or len(people) != 1:
+        return ""
+    first, last = next(iter(people))
+    return f"appointment:regional_skr:{region.casefold()}:{first}:{last}"
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    sk_a, sk_b = regional_skr_chief_identity(a), regional_skr_chief_identity(b)
+    if sk_a and sk_b:
+        if sk_a != sk_b:
+            return False
+        try:
+            return abs((date.fromisoformat(a["date"]) -
+                        date.fromisoformat(b["date"])).days) <= 21
+        except (KeyError, ValueError, TypeError):
+            return False
+    # A deputy of the same directorate is a distinct position even if the
+    # person's name matches the regional chief's appointment.
+    if sk_a or sk_b:
+        other = b if sk_a else a
+        if (_REGIONAL_SKR_OFFICE.search(other.get("title", "")) and
+                (other.get("level") == "deputy" or
+                 _REGIONAL_SKR_NONCHIEF.search(other.get("title", "")))):
+            return False
     if honorary_citizen_key(a) or honorary_citizen_key(b):
         return same_honor(a, b)
     if governor_stage(a) or governor_stage(b):
@@ -3316,6 +3389,9 @@ def blocked_by_seen(keys, seen, today):
 
 
 def event_keys(ev):
+    sk_id = regional_skr_chief_identity(ev)
+    if sk_id:
+        return [sk_id]
     honor_id = honorary_citizen_key(ev)
     if honor_id:
         return [honor_id]
@@ -3348,6 +3424,9 @@ def event_keys(ev):
 
 
 def event_key(ev):
+    sk_id = regional_skr_chief_identity(ev)
+    if sk_id:
+        return sk_id
     honor_id = honorary_citizen_key(ev)
     if honor_id:
         return honor_id

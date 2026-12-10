@@ -1,22 +1,154 @@
 {
  "date": "2026-12-10",
- "new": [],
+ "new": [
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Александр Беглов: На «Адмиралтейских верфях» спущен на воду большой морозильный траулер «Александр Бузаков» - восьмой в современной серии рыбопромысловых судов",
+   "summary": "Александр Беглов: На «Адмиралтейских верфях» спущен на воду большой морозильный траулер «Александр Бузаков» - восьмой в современной серии рыбопромысловых судов Сегодня, 10 декабря, корабелы «Адмиралтейских верфей» спустили на воду рыболовный траулер «Александр Бузаков». Он стал восьмым в серии больших морозильных рыболовных траулеров проекта СТ-192. Шесть таких судов уже переданы заказчику и успеш",
+   "link": "https://t.me/smolnypress/5808",
+   "date": "2026-12-10",
+   "source": "Смольный (Telegram)",
+   "source_id": "spb_smolny_tg",
+   "rank": 1,
+   "person": "Александр Бузаков",
+   "orgs": [
+    "Адмиралтейские верфи"
+   ]
+  },
+  {
+   "type": "award",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Архангельская область",
+   "title": "Врач акушер-гинеколог Архангельской областной клинической больницы Александр Абрамов удостоен медали Минздрава России «За наставничество в здравоохранении».",
+   "summary": "Врач акушер-гинеколог Архангельской областной клинической больницы Александр Абрамов удостоен медали Минздрава России «За наставничество в здравоохранении». Награда специалисту с колоссальным опытом присуждена за подготовку высококвалифицированных кадров. Александр Алексеевич – заслуженный врач Российской Федерации – работает в сфере здравоохранения Архангельской области более 55 лет. После оконча",
+   "link": "https://t.me/Tsybulskiy_A/22780",
+   "date": "2026-12-10",
+   "source": "Александр Цыбульский (Telegram)",
+   "source_id": "arh_gub_tg",
+   "rank": 1,
+   "person": "Александр Абрамов",
+   "orgs": [
+    "Архангельская областная клиническая"
+   ]
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Беглов: Петербург ускорил подготовку к запуску ВСМ",
+   "summary": "Сейчас идет строительство одного из самых сложных участков Высокоскоростной магистрали, сообщил губернатор региона",
+   "link": "https://tass.ru/ekonomika/28405853",
+   "date": "2026-12-10",
+   "source": "ТАСС",
+   "source_id": "tass",
+   "rank": 2,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "ownership",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Дрозденко объяснил продажу пакета акций ЛОЭСК",
+   "summary": "Продажа пакета акций АО \"ЛОЭСК\" — это выход на равноудаление от участников рынка и сосредоточение на регуляторной функции, рассказал \"Деловому Петербургу\" в кулуарах Зимней ассамблеи Ленинградской областной торгово-промышленной палаты губернатор Ленобласти Александр Дрозденко. \"Мы долгое время были акционерами ЛОЭСК. Сегодня мы понимаем, что есть определённые тектонические движения в энергетическо",
+   "link": "https://www.dp.ru/a/2026/12/10/drozdenko-objasnil-prodazhu",
+   "date": "2026-12-10",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "Деловому Петербургу",
+   "orgs": [
+    "ЛОЭСК"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Вологодская область",
+   "title": "Председателем Избирательной комиссии Вологодской области стал Олег Шляпаков",
+   "summary": "",
+   "link": "https://krassever.ru/news/predsedatelem-izbiratel-noy-komissii-vologodskoy-oblasti-stal-oleg-shlyapakov",
+   "date": "2026-12-10",
+   "source": "Красный Север",
+   "source_id": "krassever",
+   "rank": 3,
+   "person": "Председателем Избирательной",
+   "orgs": []
+  },
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Министерство имущественных отношений Псковской области отметило 35-летие",
+   "summary": "Торжественное мероприятие, посвящённое 35-летию образования министерства имущественных отношений Псковской области, состоялось в регионе. [...]",
+   "link": "http://pln-pskov.ru/society/608075.html",
+   "date": "2026-12-10",
+   "source": "Псковская лента новостей",
+   "source_id": "pln",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "workforce",
+   "level": "head",
+   "org_class": "company",
+   "region": "Республика Коми",
+   "title": "В Коми за год количество предпринимателей увеличилось на 4,4 тыс. человек",
+   "summary": "Глава государства в рамках итогов года поблагодарил представителей малого и среднего бизнеса за гибкость и быструю реакцию на внешние события: \"Работа малого бизнеса стабилизирует экономику страны в целом\", сообщает пресс-служба руководителя региона. Отметим, что несмотря на экономическую ситуацию численность занятых в секторе малого бизнеса Коми только растет: за год количество предпринимателей у",
+   "link": "https://komiinform.ru/news/304015",
+   "date": "2026-12-10",
+   "source": "Комиинформ",
+   "source_id": "komiinform",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Мурманская область",
+   "title": "На угольном терминале «Лавна» под Мурманском открыли пункт пропуска через госграницу",
+   "summary": "На угольном терминале «Лавна» под Мурманском открыли пункт пропуска через госграницу На базе угольного терминала «Лавна» в мурманском морском порту заработал реконструированный постоянный многосторонний пункт пропуска через государственную границу РФ. Открытие объекта закреплено приказом министерства транспорта РФ. Нормативный акт уже зарегистрирован в министерстве юстиции и размещён на государств",
+   "link": "https://t.me/bportcom/87527",
+   "date": "2026-12-10",
+   "source": "Б-порт (Telegram)",
+   "source_id": "bport_tg",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3410,
-  "items_fresh": 3173,
+  "items_received": 3579,
+  "items_fresh": 3407,
   "detected": 59,
-  "relevance_accepted": 43,
-  "relevance_rejected": 21,
-  "region_rejected": 0,
+  "relevance_accepted": 44,
+  "relevance_rejected": 20,
+  "region_rejected": 1,
   "candidates": 43,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 12,
-   "foreign_event_geography_overrides_org_dictionary": 2,
-   "temporary_exhibition_not_significant_facility_launch": 2,
+   "foreign_event_geography_overrides_org_dictionary": 1,
+   "missing_regional_event_anchor": 13,
+   "regional_deputy_appointee_not_identified": 1,
    "invalid_article_url": 3,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Нетаньяху надеется возглавить правительство Израиля и после Айзенкота",
+    "source": "Интерфакс"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Максим Токаренко назначен новым директором МегаФона в СЗФО",
@@ -28,29 +160,19 @@
     "source": "Ведомости"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "На Нерюнгринской ГРЭС в Якутии запустили в работу энергоблок № 1",
-    "source": "Ведомости"
-   },
-   {
     "reason": "missing_regional_event_anchor",
-    "title": "Соболезнование губернатора Александра Беглова в связи с кончиной ветерана Анатолия Фёдоровича Фокина",
+    "title": "Александр Беглов: В 2026 году Петербург активизировал подготовку к запуску первой в России Высокоскоростной железнодорожной магистрали до Москвы",
     "source": "Смольный (Telegram)"
    },
    {
+    "reason": "regional_deputy_appointee_not_identified",
+    "title": "У Ленобласти новый вице-губернатор и глава комитета по АПК",
+    "source": "47news"
+   },
+   {
     "reason": "missing_regional_event_anchor",
-    "title": "В День Героев Отечества президент вручил государственные награды военным и космонавтам",
-    "source": "29.ru"
-   },
-   {
-    "reason": "temporary_exhibition_not_significant_facility_launch",
-    "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
-    "source": "Комиинформ"
-   },
-   {
-    "reason": "temporary_exhibition_not_significant_facility_launch",
-    "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
-    "source": "Комиинформ (Telegram)"
+    "title": "Уникальный роботизированный сварочный комплекс запустили на машиностроительном заводе",
+    "source": "Столица на Onego"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -60,11 +182,6 @@
    {
     "reason": "missing_regional_event_anchor",
     "title": "Каиржан Мендигалиев назначен вице-министром культуры и информации РК",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен руководитель аппарата акима Алматинской области",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -79,7 +196,7 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Верховный суд России возглавил бывший генпрокурор Игорь Краснов",
+    "title": "​В структуре министерства тербезопасности Прикамья произошли кадровые изменения",
     "source": "Google Новости · Архангельская область"
    },
    {
@@ -91,11 +208,21 @@
     "reason": "missing_regional_event_anchor",
     "title": "Граничащую с НАТО Мурманскую область возглавит полковник ФСБ, служивший с бывшим охранником Путина и воевавший в Чечне и Украине",
     "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "«Слушайте хорошую музыку»: молодой певец из Гусева выиграл всероссийский конкурс, организованный Олегом Газмановым Клопс",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Граничащую с НАТО Мурманскую область возглавит полковник ФСБ, служивший с бывшим охранником Путина и воевавший в Чечне и Украине",
+    "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 3112,
-  "duplicates": 43,
-  "new_events": 0,
+  "not_detected": 3346,
+  "duplicates": 35,
+  "new_events": 8,
   "sources": [
    {
     "id": "kremlin",
@@ -104,8 +231,8 @@
    },
    {
     "id": "kremlin_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "government",
@@ -114,13 +241,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "ria",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -129,8 +256,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 144",
-    "items": 144
+    "status": "rss 176",
+    "items": 176
    },
    {
     "id": "vedomosti",
@@ -144,13 +271,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "mchs_tg",
@@ -169,8 +296,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "dp",
@@ -179,8 +306,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 54",
-    "items": 54
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "genproc_78",
@@ -189,13 +316,13 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "lo_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lo_zaks",
@@ -224,18 +351,18 @@
    },
    {
     "id": "29ru",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "region29",
-    "status": "html 73",
-    "items": 73
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -244,13 +371,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "newsvo",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -274,8 +401,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 106",
-    "items": 106
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "genproc_39",
@@ -294,8 +421,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "html 38",
+    "items": 38
    },
    {
     "id": "severpost",
@@ -304,8 +431,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "genproc_51",
@@ -319,8 +446,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 18",
-    "items": 18
+    "status": "html 56",
+    "items": 56
    },
    {
     "id": "genproc_10",
@@ -329,8 +456,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 17",
-    "items": 17
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "informpskov",
@@ -339,8 +466,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "genproc_60",
@@ -374,8 +501,8 @@
    },
    {
     "id": "nov_official_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "53news",
@@ -394,8 +521,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
@@ -404,28 +531,28 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "online47_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "stolicaonego_tg",
@@ -434,8 +561,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "komiinform_tg",
@@ -449,8 +576,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "mchs_10_tg",
@@ -469,13 +596,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_lo",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_arh",
@@ -484,8 +611,8 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_klg",
@@ -494,8 +621,8 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_kar",
@@ -504,8 +631,8 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_komi",
@@ -514,8 +641,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 20",
-    "items": 20
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "rosbalt",

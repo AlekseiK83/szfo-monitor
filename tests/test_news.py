@@ -2628,3 +2628,197 @@ class TestRegionalFSBDirectorateDedup20261208(unittest.TestCase):
         ev = self.ev('Мурманскую область возглавил новый губернатор',
                      region='Мурманская область')
         self.assertEqual(nm.governor_stage(ev), 'acting_governor')
+
+
+class TestKommersantHeadlineAndSpeculativeAppointments20261210(unittest.TestCase):
+    """The 9 Dec Kommersant comment is not a new personnel decision."""
+
+    RAW = ('Бельский видит плюсы в возможном назначении Кержакова на пост '
+           'в Ленобласти // Такое кадровое решение повлияет на спорт сразу '
+           'в двух регионах, считает спикер…')
+    MAIN = 'Бельский видит плюсы в возможном назначении Кержакова на пост в Ленобласти'
+    DECK = 'Такое кадровое решение повлияет на спорт сразу в двух регионах, считает спикер…'
+    DETAIL = ('Председатель Законодательного собрания Петербурга Александр '
+              'Бельский предположил, что возможное назначение Александра '
+              'Кержакова на пост главы комитета по физической культуре и '
+              'спорту Ленобласти сможет положительно повлиять на развитие отрасли.')
+    CONFIRMED = 'Губернатор назначил Ивана Петрова главой комитета транспорта Ленобласти'
+    LINK = 'https://www.kommersant.ru/doc/9167136'
+
+    def test_01_editorial_delimiter_separates_headline(self):
+        title, summary = nm.split_editorial_headline(self.RAW)
+        self.assertEqual(title, self.MAIN)
+        self.assertEqual(summary, '')  # truncated deck is not publishable prose
+        self.assertNotIn('//', title)
+
+    def test_02_complete_annotation_overrides_truncated_deck(self):
+        title, summary = nm.split_editorial_headline(self.RAW, self.DETAIL)
+        self.assertEqual(title, self.MAIN)
+        self.assertEqual(summary, self.DETAIL)
+        self.assertNotIn('спикер…', summary)
+
+    def test_03_regular_title_unchanged(self):
+        src = 'В Петрозаводске назначили нового начальника регионального управления'
+        self.assertEqual(nm.split_editorial_headline(src, 'Аннотация.'), (src, 'Аннотация.'))
+
+    def test_04_url_slashes_not_edited(self):
+        url = 'https://example.org/page'
+        title = 'Открыли крупный новый завод по производству промышленных станков'
+        self.assertEqual(nm.split_editorial_headline(title, url), (title, url))
+
+    def test_05_double_slash_inside_words_not_separator(self):
+        title = 'Построено предприятие A//B по выпуску промышленных роботов'
+        self.assertEqual(nm.split_editorial_headline(title)[0], title)
+
+    def test_06_rss_headline_and_description_split(self):
+        from xml.sax.saxutils import escape
+        xml = ('<rss version="2.0"><channel><item><title>' + escape(self.RAW)
+               + '</title><link>' + self.LINK + '</link><description>'
+               + escape(self.DETAIL) + '</description></item></channel></rss>')
+        items = nm.parse_feed(xml)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['title'], self.MAIN)
+        self.assertEqual(items[0]['summary'], self.DETAIL)
+        self.assertEqual(items[0]['link'], self.LINK)
+
+    def test_07_rss_subtitle_not_lost_when_description_empty(self):
+        from xml.sax.saxutils import escape
+        xml = ('<rss version="2.0"><channel><item><title>' + escape(self.RAW)
+               + '</title><link>' + self.LINK
+               + '</link><description></description></item></channel></rss>')
+        items = nm.parse_feed(xml)
+        self.assertEqual(items[0]['summary'], '')
+
+    def test_08_html_headline_split_without_new_module(self):
+        from html import escape
+        inner = escape(self.RAW)
+        html = f'<html><body><a href="/doc/9167136">{inner}</a></body></html>'
+        items = nm.parse_html_news(html, 'https://www.kommersant.ru/regions/78')
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['title'], self.MAIN)
+        self.assertEqual(items[0]['summary'], '')
+
+    def test_20_existing_full_stop_is_not_removed(self):
+        title = self.CONFIRMED + '. // Сообщает пресс-служба правительства'
+        self.assertEqual(nm.split_editorial_headline(title)[0], self.CONFIRMED + '.')
+
+    def test_19_complete_editorial_deck_preserved_when_no_summary(self):
+        title = self.MAIN + ' // Такое решение может затронуть два региона'
+        self.assertEqual(nm.split_editorial_headline(title),
+                         (self.MAIN, 'Такое решение может затронуть два региона'))
+
+    def test_09_actual_title_is_not_a_confirmed_appointment(self):
+        self.assertIsNone(nm.detect(self.RAW, self.DETAIL, ORGS))
+        self.assertIsNone(nm.detect_all(self.RAW, self.DETAIL, ORGS))
+
+    def test_10_same_story_with_or_without_annotation_rejected(self):
+        for summary in ('', self.DETAIL, self.DECK,
+                        'Бельский считает решение полезным для регионов.'):
+            with self.subTest(summary=summary):
+                self.assertIsNone(nm.detect_all(self.MAIN, summary, ORGS))
+
+    def test_11_similar_unconfirmed_appointment_wordings(self):
+        variants = [
+            'Бельский оценил вероятное назначение Кержакова на пост в Ленобласти',
+            'Депутаты обсудили потенциальное назначение нового главы комитета в Ленобласти',
+            'Плюсы предполагаемого назначения директора в Петербурге оценили эксперты',
+            'В Ленобласти обсуждают перспективы назначения нового министра спорта',
+            'Назначение председателя комитета пока не подтверждено',
+        ]
+        for title in variants:
+            with self.subTest(title=title):
+                self.assertTrue(nm.speculative_office_story(title), title)
+                self.assertIsNone(nm.detect_all(title, 'Новую должность обсуждает губернатор.', ORGS))
+
+    def test_12_confirmed_appointment_with_prior_speculation_in_summary_kept(self):
+        details = ('Ранее обсуждали возможное назначение другого кандидата. '
+                   'О решении сообщила пресс-служба правительства.')
+        detected = nm.detect_all(self.CONFIRMED, details, ORGS)
+        self.assertIsNotNone(detected)
+        self.assertEqual(detected['type'], 'appointment')
+
+    def test_13_confirmed_main_headline_with_speculation_in_deck_kept(self):
+        title = self.CONFIRMED + ' // Ранее обсуждали возможное назначение другого кандидата'
+        d = nm.detect_all(title, '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'appointment')
+
+    def test_14_real_regional_fsb_appointment_still_kept(self):
+        real = 'Александр Катков возглавил подразделение ФСБ Архангельской области'
+        d = nm.detect_all(real, '', ORGS)
+        self.assertIsNotNone(d)
+        self.assertEqual(d['type'], 'appointment')
+
+    def test_15_reconcile_removes_old_false_appointment(self):
+        old = self._event(self.RAW, self.DETAIL)
+        kept, keys = nm.reconcile([old], self._config())
+        self.assertEqual(kept, [])
+        self.assertEqual(keys, {})
+
+    def test_16_reconcile_keeps_real_appointment_and_cleans_deck(self):
+        real = self._event(self.CONFIRMED + ' // Новому главе поручено развитие транспорта',
+                           'Об этом сообщили в правительстве Ленобласти.')
+        kept, keys = nm.reconcile([real], self._config())
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]['title'], self.CONFIRMED)
+        self.assertTrue(keys)
+
+    def test_17_discard_old_duplicate_fingerprints(self):
+        old = self._event(self.RAW, self.DETAIL)
+        old_keys = set(nm.event_keys(old))
+        self.assertTrue(old_keys)
+        self.assertEqual(nm.discarded_false_positive_keys([old]), old_keys)
+
+    def test_18_end_to_end_old_card_and_false_feed_not_published(self):
+        import datetime as dt
+        import tempfile
+        from unittest.mock import patch
+        false = self._event(self.RAW, self.DETAIL)
+        old_keys = set(nm.event_keys(false))
+        item = {'title': self.RAW, 'summary': self.DETAIL,
+                'link': self.LINK, 'date': '2026-12-09T15:04:00+03:00'}
+        config = self._config()
+        saved_vars = ['DATA_DIR', 'SOURCES_FILE', 'EVENTS_FILE', 'SEEN_FILE',
+                      'FEEDS_CACHE', 'RUN_SUMMARY', 'PAGE_FILE', 'fetch_source']
+        saved = {k: getattr(nm, k) for k in saved_vars}
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            try:
+                nm.DATA_DIR = p / 'data'
+                nm.DATA_DIR.mkdir()
+                nm.SOURCES_FILE = p / 'sources.json'
+                nm.EVENTS_FILE = nm.DATA_DIR / 'events.json'
+                nm.SEEN_FILE = nm.DATA_DIR / 'seen.json'
+                nm.FEEDS_CACHE = nm.DATA_DIR / 'feeds.json'
+                nm.RUN_SUMMARY = p / 'summary.json'
+                nm.PAGE_FILE = p / 'news.html'
+                nm.fetch_source = lambda *_: ([item], 'rss 1')
+                nm.save_json(nm.SOURCES_FILE, config)
+                nm.save_json(nm.EVENTS_FILE, [false])
+                nm.save_json(nm.SEEN_FILE, {k: '2026-12-09' for k in old_keys})
+                with patch('news_diagnostics.TRACE_FILE', p / 'trace.json'):
+                    new, _ = nm.run(today=dt.date(2026, 12, 10), verbose=False)
+                self.assertEqual(new, [])
+                self.assertEqual(nm.load_json(nm.EVENTS_FILE, []), [])
+                seen = nm.load_json(nm.SEEN_FILE, {})
+                self.assertTrue(old_keys.isdisjoint(seen))
+                self.assertNotIn(self.RAW, nm.PAGE_FILE.read_text(encoding='utf-8'))
+            finally:
+                for key, value in saved.items():
+                    setattr(nm, key, value)
+
+    @classmethod
+    def _config(cls):
+        return {'organizations': ORGS, 'sources': [{
+            'id': 'kommersant_spb', 'name': 'Коммерсантъ Санкт-Петербург',
+            'type': 'rss', 'url': 'https://example.org/feed', 'rank': 2,
+            'region': 'Санкт-Петербург', 'enabled': True,
+        }]}
+
+    @classmethod
+    def _event(cls, title, summary):
+        return {'title': title, 'summary': summary, 'link': cls.LINK,
+                'type': 'appointment', 'level': 'head', 'org_class': 'gov',
+                'region': 'Санкт-Петербург', 'person': 'Александр Кержаков',
+                'source_id': 'kommersant_spb', 'source': 'Коммерсантъ Санкт-Петербург',
+                'rank': 2, 'date': '2026-12-09', 'orgs': []}

@@ -1,14 +1,109 @@
 {
  "date": "2026-12-10",
- "new": [],
+ "new": [
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "business",
+   "region": "Ленинградская область",
+   "title": "Девелопер из Ленобласти заложил 31 га сельхозземель под кредит на строительство",
+   "summary": "Возводящий многоэтажные дома в Ленинградской области «Специализированный застройщик \"Новоселье-2\"» заложил земли сельхозпредприятия «Предпортовый» под кредит на строительство жилья. Сообщение об этом опубликовал Центр раскрытия корпоративной информации.",
+   "link": "https://www.kommersant.ru/doc/9167797",
+   "date": "2026-12-10",
+   "source": "Коммерсантъ Санкт-Петербург",
+   "source_id": "kommersant_spb",
+   "rank": 2,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Александр Калинин стал председателем Избиркома Коми",
+   "summary": "Новости сайта БНК",
+   "link": "https://www.bnkomi.ru/data/news/206743/",
+   "date": "2026-12-10",
+   "source": "БНК",
+   "source_id": "bnkomi",
+   "rank": 3,
+   "person": "Александр Калинин",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Санкт-Петербург",
+   "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
+   "summary": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми. Республика продолжает продвижение туристического потенциала: новая экспозиция стала продолжением летнего фотопроекта \"КомиЛето\", который, по данным аэропорта, оценили свыше 500 тысяч путешественников. Об открытии фотовыставки глава региона Ростислав Гольдштейн сообщил в своём официальном MAX-канале. Новая выста",
+   "link": "https://komiinform.ru/news/303971",
+   "date": "2026-12-10",
+   "source": "Комиинформ",
+   "source_id": "komiinform",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Пулково"
+   ]
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Республика Коми",
+   "title": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми",
+   "summary": "В аэропорту Пулково открылась фотовыставка \"КомиЗима\" о зимнем отдыхе и туризме в Коми https://komiinform.ru/news/303971",
+   "link": "https://t.me/komiinform/105122",
+   "date": "2026-12-10",
+   "source": "Комиинформ (Telegram)",
+   "source_id": "komiinform_tg",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Пулково"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Республика Коми",
+   "title": "Михаил Нибараков официально возглавил Следственное управление СКР по Коми",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1fNHYzNGlPU0dmLWFsZUl2V016RGo4Z1I1REJuWHU3Q0Vvb3R2anB2N2Eyb21NSHFxWEVDTkd6cU1zTExxLW9RdTA5WkkwSnRwbjFtV2FB?oc=5",
+   "date": "2026-12-10",
+   "source": "Google Новости · Архангельская область",
+   "source_id": "gnews_arh",
+   "rank": 4,
+   "person": "Михаил Нибараков",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "Полпред в СЗФО Руденя пообещал, что врио губернатора Мурманской области будет назначен в ближайшее время",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQWEVQWjVudldQb2pLQkJtS1ZOeTdoeXZxUWZQdVJpUkxBME5BUGVqdWQtLUJjUmNzWThNSDlPLS1xa2dTbUVUZUlvbkYtSkFkbGhPaDJnNnB6YzZOYlVSSzNCZmxrOW5UbDVnVFllWXV2SDVBSXBJQ1ZMQTF0ZWU3dGpTbzZNTEEwaGktY1ZzM0d4TW1JMGI1eXNBMHFjUEFHOXdiMkFna1o5Um5nbDAzRUo5Y19oVF9GemhtVXVjd1lCODlEVXR1eXRBbF93bS1sVWRKSDNoWU96ak1ORF9yTF9rTWl1a0JfZEk4cWdnbEJGQ1ctUFdMM2NtNWw?oc=5",
+   "date": "2026-12-10",
+   "source": "Google Новости · Калининградская область",
+   "source_id": "gnews_klg",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3318,
-  "items_fresh": 3057,
-  "detected": 50,
-  "relevance_accepted": 37,
+  "items_received": 3407,
+  "items_fresh": 3171,
+  "detected": 57,
+  "relevance_accepted": 44,
   "relevance_rejected": 18,
   "region_rejected": 0,
-  "candidates": 37,
+  "candidates": 44,
   "rejection_reasons": {
    "missing_regional_event_anchor": 11,
    "foreign_event_geography_overrides_org_dictionary": 2,
@@ -38,6 +133,11 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "В День Героев Отечества президент вручил государственные награды военным и космонавтам",
+    "source": "29.ru"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Легенда «Зенита» Кержаков станет министром, в НХЛ дебютировал еще один россиянин",
     "source": "Google Новости · Санкт-Петербург"
    },
@@ -63,11 +163,6 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Верховный суд России возглавил бывший генпрокурор Игорь Краснов",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Шендерюка-Жидкова назначили полпредом Совфеда в Правительстве РФ",
     "source": "Google Новости · Калининградская область"
    },
@@ -82,9 +177,9 @@
     "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 3005,
-  "duplicates": 37,
-  "new_events": 0,
+  "not_detected": 3112,
+  "duplicates": 38,
+  "new_events": 6,
   "sources": [
    {
     "id": "kremlin",
@@ -108,8 +203,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 92",
+    "items": 92
    },
    {
     "id": "interfax",
@@ -118,8 +213,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 128",
-    "items": 128
+    "status": "rss 140",
+    "items": 140
    },
    {
     "id": "vedomosti",
@@ -133,8 +228,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_tg",
@@ -168,8 +263,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 58",
-    "items": 58
+    "status": "html 55",
+    "items": 55
    },
    {
     "id": "genproc_78",
@@ -198,8 +293,8 @@
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_47",
@@ -213,13 +308,13 @@
    },
    {
     "id": "29ru",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "region29",
-    "status": "html 75",
-    "items": 75
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "news29",
@@ -228,18 +323,18 @@
    },
    {
     "id": "genproc_29",
-    "status": "html 49",
-    "items": 49
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "krassever",
@@ -263,8 +358,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 110",
-    "items": 110
+    "status": "rss 107",
+    "items": 107
    },
    {
     "id": "genproc_39",
@@ -273,8 +368,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 56",
+    "items": 56
    },
    {
     "id": "mur_gub_tg",
@@ -283,8 +378,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -308,8 +403,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 8",
-    "items": 8
+    "status": "html 17",
+    "items": 17
    },
    {
     "id": "genproc_10",
@@ -318,8 +413,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 8",
-    "items": 8
+    "status": "rss 17",
+    "items": 17
    },
    {
     "id": "informpskov",
@@ -358,8 +453,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 79",
-    "items": 79
+    "status": "html 81",
+    "items": 81
    },
    {
     "id": "nov_official_tg",
@@ -383,8 +478,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -393,23 +488,23 @@
    },
    {
     "id": "rusever_tg",
+    "status": "telegram 17",
+    "items": 17
+   },
+   {
+    "id": "first_arctic_tg",
+    "status": "telegram 13",
+    "items": 13
+   },
+   {
+    "id": "dp_tg",
     "status": "telegram 18",
     "items": 18
    },
    {
-    "id": "first_arctic_tg",
-    "status": "telegram 12",
-    "items": 12
-   },
-   {
-    "id": "dp_tg",
-    "status": "telegram 16",
-    "items": 16
-   },
-   {
     "id": "online47_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lentv24_tg",
@@ -423,8 +518,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -463,23 +558,23 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_arh",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_vol",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_klg",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_mur",
@@ -488,23 +583,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 21",
-    "items": 21
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_nov",
-    "status": "rss 20",
-    "items": 20
+    "status": "rss 19",
+    "items": 19
    },
    {
     "id": "rosbalt",
@@ -520,17 +615,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "mur_gov",
-   "name": "Правительство Мурманской области",
-   "status": "error: ReadTimeout"
   }
  ]
 }

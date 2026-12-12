@@ -17,6 +17,68 @@
   ]
  },
  {
+  "type": "award",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Республика Коми",
+  "title": "Ростислав Гольдштейн вручил Сергею Густову и Юрию Пахомовскому знаки отличия \"За заслуги перед Республикой Коми\"",
+  "summary": "В Санкт-Петербурге состоялась рабочая встреча главы Республики Коми с генеральным директором ООО \"Газпром межрегионгаз\" Сергеем Густовым и его заместителем Юрием Пахомовским. Стороны обсудил итоги и планы сотрудничества в сфере газификации, сообщает пресс-служба главы Коми. \"Сотрудничество с ООО \"Газпром межрегионгаз\" является стратегически важным для нашего региона. В этом году компании исполняет",
+  "link": "https://komiinform.ru/news/304102",
+  "date": "2026-12-11",
+  "source": "Комиинформ",
+  "source_id": "komiinform",
+  "rank": 3,
+  "person": "Сергею Густову",
+  "orgs": [
+   "Газпром"
+  ]
+ },
+ {
+  "type": "title",
+  "level": "head",
+  "org_class": "person",
+  "region": "Республика Коми",
+  "title": "Почетный гражданин на особых условиях: в Совете Сыктывкара поспорили о новом порядке присвоения звания",
+  "summary": "Почетный гражданин на особых условиях: в Совете Сыктывкара поспорили о новом порядке присвоения звания https://komiinform.ru/news/304084",
+  "link": "https://t.me/komiinform/105221",
+  "date": "2026-12-11",
+  "source": "Комиинформ (Telegram)",
+  "source_id": "komiinform_tg",
+  "rank": 3,
+  "person": "Совете Сыктывкара",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "deputy",
+  "org_class": "gov",
+  "region": "Республика Карелия",
+  "title": "В Карелии назначен новый заместитель министра образования и спорта",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQMGZKVzRYaEtCZEtzdnFDLWJXc0VPd2JVS2tvM1ZyVEFaTUJFYnpuclBqYVRzQ0pZWHdLaG5LTV9hdEEwVUZBQ0I2Wl8zUUc0ZHR0cGtkaUNJcVJZVFhCaUF3WXA5aFRsSENjeVE5MmpXanV2eUhrRHJ2UklDQ3dKM3EzRHlqUjdDVXE3N1MwSzl2dTQxYUJXWGlHZDlNUQ?oc=5",
+  "date": "2026-12-11",
+  "source": "Google Новости · Республика Карелия",
+  "source_id": "gnews_kar",
+  "rank": 4,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Новгородская область",
+  "title": "Мэр Великого Новгорода снова возглавил Союз Российских городов",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNYTRwOGQ1bXNuMWJnN0MySlE1NWdTOTJ4S0FqWUV3VVJIWUtHYzNYUkgyanV4eldqU2tOZGVJM1pYMEhGYTFnQUU3QjRIbVdSbVJaZzUzOVR2Xzh6eWY3dGZpWFdtT2pPUHJnVFRNalRqM0dqeS1McGVJNkJ2U2cyNHg1cWNYUHo4aExFSFJqcy1jUUNtRS1JeVBOLTZrT3VLX2kta0hRWFhFUnEwQVRxaGlEUQ?oc=5",
+  "date": "2026-12-11",
+  "source": "Google Новости · Новгородская область",
+  "source_id": "gnews_nov",
+  "rank": 4,
+  "person": "Мэр Великого",
+  "orgs": []
+ },
+ {
   "type": "title",
   "level": "head",
   "org_class": "business",

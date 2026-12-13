@@ -2,18 +2,18 @@
  "date": "2026-12-13",
  "new": [],
  "diagnostics": {
-  "items_received": 3296,
-  "items_fresh": 3074,
-  "detected": 31,
-  "relevance_accepted": 14,
-  "relevance_rejected": 21,
+  "items_received": 3332,
+  "items_fresh": 3109,
+  "detected": 36,
+  "relevance_accepted": 20,
+  "relevance_rejected": 20,
   "region_rejected": 0,
-  "candidates": 14,
+  "candidates": 20,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 5,
+   "foreign_event_geography_overrides_org_dictionary": 6,
    "missing_regional_event_anchor": 9,
-   "regional_deputy_appointee_not_identified": 3,
    "invalid_article_url": 3,
+   "regional_deputy_appointee_not_identified": 1,
    "multi_story_roundup": 1
   },
   "rejected_examples": [
@@ -24,23 +24,8 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Reuters: Дмитриев примет участие в саммите G20",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Премьер-министр Бельгии объявил о намерении уйти в отставку",
     "source": "Ведомости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Айзенкот сменил Нетаньяху в должности премьер-министра Израиля",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "regional_deputy_appointee_not_identified",
-    "title": "У Ленобласти новый вице-губернатор и глава комитета по АПК",
-    "source": "47news"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -53,19 +38,24 @@
     "source": "Google Новости · Санкт-Петербург"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Умерла почетный гражданин Рязани и ветеран Великой Отечественной войны Раиса Бушуева",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
     "reason": "regional_deputy_appointee_not_identified",
     "title": "Кротов назначен вице-губернатором Ленинградской области",
     "source": "Google Новости · Ленинградская область"
    },
    {
-    "reason": "regional_deputy_appointee_not_identified",
-    "title": "У Ленобласти новый вице-губернатор и глава комитета по АПК",
-    "source": "Google Новости · Ленинградская область"
+    "reason": "missing_regional_event_anchor",
+    "title": "Александр Катков из Перми стал новым главой регуправления ФСБ в Архангельской области",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Сменил рынки на могилы: у муниципальной ритуальной службы Оренбурга сменился директор",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -91,10 +81,20 @@
     "reason": "missing_regional_event_anchor",
     "title": "Полицию Печенгского округа возглавил майор Александр Ноговицын",
     "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3042,
-  "duplicates": 14,
+  "not_detected": 3072,
+  "duplicates": 20,
   "new_events": 0,
   "sources": [
    {
@@ -119,8 +119,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -129,8 +129,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 63",
-    "items": 63
+    "status": "rss 73",
+    "items": 73
    },
    {
     "id": "vedomosti",
@@ -169,8 +169,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -179,8 +179,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 70",
-    "items": 70
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -194,8 +194,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lo_zaks",
@@ -209,8 +209,8 @@
    },
    {
     "id": "online47",
-    "status": "html 30",
-    "items": 30
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -219,23 +219,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "29ru",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "region29",
-    "status": "html 78",
-    "items": 78
+    "status": "html 80",
+    "items": 80
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -244,13 +244,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "krassever",
@@ -274,8 +274,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "genproc_39",
@@ -294,8 +294,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -304,8 +304,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "genproc_51",
@@ -319,8 +319,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 16",
+    "items": 16
    },
    {
     "id": "genproc_10",
@@ -329,8 +329,8 @@
    },
    {
     "id": "pln",
-    "status": "html 95",
-    "items": 95
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "informpskov",
@@ -379,8 +379,8 @@
    },
    {
     "id": "53news",
-    "status": "html 41",
-    "items": 41
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "novgorod_ru",
@@ -394,23 +394,23 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "dp_tg",
@@ -419,8 +419,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lentv24_tg",
@@ -434,8 +434,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "komiinform_tg",
@@ -449,8 +449,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "mchs_10_tg",
@@ -474,48 +474,48 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 39",
-    "items": 39
-   },
-   {
-    "id": "gnews_arh",
-    "status": "error: HTTP 429",
-    "items": 0
-   },
-   {
-    "id": "gnews_vol",
     "status": "rss 40",
     "items": 40
    },
    {
+    "id": "gnews_arh",
+    "status": "rss 39",
+    "items": 39
+   },
+   {
+    "id": "gnews_vol",
+    "status": "rss 45",
+    "items": 45
+   },
+   {
     "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_mur",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_kar",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_komi",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_nov",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "rosbalt",
@@ -531,7 +531,7 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 4,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "klops",
@@ -539,19 +539,9 @@
    "status": "error: на странице нет заголовков"
   },
   {
-   "id": "gnews_arh",
-   "name": "Google Новости · Архангельская область",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "gnews_komi",
-   "name": "Google Новости · Республика Коми",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "gnews_nov",
-   "name": "Google Новости · Новгородская область",
-   "status": "error: HTTP 429"
+   "id": "53news",
+   "name": "53 новости",
+   "status": "error: ConnectionError"
   }
  ]
 }

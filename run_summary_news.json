@@ -1,20 +1,67 @@
 {
- "date": "2026-12-13",
- "new": [],
+ "date": "2026-12-14",
+ "new": [
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "company",
+   "region": "Псковская область",
+   "title": "Псковская спортсменка выиграла золото на соревнованиях «Звёзды студенческого спорта»",
+   "summary": "Псковская спортсменка Елизавета Николаева, представляющая ПсковГУ, стала победительницей всероссийских открытых соревнований среди студентов по лёгкой атлетике в помещении «Звёзды студенческого спорта». Турнир прошёл в Москве, сообщает корреспондент ПАИ. Елизавета Николаева стала первой в финальном забеге на 2 000 метров с препятствиями. Её ближайшая преследовательница Ксения Бокова из Мордовского",
+   "link": "https://informpskov.ru/news/525209.html",
+   "date": "2026-12-13",
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
+   "person": "Елизавета Николаева",
+   "orgs": [
+    "ПсковГУ"
+   ]
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Самбисты из Псковской области завоевали четыре золотые медали на первенстве СЗФО",
+   "summary": "Четыре самбиста из Псковской области стали победителями первенства Северо-Западного федерального округа (СЗФО) среди юношей и девушек 2009–2011 годов рождения. Об этом ПАИ сообщили в министерстве спорта Псковской области. Золотые медали в своих весовых категориях завоевали Дарья Прокошенко (до 54 кг), Вероника Хамицкая (до 88 кг), Елизавета Никандрова (свыше 88 кг) и Егор Мельник (до 71 кг). Побед",
+   "link": "https://informpskov.ru/news/525196.html",
+   "date": "2026-12-13",
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Псковская область",
+   "title": "Лыжная трасса на стадионе «Машиностроитель» в Пскове открыта для катания",
+   "summary": "На стадионе «Машиностроитель» в Пскове подготовили лыжную трассу. Об этом сообщили в городской дирекции спортивных сооружений. «По многочисленным просьбам жителей города Пскова лыжную трассу на стадионе «Машиностроитель» подготовили – сегодня она доступна для катания», – говорится в сообщении. Отмечается, что все желающие могут приходить на стадион со своим инвентарём. Ранее лыжная трасса открылас",
+   "link": "https://informpskov.ru/news/525190.html",
+   "date": "2026-12-13",
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3332,
-  "items_fresh": 3109,
-  "detected": 36,
+  "items_received": 3298,
+  "items_fresh": 2967,
+  "detected": 31,
   "relevance_accepted": 20,
-  "relevance_rejected": 20,
+  "relevance_rejected": 15,
   "region_rejected": 0,
   "candidates": 20,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 6,
-   "missing_regional_event_anchor": 9,
-   "invalid_article_url": 3,
-   "regional_deputy_appointee_not_identified": 1,
-   "multi_story_roundup": 1
+   "foreign_event_geography_overrides_org_dictionary": 4,
+   "missing_regional_event_anchor": 7,
+   "multi_story_roundup": 1,
+   "invalid_article_url": 3
   },
   "rejected_examples": [
    {
@@ -24,8 +71,18 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "IATA: запуски SpaceX могут привести к сбоям в аэропортах",
+    "source": "Ведомости"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Премьер-министр Бельгии объявил о намерении уйти в отставку",
     "source": "Ведомости"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Александр Самойлов стал лучшим игроком в матче против сборной Беларуси.",
+    "source": "Русский Север (Telegram)"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -38,44 +95,9 @@
     "source": "Google Новости · Санкт-Петербург"
    },
    {
-    "reason": "regional_deputy_appointee_not_identified",
-    "title": "Кротов назначен вице-губернатором Ленинградской области",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Александр Катков из Перми стал новым главой регуправления ФСБ в Архангельской области",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Сменил рынки на могилы: у муниципальной ритуальной службы Оренбурга сменился директор",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
-    "source": "Google Новости · Вологодская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Шендерюка-Жидкова назначили полпредом Совфеда в Правительстве РФ",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Граничащую с НАТО Мурманскую область возглавит полковник ФСБ, служивший с бывшим охранником Путина и воевавший в Чечне и Украине",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "«Слушайте хорошую музыку»: молодой певец из Гусева выиграл всероссийский конкурс, организованный Олегом Газмановым Клопс",
     "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Граничащую с НАТО Мурманскую область возглавит полковник ФСБ, служивший с бывшим охранником Путина и воевавший в Чечне и Украине",
-    "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -83,19 +105,24 @@
     "source": "Google Новости · Мурманская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "reason": "missing_regional_event_anchor",
+    "title": "Участник программы «Доблесть Хингана» Геннадия Ивасько возглавил институт омбудсмена в ЕАО",
     "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "title": "В Музее искусств Ижевска назначили нового директора",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В Национальном музее Удмуртии сменился директор",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3072,
-  "duplicates": 20,
-  "new_events": 0,
+  "not_detected": 2935,
+  "duplicates": 17,
+  "new_events": 3,
   "sources": [
    {
     "id": "kremlin",
@@ -129,8 +156,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 73",
-    "items": 73
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "vedomosti",
@@ -169,8 +196,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -179,8 +206,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "genproc_78",
@@ -194,8 +221,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lo_zaks",
@@ -204,13 +231,13 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -234,8 +261,8 @@
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -244,8 +271,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "newsvo",
@@ -274,8 +301,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "genproc_39",
@@ -284,8 +311,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 53",
-    "items": 53
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "mur_gub_tg",
@@ -294,8 +321,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
@@ -319,8 +346,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 16",
-    "items": 16
+    "status": "html 9",
+    "items": 9
    },
    {
     "id": "genproc_10",
@@ -329,8 +356,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 23",
-    "items": 23
+    "status": "rss 5",
+    "items": 5
    },
    {
     "id": "informpskov",
@@ -379,8 +406,8 @@
    },
    {
     "id": "53news",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 41",
+    "items": 41
    },
    {
     "id": "novgorod_ru",
@@ -394,8 +421,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -404,13 +431,13 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "dp_tg",
@@ -419,8 +446,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "lentv24_tg",
@@ -434,8 +461,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "komiinform_tg",
@@ -469,13 +496,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_lo",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_arh",
@@ -484,13 +511,13 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 64",
+    "items": 64
    },
    {
     "id": "gnews_mur",
@@ -499,13 +526,13 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_psk",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_komi",
@@ -514,8 +541,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "rosbalt",
@@ -531,17 +558,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "klops",
    "name": "Клопс",
    "status": "error: на странице нет заголовков"
-  },
-  {
-   "id": "53news",
-   "name": "53 новости",
-   "status": "error: ConnectionError"
   }
  ]
 }

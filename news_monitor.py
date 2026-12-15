@@ -2071,6 +2071,16 @@ _TELEGRAM_FOLLOWUP_ACTION = re.compile(
 )
 
 
+# Official Telegram channels sometimes paste the entire press-release lead
+# immediately after the headline without a dot/newline. A repeated formal
+# investigative-body subject plus a new finite verb is a strong boundary.
+_TELEGRAM_OFFICIAL_SECOND_LEAD = re.compile(
+    r"\s+(?=(?:Следственн\w*\s+орган\w*\s+Следственн\w*\s+комитет\w*|"
+    r"Следственн\w*\s+управлени\w*\s+Следственн\w*\s+комитет\w*)\b)", re.I)
+_TELEGRAM_CASE_ACTION = re.compile(
+    r"\b(?:возбужден\w*|возбудил\w*|возбудили)\s+уголовн\w*\s+дел\w*\b", re.I)
+
+
 def telegram_implicit_lead(text):
     """Trim a missing-dot explanatory sentence from a Telegram headline.
 
@@ -2091,6 +2101,16 @@ def telegram_implicit_lead(text):
         if lead.count("«") > lead.count("»"):
             continue
         return lead
+    # Official SK press releases can repeat "возбуждено уголовное дело"
+    # after the formal institution name without adding punctuation.
+    for m in _TELEGRAM_OFFICIAL_SECOND_LEAD.finditer(text):
+        lead = text[:m.start()].rstrip()
+        next_text = text[m.end():]
+        if (len(lead) >= 65 and _TELEGRAM_CASE_ACTION.search(lead)
+                and _TELEGRAM_CASE_ACTION.search(next_text[:230])
+                and lead.count("«") == lead.count("»")
+                and not lead.endswith((",", ";", ":", "—", "-"))):
+            return lead
     # Less frequent case: a second complete sentence starts with a named
     # institution, not a stereotypical lead-in ("По итогам", "Об этом").
     # Require an action in BOTH clauses; never split solely at a proper name.
@@ -3222,6 +3242,123 @@ def regional_skr_chief_identity(ev):
     return f"appointment:regional_skr:{region.casefold()}:{first}:{last}"
 
 
+# Conservative, organization-wide matching for a named/unnamed appointment.
+# This supports hospitals, universities, cultural institutions and government
+# organizations, while retaining the actual position/subdivision as part of
+# the event identity. An organization alone is NEVER a duplicate key.
+_INSTITUTION_KIND = re.compile(
+    r"\b(?:больниц\w*|университет\w*|институт\w*|академи\w*|"
+    r"театр\w*|музе[йяею]\w*|филармони\w*|колледж\w*|"
+    r"министерств\w*|ведомств\w*|управлени\w*|комитет\w*|"
+    r"центр\w*|поликлиник\w*|предприяти\w*|завод\w*)\b", re.I)
+_SUBUNIT_ROLE = re.compile(
+    r"\b(травматолог\w*|кардиолог\w*|невролог\w*|хирургическ\w*|"
+    r"ортопедическ\w*|онкологическ\w*|приемн\w*|приёмн\w*|"
+    r"инфекционн\w*|педиатрическ\w*|реанимаци\w*|"
+    r"[а-яё-]{5,})\s+(?:отделени\w*|кафедр\w*|факультет\w*|"
+    r"департамент\w*|управлени\w*|филиал\w*|служб\w*)\b", re.I)
+_SUBUNIT_REVERSED = re.compile(
+    r"\b(?:кафедр\w*|факультет\w*)\s+([а-яё-]{5,})\b", re.I)
+_STANDALONE_DEPARTMENT = re.compile(
+    r"\b(?:травматологи[юияе]|кардиологи[юияе]|неврологи[юияе]|"
+    r"онкологи[юияе]|реанимаци[юияе])\b", re.I)
+_INSTITUTION_DIRECT_ROLE = re.compile(
+    r"\b(?:директор\w*|ректор\w*|главврач\w*|главн\w*\s+врач\w*|"
+    r"руководител\w*|начальник\w*|председател\w*)\b", re.I)
+
+
+def _institution_tokens(value):
+    value = re.sub(r"[^а-яёa-z0-9]+", " ", str(value).casefold().replace("ё", "е"))
+    return {name_stem(token) for token in value.split() if len(token) >= 5
+            and token not in {"областная", "областной", "клиническая",
+                              "клинической", "государственное", "федеральное",
+                              "бюджетное", "учреждение", "российской"}}
+
+
+def _event_organization_names(ev):
+    orgs = ev.get("orgs") or []
+    names = []
+    for org in orgs:
+        if isinstance(org, (tuple, list)) and len(org) >= 2:
+            names.append(str(org[1]))
+        elif isinstance(org, str):
+            names.append(org)
+    return names
+
+
+def _institution_match(a, b):
+    # Prefer actual named institution from the dictionary; don't merge solely
+    # because both articles mention a broad regional government/body.
+    aa, bb = _event_organization_names(a), _event_organization_names(b)
+    for x in aa:
+        for y in bb:
+            tx, ty = _institution_tokens(x), _institution_tokens(y)
+            title_a, title_b = _institution_tokens(a.get("title", "")), _institution_tokens(b.get("title", ""))
+            # Dictionary annotations can be stale or too broad. Both article
+            # headlines must independently identify this specific institution.
+            common = tx & ty
+            if ((_INSTITUTION_KIND.search(x) or _INSTITUTION_KIND.search(y))
+                    and len(common) >= 2
+                    and len(common & title_a) >= 2
+                    and len(common & title_b) >= 2):
+                return True
+    # Some feeds omit organization tags but explicitly name the institution.
+    # Here, require a characteristic institution noun and >=3 shared words.
+    ta, tb = a.get("title", ""), b.get("title", "")
+    return bool(_INSTITUTION_KIND.search(ta) and _INSTITUTION_KIND.search(tb)
+                and len(_institution_tokens(ta) & _institution_tokens(tb)) >= 3)
+
+
+def _appointment_subunit(title):
+    title = normalize(title or "").casefold().replace("ё", "е")
+    match = _SUBUNIT_REVERSED.search(title)
+    if match:
+        return name_stem(match.group(1))[:9]
+    match = _SUBUNIT_ROLE.search(title)
+    if match and match.group(1) not in {"возглавил", "возглавила", "назначен", "назначили"}:
+        return name_stem(match.group(1))[:9]
+    match = _STANDALONE_DEPARTMENT.search(title)
+    if match:
+        return name_stem(match.group(0))[:9]
+    return ""
+
+
+def same_institution_appointment(a, b):
+    """Merge one institution's same appointment, even if one story omits a name.
+
+    Intentionally NOT a generic organization-only dedup: the role or exact
+    subdivision must be shared and contradictory identified people are barred.
+    """
+    if a.get("type") != "appointment" or b.get("type") != "appointment":
+        return False
+    if a.get("region") != b.get("region") or a.get("level") != b.get("level"):
+        return False
+    try:
+        if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 3:
+            return False
+    except (KeyError, TypeError, ValueError):
+        return False
+    if not _institution_match(a, b):
+        return False
+    pa = name_pairs(a.get("person", "")) or name_pairs(a.get("title", ""))
+    pb = name_pairs(b.get("person", "")) or name_pairs(b.get("title", ""))
+    if pa and pb and not pa.intersection(pb):
+        return False
+    # Named+named is covered by the normal matcher. Without any identified
+    # appointee, a shared institution cannot establish the same decision.
+    if bool(pa) == bool(pb):
+        return False
+    da, db = _appointment_subunit(a.get("title", "")), _appointment_subunit(b.get("title", ""))
+    if da or db:
+        return bool(da and db and da == db)
+    # Institution-wide leadership, as opposed to appointment of a department
+    # head: both headlines must state the same explicit institutional role.
+    ra, rb = appointment_role(a), appointment_role(b)
+    if ra and rb and ra == rb:
+        return True
+    return False
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
     sk_a, sk_b = regional_skr_chief_identity(a), regional_skr_chief_identity(b)
@@ -3247,6 +3384,8 @@ def similar(a, b):
         return same_governor_event(a, b)
     if a["type"] == "proceeding" or b["type"] == "proceeding":
         return same_proceeding(a, b)
+    if same_institution_appointment(a, b):
+        return True
     # Ship staging is a concrete act, independent of a politician attending.
     if a.get("region") == b.get("region") and {a["type"], b["type"]} <= {"launch", "visit"}:
         sta, stb = ship_stage(a.get("title", "")), ship_stage(b.get("title", ""))

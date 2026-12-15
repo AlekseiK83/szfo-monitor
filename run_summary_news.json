@@ -2,133 +2,61 @@
  "date": "2026-12-15",
  "new": [
   {
-   "type": "ownership",
-   "level": "head",
-   "org_class": "force",
-   "region": "Калининградская область",
-   "title": "В Калининградской области в отношении директора национального парка «Куршская коса» возбуждено уголовное дело о незаконной вырубке лесных насаждений Следственными органами Следственного комитета Российской Федерации по Калининградской области возбуждено…",
-   "summary": "В Калининградской области в отношении директора национального парка «Куршская коса» возбуждено уголовное дело о незаконной вырубке лесных насаждений Следственными органами Следственного комитета Российской Федерации по Калининградской области возбуждено…",
-   "link": "https://t.me/sledcom_press/33772",
-   "date": "2026-12-14",
-   "source": "СК России (Telegram)",
-   "source_id": "sledcom_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": [
-    "Куршская коса"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Ленинградская область",
-   "title": "Госстройнадзор Ленинградской области выдал разрешение на ввод в эксплуатацию жилого комплекса «Левитан» в Мурино.",
-   "summary": "Госстройнадзор Ленинградской области выдал разрешение на ввод в эксплуатацию жилого комплекса «Левитан» в Мурино. Строительство завершили АО «ЛенОблАИЖК» и Дирекция комплексного развития территорий Ленинградской области. Это позволит восстановить права 334 дольщиков, которые ждут квартир с 2013 года. Жилой комплекс «Левитан» на Оборонной улице состоит из 12 секций высотой до 22 этажей и рассчитан ",
-   "link": "https://t.me/lenobladminka/31423",
-   "date": "2026-12-14",
-   "source": "Ленобласть (Telegram)",
-   "source_id": "lo_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "Вологодская область стала первой в России по качеству управления нацпроектами",
-   "summary": "Вологодская область стала первой в России по качеству управления нацпроектами По итогам третьего квартала 2026 года регион занял первое место среди 89 субъектов страны. Максимальную оценку получили за планирование, организацию работы и информационное сопровождение нацпроектов. Вологодчина также лидирует по результатам реализации национальных проектов. В регионе на 100% выполнены все показатели по ",
-   "link": "https://t.me/vologdaoblast/26981",
-   "date": "2026-12-14",
-   "source": "Вологодская область (Telegram)",
-   "source_id": "vol_gov2_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
    "type": "appointment",
    "level": "head",
-   "org_class": "podved",
-   "region": "Псковская область",
-   "title": "Александр Кирмаров возглавил травматологическое отделение Псковской областной больницы",
-   "summary": "Заведующим травматологическим отделением Псковской областной клинической больницы назначен Александр Кирмаров, сообщили ПАИ в медучреждении. Александр Кирмаров – опытный хирург, специализирующийся на эндопротезировании коленного сустава и всех видах остеосинтеза, включая сложные переломы костей таза. Трудовой стаж специалиста включает почти 20 лет хирургической практики. Он окончил Тверской госуда",
-   "link": "https://informpskov.ru/news/525280.html",
-   "date": "2026-12-14",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Александр Кирмаров",
-   "orgs": [
-    "Псковская областная больница",
-    "Псковская областная клиническая"
-   ]
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Ленинградская область",
-   "title": "Жительница Выборга выиграла всероссийский конкурс педагогов-библиотекарей",
-   "summary": "",
-   "link": "https://47news.ru/articles/297118/",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "В Российском аукционном доме сменился генеральный директор",
+   "summary": "Генеральным директором АО \"Российский аукционный дом\" (РАД) назначен Виктор Смирнов, стало известно \"ДП\". Основатель и бессменный руководитель РАД Андрей Степаненко с 14 декабря занял должность президента компании. Виктор Смирнов займется операционным управлением. Андрей Степаненко будет отвечать за стратегию, отношения с ключевыми государственными заказчиками и партнерами и новые направления деят",
+   "link": "https://www.dp.ru/a/2026/12/15/v-rossijskom-aukcionnom-dome",
    "date": "2026-12-15",
-   "source": "47news",
-   "source_id": "47news",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
    "rank": 3,
-   "person": "Жительница Выборга",
+   "person": "Виктор Смирнов",
    "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Республика Карелия",
-   "title": "Премьер-министр Карелии Сергеев назначен ответственным за борьбу со снегом",
+   "region": "Ленинградская область",
+   "title": "Кержаков стал министром спорта Ленинградской области",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaEpMY21jSmxrU18zdllKdlFxRXRjcjlYWnhCX0g5UXkxeGJFbW44ek1udHRzVmsxTk9RUlNka1FscXhoNHhrblducmtJbzdzX3Q3cXphWE8tcl80RTVmVkQ0b2dyWDh0NTBIcEpac3NxSDMtVW1QaFp3bWJEUWtLWk9la2M2RDZ0SDJIeFIya2xnVC1JTE9r?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVDlZbjhZOHVvV0tQLU1RbkZPV0MzSUZJNllZMHAtbWVzSTF4eVJrckJhSU5qNDNIMDFUQjI4Uk9GUnR3emFlam9JLUdVeXA2U0c2QUZ5MlZzRWQ3T0UxOTZGZnNPUi1NVEdyck9sM0RxMEJvTF9QZlVOektnUlVSNzVvMzZyZ0VFM041UUt1SWpoajMwbXJQQmZ3?oc=5",
    "date": "2026-12-14",
-   "source": "Google Новости · Республика Карелия",
-   "source_id": "gnews_kar",
+   "source": "Google Новости · Вологодская область",
+   "source_id": "gnews_vol",
    "rank": 4,
    "person": "",
    "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Псковская область",
-   "title": "Травматологию Псковской областной больницы возглавил хирург из Сызрани",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsa1VjZDRIekdXVWlZNnJyLW5nNHZWYTNPU1d5Nm1XUzhPZWpKZzlzU0pEX0hvVjNyYkU2aVl2dFVKT294ZEFxWmVZMHVXbFVyeHc?oc=5",
-   "date": "2026-12-14",
-   "source": "Google Новости · Псковская область",
-   "source_id": "gnews_psk",
-   "rank": 4,
-   "person": "",
-   "orgs": [
-    "Псковская областная больница"
-   ]
   }
  ],
  "diagnostics": {
-  "items_received": 3422,
-  "items_fresh": 3015,
-  "detected": 31,
-  "relevance_accepted": 14,
-  "relevance_rejected": 22,
+  "items_received": 3334,
+  "items_fresh": 2939,
+  "detected": 35,
+  "relevance_accepted": 16,
+  "relevance_rejected": 25,
   "region_rejected": 0,
-  "candidates": 14,
+  "candidates": 16,
   "rejection_reasons": {
+   "foreign_event_geography_overrides_org_dictionary": 10,
    "missing_regional_event_anchor": 9,
-   "multi_story_roundup": 2,
-   "invalid_article_url": 3,
-   "foreign_event_geography_overrides_org_dictionary": 8
+   "multi_story_roundup": 3,
+   "invalid_article_url": 3
   },
   "rejected_examples": [
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Умер экс-мэр Томска Александр Макаров",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Мэром Владивостока избран экс-зампред правительства Приморья",
+    "source": "Интерфакс"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Оксана Буторина назначена заместителем министра финансов",
@@ -193,21 +121,11 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "В Национальном музее Удмуртии сменился директор",
     "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В правительстве Белгородской области произошли кадровые изменения",
-    "source": "Google Новости · Новгородская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
-    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 2982,
-  "duplicates": 7,
-  "new_events": 7,
+  "not_detected": 2901,
+  "duplicates": 14,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -231,8 +149,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -241,8 +159,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "vedomosti",
@@ -291,8 +209,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 77",
-    "items": 77
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "genproc_78",
@@ -316,8 +234,8 @@
    },
    {
     "id": "47news",
-    "status": "html 117",
-    "items": 117
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
@@ -361,8 +279,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "krassever",
@@ -431,8 +349,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 6",
+    "items": 6
    },
    {
     "id": "genproc_10",
@@ -441,8 +359,8 @@
    },
    {
     "id": "pln",
-    "status": "html 89",
-    "items": 89
+    "status": "rss 3",
+    "items": 3
    },
    {
     "id": "informpskov",
@@ -516,8 +434,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "first_arctic_tg",
@@ -546,8 +464,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "komiinform_tg",
@@ -591,13 +509,13 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_vol",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_klg",
@@ -606,28 +524,28 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_kar",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "gnews_psk",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_komi",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_nov",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "rosbalt",

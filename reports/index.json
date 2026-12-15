@@ -1763,7 +1763,16 @@
         "awardees": 0,
         "szfo": 0
       }
+    },
+    {
+      "date": "2026-12-14",
+      "stats": {
+        "documents": 2,
+        "awarding": 0,
+        "awardees": 0,
+        "szfo": 0
+      }
     }
   ],
-  "updated_at": "2026-12-13 21:12:28"
+  "updated_at": "2026-12-15 04:58:23"
 }

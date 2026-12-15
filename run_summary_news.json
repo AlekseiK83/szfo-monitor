@@ -1,73 +1,138 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "new": [
   {
-   "type": "status",
+   "type": "ownership",
    "level": "head",
-   "org_class": "company",
-   "region": "Псковская область",
-   "title": "Псковская спортсменка выиграла золото на соревнованиях «Звёзды студенческого спорта»",
-   "summary": "Псковская спортсменка Елизавета Николаева, представляющая ПсковГУ, стала победительницей всероссийских открытых соревнований среди студентов по лёгкой атлетике в помещении «Звёзды студенческого спорта». Турнир прошёл в Москве, сообщает корреспондент ПАИ. Елизавета Николаева стала первой в финальном забеге на 2 000 метров с препятствиями. Её ближайшая преследовательница Ксения Бокова из Мордовского",
-   "link": "https://informpskov.ru/news/525209.html",
-   "date": "2026-12-13",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Елизавета Николаева",
+   "org_class": "force",
+   "region": "Калининградская область",
+   "title": "В Калининградской области в отношении директора национального парка «Куршская коса» возбуждено уголовное дело о незаконной вырубке лесных насаждений Следственными органами Следственного комитета Российской Федерации по Калининградской области возбуждено…",
+   "summary": "В Калининградской области в отношении директора национального парка «Куршская коса» возбуждено уголовное дело о незаконной вырубке лесных насаждений Следственными органами Следственного комитета Российской Федерации по Калининградской области возбуждено…",
+   "link": "https://t.me/sledcom_press/33772",
+   "date": "2026-12-14",
+   "source": "СК России (Telegram)",
+   "source_id": "sledcom_tg",
+   "rank": 1,
+   "person": "",
    "orgs": [
-    "ПсковГУ"
+    "Куршская коса"
    ]
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "business",
+   "region": "Ленинградская область",
+   "title": "Госстройнадзор Ленинградской области выдал разрешение на ввод в эксплуатацию жилого комплекса «Левитан» в Мурино.",
+   "summary": "Госстройнадзор Ленинградской области выдал разрешение на ввод в эксплуатацию жилого комплекса «Левитан» в Мурино. Строительство завершили АО «ЛенОблАИЖК» и Дирекция комплексного развития территорий Ленинградской области. Это позволит восстановить права 334 дольщиков, которые ждут квартир с 2013 года. Жилой комплекс «Левитан» на Оборонной улице состоит из 12 секций высотой до 22 этажей и рассчитан ",
+   "link": "https://t.me/lenobladminka/31423",
+   "date": "2026-12-14",
+   "source": "Ленобласть (Telegram)",
+   "source_id": "lo_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": []
   },
   {
    "type": "status",
    "level": "head",
    "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Самбисты из Псковской области завоевали четыре золотые медали на первенстве СЗФО",
-   "summary": "Четыре самбиста из Псковской области стали победителями первенства Северо-Западного федерального округа (СЗФО) среди юношей и девушек 2009–2011 годов рождения. Об этом ПАИ сообщили в министерстве спорта Псковской области. Золотые медали в своих весовых категориях завоевали Дарья Прокошенко (до 54 кг), Вероника Хамицкая (до 88 кг), Елизавета Никандрова (свыше 88 кг) и Егор Мельник (до 71 кг). Побед",
-   "link": "https://informpskov.ru/news/525196.html",
-   "date": "2026-12-13",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
+   "region": "Вологодская область",
+   "title": "Вологодская область стала первой в России по качеству управления нацпроектами",
+   "summary": "Вологодская область стала первой в России по качеству управления нацпроектами По итогам третьего квартала 2026 года регион занял первое место среди 89 субъектов страны. Максимальную оценку получили за планирование, организацию работы и информационное сопровождение нацпроектов. Вологодчина также лидирует по результатам реализации национальных проектов. В регионе на 100% выполнены все показатели по ",
+   "link": "https://t.me/vologdaoblast/26981",
+   "date": "2026-12-14",
+   "source": "Вологодская область (Telegram)",
+   "source_id": "vol_gov2_tg",
+   "rank": 1,
    "person": "",
    "orgs": []
   },
   {
-   "type": "launch",
+   "type": "appointment",
    "level": "head",
    "org_class": "podved",
    "region": "Псковская область",
-   "title": "Лыжная трасса на стадионе «Машиностроитель» в Пскове открыта для катания",
-   "summary": "На стадионе «Машиностроитель» в Пскове подготовили лыжную трассу. Об этом сообщили в городской дирекции спортивных сооружений. «По многочисленным просьбам жителей города Пскова лыжную трассу на стадионе «Машиностроитель» подготовили – сегодня она доступна для катания», – говорится в сообщении. Отмечается, что все желающие могут приходить на стадион со своим инвентарём. Ранее лыжная трасса открылас",
-   "link": "https://informpskov.ru/news/525190.html",
-   "date": "2026-12-13",
+   "title": "Александр Кирмаров возглавил травматологическое отделение Псковской областной больницы",
+   "summary": "Заведующим травматологическим отделением Псковской областной клинической больницы назначен Александр Кирмаров, сообщили ПАИ в медучреждении. Александр Кирмаров – опытный хирург, специализирующийся на эндопротезировании коленного сустава и всех видах остеосинтеза, включая сложные переломы костей таза. Трудовой стаж специалиста включает почти 20 лет хирургической практики. Он окончил Тверской госуда",
+   "link": "https://informpskov.ru/news/525280.html",
+   "date": "2026-12-14",
    "source": "ПАИ",
    "source_id": "informpskov",
    "rank": 3,
+   "person": "Александр Кирмаров",
+   "orgs": [
+    "Псковская областная больница",
+    "Псковская областная клиническая"
+   ]
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Ленинградская область",
+   "title": "Жительница Выборга выиграла всероссийский конкурс педагогов-библиотекарей",
+   "summary": "",
+   "link": "https://47news.ru/articles/297118/",
+   "date": "2026-12-15",
+   "source": "47news",
+   "source_id": "47news",
+   "rank": 3,
+   "person": "Жительница Выборга",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Карелия",
+   "title": "Премьер-министр Карелии Сергеев назначен ответственным за борьбу со снегом",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaEpMY21jSmxrU18zdllKdlFxRXRjcjlYWnhCX0g5UXkxeGJFbW44ek1udHRzVmsxTk9RUlNka1FscXhoNHhrblducmtJbzdzX3Q3cXphWE8tcl80RTVmVkQ0b2dyWDh0NTBIcEpac3NxSDMtVW1QaFp3bWJEUWtLWk9la2M2RDZ0SDJIeFIya2xnVC1JTE9r?oc=5",
+   "date": "2026-12-14",
+   "source": "Google Новости · Республика Карелия",
+   "source_id": "gnews_kar",
+   "rank": 4,
    "person": "",
    "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Псковская область",
+   "title": "Травматологию Псковской областной больницы возглавил хирург из Сызрани",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsa1VjZDRIekdXVWlZNnJyLW5nNHZWYTNPU1d5Nm1XUzhPZWpKZzlzU0pEX0hvVjNyYkU2aVl2dFVKT294ZEFxWmVZMHVXbFVyeHc?oc=5",
+   "date": "2026-12-14",
+   "source": "Google Новости · Псковская область",
+   "source_id": "gnews_psk",
+   "rank": 4,
+   "person": "",
+   "orgs": [
+    "Псковская областная больница"
+   ]
   }
  ],
  "diagnostics": {
-  "items_received": 3298,
-  "items_fresh": 2967,
+  "items_received": 3422,
+  "items_fresh": 3015,
   "detected": 31,
-  "relevance_accepted": 20,
-  "relevance_rejected": 15,
+  "relevance_accepted": 14,
+  "relevance_rejected": 22,
   "region_rejected": 0,
-  "candidates": 20,
+  "candidates": 14,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "missing_regional_event_anchor": 7,
-   "multi_story_roundup": 1,
-   "invalid_article_url": 3
+   "missing_regional_event_anchor": 9,
+   "multi_story_roundup": 2,
+   "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 8
   },
   "rejected_examples": [
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Михаил Мишустин совместно с главами делегаций государств – участников СНГ посетил кинопарк «Москино» в Новой Москве",
-    "source": "Правительство России"
+    "reason": "missing_regional_event_anchor",
+    "title": "Оксана Буторина назначена заместителем министра финансов",
+    "source": "Ведомости"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -76,13 +141,8 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Премьер-министр Бельгии объявил о намерении уйти в отставку",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Александр Самойлов стал лучшим игроком в матче против сборной Беларуси.",
-    "source": "Русский Север (Telegram)"
+    "title": "95-летие отметила районная газета Усвятского района «Новая жизнь»",
+    "source": "ПАИ"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -96,8 +156,18 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "«Слушайте хорошую музыку»: молодой певец из Гусева выиграл всероссийский конкурс, организованный Олегом Газмановым Клопс",
-    "source": "Google Новости · Калининградская область"
+    "title": "Оксана Буторина назначена заместителем министра финансов",
+    "source": "Google Новости · Ленинградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "«Ростелеком» запустил горячую линию Деда Мороза",
+    "source": "Google Новости · Вологодская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Вологодская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -105,24 +175,39 @@
     "source": "Google Новости · Мурманская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Участник программы «Доблесть Хингана» Геннадия Ивасько возглавил институт омбудсмена в ЕАО",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
     "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Музее искусств Ижевска назначили нового директора",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Мишустин назначил Буторину заместителем министра финансов России",
     "source": "Google Новости · Псковская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "В Национальном музее Удмуртии сменился директор",
     "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В правительстве Белгородской области произошли кадровые изменения",
+    "source": "Google Новости · Новгородская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 2935,
-  "duplicates": 17,
-  "new_events": 3,
+  "not_detected": 2982,
+  "duplicates": 7,
+  "new_events": 7,
   "sources": [
    {
     "id": "kremlin",
@@ -146,8 +231,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -156,8 +241,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "vedomosti",
@@ -171,13 +256,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "mchs_tg",
@@ -196,8 +281,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -206,8 +291,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 76",
-    "items": 76
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -221,8 +306,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lo_zaks",
@@ -236,8 +321,8 @@
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_47",
@@ -251,18 +336,18 @@
    },
    {
     "id": "29ru",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "region29",
-    "status": "html 80",
-    "items": 80
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -271,13 +356,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "krassever",
@@ -301,8 +386,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 72",
+    "items": 72
    },
    {
     "id": "genproc_39",
@@ -311,8 +396,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 52",
-    "items": 52
+    "status": "html 54",
+    "items": 54
    },
    {
     "id": "mur_gub_tg",
@@ -346,8 +431,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 9",
-    "items": 9
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -356,8 +441,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 5",
-    "items": 5
+    "status": "html 89",
+    "items": 89
    },
    {
     "id": "informpskov",
@@ -366,8 +451,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "genproc_60",
@@ -396,8 +481,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 80",
-    "items": 80
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -416,28 +501,28 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 50",
-    "items": 50
+    "status": "html 48",
+    "items": 48
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "dp_tg",
@@ -446,8 +531,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -461,8 +546,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "komiinform_tg",
@@ -476,8 +561,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "mchs_10_tg",
@@ -486,8 +571,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "mvd_53_tg",
@@ -496,18 +581,18 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_lo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_arh",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
@@ -516,33 +601,33 @@
    },
    {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_mur",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_kar",
-    "status": "rss 21",
-    "items": 21
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "gnews_psk",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_komi",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_nov",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "rosbalt",

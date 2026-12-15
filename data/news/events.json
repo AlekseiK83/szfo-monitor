@@ -15,6 +15,36 @@
   "orgs": []
  },
  {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "force",
+  "region": "Республика Коми",
+  "title": "Начальником сыктывкарской таможни стал Юрий Банишевский",
+  "summary": "Новости сайта БНК",
+  "link": "https://www.bnkomi.ru/data/news/206919/",
+  "date": "2026-12-15",
+  "source": "БНК",
+  "source_id": "bnkomi",
+  "rank": 3,
+  "person": "Юрий Банишевский",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Республика Карелия",
+  "title": "Анникки Сильченко вновь возглавила пресс-службу Петрозаводска",
+  "summary": "Анникки Сильченко вновь возглавила информационно-аналитическое управление администрации Петрозаводска.",
+  "link": "https://stolicaonego.ru/news/annikki-silchenko-vnov-vozglavila-presssluzhbu-petrozavodska/",
+  "date": "2026-12-15",
+  "source": "Столица на Onego",
+  "source_id": "stolicaonego",
+  "rank": 3,
+  "person": "Анникки Сильченко",
+  "orgs": []
+ },
+ {
   "type": "status",
   "level": "head",
   "org_class": "podved",
@@ -27,6 +57,21 @@
   "source_id": "47news",
   "rank": 3,
   "person": "Жительница Выборга",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Архангельская область",
+  "title": "В Северодвинске избрали главу города",
+  "summary": "Депутаты выбирали из двух кандидатов",
+  "link": "https://29.ru/text/politics/2026/12/15/76833659/",
+  "date": "2026-12-15",
+  "source": "29.ru",
+  "source_id": "29ru",
+  "rank": 3,
+  "person": "",
   "orgs": []
  },
  {

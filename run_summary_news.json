@@ -5,73 +5,93 @@
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Республика Карелия",
-   "title": "Анникки Сильченко вновь возглавила пресс-службу Петрозаводска",
-   "summary": "Анникки Сильченко вновь возглавила информационно-аналитическое управление администрации Петрозаводска.",
-   "link": "https://stolicaonego.ru/news/annikki-silchenko-vnov-vozglavila-presssluzhbu-petrozavodska/",
+   "region": "Новгородская область",
+   "title": "Председателем избирательной комиссии Новгородской области стал Евгений Шаваев",
+   "summary": "",
+   "link": "https://www.novreg.ru/medianews/news/99239/",
    "date": "2026-12-15",
-   "source": "Столица на Onego",
-   "source_id": "stolicaonego",
-   "rank": 3,
-   "person": "Анникки Сильченко",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "force",
-   "region": "Республика Коми",
-   "title": "Начальником сыктывкарской таможни стал Юрий Банишевский",
-   "summary": "Новости сайта БНК",
-   "link": "https://www.bnkomi.ru/data/news/206919/",
-   "date": "2026-12-15",
-   "source": "БНК",
-   "source_id": "bnkomi",
-   "rank": 3,
-   "person": "Юрий Банишевский",
+   "source": "Правительство Новгородской области",
+   "source_id": "nov_gov",
+   "rank": 1,
+   "person": "Евгений Шаваев",
    "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Архангельская область",
-   "title": "В Северодвинске избрали главу города",
-   "summary": "Депутаты выбирали из двух кандидатов",
-   "link": "https://29.ru/text/politics/2026/12/15/76833659/",
+   "region": "Новгородская область",
+   "title": "15 Декабря Общество Светлана Щукина назначена исполняющей обязанности председателя комитета по внутренней политике Новгородской области",
+   "summary": "",
+   "link": "https://www.novreg.ru/medianews/news/99252/",
    "date": "2026-12-15",
-   "source": "29.ru",
-   "source_id": "29ru",
+   "source": "Правительство Новгородской области",
+   "source_id": "nov_gov",
+   "rank": 1,
+   "person": "Декабря Общество",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Калининградская область",
+   "title": "В бюджете области заложили 31 млн рублей на замену газового оборудования",
+   "summary": "Субсидию предусмотрели по линии министерства социальной политики, сообщил Александр Никулин.",
+   "link": "https://www.newkaliningrad.ru/news/briefs/economy/24173113-v-byudzhete-oblasti-zalozhili-31-mln-rubley-na-zamenu-gazovogo-oborudovaniya.html",
+   "date": "2026-12-15",
+   "source": "Новый Калининград",
+   "source_id": "newkaliningrad",
    "rank": 3,
-   "person": "",
+   "person": "Александр Никулин",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Станцию умягчения воды в Пскове поэтапно вводят в эксплуатацию",
+   "summary": "Комплексные испытания станции умягчения воды в Пскове завершились, сообщил глава города Станислав Стармолотов в эфире программы «Оглавление» на радиостанции «Серебряный дождь» (88.3 FM) в Пскове сегодня, 15 декабря. «72-часовые испытания завершены, все пусконаладочные работы проведены. Станция умягчения воды подтвердила свою работоспособность, показала в лаборатории необходимые показатели», – объя",
+   "link": "https://informpskov.ru/news/525369.html",
+   "date": "2026-12-15",
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
+   "person": "Станислав Стармолотов",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Новгородская область",
+   "title": "Избирательную комиссию Новгородской области возглавил Евгений Шаваев",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE51QlVCNjVlcnhnVzd2MHVPWEsxSlk2eWoweHQ4cHY0MkVramVvZ3V6Sk5FSVFIMmRQMDRWeU1tTDY1MnlyWlM3cU1lOWtCcWpySzRMV3p3?oc=5",
+   "date": "2026-12-15",
+   "source": "Google Новости · Новгородская область",
+   "source_id": "gnews_nov",
+   "rank": 4,
+   "person": "Евгений Шаваев",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3451,
-  "items_fresh": 3100,
-  "detected": 40,
-  "relevance_accepted": 18,
-  "relevance_rejected": 28,
+  "items_received": 3491,
+  "items_fresh": 3190,
+  "detected": 38,
+  "relevance_accepted": 19,
+  "relevance_rejected": 25,
   "region_rejected": 0,
-  "candidates": 18,
+  "candidates": 19,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 10,
-   "missing_regional_event_anchor": 12,
+   "missing_regional_event_anchor": 10,
    "multi_story_roundup": 3,
-   "invalid_article_url": 3
+   "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 9
   },
   "rejected_examples": [
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Запорожский омбудсмен Мирошниченко приступил к работе после атаки ВСУ",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Лукашенко назначил посла Белоруссии в КНДР",
-    "source": "Интерфакс"
-   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Экс-руководитель управления Росимущества возглавил Российский аукционный дом",
@@ -81,21 +101,6 @@
     "reason": "missing_regional_event_anchor",
     "title": "Оксана Буторина назначена заместителем министра финансов",
     "source": "Ведомости"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "IATA: запуски SpaceX могут привести к сбоям в аэропортах",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Астраханской области избрали руководство областной избирательной комиссии",
-    "source": "АБН24"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "95-летие отметила районная газета Усвятского района «Новая жизнь»",
-    "source": "ПАИ"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -113,19 +118,24 @@
     "source": "Google Новости · Ленинградская область"
    },
    {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новым главой УФСБ по Воронежской области стал генерал-майор Владимир Рындя",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новым главой УФСБ по Воронежской области стал генерал-майор Владимир Рындя",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
     "reason": "missing_regional_event_anchor",
     "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
     "source": "Google Новости · Архангельская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "«Ростелеком» запустил горячую линию Деда Мороза",
-    "source": "Google Новости · Вологодская область"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
-    "source": "Google Новости · Вологодская область"
+    "title": "Новым начальником воронежского УФСБ стал генерал-майор Владимир Рындя",
+    "source": "Google Новости · Архангельская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -136,11 +146,31 @@
     "reason": "missing_regional_event_anchor",
     "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
     "source": "Google Новости · Республика Карелия"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Мишустин назначил Буторину заместителем министра финансов России",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "В правительстве Белгородской области произошли кадровые изменения",
+    "source": "Google Новости · Новгородская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3057,
-  "duplicates": 15,
-  "new_events": 3,
+  "not_detected": 3149,
+  "duplicates": 14,
+  "new_events": 5,
   "sources": [
    {
     "id": "kremlin",
@@ -164,8 +194,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -174,8 +204,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 69",
+    "items": 69
    },
    {
     "id": "vedomosti",
@@ -189,13 +219,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "mchs_tg",
@@ -224,8 +254,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "genproc_78",
@@ -239,8 +269,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "lo_zaks",
@@ -249,13 +279,13 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 113",
+    "items": 113
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_47",
@@ -264,38 +294,38 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 76",
-    "items": 76
+    "status": "html 80",
+    "items": 80
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_29",
-    "status": "html 49",
-    "items": 49
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "newsvo",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "krassever",
@@ -314,13 +344,13 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 79",
-    "items": 79
+    "status": "rss 88",
+    "items": 88
    },
    {
     "id": "genproc_39",
@@ -329,8 +359,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 49",
-    "items": 49
+    "status": "html 53",
+    "items": 53
    },
    {
     "id": "mur_gub_tg",
@@ -364,8 +394,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 27",
-    "items": 27
+    "status": "html 44",
+    "items": 44
    },
    {
     "id": "genproc_10",
@@ -374,8 +404,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "informpskov",
@@ -439,23 +469,23 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "bport_tg",
+    "status": "telegram 20",
+    "items": 20
+   },
+   {
+    "id": "rusever_tg",
     "status": "telegram 19",
     "items": 19
    },
    {
-    "id": "rusever_tg",
-    "status": "telegram 18",
-    "items": 18
-   },
-   {
     "id": "first_arctic_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "dp_tg",
@@ -464,13 +494,13 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "stolicaonego_tg",
@@ -479,8 +509,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "komiinform_tg",
@@ -494,8 +524,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "mchs_10_tg",
@@ -514,23 +544,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_lo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_arh",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_vol",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_klg",
@@ -544,13 +574,13 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_psk",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_komi",

@@ -1,19 +1,19 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "new": [
   {
-   "type": "appointment",
+   "type": "obituary",
    "level": "head",
    "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "Председателем избирательной комиссии Новгородской области стал Евгений Шаваев",
-   "summary": "",
-   "link": "https://www.novreg.ru/medianews/news/99239/",
+   "region": "Санкт-Петербург",
+   "title": "Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления Санкт-Петербургского городского регионального отделения Общероссийской общественной организации «Дети войны» Виктора Валентиновича Белякова",
+   "summary": "Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления Санкт-Петербургского городского регионального отделения Общероссийской общественной организации «Дети войны» Виктора Валентиновича Белякова Наш город понес большую утрату. Ушел из жизни Виктор Валентинович Беляков – человек, посвятивший себя сохранению памяти о Великой Отечественной войне, заботе о людях, чье д",
+   "link": "https://t.me/smolnypress/5873",
    "date": "2026-12-15",
-   "source": "Правительство Новгородской области",
-   "source_id": "nov_gov",
+   "source": "Смольный (Telegram)",
+   "source_id": "spb_smolny_tg",
    "rank": 1,
-   "person": "Евгений Шаваев",
+   "person": "Виктора Валентиновича",
    "orgs": []
   },
   {
@@ -21,77 +21,36 @@
    "level": "head",
    "org_class": "gov",
    "region": "Новгородская область",
-   "title": "15 Декабря Общество Светлана Щукина назначена исполняющей обязанности председателя комитета по внутренней политике Новгородской области",
+   "title": "Кадровая смена после десятилетия работы: новгородский облизбирком возглавил бывший глава комитета по внутренней политике",
    "summary": "",
-   "link": "https://www.novreg.ru/medianews/news/99252/",
-   "date": "2026-12-15",
-   "source": "Правительство Новгородской области",
-   "source_id": "nov_gov",
-   "rank": 1,
-   "person": "Декабря Общество",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Калининградская область",
-   "title": "В бюджете области заложили 31 млн рублей на замену газового оборудования",
-   "summary": "Субсидию предусмотрели по линии министерства социальной политики, сообщил Александр Никулин.",
-   "link": "https://www.newkaliningrad.ru/news/briefs/economy/24173113-v-byudzhete-oblasti-zalozhili-31-mln-rubley-na-zamenu-gazovogo-oborudovaniya.html",
-   "date": "2026-12-15",
-   "source": "Новый Калининград",
-   "source_id": "newkaliningrad",
-   "rank": 3,
-   "person": "Александр Никулин",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Станцию умягчения воды в Пскове поэтапно вводят в эксплуатацию",
-   "summary": "Комплексные испытания станции умягчения воды в Пскове завершились, сообщил глава города Станислав Стармолотов в эфире программы «Оглавление» на радиостанции «Серебряный дождь» (88.3 FM) в Пскове сегодня, 15 декабря. «72-часовые испытания завершены, все пусконаладочные работы проведены. Станция умягчения воды подтвердила свою работоспособность, показала в лаборатории необходимые показатели», – объя",
-   "link": "https://informpskov.ru/news/525369.html",
-   "date": "2026-12-15",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Станислав Стармолотов",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "Избирательную комиссию Новгородской области возглавил Евгений Шаваев",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE51QlVCNjVlcnhnVzd2MHVPWEsxSlk2eWoweHQ4cHY0MkVramVvZ3V6Sk5FSVFIMmRQMDRWeU1tTDY1MnlyWlM3cU1lOWtCcWpySzRMV3p3?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNV2NjcDhRcmlPSG81YWFQR19QdDV0ZmpiVDdaR1hzZ24zaHpBc3gwVWx6dXRZeU9OelJuR29ZZDdqQUF1Ym41Z0szMTVDVHFZdFVzclF5WXFUQmVrREtpcnRncEwzcWRKVEVLbkpVSzRYSEN5WEVEU25UYzM3TDYwaWFPVGE4UjdTSGc1NkJKMVhad0Z1bS14Y1hFVHRBNEdjQzdBd1NETjA3aXI4dVlzTzRZV3RxNElhMXB4NXB3c0NCT2hfVEdYZXdPTXd6NUZGRGs2OUF6SFFJZmpTT0oteVd6M3VGVElGTnhJdnZhMDJwZEpvVWh3VWpmMVM1MlhoWmc?oc=5",
    "date": "2026-12-15",
    "source": "Google Новости · Новгородская область",
    "source_id": "gnews_nov",
    "rank": 4,
-   "person": "Евгений Шаваев",
+   "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3491,
-  "items_fresh": 3190,
-  "detected": 38,
-  "relevance_accepted": 19,
-  "relevance_rejected": 25,
+  "items_received": 3429,
+  "items_fresh": 3060,
+  "detected": 33,
+  "relevance_accepted": 15,
+  "relevance_rejected": 21,
   "region_rejected": 0,
-  "candidates": 19,
+  "candidates": 15,
   "rejection_reasons": {
    "missing_regional_event_anchor": 10,
    "multi_story_roundup": 3,
-   "invalid_article_url": 3,
-   "foreign_event_geography_overrides_org_dictionary": 9
+   "foreign_event_geography_overrides_org_dictionary": 8
   },
   "rejected_examples": [
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Владимир Путин провёл в Кремле встречу с Михаилом Мишустиным",
+    "source": "Кремль. Новости (Telegram)"
+   },
    {
     "reason": "missing_regional_event_anchor",
     "title": "Экс-руководитель управления Росимущества возглавил Российский аукционный дом",
@@ -128,11 +87,6 @@
     "source": "Google Новости · Архангельская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Новым начальником воронежского УФСБ стал генерал-майор Владимир Рындя",
     "source": "Google Новости · Архангельская область"
@@ -144,18 +98,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
-    "source": "Google Новости · Республика Карелия"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Ирина Агафонова уволена с должности заместителя губернатора Брянской области",
+    "title": "Мишустин назначил Буторину заместителем министра финансов России",
     "source": "Google Новости · Псковская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Мишустин назначил Буторину заместителем министра финансов России",
-    "source": "Google Новости · Псковская область"
+    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
+    "source": "Google Новости · Новгородская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -166,11 +115,16 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
     "source": "Google Новости · Новгородская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр здравоохранения Тульской области покинул пост",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3149,
-  "duplicates": 14,
-  "new_events": 5,
+  "not_detected": 3024,
+  "duplicates": 13,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -179,8 +133,8 @@
    },
    {
     "id": "kremlin_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "government",
@@ -189,13 +143,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -204,8 +158,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 69",
-    "items": 69
+    "status": "rss 67",
+    "items": 67
    },
    {
     "id": "vedomosti",
@@ -244,8 +198,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -254,8 +208,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 52",
-    "items": 52
+    "status": "html 69",
+    "items": 69
    },
    {
     "id": "genproc_78",
@@ -284,8 +238,8 @@
    },
    {
     "id": "online47",
-    "status": "html 26",
-    "items": 26
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_47",
@@ -309,8 +263,8 @@
    },
    {
     "id": "news29",
-    "status": "html 30",
-    "items": 30
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -319,8 +273,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "newsvo",
@@ -349,8 +303,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 88",
-    "items": 88
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "genproc_39",
@@ -394,8 +348,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 44",
-    "items": 44
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -404,8 +358,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 61",
-    "items": 61
+    "status": "html 92",
+    "items": 92
    },
    {
     "id": "informpskov",
@@ -414,8 +368,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "genproc_60",
@@ -444,8 +398,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 79",
-    "items": 79
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -469,8 +423,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "bport_tg",
@@ -489,13 +443,13 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "online47_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lentv24_tg",
@@ -544,13 +498,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_lo",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_arh",
@@ -559,23 +513,23 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_kar",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_psk",
@@ -606,6 +560,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
+  }
+ ]
 }

@@ -6,6 +6,15 @@ on:
     # ленты хранят историю за несколько дней, пропуск догоняется следующим прогоном)
     - cron: '37 */3 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Режим запуска'
+        required: true
+        type: choice
+        default: normal
+        options:
+          - normal
+          - preview
 
 permissions:
   contents: write
@@ -38,10 +47,18 @@ jobs:
       - name: Полный набор регрессионных тестов
         run: python -m unittest discover -s tests -q
 
+      - name: Предварительная пересборка без сохранения
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' }}
+        run: |
+          python news_monitor.py --preview-rebuild
+          git diff --exit-code -- data/news news.html run_summary_news.json
+
       - name: Сбор значимых событий СЗФО
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'preview' }}
         run: python news_monitor.py
 
       - name: Безопасная публикация результатов (с повторной сборкой при конкурирующем коммите)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'preview' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -88,9 +105,8 @@ jobs:
           done
 
       - name: Уведомление в Telegram о новых событиях
-        if: success()
+        if: ${{ success() && (github.event_name != 'workflow_dispatch' || inputs.mode != 'preview') }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python news_monitor.py --notify
-

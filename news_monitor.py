@@ -3480,8 +3480,78 @@ def same_institution_appointment(a, b):
 
 
 
+
+# An opened section of a named public-transport line is one facility launch,
+# irrespective of whether the outlet writes about the governor or traffic.
+# Require the transport mode, a named destination/project, the numbered stage,
+# and an actual opening. Do not merge independent stages or other lines.
+_TRANSPORT_TRAM = re.compile(r"\b(?:трамва\w*|трамвайн\w*)\b", re.I)
+_TRANSPORT_STAGE = re.compile(
+    r"\b(перв\w*|втор\w*|трет\w*|четв[её]рт\w*|[1-4])(?:-?(?:й|го|ым|ом))?\s+этап\w*|"
+    r"\bэтап\w*\s*(?:№\s*)?([1-4])\b", re.I)
+_TRANSPORT_STAGE_NAMES = (("перв", "1"), ("втор", "2"),
+                          ("трет", "3"), ("четв", "4"))
+_TRANSPORT_LINE_NAME = re.compile(
+    r"\bлини\w*\s+[«\"']([А-ЯЁа-яё-]{4,})[»\"']|"
+    r"\bдо\s+(?:микрорайона\s+|пос[её]лка\s+)?([А-ЯЁ][а-яё-]{4,})\b", re.I)
+_TRANSPORT_OPENING = re.compile(
+    r"\b(?:открыл\w*|запустил\w*|запущен\w*|"
+    r"начал\w*\s+(?:курсирова\w*|движени\w*)|"
+    r"ввели\s+в\s+эксплуатацию|введ[её]н\w*\s+в\s+эксплуатацию)\b", re.I)
+
+
+def transport_line_signature(ev):
+    """Extract the named tram project and its stage, even for planning reports."""
+    if ev.get("type") not in ("launch", "visit"):
+        return ""
+    title = normalize(ev.get("title", ""))
+    if not _TRANSPORT_TRAM.search(title):
+        return ""
+    phase = _TRANSPORT_STAGE.search(title)
+    line = _TRANSPORT_LINE_NAME.search(title)
+    if not phase or not line:
+        return ""
+    raw_phase = (phase.group(1) or phase.group(2)).casefold().replace("ё", "е")
+    stage = next((digit for prefix, digit in _TRANSPORT_STAGE_NAMES
+                  if raw_phase.startswith(prefix)), raw_phase)
+    name = (line.group(1) or line.group(2)).casefold().replace("ё", "е")
+    # Russian case endings: «Славянка» / «до Славянки».
+    name = name_stem(name)
+    if len(name) < 4:
+        return ""
+    return f"tramline:{ev.get('region', '')}:{name}:{stage}"
+
+
+def transport_stage_identity(ev):
+    """Completed opening of a named stage, not an announcement or discussion."""
+    if not _TRANSPORT_OPENING.search(ev.get("title", "")):
+        return ""
+    return transport_line_signature(ev)
+
+
+def same_transport_stage(a, b):
+    ida, idb = transport_stage_identity(a), transport_stage_identity(b)
+    if not ida or not idb or ida != idb:
+        return False
+    try:
+        return abs((date.fromisoformat(a["date"]) -
+                    date.fromisoformat(b["date"])).days) <= 7
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    # Opening ceremony and start of service are the same transport-line stage,
+    # even if one of the stories is initially classified as a VIP visit.
+    ta, tb = transport_stage_identity(a), transport_stage_identity(b)
+    sa, sb = transport_line_signature(a), transport_line_signature(b)
+    if sa and sb:
+        # Different stages/projects and unfinished stages must not fall
+        # through to the broad stem-based similarity below.
+        if sa != sb or not (ta and tb):
+            return False
+        return same_transport_stage(a, b)
     sk_a, sk_b = regional_skr_chief_identity(a), regional_skr_chief_identity(b)
     if sk_a and sk_b:
         if sk_a != sk_b:
@@ -3995,7 +4065,10 @@ def run(today=None, verbose=True):
     honor_cut = (today - timedelta(days=HONOR_REPEAT_DAYS)).isoformat()
     status_cut = (today - timedelta(days=21)).isoformat()
     skr_cut = (today - timedelta(days=21)).isoformat()
+    transport_cut = (today - timedelta(days=7)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= transport_cut and transport_stage_identity(e)
+    ) or (
         e.get("date", "") >= skr_cut and regional_skr_chief_identity(e)
     ) or (
         e.get("date", "") >= departure_cut and unique_regional_office(e)

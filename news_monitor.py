@@ -1496,6 +1496,47 @@ def minor_local_utility_launch(title, summary=""):
     return True
 
 
+# Municipal water-treatment equipment undergoing tests or a gradual technical
+# start is not an independently confirmed large-scale infrastructure opening.
+# Explicit major investment or a completed regional facility is not rejected.
+_WATER_TREATMENT_FACILITY = re.compile(
+    r"\b(?:станци\w*|установк\w*|оборудовани\w*|комплекс\w*)"
+    r"[^.!?]{0,65}\b(?:умягчени\w*|очистк\w*|водоподготовк\w*|"
+    r"обезжелезивани\w*|фильтраци\w*)\s+вод\w*\b|"
+    r"\b(?:водоочистн\w*|водоподготовительн\w*)\s+"
+    r"(?:станци\w*|комплекс\w*|сооружени\w*)\b|"
+    r"\b(?:станци\w*|установк\w*|комплекс\w*)\s+водоподготовк\w*\b", re.I)
+_WATER_TECHNICAL_START = re.compile(
+    r"\b(?:поэтапн\w*|постепенн\w*|техническ\w*\s+эксплуатаци\w*|"
+    r"пусконаладочн\w*|испытани\w*|тестировани\w*|"
+    r"пробн\w*\s+(?:запуск\w*|режим\w*)|"
+    r"проверил\w*\s+работоспособност\w*|"
+    r"наращива\w*\s+(?:объ[её]м\w*|подач\w*))\b", re.I)
+_WATER_CONFIRMED_COMMISSION = re.compile(
+    r"\b(?:полностью\s+введен\w*|полностью\s+введён\w*|"
+    r"введ[её]н\w*\s+в\s+промышленн\w*\s+эксплуатаци\w*|"
+    r"официально\s+открыт\w*|торжественно\s+открыт\w*)\b", re.I)
+_WATER_MAJOR_FACILITY = re.compile(
+    r"\b(?:региональн\w*|межмуниципальн\w*|крупнейш\w*|"
+    r"стратегическ\w*)\s+(?:комплекс\w*|объект\w*|станци\w*)\b", re.I)
+
+
+def routine_water_treatment_technical_start(title, summary=""):
+    """Filter partial/technical water-treatment launch, not a major completion."""
+    title = normalize(title or "")
+    lead = first_sentence(normalize(summary or ""), limit=550)
+    anchor = title + " " + lead
+    if not _WATER_TREATMENT_FACILITY.search(anchor):
+        return False
+    if not _WATER_TECHNICAL_START.search(anchor):
+        return False
+    if (_WATER_CONFIRMED_COMMISSION.search(title)
+            or _WATER_MAJOR_FACILITY.search(anchor)
+            or UTILITY_INVESTMENT.search(anchor)):
+        return False
+    return True
+
+
 # Ожидания гостиничных открытий и незавершённые стройки — не ввод объекта.
 # Требуется контекст И незавершённости, и гостиничного объекта, а не один
 # запрет слова «гостиница» (иначе потеряем реальные открытия крупных отелей).
@@ -1714,6 +1755,8 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "historical_appointment_not_new_event"
     if detection["type"] == "launch" and uncompleted_hospitality_launch(title, summary):
         return False, "hotel_project_not_opened"
+    if detection["type"] == "launch" and routine_water_treatment_technical_start(title, summary):
+        return False, "water_treatment_technical_start_not_major_opening"
     if detection["type"] == "launch" and minor_local_utility_launch(title, summary):
         return False, "minor_local_utility_without_regional_scale"
     if detection["type"] == "launch" and pending_launch_without_completion(title):
@@ -3245,6 +3288,69 @@ def regional_skr_chief_identity(ev):
     return f"appointment:regional_skr:{region.casefold()}:{first}:{last}"
 
 
+# Regional election commissions have a single chair, but news outlets use
+# different names for the same institution ("облизбирком" / full official name).
+# Do not infer the appointee from the old committee named in a biography.
+_REGIONAL_ELECTION_BOARD_SHORT = re.compile(
+    r"\b(?:обл|край|респ)избирком\w*\b|"
+    r"\b(?:областн\w*|краев\w*|республиканск\w*|региональн\w*)\s+избирком\w*\b", re.I)
+_REGIONAL_ELECTION_BOARD_FULL = re.compile(
+    r"\bизбирательн\w*\s+комисси\w*\s+"
+    r"(?:[А-ЯЁа-яё-]+\s+){0,3}?(?:област\w*|республик\w*|кра\w*|региона)\b", re.I)
+_ELECTION_BOARD_ACTION = re.compile(
+    r"\b(?:возглавил[аи]?|избран[аы]?|избрали|назначен[аоы]?|"
+    r"стал[аи]?\s+(?:новым\s+)?председател\w*|"
+    r"(?:новым\s+)?председател\w*\s+стал[аи]?)\b", re.I)
+_ELECTION_BOARD_DEPUTY = re.compile(
+    r"\b(?:заместител\w*|зампред\w*|вице[- ]?председател\w*|"
+    r"секретар\w*|член\w*\s+комисси\w*)\b", re.I)
+_ELECTION_BOARD_CITY = re.compile(
+    r"\b(?:гор(?:одск\w*)?избирком\w*|избирком\w*\s+"
+    r"(?:города|района|округа)|муниципальн\w*\s+избирательн\w*\s+комисси\w*)\b", re.I)
+_ELECTION_BOARD_NAMED_AFTER = re.compile(
+    r"\b(?:возглавил[аи]?|избран[аы]?|назначен[аоы]?)\s+"
+    r"([А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+)\b")
+_ELECTION_BOARD_NAMED_BEFORE = re.compile(
+    r"\b([А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+)\s+"
+    r"(?:возглавил[аи]?|избран[аы]?|назначен[аоы]?)\b")
+
+
+def regional_election_board_chair(ev):
+    """Single-seat *regional* election chair, never a city board or deputy."""
+    if ev.get("type") != "appointment" or ev.get("level") == "deputy":
+        return False
+    title = normalize(ev.get("title", ""))
+    if (_ELECTION_BOARD_DEPUTY.search(title) or _ELECTION_BOARD_CITY.search(title)
+            or not _ELECTION_BOARD_ACTION.search(title)):
+        return False
+    return bool(_REGIONAL_ELECTION_BOARD_SHORT.search(title)
+                or _REGIONAL_ELECTION_BOARD_FULL.search(title))
+
+
+def regional_election_board_appointee(ev):
+    """Only an appointee explicitly adjacent to the appointment verb in title.
+
+    Generic event['person'] can be a former chair, appointing governor, or an
+    entirely unrelated capitalized phrase; do not use it for this comparison.
+    """
+    title = normalize(ev.get("title", ""))
+    for rx in (_ELECTION_BOARD_NAMED_AFTER, _ELECTION_BOARD_NAMED_BEFORE):
+        match = rx.search(title)
+        if match:
+            return tuple(w.lower().replace("ё", "е") for w in match.group(1).split())
+    return ()
+
+
+def same_regional_election_board_chair(a, b, days_apart):
+    """Cross-publisher dedup; preserve distinct, explicitly named successors."""
+    if not (regional_election_board_chair(a) and regional_election_board_chair(b)):
+        return False
+    if a.get("region") != b.get("region") or days_apart > 3:
+        return False
+    pa, pb = regional_election_board_appointee(a), regional_election_board_appointee(b)
+    return not (pa and pb and pa != pb)
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
     sk_a, sk_b = regional_skr_chief_identity(a), regional_skr_chief_identity(b)
@@ -3270,6 +3376,16 @@ def similar(a, b):
         return same_governor_event(a, b)
     if a["type"] == "proceeding" or b["type"] == "proceeding":
         return same_proceeding(a, b)
+    # One chair of the same regional election commission, even when one
+    # headline is anonymous and uses "облизбирком" instead of the full name.
+    # Never fall back to fuzzy similarity for two explicitly different chairs.
+    if regional_election_board_chair(a) and regional_election_board_chair(b):
+        try:
+            gap = abs((date.fromisoformat(a["date"]) -
+                       date.fromisoformat(b["date"])).days)
+        except (KeyError, ValueError, TypeError):
+            return False
+        return same_regional_election_board_chair(a, b, gap)
     # Ship staging is a concrete act, independent of a politician attending.
     if a.get("region") == b.get("region") and {a["type"], b["type"]} <= {"launch", "visit"}:
         sta, stb = ship_stage(a.get("title", "")), ship_stage(b.get("title", ""))
@@ -3428,9 +3544,9 @@ def event_keys(ev):
         # блокировать друг друга по общему ключу должности или одной фамилии.
         return [deputy]
     keys = [event_key(ev)]
-    if is_regional_deputy_appointment(ev):
-        # Без имени нельзя создавать общий `pos:`, блокирующий другие
-        # независимые назначения в правительстве того же региона.
+    if is_regional_deputy_appointment(ev) or regional_election_board_chair(ev):
+        # A generic position key must not hide a *different* confirmed chair;
+        # the history-based matcher already compares their names and dates.
         return keys
     # Каждая стадия процессуального дела самостоятельна; ключ должности
     # не должен блокировать арест после задержания или предъявление обвинения.

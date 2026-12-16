@@ -3351,6 +3351,124 @@ def same_regional_election_board_chair(a, b, days_apart):
     return not (pa and pb and pa != pb)
 
 
+# Conservative, organization-wide matching for a named/unnamed appointment.
+# This supports hospitals, universities, cultural institutions and government
+# organizations, while retaining the actual position/subdivision as part of
+# the event identity. An organization alone is NEVER a duplicate key.
+_INSTITUTION_KIND = re.compile(
+    r"\b(?:больниц\w*|университет\w*|институт\w*|академи\w*|"
+    r"театр\w*|музе[йяею]\w*|филармони\w*|колледж\w*|"
+    r"министерств\w*|ведомств\w*|управлени\w*|комитет\w*|"
+    r"центр\w*|поликлиник\w*|предприяти\w*|завод\w*)\b", re.I)
+_SUBUNIT_ROLE = re.compile(
+    r"\b(травматолог\w*|кардиолог\w*|невролог\w*|хирургическ\w*|"
+    r"ортопедическ\w*|онкологическ\w*|приемн\w*|приёмн\w*|"
+    r"инфекционн\w*|педиатрическ\w*|реанимаци\w*|"
+    r"[а-яё-]{5,})\s+(?:отделени\w*|кафедр\w*|факультет\w*|"
+    r"департамент\w*|управлени\w*|филиал\w*|служб\w*)\b", re.I)
+_SUBUNIT_REVERSED = re.compile(
+    r"\b(?:кафедр\w*|факультет\w*)\s+([а-яё-]{5,})\b", re.I)
+_STANDALONE_DEPARTMENT = re.compile(
+    r"\b(?:травматологи[юияе]|кардиологи[юияе]|неврологи[юияе]|"
+    r"онкологи[юияе]|реанимаци[юияе])\b", re.I)
+_INSTITUTION_DIRECT_ROLE = re.compile(
+    r"\b(?:директор\w*|ректор\w*|главврач\w*|главн\w*\s+врач\w*|"
+    r"руководител\w*|начальник\w*|председател\w*)\b", re.I)
+
+
+def _institution_tokens(value):
+    value = re.sub(r"[^а-яёa-z0-9]+", " ", str(value).casefold().replace("ё", "е"))
+    return {name_stem(token) for token in value.split() if len(token) >= 5
+            and token not in {"областная", "областной", "клиническая",
+                              "клинической", "государственное", "федеральное",
+                              "бюджетное", "учреждение", "российской"}}
+
+
+def _event_organization_names(ev):
+    orgs = ev.get("orgs") or []
+    names = []
+    for org in orgs:
+        if isinstance(org, (tuple, list)) and len(org) >= 2:
+            names.append(str(org[1]))
+        elif isinstance(org, str):
+            names.append(org)
+    return names
+
+
+def _institution_match(a, b):
+    # Prefer actual named institution from the dictionary; don't merge solely
+    # because both articles mention a broad regional government/body.
+    aa, bb = _event_organization_names(a), _event_organization_names(b)
+    for x in aa:
+        for y in bb:
+            tx, ty = _institution_tokens(x), _institution_tokens(y)
+            title_a, title_b = _institution_tokens(a.get("title", "")), _institution_tokens(b.get("title", ""))
+            # Dictionary annotations can be stale or too broad. Both article
+            # headlines must independently identify this specific institution.
+            common = tx & ty
+            if ((_INSTITUTION_KIND.search(x) or _INSTITUTION_KIND.search(y))
+                    and len(common) >= 2
+                    and len(common & title_a) >= 2
+                    and len(common & title_b) >= 2):
+                return True
+    # Some feeds omit organization tags but explicitly name the institution.
+    # Here, require a characteristic institution noun and >=3 shared words.
+    ta, tb = a.get("title", ""), b.get("title", "")
+    return bool(_INSTITUTION_KIND.search(ta) and _INSTITUTION_KIND.search(tb)
+                and len(_institution_tokens(ta) & _institution_tokens(tb)) >= 3)
+
+
+def _appointment_subunit(title):
+    title = normalize(title or "").casefold().replace("ё", "е")
+    match = _SUBUNIT_REVERSED.search(title)
+    if match:
+        return name_stem(match.group(1))[:9]
+    match = _SUBUNIT_ROLE.search(title)
+    if match and match.group(1) not in {"возглавил", "возглавила", "назначен", "назначили"}:
+        return name_stem(match.group(1))[:9]
+    match = _STANDALONE_DEPARTMENT.search(title)
+    if match:
+        return name_stem(match.group(0))[:9]
+    return ""
+
+
+def same_institution_appointment(a, b):
+    """Merge one institution's same appointment, even if one story omits a name.
+
+    Intentionally NOT a generic organization-only dedup: the role or exact
+    subdivision must be shared and contradictory identified people are barred.
+    """
+    if a.get("type") != "appointment" or b.get("type") != "appointment":
+        return False
+    if a.get("region") != b.get("region") or a.get("level") != b.get("level"):
+        return False
+    try:
+        if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 3:
+            return False
+    except (KeyError, TypeError, ValueError):
+        return False
+    if not _institution_match(a, b):
+        return False
+    pa = name_pairs(a.get("person", "")) or name_pairs(a.get("title", ""))
+    pb = name_pairs(b.get("person", "")) or name_pairs(b.get("title", ""))
+    if pa and pb and not pa.intersection(pb):
+        return False
+    # Named+named is covered by the normal matcher. Without any identified
+    # appointee, a shared institution cannot establish the same decision.
+    if bool(pa) == bool(pb):
+        return False
+    da, db = _appointment_subunit(a.get("title", "")), _appointment_subunit(b.get("title", ""))
+    if da or db:
+        return bool(da and db and da == db)
+    # Institution-wide leadership, as opposed to appointment of a department
+    # head: both headlines must state the same explicit institutional role.
+    ra, rb = appointment_role(a), appointment_role(b)
+    if ra and rb and ra == rb:
+        return True
+    return False
+
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
     sk_a, sk_b = regional_skr_chief_identity(a), regional_skr_chief_identity(b)
@@ -3370,12 +3488,23 @@ def similar(a, b):
                 (other.get("level") == "deputy" or
                  _REGIONAL_SKR_NONCHIEF.search(other.get("title", "")))):
             return False
+    if regional_election_board_chair(a) and regional_election_board_chair(b):
+        try:
+            gap = abs((date.fromisoformat(a["date"]) -
+                       date.fromisoformat(b["date"])).days)
+        except (KeyError, ValueError, TypeError):
+            return False
+        return same_regional_election_board_chair(a, b, gap)
     if honorary_citizen_key(a) or honorary_citizen_key(b):
         return same_honor(a, b)
     if governor_stage(a) or governor_stage(b):
         return same_governor_event(a, b)
     if a["type"] == "proceeding" or b["type"] == "proceeding":
         return same_proceeding(a, b)
+    # General institution identity, independent of the publisher's wording.
+    # This is deliberately stricter than matching by organization alone.
+    if same_institution_appointment(a, b):
+        return True
     # One chair of the same regional election commission, even when one
     # headline is anonymous and uses "облизбирком" instead of the full name.
     # Never fall back to fuzzy similarity for two explicitly different chairs.
@@ -3844,7 +3973,10 @@ def run(today=None, verbose=True):
     proceeding_cut = (today - timedelta(days=7)).isoformat()
     honor_cut = (today - timedelta(days=HONOR_REPEAT_DAYS)).isoformat()
     status_cut = (today - timedelta(days=21)).isoformat()
+    skr_cut = (today - timedelta(days=21)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= skr_cut and regional_skr_chief_identity(e)
+    ) or (
         e.get("date", "") >= departure_cut and unique_regional_office(e)
     ) or (
         e.get("date", "") >= status_cut and national_projects_ranking_identity(e)
@@ -4790,6 +4922,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="проверить доступность источников")
     ap.add_argument("--rebuild", action="store_true", help="пересобрать news.html")
+    ap.add_argument("--preview-rebuild", action="store_true",
+                    help="показать изменения архива без перезаписи файлов и рассылки")
     ap.add_argument("--notify", action="store_true", help="отправить новые события в Telegram")
     ap.add_argument("--audit-url", metavar="URL", help="проверить URL по журналу и правилам без публикации")
     ap.add_argument("--audit-title", help="заголовок, если сайт не открывается")
@@ -4799,6 +4933,27 @@ def main():
         return audit_url(args.audit_url, args.audit_title, args.audit_summary)
     if args.check:
         check_sources()
+        return 0
+    if args.preview_rebuild:
+        cfg = ensure_university_source(load_json(SOURCES_FILE, {"sources": [], "organizations": {}}))
+        before = load_json(EVENTS_FILE, [])
+        # reconcile mutates passed event dictionaries; local copies protect the
+        # original archive object even in an embedded/test invocation.
+        candidate = [dict(ev) for ev in before]
+        after, _seen = reconcile(candidate, cfg)
+        before_links = {ev.get("link", "") for ev in before}
+        after_links = {ev.get("link", "") for ev in after}
+        print(f"PREVIEW: событий было {len(before)}, останется {len(after)}; "
+              f"удалено/объединено {len(before) - len(after)}")
+        for ev in before:
+            if ev.get("link", "") not in after_links:
+                print(f"  REMOVE/MERGE: {ev.get('title', '')[:140]}")
+        for ev in after:
+            if ev.get("link", "") in before_links:
+                orig = next((x for x in before if x.get("link") == ev.get("link")), None)
+                if orig and orig.get("title") != ev.get("title"):
+                    print(f"  TITLE: {orig.get('title', '')[:100]} => {ev.get('title', '')[:100]}")
+        print("PREVIEW: данные, HTML и Telegram не изменены")
         return 0
     if args.rebuild:
         cfg = ensure_university_source(load_json(SOURCES_FILE, {"sources": [], "organizations": {}}))

@@ -329,3 +329,30 @@ def test_rebuild_preview_cli_available():
     source = Path(news.__file__).read_text(encoding='utf-8')
     assert '--preview-rebuild' in source
     ast.parse(source)
+
+
+def test_election_board_inverted_chair_syntax_merges_cross_source():
+    government = _election_event(
+        'Председателем избирательной комиссии Новгородской области стал Евгений Шаваев')
+    google = _election_event(NOVGOROD_ELECTION_NAMED)
+    assert news.regional_election_board_chair(government)
+    assert news.regional_election_board_chair(google)
+    assert news.regional_election_board_appointee(government) == ('евгений', 'шаваев')
+    assert news.similar(government, google) and news.similar(google, government)
+
+def test_election_board_inverted_chair_distinct_people_remain_separate():
+    a = _election_event('Председателем избирательной комиссии Новгородской области стал Евгений Шаваев')
+    b = _election_event('Председателем избирательной комиссии Новгородской области стал Иван Петров')
+    assert news.regional_election_board_appointee(a) != news.regional_election_board_appointee(b)
+    assert not news.similar(a, b)
+
+def test_election_board_inverted_chair_cross_region_not_merged():
+    a = _election_event('Председателем избирательной комиссии Новгородской области стал Евгений Шаваев')
+    b = _election_event('Председателем избирательной комиссии Псковской области стал Евгений Шаваев', region='Псковская область')
+    assert not news.similar(a, b)
+
+def test_election_board_inverted_chair_deputy_not_merged():
+    a = _election_event('Председателем избирательной комиссии Новгородской области стал Евгений Шаваев')
+    b = _election_event('Заместителем председателя избирательной комиссии Новгородской области стал Евгений Шаваев', level='deputy')
+    assert not news.regional_election_board_chair(b)
+    assert not news.similar(a, b)

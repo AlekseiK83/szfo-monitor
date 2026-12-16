@@ -1,18 +1,93 @@
 {
  "date": "2026-12-16",
- "new": [],
+ "new": [
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "Беглов открыл второй этап скоростной трамвайной линии до Славянки",
+   "summary": "В Санкт-Петербурге в присутствии губернатора Александра Беглова 16 декабря открыли второй этап скоростной трамвайной линии по маршруту «станция метро „Купчино“ — поселок Шушары — микрорайон Славянка». Информацией об этом поделилась пресс-служба Смольного.",
+   "link": "https://www.kommersant.ru/doc/9186120",
+   "date": "2026-12-16",
+   "source": "Коммерсантъ Санкт-Петербург",
+   "source_id": "kommersant_spb",
+   "rank": 2,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "deputy",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Сергей Кулаков избран заместителем председателя Избирательной комиссии Псковской области",
+   "summary": "Заместителем председателя Избирательной комиссии Псковской области избрали Сергея Кулакова, секретарем комиссии — [...]",
+   "link": "http://pln-pskov.ru/politics/608562.html",
+   "date": "2026-12-16",
+   "source": "Псковская лента новостей",
+   "source_id": "pln",
+   "rank": 3,
+   "person": "Сергей Кулаков",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Псковская область",
+   "title": "Игорь Сопов вновь избран председателем Избирательной комиссии Псковской области",
+   "summary": "Игорь Сопов вновь избран председателем Избирательной комиссии Псковской области. Соответствующее решение приняли на первом организационном заседании Избирательной комиссии Псковской области состава 2026-2031 годов, передает корреспондент Псковской Ленты Новостей. [...]",
+   "link": "http://pln-pskov.ru/politics/608554.html",
+   "date": "2026-12-16",
+   "source": "Псковская лента новостей",
+   "source_id": "pln",
+   "rank": 3,
+   "person": "Игорь Сопов",
+   "orgs": []
+  },
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Архангельская область",
+   "title": "Архангельская областная больница отметила 80-летие",
+   "summary": "",
+   "link": "https://region29.ru/2026/11/23/6b04153906349677a0047f42.html",
+   "date": "2026-12-16",
+   "source": "Регион 29",
+   "source_id": "region29",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "В Петербурге запустили движение трамваев на втором этапе линии \"Славянка\", сообщили в пресс-службе Смольного.",
+   "summary": "В Петербурге запустили движение трамваев на втором этапе линии \"Славянка\", сообщили в пресс-службе Смольного. Скоростные трамваи начали курсировать от Новгородского проспекта до Славянки. На сегодняшний день линией пользуются порядка 15 тысяч человек в сутки. Ожидается, что число ежедневных пассажиров \"Славянки\" вырастет после запуска второго этапа до 30 тыс. Всего линия перевезла за время работы ",
+   "link": "https://t.me/dprunews/66761",
+   "date": "2026-12-16",
+   "source": "Деловой Петербург (Telegram)",
+   "source_id": "dp_tg",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3342,
-  "items_fresh": 2969,
-  "detected": 34,
-  "relevance_accepted": 16,
-  "relevance_rejected": 24,
+  "items_received": 3463,
+  "items_fresh": 3167,
+  "detected": 40,
+  "relevance_accepted": 23,
+  "relevance_rejected": 23,
   "region_rejected": 0,
-  "candidates": 16,
+  "candidates": 23,
   "rejection_reasons": {
    "missing_regional_event_anchor": 9,
    "multi_story_roundup": 3,
-   "water_treatment_technical_start_not_major_opening": 1,
    "invalid_article_url": 3,
    "foreign_event_geography_overrides_org_dictionary": 8
   },
@@ -29,18 +104,8 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Оксана Буторина назначена заместителем министра финансов",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "water_treatment_technical_start_not_major_opening",
-    "title": "Станцию умягчения воды в Пскове поэтапно вводят в эксплуатацию",
-    "source": "ПАИ"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "В Мурино сгорел ангар с лакокрасочной продукцией.",
-    "source": "ЛенТВ24 (Telegram)"
+    "title": "Супруга Героя России генерал-полковника Анатолия Романова удостоена государственной награды",
+    "source": "Росгвардия"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -69,13 +134,18 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Полицию Печенгского округа возглавил майор Александр Ноговицын",
+    "title": "«Ростелеком» запустил горячую линию Деда Мороза",
+    "source": "Google Новости · Вологодская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
     "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Мишустин назначил Буторину заместителем министра финансов России",
-    "source": "Google Новости · Псковская область"
+    "title": "Полицию Печенгского округа возглавил майор Александр Ноговицын",
+    "source": "Google Новости · Мурманская область"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -91,11 +161,16 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
     "source": "Google Новости · Новгородская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр здравоохранения Тульской области покинул пост",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 2932,
-  "duplicates": 16,
-  "new_events": 0,
+  "not_detected": 3124,
+  "duplicates": 18,
+  "new_events": 5,
   "sources": [
    {
     "id": "kremlin",
@@ -114,13 +189,13 @@
    },
    {
     "id": "tass",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "interfax",
@@ -129,8 +204,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 86",
+    "items": 86
    },
    {
     "id": "vedomosti",
@@ -144,13 +219,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "mchs_tg",
@@ -169,8 +244,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -179,8 +254,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -194,8 +269,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "lo_zaks",
@@ -204,13 +279,13 @@
    },
    {
     "id": "47news",
-    "status": "html 113",
-    "items": 113
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -234,8 +309,8 @@
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_29",
@@ -244,13 +319,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "krassever",
@@ -269,13 +344,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "genproc_39",
@@ -304,8 +379,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "genproc_51",
@@ -314,13 +389,13 @@
    },
    {
     "id": "kar_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "stolicaonego",
-    "status": "html 6",
-    "items": 6
+    "status": "html 33",
+    "items": 33
    },
    {
     "id": "genproc_10",
@@ -329,8 +404,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 2",
-    "items": 2
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "informpskov",
@@ -389,13 +464,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 48",
-    "items": 48
+    "status": "html 47",
+    "items": 47
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "bport_tg",
@@ -404,28 +479,28 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "online47_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "stolicaonego_tg",
@@ -434,8 +509,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "komiinform_tg",
@@ -449,8 +524,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "mchs_10_tg",
@@ -469,28 +544,28 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_lo",
-    "status": "rss 41",
-    "items": 41
-   },
-   {
-    "id": "gnews_arh",
-    "status": "rss 43",
-    "items": 43
-   },
-   {
-    "id": "gnews_vol",
     "status": "rss 44",
     "items": 44
    },
    {
+    "id": "gnews_arh",
+    "status": "rss 50",
+    "items": 50
+   },
+   {
+    "id": "gnews_vol",
+    "status": "rss 46",
+    "items": 46
+   },
+   {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
@@ -499,23 +574,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_psk",
-    "status": "rss 59",
-    "items": 59
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_komi",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_nov",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "rosbalt",
@@ -534,9 +609,9 @@
  "sources_failed": 1,
  "failed": [
   {
-   "id": "tass",
-   "name": "ТАСС",
-   "status": "error: ConnectTimeout"
+   "id": "gnews_psk",
+   "name": "Google Новости · Псковская область",
+   "status": "error: HTTP 429"
   }
  ]
 }

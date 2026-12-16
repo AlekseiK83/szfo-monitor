@@ -1,48 +1,19 @@
 {
  "date": "2026-12-16",
- "new": [
-  {
-   "type": "obituary",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Санкт-Петербург",
-   "title": "Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления Санкт-Петербургского городского регионального отделения Общероссийской общественной организации «Дети войны» Виктора Валентиновича Белякова",
-   "summary": "Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления Санкт-Петербургского городского регионального отделения Общероссийской общественной организации «Дети войны» Виктора Валентиновича Белякова Наш город понес большую утрату. Ушел из жизни Виктор Валентинович Беляков – человек, посвятивший себя сохранению памяти о Великой Отечественной войне, заботе о людях, чье д",
-   "link": "https://t.me/smolnypress/5873",
-   "date": "2026-12-15",
-   "source": "Смольный (Telegram)",
-   "source_id": "spb_smolny_tg",
-   "rank": 1,
-   "person": "Виктора Валентиновича",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "Кадровая смена после десятилетия работы: новгородский облизбирком возглавил бывший глава комитета по внутренней политике",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNV2NjcDhRcmlPSG81YWFQR19QdDV0ZmpiVDdaR1hzZ24zaHpBc3gwVWx6dXRZeU9OelJuR29ZZDdqQUF1Ym41Z0szMTVDVHFZdFVzclF5WXFUQmVrREtpcnRncEwzcWRKVEVLbkpVSzRYSEN5WEVEU25UYzM3TDYwaWFPVGE4UjdTSGc1NkJKMVhad0Z1bS14Y1hFVHRBNEdjQzdBd1NETjA3aXI4dVlzTzRZV3RxNElhMXB4NXB3c0NCT2hfVEdYZXdPTXd6NUZGRGs2OUF6SFFJZmpTT0oteVd6M3VGVElGTnhJdnZhMDJwZEpvVWh3VWpmMVM1MlhoWmc?oc=5",
-   "date": "2026-12-15",
-   "source": "Google Новости · Новгородская область",
-   "source_id": "gnews_nov",
-   "rank": 4,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3429,
-  "items_fresh": 3060,
-  "detected": 33,
-  "relevance_accepted": 15,
-  "relevance_rejected": 21,
+  "items_received": 3342,
+  "items_fresh": 2969,
+  "detected": 34,
+  "relevance_accepted": 16,
+  "relevance_rejected": 24,
   "region_rejected": 0,
-  "candidates": 15,
+  "candidates": 16,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 10,
+   "missing_regional_event_anchor": 9,
    "multi_story_roundup": 3,
+   "water_treatment_technical_start_not_major_opening": 1,
+   "invalid_article_url": 3,
    "foreign_event_geography_overrides_org_dictionary": 8
   },
   "rejected_examples": [
@@ -60,6 +31,11 @@
     "reason": "missing_regional_event_anchor",
     "title": "Оксана Буторина назначена заместителем министра финансов",
     "source": "Ведомости"
+   },
+   {
+    "reason": "water_treatment_technical_start_not_major_opening",
+    "title": "Станцию умягчения воды в Пскове поэтапно вводят в эксплуатацию",
+    "source": "ПАИ"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -115,16 +91,11 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Владимир Моторин возглавил Избирательную комиссию Кировской области",
     "source": "Google Новости · Новгородская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Министр здравоохранения Тульской области покинул пост",
-    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3024,
-  "duplicates": 13,
-  "new_events": 2,
+  "not_detected": 2932,
+  "duplicates": 16,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -143,13 +114,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "error: ConnectTimeout",
+    "items": 0
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "interfax",
@@ -158,8 +129,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 67",
-    "items": 67
+    "status": "rss 71",
+    "items": 71
    },
    {
     "id": "vedomosti",
@@ -208,8 +179,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 69",
-    "items": 69
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -278,8 +249,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "krassever",
@@ -303,8 +274,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "genproc_39",
@@ -348,8 +319,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 6",
+    "items": 6
    },
    {
     "id": "genproc_10",
@@ -358,8 +329,8 @@
    },
    {
     "id": "pln",
-    "status": "html 92",
-    "items": 92
+    "status": "rss 2",
+    "items": 2
    },
    {
     "id": "informpskov",
@@ -398,8 +369,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -423,8 +394,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "bport_tg",
@@ -498,33 +469,33 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_lo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_arh",
+    "status": "rss 43",
+    "items": 43
+   },
+   {
+    "id": "gnews_vol",
     "status": "rss 44",
     "items": 44
    },
    {
-    "id": "gnews_vol",
-    "status": "rss 45",
-    "items": 45
-   },
-   {
     "id": "gnews_klg",
-    "status": "rss 63",
-    "items": 63
+    "status": "rss 64",
+    "items": 64
    },
    {
     "id": "gnews_mur",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_kar",
@@ -533,18 +504,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_komi",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_nov",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "rosbalt",
@@ -563,9 +534,9 @@
  "sources_failed": 1,
  "failed": [
   {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
+   "id": "tass",
+   "name": "ТАСС",
+   "status": "error: ConnectTimeout"
   }
  ]
 }

@@ -356,3 +356,66 @@ def test_election_board_inverted_chair_deputy_not_merged():
     b = _election_event('Заместителем председателя избирательной комиссии Новгородской области стал Евгений Шаваев', level='deputy')
     assert not news.regional_election_board_chair(b)
     assert not news.similar(a, b)
+
+
+# Cross-source transit openings: the stage and named line, not the official
+# attending the ceremony, determine whether the news is a duplicate.
+def _tram(title, kind='launch', when='2026-12-16', region='Санкт-Петербург'):
+    return {'type': kind, 'level': 'head', 'region': region, 'title': title,
+            'summary': '', 'date': when, 'person': '', 'orgs': []}
+
+
+def test_tram_slavyanka_phase_two_cross_source_is_one_event():
+    dp = _tram('В Петербурге запустили движение трамваев на втором этапе линии "Славянка", сообщили в Смольном.')
+    kommersant = _tram('Беглов открыл второй этап скоростной трамвайной линии до Славянки')
+    assert news.transport_stage_identity(dp) == news.transport_stage_identity(kommersant)
+    assert news.similar(dp, kommersant)
+    assert news.similar(kommersant, dp)
+
+
+def test_tram_slavyanka_launch_and_ceremonial_visit_are_same_event():
+    dp = _tram('В Петербурге запустили движение трамваев на втором этапе линии "Славянка"')
+    gov = _tram('Беглов открыл второй этап скоростной трамвайной линии до Славянки', kind='visit')
+    assert news.similar(dp, gov)
+
+
+def test_tram_distinct_stages_not_merged():
+    first = _tram('В Петербурге открыли первый этап трамвайной линии до Славянки')
+    second = _tram('В Петербурге открыли второй этап трамвайной линии до Славянки')
+    assert news.transport_stage_identity(first) != news.transport_stage_identity(second)
+    assert not news.similar(first, second)
+
+
+def test_tram_distinct_lines_not_merged():
+    a = _tram('В Петербурге открыли второй этап трамвайной линии до Славянки')
+    b = _tram('В Петербурге открыли второй этап трамвайной линии до Колпино')
+    assert news.transport_stage_identity(a) != news.transport_stage_identity(b)
+    assert not news.similar(a, b)
+
+
+def test_tram_launch_more_than_week_apart_not_merged():
+    a = _tram('В Петербурге открыли второй этап трамвайной линии до Славянки', when='2026-12-01')
+    b = _tram('В Петербурге открыли второй этап трамвайной линии до Славянки', when='2026-12-16')
+    assert not news.similar(a, b)
+
+
+def test_tram_project_planning_not_merged_with_opening():
+    planned = _tram('В Петербурге обсудили второй этап трамвайной линии до Славянки')
+    done = _tram('В Петербурге открыли второй этап трамвайной линии до Славянки')
+    assert news.transport_stage_identity(planned) == ''
+    assert not news.similar(planned, done)
+
+# GitHub uses `python -m unittest discover -s tests` rather than pytest.
+# Register all accumulated function-style regressions with unittest so they
+# actually execute in CI (not merely import successfully).
+import unittest as _unittest
+
+
+class AccumulatedQualityRegressions(_unittest.TestCase):
+    """Run every test_* scenario above through the repository's unittest CI."""
+
+
+for _quality_name, _quality_fn in list(globals().items()):
+    if (_quality_name.startswith('test_') and callable(_quality_fn)):
+        setattr(AccumulatedQualityRegressions, _quality_name,
+                lambda self, fn=_quality_fn: fn())

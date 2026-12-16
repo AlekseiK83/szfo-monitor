@@ -3313,6 +3313,13 @@ _ELECTION_BOARD_NAMED_AFTER = re.compile(
 _ELECTION_BOARD_NAMED_BEFORE = re.compile(
     r"\b([А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+)\s+"
     r"(?:возглавил[аи]?|избран[аы]?|назначен[аоы]?)\b")
+# Inverted Russian syntax: "Председателем избирательной комиссии ... стал Иван Петров".
+# Require a complete regional chair role, not merely "стал" near a commission.
+_ELECTION_BOARD_INVERTED_CHAIR = re.compile(
+    r"\bпредседател\w*\s+избирательн\w*\s+комисси\w*"
+    r"[^.!?;]{0,110}?\bстал[аи]?\s+"
+    r"([А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+)\b", re.I)
+
 
 
 def regional_election_board_chair(ev):
@@ -3320,11 +3327,12 @@ def regional_election_board_chair(ev):
     if ev.get("type") != "appointment" or ev.get("level") == "deputy":
         return False
     title = normalize(ev.get("title", ""))
-    if (_ELECTION_BOARD_DEPUTY.search(title) or _ELECTION_BOARD_CITY.search(title)
-            or not _ELECTION_BOARD_ACTION.search(title)):
+    if (_ELECTION_BOARD_DEPUTY.search(title) or _ELECTION_BOARD_CITY.search(title)):
         return False
-    return bool(_REGIONAL_ELECTION_BOARD_SHORT.search(title)
-                or _REGIONAL_ELECTION_BOARD_FULL.search(title))
+    has_action = bool(_ELECTION_BOARD_ACTION.search(title)
+                      or _ELECTION_BOARD_INVERTED_CHAIR.search(title))
+    return bool(has_action and (_REGIONAL_ELECTION_BOARD_SHORT.search(title)
+                or _REGIONAL_ELECTION_BOARD_FULL.search(title)))
 
 
 def regional_election_board_appointee(ev):
@@ -3334,6 +3342,9 @@ def regional_election_board_appointee(ev):
     entirely unrelated capitalized phrase; do not use it for this comparison.
     """
     title = normalize(ev.get("title", ""))
+    inverted = _ELECTION_BOARD_INVERTED_CHAIR.search(title)
+    if inverted:
+        return tuple(w.lower().replace("ё", "е") for w in inverted.group(1).split())
     for rx in (_ELECTION_BOARD_NAMED_AFTER, _ELECTION_BOARD_NAMED_BEFORE):
         match = rx.search(title)
         if match:
@@ -3487,6 +3498,16 @@ def similar(a, b):
         if (_REGIONAL_SKR_OFFICE.search(other.get("title", "")) and
                 (other.get("level") == "deputy" or
                  _REGIONAL_SKR_NONCHIEF.search(other.get("title", "")))):
+            return False
+    # A regional commission chair and its deputy/secretary are distinct posts.
+    # Do not let later fuzzy/person matching override this distinction.
+    if regional_election_board_chair(a) != regional_election_board_chair(b):
+        other = b if regional_election_board_chair(a) else a
+        if (other.get("type") == "appointment" and
+                (_REGIONAL_ELECTION_BOARD_SHORT.search(other.get("title", "")) or
+                 _REGIONAL_ELECTION_BOARD_FULL.search(other.get("title", ""))) and
+                (other.get("level") == "deputy" or
+                 _ELECTION_BOARD_DEPUTY.search(other.get("title", "")))):
             return False
     if regional_election_board_chair(a) and regional_election_board_chair(b):
         try:

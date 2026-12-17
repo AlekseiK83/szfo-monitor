@@ -405,6 +405,32 @@ def test_tram_project_planning_not_merged_with_opening():
     assert news.transport_stage_identity(planned) == ''
     assert not news.similar(planned, done)
 
+# Novgorod government listing: day/month + section label are NOT a title.
+def test_listing_date_and_rubric_removed_for_novgorod_appointment():
+    raw = ('15 Декабря Общество Светлана Щукина назначена исполняющей '
+           'обязанности председателя комитета по внутренней политике Новгородской области')
+    assert news.clean_listing_headline(raw) == (
+        'Светлана Щукина назначена исполняющей обязанности председателя '
+        'комитета по внутренней политике Новгородской области')
+
+
+def test_listing_date_rubric_variants():
+    assert news.clean_listing_headline('15 декабря 2026 Политика Назначен новый руководитель') == 'Назначен новый руководитель'
+    assert news.clean_listing_headline('Общество Регион Назначен новый руководитель') == 'Назначен новый руководитель'
+    assert news.clean_listing_headline('15 ДЕКАБРЯ Общество Назначен новый руководитель') == 'Назначен новый руководитель'
+
+
+def test_meaningful_date_in_real_headline_not_removed():
+    raw = '15 декабря открыли новый мост через реку'
+    assert news.clean_listing_headline(raw) == raw
+    raw = '15 декабря Общество обсудило кадровые решения'
+    assert news.clean_listing_headline(raw) == raw  # rubric match requires capital next word
+
+
+def test_listing_prefix_does_not_strip_middle_of_title():
+    raw = 'Светлана Щукина 15 декабря назначена председателем комитета'
+    assert news.clean_listing_headline(raw) == raw
+
 # GitHub uses `python -m unittest discover -s tests` rather than pytest.
 # Register all accumulated function-style regressions with unittest so they
 # actually execute in CI (not merely import successfully).

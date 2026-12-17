@@ -1,18 +1,35 @@
 {
  "date": "2026-12-17",
- "new": [],
+ "new": [
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Калининградская область",
+   "title": "Селиванов в третий раз возглавил Общественную палату Калининградской области",
+   "summary": "Губернатор Беспрозванных сообщил о первом заседании палаты седьмого состава и её обновлении.",
+   "link": "https://www.newkaliningrad.ru/news/briefs/community/24173289-selivanov-v-tretiy-raz-vozglavil-obshchestvennuyu-palatu-kaliningradskoy-oblasti.html",
+   "date": "2026-12-17",
+   "source": "Новый Калининград",
+   "source_id": "newkaliningrad",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3390,
-  "items_fresh": 3099,
-  "detected": 36,
+  "items_received": 3515,
+  "items_fresh": 3258,
+  "detected": 44,
   "relevance_accepted": 18,
-  "relevance_rejected": 20,
+  "relevance_rejected": 32,
   "region_rejected": 0,
   "candidates": 18,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 10,
-   "foreign_event_geography_overrides_org_dictionary": 8,
-   "multi_story_roundup": 2
+   "missing_regional_event_anchor": 11,
+   "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 15,
+   "multi_story_roundup": 3
   },
   "rejected_examples": [
    {
@@ -22,13 +39,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Евросовет назначил экс-главу банка Испании главой ЕЦБ",
-    "source": "РИА Новости"
+    "title": "Пашинян сообщил о кадровых решениях в Службе госбезопасности из-за покушения на жену",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Евросовет назначил нового председателя Европейского центрального банка",
-    "source": "Интерфакс"
+    "title": "Главу нефтяной госкомпании Ирака освободили от должности",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -43,6 +60,11 @@
    {
     "reason": "missing_regional_event_anchor",
     "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
+    "source": "Google Новости · Ленинградская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Владимир Путин назначил нового прокурора Ставрополья",
     "source": "Google Новости · Ленинградская область"
    },
    {
@@ -71,11 +93,6 @@
     "source": "Google Новости · Вологодская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Тульской области назначили министра предпринимательства и торговли",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
     "source": "Google Новости · Мурманская область"
@@ -91,9 +108,9 @@
     "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 3061,
-  "duplicates": 18,
-  "new_events": 0,
+  "not_detected": 3211,
+  "duplicates": 17,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -112,13 +129,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "interfax",
@@ -127,8 +144,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 119",
-    "items": 119
+    "status": "rss 136",
+    "items": 136
    },
    {
     "id": "vedomosti",
@@ -147,8 +164,8 @@
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "mchs_tg",
@@ -157,8 +174,8 @@
    },
    {
     "id": "rosguard",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "spb_smolny_tg",
@@ -167,8 +184,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -192,8 +209,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "lo_zaks",
@@ -207,8 +224,8 @@
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_47",
@@ -217,18 +234,18 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "29ru",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 78",
-    "items": 78
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "news29",
@@ -242,8 +259,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "newsvo",
@@ -252,8 +269,8 @@
    },
    {
     "id": "krassever",
-    "status": "html 81",
-    "items": 81
+    "status": "html 82",
+    "items": 82
    },
    {
     "id": "cherinfo",
@@ -267,18 +284,18 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 109",
+    "items": 109
    },
    {
     "id": "genproc_39",
-    "status": "html 48",
-    "items": 48
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "mur_gov",
@@ -292,8 +309,8 @@
    },
    {
     "id": "bport",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
@@ -317,8 +334,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 23",
+    "items": 23
    },
    {
     "id": "genproc_10",
@@ -327,8 +344,8 @@
    },
    {
     "id": "pln",
-    "status": "html 95",
-    "items": 95
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "informpskov",
@@ -337,8 +354,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "genproc_60",
@@ -367,8 +384,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -377,8 +394,8 @@
    },
    {
     "id": "53news",
-    "status": "html 41",
-    "items": 41
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "novgorod_ru",
@@ -392,8 +409,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "bport_tg",
@@ -407,18 +424,18 @@
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "dp_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "online47_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "lentv24_tg",
@@ -432,8 +449,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -447,8 +464,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "mchs_10_tg",
@@ -467,13 +484,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_lo",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_arh",
@@ -492,28 +509,28 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_kar",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_psk",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_nov",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "rosbalt",
@@ -529,27 +546,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 4,
+ "sources_failed": 1,
  "failed": [
   {
-   "id": "rosguard",
-   "name": "Росгвардия",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "bport",
-   "name": "Б-порт",
-   "status": "error: ReadTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
+   "id": "53news",
+   "name": "53 новости",
    "status": "error: ConnectionError"
-  },
-  {
-   "id": "gnews_nov",
-   "name": "Google Новости · Новгородская область",
-   "status": "error: HTTP 429"
   }
  ]
 }

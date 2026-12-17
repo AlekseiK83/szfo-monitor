@@ -1790,7 +1790,16 @@
         "awardees": 0,
         "szfo": 0
       }
+    },
+    {
+      "date": "2026-12-17",
+      "stats": {
+        "documents": 2,
+        "awarding": 0,
+        "awardees": 0,
+        "szfo": 0
+      }
     }
   ],
-  "updated_at": "2026-12-16 21:40:30"
+  "updated_at": "2026-12-17 21:09:26"
 }

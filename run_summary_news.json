@@ -1,67 +1,18 @@
 {
- "date": "2026-12-17",
- "new": [
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "Вологодская область заняла 2-е место в России по уровню развития некоммерческого сектора.",
-   "summary": "Вологодская область заняла 2-е место в России по уровню развития некоммерческого сектора. Общественная палата Российской Федерации подвела итоги ежегодного рейтинга «Регион-НКО». Продолжаем занимать лидерские позиции среди регионов России. За этим результатом стоит совместная работа областной команды, некоммерческих организаций, общественников и волонтёров Вологодчины. Последовательно развиваем си",
-   "link": "https://t.me/filimonov_official/50481",
-   "date": "2026-12-17",
-   "source": "Георгий Филимонов (Telegram)",
-   "source_id": "vol_gub_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Вологодская область",
-   "title": "ВоГУ стал первым на Северо-Западе в рейтинге «отзывчивости» вузов",
-   "summary": "ВоГУ стал первым на Северо-Западе в рейтинге «отзывчивости» вузов Вологодский государственный университет возглавил рейтинг «отзывчивости» вузов Северо-Западного федерального округа по итогам 2026 года. Результаты представили в Москве на Всероссийском конгрессе по молодёжной политике и воспитательной деятельности Минобрнауки России. «Отзывчивость» университета характеризует его открытость к взаимо",
-   "link": "https://t.me/filimonov_official/50486",
-   "date": "2026-12-17",
-   "source": "Георгий Филимонов (Telegram)",
-   "source_id": "vol_gub_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": [
-    "ВоГУ",
-    "Вологодский государственный"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "Андрей Никитин возглавит комитет по празднованию юбилея российской государственности",
-   "summary": "Андрей Никитин возглавит комитет по празднованию юбилея российской государственности Как сообщил губернатор Александр Дронов, распоряжением председателя правительства России Михаила Мишустина сформирован оргкомитет по подготовке к 1170-летию зарождения российской государственности. Юбилей вся страна будет отмечать в 2032 году, а центром празднования станет Великий Новгород. «Возглавит оргкомитет в",
-   "link": "https://t.me/novgorodinfo/11526",
-   "date": "2026-12-17",
-   "source": "Официально 53. Новгородская область (Telegram)",
-   "source_id": "nov_official_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "date": "2026-12-18",
+ "new": [],
  "diagnostics": {
-  "items_received": 3660,
-  "items_fresh": 3459,
-  "detected": 58,
+  "items_received": 3522,
+  "items_fresh": 3293,
+  "detected": 52,
   "relevance_accepted": 32,
-  "relevance_rejected": 31,
+  "relevance_rejected": 25,
   "region_rejected": 0,
   "candidates": 32,
   "rejection_reasons": {
    "missing_regional_event_anchor": 9,
-   "foreign_event_geography_overrides_org_dictionary": 17,
    "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 11,
    "multi_story_roundup": 2
   },
   "rejected_examples": [
@@ -72,23 +23,8 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Александру Чайко присвоили звание генерала армии",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Новый глава МИД Израиля свой первый зарубежный визит совершил в ОАЭ",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Зампостпреда США при ООН покинула должность",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Экс-руководитель управления Росимущества возглавил Российский аукционный дом",
-    "source": "Коммерсантъ Санкт-Петербург"
+    "title": "Главком ВКС повышен в звании до генерала армии",
+    "source": "Интерфакс"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -136,14 +72,29 @@
     "source": "Google Новости · Мурманская область"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Главком ВКС Александр Чайко получил звание генерала армии",
+    "source": "Google Новости · Мурманская область"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "В Тульской области назначили министра предпринимательства и торговли",
     "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Назначен новый прокурор Ставропольского края",
+    "source": "Google Новости · Мурманская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
+    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3399,
-  "duplicates": 29,
-  "new_events": 3,
+  "not_detected": 3239,
+  "duplicates": 32,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -167,8 +118,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -177,8 +128,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 153",
-    "items": 153
+    "status": "rss 118",
+    "items": 118
    },
    {
     "id": "vedomosti",
@@ -192,8 +143,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "genproc_tg",
@@ -217,8 +168,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 3",
+    "items": 3
    },
    {
     "id": "dp",
@@ -227,8 +178,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 61",
-    "items": 61
+    "status": "html 67",
+    "items": 67
    },
    {
     "id": "genproc_78",
@@ -277,13 +228,13 @@
    },
    {
     "id": "region29",
-    "status": "html 77",
-    "items": 77
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "news29",
-    "status": "html 27",
-    "items": 27
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -292,8 +243,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
@@ -317,13 +268,13 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 104",
-    "items": 104
+    "status": "rss 102",
+    "items": 102
    },
    {
     "id": "genproc_39",
@@ -367,8 +318,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 45",
-    "items": 45
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -377,8 +328,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 81",
-    "items": 81
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -442,8 +393,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -467,8 +418,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lentv24_tg",
@@ -482,8 +433,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "komiinform_tg",
@@ -522,18 +473,18 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_arh",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_klg",
@@ -542,28 +493,28 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_kar",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_psk",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_komi",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_nov",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "rosbalt",

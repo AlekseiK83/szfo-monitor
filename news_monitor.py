@@ -1983,6 +1983,40 @@ RUBRICS = re.compile(r"^(?:(?:Общество|Регион|Регионы|По�
 DATE_WORDS = re.compile(r"\s+\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+\d{4})?(?:\s*,?\s*\d{1,2}:\d{2})?\s*$", re.I)
 ANCHOR_RE = re.compile(r"<a\b[^>]*href=[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 
+# Some regional news listings flatten metadata into the link text:
+# "15 Декабря Общество Светлана Щукина назначена ...".
+# Strip a leading day/month ONLY if it is immediately followed by a known
+# rubric. A genuine headline starting with a date is kept intact.
+_LISTING_DATE_AND_RUBRIC = re.compile(
+    r"^\s*(?:[0-3]?\d)\s+"
+    r"(?:января|февраля|марта|апреля|мая|июня|июля|августа|"
+    r"сентября|октября|ноября|декабря)"
+    r"(?:\s+20\d{2})?\s+(?=(?:Общество|Регион|Регионы|Политика|"
+    r"Экономика|Новости|Культура|Спорт|Происшествия|Власть|Город|"
+    r"Главное|Бизнес|Люди|Здоровье|Образование|Наука|Кадры|"
+    r"Назначения|Официально|Важное|Лента|Фото|Видео|Эксклюзив|"
+    r"Интервью|Мнения|Репортаж)\s+)", re.I)
+
+
+def clean_listing_headline(title):
+    """Strip verified listing metadata, preserving meaningful date headlines."""
+    title = normalize(title or "").strip()
+    title = TIME_STAMP.sub("", title).strip()
+    title = DATE_WORDS.sub("", title).strip()  # trailing listing timestamp
+    prefix = _LISTING_DATE_AND_RUBRIC.match(title)
+    if prefix:
+        remaining = title[prefix.end():].strip()
+        # Reject an apparent rubric if the next word looks like a
+        # grammatical continuation, not the start of a separate headline.
+        if RUBRICS.match(remaining):
+            title = remaining
+    rubric = RUBRICS.match(title)
+    if rubric and title[rubric.end():rubric.end() + 1].isupper():
+        title = title[rubric.end():].strip()
+    return title
+
+
+
 
 _PREPOSITIONS = {"в", "во", "на", "из", "с", "со", "к", "ко", "о", "об", "обо", "по", "у", "за", "для", "от", "до", "при",
                  "под", "над", "про", "через", "без", "между", "и", "а", "но", "или", "что", "как", "чем", "не", "ни"}
@@ -2032,9 +2066,7 @@ def parse_html_news(page_html, page_url):
     page_html = COMMENT_RE.sub(" ", page_html)
     for href, inner in ANCHOR_RE.findall(page_html):
         title, summary = split_anchor(inner)
-        title = TIME_STAMP.sub("", title).strip()          # «09:09, 17.11.2026» в конце, «13:27 18.11.2026» в начале
-        title = DATE_WORDS.sub("", title).strip()          # «… 28 октября 2026» в конце карточки
-        title = RUBRICS.sub("", title).strip()             # «Общество Регион Архангельская больница…» — рубрики-хлебные крошки
+        title = clean_listing_headline(title)  # удаляем дату/рубрику листинга
         title, summary = split_editorial_headline(title, summary)
         if len(title) < 28 or len(title) > 300 or not re.search(r"[а-яё]", title, re.I):
             continue
@@ -2391,7 +2423,7 @@ def fetch_herzen_awards(src):
         if parsed.netloc not in ("www.herzen.spb.ru", "herzen.spb.ru") or                 not parsed.path.rstrip("/").endswith("/news-events/news") or                 not re.search(r"(?:^|&)ELEMENT_ID=\d+", parsed.query, re.I):
             continue
         title, _ = split_anchor(inner)
-        title = normalize(RUBRICS.sub("", DATE_WORDS.sub("", title))).strip()
+        title = clean_listing_headline(title)
         if not national_rector_award(title) or url in seen:
             continue
         seen.add(url)
@@ -3868,7 +3900,7 @@ def reconcile(events, cfg):
         if is_telegram:
             raw_summary = strip_telegram_greeting(raw_summary)
             ev["title"] = strip_telegram_greeting(ev["title"])
-        ev["title"] = clean_news_text(RUBRICS.sub("", DATE_WORDS.sub("", TIME_STAMP.sub("", ev["title"]))))
+        ev["title"] = clean_news_text(clean_listing_headline(ev["title"]))
         ev["title"] = remove_source_tail(ev["title"], ev.get("source_id", ""))
         if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
             # Preserve newlines until the Telegram headline is reconstructed.
@@ -3990,7 +4022,7 @@ def run(today=None, verbose=True):
             it = dict(raw_it)
             it["title"], it["summary"] = split_editorial_headline(
                 it.get("title", ""), it.get("summary", ""))
-            it["title"] = remove_source_tail(TIME_STAMP.sub("", it["title"]), src.get("id", ""))
+            it["title"] = remove_source_tail(clean_listing_headline(it["title"]), src.get("id", ""))
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
             diagnostics["items_received"] += 1
             if not safe_news_url(it.get("link", "")):

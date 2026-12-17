@@ -2,34 +2,67 @@
  "date": "2026-12-17",
  "new": [
   {
+   "type": "status",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Вологодская область",
+   "title": "Вологодская область заняла 2-е место в России по уровню развития некоммерческого сектора.",
+   "summary": "Вологодская область заняла 2-е место в России по уровню развития некоммерческого сектора. Общественная палата Российской Федерации подвела итоги ежегодного рейтинга «Регион-НКО». Продолжаем занимать лидерские позиции среди регионов России. За этим результатом стоит совместная работа областной команды, некоммерческих организаций, общественников и волонтёров Вологодчины. Последовательно развиваем си",
+   "link": "https://t.me/filimonov_official/50481",
+   "date": "2026-12-17",
+   "source": "Георгий Филимонов (Telegram)",
+   "source_id": "vol_gub_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Вологодская область",
+   "title": "ВоГУ стал первым на Северо-Западе в рейтинге «отзывчивости» вузов",
+   "summary": "ВоГУ стал первым на Северо-Западе в рейтинге «отзывчивости» вузов Вологодский государственный университет возглавил рейтинг «отзывчивости» вузов Северо-Западного федерального округа по итогам 2026 года. Результаты представили в Москве на Всероссийском конгрессе по молодёжной политике и воспитательной деятельности Минобрнауки России. «Отзывчивость» университета характеризует его открытость к взаимо",
+   "link": "https://t.me/filimonov_official/50486",
+   "date": "2026-12-17",
+   "source": "Георгий Филимонов (Telegram)",
+   "source_id": "vol_gub_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": [
+    "ВоГУ",
+    "Вологодский государственный"
+   ]
+  },
+  {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Калининградская область",
-   "title": "Селиванов в третий раз возглавил Общественную палату Калининградской области",
-   "summary": "Губернатор Беспрозванных сообщил о первом заседании палаты седьмого состава и её обновлении.",
-   "link": "https://www.newkaliningrad.ru/news/briefs/community/24173289-selivanov-v-tretiy-raz-vozglavil-obshchestvennuyu-palatu-kaliningradskoy-oblasti.html",
+   "region": "Новгородская область",
+   "title": "Андрей Никитин возглавит комитет по празднованию юбилея российской государственности",
+   "summary": "Андрей Никитин возглавит комитет по празднованию юбилея российской государственности Как сообщил губернатор Александр Дронов, распоряжением председателя правительства России Михаила Мишустина сформирован оргкомитет по подготовке к 1170-летию зарождения российской государственности. Юбилей вся страна будет отмечать в 2032 году, а центром празднования станет Великий Новгород. «Возглавит оргкомитет в",
+   "link": "https://t.me/novgorodinfo/11526",
    "date": "2026-12-17",
-   "source": "Новый Калининград",
-   "source_id": "newkaliningrad",
-   "rank": 3,
+   "source": "Официально 53. Новгородская область (Telegram)",
+   "source_id": "nov_official_tg",
+   "rank": 1,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3515,
-  "items_fresh": 3258,
-  "detected": 44,
-  "relevance_accepted": 18,
-  "relevance_rejected": 32,
+  "items_received": 3660,
+  "items_fresh": 3459,
+  "detected": 58,
+  "relevance_accepted": 32,
+  "relevance_rejected": 31,
   "region_rejected": 0,
-  "candidates": 18,
+  "candidates": 32,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 11,
+   "missing_regional_event_anchor": 9,
+   "foreign_event_geography_overrides_org_dictionary": 17,
    "invalid_article_url": 3,
-   "foreign_event_geography_overrides_org_dictionary": 15,
-   "multi_story_roundup": 3
+   "multi_story_roundup": 2
   },
   "rejected_examples": [
    {
@@ -39,12 +72,17 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Пашинян сообщил о кадровых решениях в Службе госбезопасности из-за покушения на жену",
+    "title": "Александру Чайко присвоили звание генерала армии",
     "source": "ТАСС"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Главу нефтяной госкомпании Ирака освободили от должности",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новый глава МИД Израиля свой первый зарубежный визит совершил в ОАЭ",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Зампостпреда США при ООН покинула должность",
     "source": "ТАСС"
    },
    {
@@ -101,16 +139,11 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "В Тульской области назначили министра предпринимательства и торговли",
     "source": "Google Новости · Мурманская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен новый прокурор Ставропольского края",
-    "source": "Google Новости · Мурманская область"
    }
   ],
-  "not_detected": 3211,
-  "duplicates": 17,
-  "new_events": 1,
+  "not_detected": 3399,
+  "duplicates": 29,
+  "new_events": 3,
   "sources": [
    {
     "id": "kremlin",
@@ -134,8 +167,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -144,8 +177,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 136",
-    "items": 136
+    "status": "rss 153",
+    "items": 153
    },
    {
     "id": "vedomosti",
@@ -159,13 +192,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mchs_tg",
@@ -184,8 +217,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -194,8 +227,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 62",
-    "items": 62
+    "status": "html 61",
+    "items": 61
    },
    {
     "id": "genproc_78",
@@ -209,8 +242,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lo_zaks",
@@ -219,13 +252,13 @@
    },
    {
     "id": "47news",
-    "status": "html 115",
-    "items": 115
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
-    "status": "html 30",
-    "items": 30
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -244,13 +277,13 @@
    },
    {
     "id": "region29",
-    "status": "html 76",
-    "items": 76
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_29",
@@ -259,13 +292,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "newsvo",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -284,13 +317,13 @@
    },
    {
     "id": "klops",
-    "status": "html 28",
-    "items": 28
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 109",
-    "items": 109
+    "status": "rss 104",
+    "items": 104
    },
    {
     "id": "genproc_39",
@@ -299,8 +332,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 56",
-    "items": 56
+    "status": "html 57",
+    "items": 57
    },
    {
     "id": "mur_gub_tg",
@@ -319,8 +352,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "genproc_51",
@@ -334,8 +367,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 23",
-    "items": 23
+    "status": "html 45",
+    "items": 45
    },
    {
     "id": "genproc_10",
@@ -344,8 +377,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 81",
+    "items": 81
    },
    {
     "id": "informpskov",
@@ -394,8 +427,8 @@
    },
    {
     "id": "53news",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 41",
+    "items": 41
    },
    {
     "id": "novgorod_ru",
@@ -409,8 +442,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -419,28 +452,28 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 15",
-    "items": 15
-   },
-   {
-    "id": "first_arctic_tg",
     "status": "telegram 14",
     "items": 14
    },
    {
+    "id": "first_arctic_tg",
+    "status": "telegram 11",
+    "items": 11
+   },
+   {
     "id": "dp_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "online47_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "stolicaonego_tg",
@@ -464,8 +497,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "mchs_10_tg",
@@ -484,13 +517,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_lo",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_arh",
@@ -499,13 +532,13 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_klg",
-    "status": "rss 65",
-    "items": 65
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
@@ -514,8 +547,8 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_psk",
@@ -546,12 +579,6 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
- "failed": [
-  {
-   "id": "53news",
-   "name": "53 новости",
-   "status": "error: ConnectionError"
-  }
- ]
+ "sources_failed": 0,
+ "failed": []
 }

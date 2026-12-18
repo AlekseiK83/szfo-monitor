@@ -1,5 +1,22 @@
 [
  {
+  "type": "status",
+  "level": "head",
+  "org_class": "company",
+  "region": "Вологодская область",
+  "title": "Студотряд Вологодской ГМХА признан лучшим в регионе",
+  "summary": "",
+  "link": "https://krassever.ru/news/studotryad-vologodskoy-gmkha-priznan-luchshim-v-regione",
+  "date": "2026-12-18",
+  "source": "Красный Север",
+  "source_id": "krassever",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Вологодская ГМХА"
+  ]
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "gov",

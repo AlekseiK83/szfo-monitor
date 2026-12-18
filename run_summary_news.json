@@ -1,16 +1,34 @@
 {
  "date": "2026-12-18",
- "new": [],
+ "new": [
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "company",
+   "region": "Вологодская область",
+   "title": "Студотряд Вологодской ГМХА признан лучшим в регионе",
+   "summary": "",
+   "link": "https://krassever.ru/news/studotryad-vologodskoy-gmkha-priznan-luchshim-v-regione",
+   "date": "2026-12-18",
+   "source": "Красный Север",
+   "source_id": "krassever",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Вологодская ГМХА"
+   ]
+  }
+ ],
  "diagnostics": {
-  "items_received": 3522,
-  "items_fresh": 3293,
-  "detected": 52,
-  "relevance_accepted": 32,
-  "relevance_rejected": 25,
+  "items_received": 3497,
+  "items_fresh": 3273,
+  "detected": 53,
+  "relevance_accepted": 34,
+  "relevance_rejected": 24,
   "region_rejected": 0,
-  "candidates": 32,
+  "candidates": 34,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 9,
+   "missing_regional_event_anchor": 8,
    "invalid_article_url": 3,
    "foreign_event_geography_overrides_org_dictionary": 11,
    "multi_story_roundup": 2
@@ -23,8 +41,8 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Главком ВКС повышен в звании до генерала армии",
-    "source": "Интерфакс"
+    "title": "Военнослужащие Северо-Кавказского округа Росгвардии удостоены государственных и ведомственных наград",
+    "source": "Росгвардия"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -72,11 +90,6 @@
     "source": "Google Новости · Мурманская область"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Главком ВКС Александр Чайко получил звание генерала армии",
-    "source": "Google Новости · Мурманская область"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "В Тульской области назначили министра предпринимательства и торговли",
     "source": "Google Новости · Мурманская область"
@@ -90,11 +103,16 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
     "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Назначен новый прокурор Ставропольского края",
+    "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3239,
-  "duplicates": 32,
-  "new_events": 0,
+  "not_detected": 3218,
+  "duplicates": 33,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -113,13 +131,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -128,8 +146,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 118",
-    "items": 118
+    "status": "rss 125",
+    "items": 125
    },
    {
     "id": "vedomosti",
@@ -178,8 +196,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 67",
-    "items": 67
+    "status": "html 57",
+    "items": 57
    },
    {
     "id": "genproc_78",
@@ -248,8 +266,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "krassever",
@@ -318,8 +336,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 8",
+    "items": 8
    },
    {
     "id": "genproc_10",
@@ -328,8 +346,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 5",
+    "items": 5
    },
    {
     "id": "informpskov",
@@ -388,13 +406,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 47",
-    "items": 47
+    "status": "html 46",
+    "items": 46
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "bport_tg",
@@ -403,8 +421,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "first_arctic_tg",
@@ -418,8 +436,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -433,8 +451,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "komiinform_tg",
@@ -448,8 +466,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "mchs_10_tg",
@@ -468,23 +486,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_lo",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_arh",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_klg",
@@ -503,13 +521,13 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_komi",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_nov",

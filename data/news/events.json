@@ -18,6 +18,36 @@
   ]
  },
  {
+  "type": "title",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Республика Коми",
+  "title": "Заслуженный спасатель Коми Александр Князев: \"Один день соревнований равен двум годам обучения\"",
+  "summary": "Сотрудники Сыктывкарского аварийно-спасательного отряда \"СПАС-КОМИ\" Службы ГО и ЧС получили почетные награды из рук главы Коми Ростислава Гольдштейна. Торжественная встреча состоялась в администрации главы 18 декабря. За заслуги перед Республикой Коми и многолетнюю добросовестную работу почётное звание \"Заслуженный работник Республики Коми\" присвоено врачу-физиологу Сыктывкарского аварийно-спасате",
+  "link": "https://komiinform.ru/news/304383",
+  "date": "2026-12-18",
+  "source": "Комиинформ",
+  "source_id": "komiinform",
+  "rank": 3,
+  "person": "Александр Князев",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Псковская область",
+  "title": "Новый состав детсовета избрали в Псковской области",
+  "summary": "Состав детсовета VIII созыва при уполномоченном по правам ребёнка в Псковской области объявили на торжественном заседании, посвящённом семилетию со дня образования, которое проходит на площадке регионального Дома молодёжи в пятницу, 18 декабря, передаёт корреспондент ПАИ. «Для каждого уполномоченного по правам ребёнка одна из самых приоритетных задач – наладить доверительные отношения с детской и ",
+  "link": "https://informpskov.ru/news/525632.html",
+  "date": "2026-12-18",
+  "source": "ПАИ",
+  "source_id": "informpskov",
+  "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "force",
@@ -63,21 +93,6 @@
   "orgs": []
  },
  {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Ленинградская область",
-  "title": "Кержаков вступил в должность председателя комитета по физической культуре и спорту Ленинградской области",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUUotaENyRzE2MENZdGxBajA0Unc1bUIzMXp0azl1bkxRRXROemFPU1o4U1cwX2NFMXNJOVVTQUExbTBBX2VicWd3S0NORzlTaS1aWnRjd1Q2QU1rRHRzTTU1RFVEZUdnU3NESk5BMzQ2dlI2cTFaR3Q1Qkk2MmpMVE9rMklEU2FZb1ZxR1VmR1UwbWxQemNjM1VIVV9VaThoUWpOREMySl9JOUM2WkFqRWItdlZUbTJqRmE3RURDWXU4RlBBWkszVDhoQXlZWEJWU0JnVDBUbFJVdw?oc=5",
-  "date": "2026-12-18",
-  "source": "Google Новости · Ленинградская область",
-  "source_id": "gnews_lo",
-  "rank": 4,
-  "person": "",
-  "orgs": []
- },
- {
   "type": "status",
   "level": "head",
   "org_class": "company",
@@ -107,6 +122,21 @@
   "source_id": "nov_official_tg",
   "rank": 1,
   "person": "",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Ленинградская область",
+  "title": "«Заступил»: Александр Кержаков возглавил комитет по физической культуре и спорту Ленобласти МР7.ру › Новости Санкт-Петербурга",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNOXM0MlZTUUQ1TzZvQ2FEUWEzM2paZG1aN2JzcDMweTk2VXNEUVhtc0JVUDFidkJPMkw3THhsaHI3NDUzU1UtRUNlRnN4ZnJDbDhEOXpGbHNMYzI4ejNCNHZ2Q0JGd20yTkZWUWdEOG96ZllBM3F6N0V0VExhcGRDYnBpaUF6RWdILVFHdWtpQ1NyOTE1T28yNFZaZy0tVW9uZmk4dmgyNXRJcjlteVEyWjl5dldNTWZyT0gtYmhqMGxXNE1wTmtPVk930gHPAUFVX3lxTE9WRzZKNF9na2tiZFZrUW4yeGpISGhrdXFCeWJpTm9HSTBSSzNsNjUtRGNhdU1Wb0Q4WGZ5YmV1M2tNSExtWkNkSXdqRVh6OWdHOG1iXzBFZUtpUHgxYjZlOFRNcTVlYjNIOU96WnQzZDJTa1RqYjRvWkRvc3BQVVRXaXdaNWxqNXhvcnJadTFhWWgtTG5WNUliVUtrN0dFMDZiZVBSWTdMSXlDaC1zOWpDc0hyRXRyWUFhMnI1anliUkZWNDY3ZlFjLUFRdk5XTQ?oc=5",
+  "date": "2026-12-17",
+  "source": "Google Новости · Ленинградская область",
+  "source_id": "gnews_lo",
+  "rank": 4,
+  "person": "Александр Кержаков",
   "orgs": []
  },
  {

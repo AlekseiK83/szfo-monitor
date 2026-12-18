@@ -2,103 +2,74 @@
  "date": "2026-12-18",
  "new": [
   {
-   "type": "appointment",
+   "type": "title",
    "level": "head",
-   "org_class": "force",
-   "region": "Мурманская область",
-   "title": "Новый председатель Арбитражного суда Мурманской области приступил к работе",
-   "summary": "18 декабря к исполнению обязанностей председателя Арбитражного суда Мурманской области приступил Алексей Валерьевич Смирников. Алексей Валерьевич назначен председателем Арбитражного суда Мурманской...",
-   "link": "https://severpost.ru/read/217550",
-   "date": "2026-12-18",
-   "source": "СеверПост",
-   "source_id": "severpost",
-   "rank": 3,
-   "person": "Алексей Валерьевич",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Крупные петербургские застройщики нарастили запуск проектов вопреки общему спаду",
-   "summary": "Крупнейшие российские девелоперы стали реже запускать новые жилые проекты: с января по ноябрь 2026 года объём такого строительства в двадцатке лидеров рынка сократился на 19%, до 7,3 млн м2, сообщили РИА Недвижимость аналитики проекта \"Движение.ру\". На этом фоне петербургские Setl Group и ЛСР увеличили объём запуска новых проектов на 191% и 79% соответственно. В целом по стране за 11 месяцев росси",
-   "link": "https://www.dp.ru/a/2026/12/18/krupnie-peterburgskie-zastrojshhiki",
-   "date": "2026-12-18",
-   "source": "Деловой Петербург",
-   "source_id": "dp",
-   "rank": 3,
-   "person": "",
-   "orgs": [
-    "Setl",
-    "ЛСР"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "deputy",
    "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Заместителю экс-губернатора Мурманской области Чибиса избрали запрет действий",
-   "summary": "",
-   "link": "https://47news.ru/articles/297333/",
+   "region": "Республика Коми",
+   "title": "Заслуженный спасатель Коми Александр Князев: \"Один день соревнований равен двум годам обучения\"",
+   "summary": "Сотрудники Сыктывкарского аварийно-спасательного отряда \"СПАС-КОМИ\" Службы ГО и ЧС получили почетные награды из рук главы Коми Ростислава Гольдштейна. Торжественная встреча состоялась в администрации главы 18 декабря. За заслуги перед Республикой Коми и многолетнюю добросовестную работу почётное звание \"Заслуженный работник Республики Коми\" присвоено врачу-физиологу Сыктывкарского аварийно-спасате",
+   "link": "https://komiinform.ru/news/304383",
    "date": "2026-12-18",
-   "source": "47news",
-   "source_id": "47news",
+   "source": "Комиинформ",
+   "source_id": "komiinform",
    "rank": 3,
-   "person": "",
+   "person": "Александр Князев",
    "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Комитет по физической культуре и спорту Ленинградской области возглавил Александр Кержаков",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRjRZVGpTcjBON1daOGVZMTlpdk5pZXlTWm5FaUNIWUJlZVVURkJzbzJnUEx2NWRSdU15MlpkYzlMRXhSQ0xnZTRiTUNoaVQyUGZEZGlJYU5VZi1aTDFpakNIMFE0UzNVd0VPcy1penBpMHI4Zjl1ckF0MzhKNHZnUEx5NUVLOG9JdjZwMWxfcTdYczh6MVFpcjRrY0VkdlN6czc1Ym9Ed0V3RkNsZHR0Rkl3?oc=5",
+   "region": "Псковская область",
+   "title": "Новый состав детсовета избрали в Псковской области",
+   "summary": "Состав детсовета VIII созыва при уполномоченном по правам ребёнка в Псковской области объявили на торжественном заседании, посвящённом семилетию со дня образования, которое проходит на площадке регионального Дома молодёжи в пятницу, 18 декабря, передаёт корреспондент ПАИ. «Для каждого уполномоченного по правам ребёнка одна из самых приоритетных задач – наладить доверительные отношения с детской и ",
+   "link": "https://informpskov.ru/news/525632.html",
    "date": "2026-12-18",
-   "source": "Google Новости · Вологодская область",
-   "source_id": "gnews_vol",
-   "rank": 4,
-   "person": "Александр Кержаков",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Кержаков вступил в должность председателя комитета по физической культуре и спорту Ленинградской области",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUUotaENyRzE2MENZdGxBajA0Unc1bUIzMXp0azl1bkxRRXROemFPU1o4U1cwX2NFMXNJOVVTQUExbTBBX2VicWd3S0NORzlTaS1aWnRjd1Q2QU1rRHRzTTU1RFVEZUdnU3NESk5BMzQ2dlI2cTFaR3Q1Qkk2MmpMVE9rMklEU2FZb1ZxR1VmR1UwbWxQemNjM1VIVV9VaThoUWpOREMySl9JOUM2WkFqRWItdlZUbTJqRmE3RURDWXU4RlBBWkszVDhoQXlZWEJWU0JnVDBUbFJVdw?oc=5",
-   "date": "2026-12-18",
-   "source": "Google Новости · Ленинградская область",
-   "source_id": "gnews_lo",
-   "rank": 4,
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3607,
-  "items_fresh": 3420,
-  "detected": 53,
-  "relevance_accepted": 38,
-  "relevance_rejected": 20,
+  "items_received": 3591,
+  "items_fresh": 3419,
+  "detected": 54,
+  "relevance_accepted": 35,
+  "relevance_rejected": 22,
   "region_rejected": 0,
-  "candidates": 38,
+  "candidates": 35,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 7,
+   "missing_regional_event_anchor": 11,
    "foreign_event_geography_overrides_org_dictionary": 8,
-   "invalid_article_url": 3,
-   "multi_story_roundup": 2
+   "invalid_article_url": 3
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Владимир Путин провёл в Кремле встречу с Михаилом Мишустиным",
+    "title": "250-летие Большого театра",
+    "source": "Президент России"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Владимир Путин принял участие в церемонии передачи Большому театру старинных струнных инструментов",
     "source": "Кремль. Новости (Telegram)"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин осмотрел переданные Большому театру уникальные струнные инструменты",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин присвоил Лантратову и Овчаренко звание народного артиста России",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Владимир Путин осмотрел коллекцию струнных инструментов Большого театра",
+    "source": "Интерфакс"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -149,31 +120,11 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
     "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Мишустин назначил Эсет Бокову заместителем министра просвещения РФ",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Владимир Путин назначил нового прокурора Ставрополья",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
-    "source": "Google Новости · Новгородская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Вице-губернатор Тамбовской области ушел в отставку",
-    "source": "Google Новости · Новгородская область"
    }
   ],
   "not_detected": 3365,
   "duplicates": 33,
-  "new_events": 5,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -182,8 +133,8 @@
    },
    {
     "id": "kremlin_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "government",
@@ -192,13 +143,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 90",
+    "items": 90
    },
    {
     "id": "interfax",
@@ -207,8 +158,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 150",
-    "items": 150
+    "status": "rss 162",
+    "items": 162
    },
    {
     "id": "vedomosti",
@@ -222,8 +173,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_tg",
@@ -257,8 +208,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 70",
-    "items": 70
+    "status": "html 54",
+    "items": 54
    },
    {
     "id": "genproc_78",
@@ -282,13 +233,13 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 114",
+    "items": 114
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_47",
@@ -297,13 +248,13 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "29ru",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "region29",
@@ -312,8 +263,8 @@
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -322,8 +273,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "newsvo",
@@ -347,13 +298,13 @@
    },
    {
     "id": "klops",
-    "status": "html 28",
-    "items": 28
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 109",
-    "items": 109
+    "status": "rss 112",
+    "items": 112
    },
    {
     "id": "genproc_39",
@@ -362,8 +313,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 56",
-    "items": 56
+    "status": "html 57",
+    "items": 57
    },
    {
     "id": "mur_gub_tg",
@@ -382,8 +333,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_51",
@@ -397,8 +348,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 34",
-    "items": 34
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "genproc_10",
@@ -407,8 +358,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "informpskov",
@@ -417,8 +368,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_60",
@@ -472,8 +423,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "bport_tg",
@@ -482,8 +433,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "first_arctic_tg",
@@ -497,8 +448,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lentv24_tg",
@@ -512,8 +463,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "komiinform_tg",
@@ -547,53 +498,53 @@
    },
    {
     "id": "gnews_spb",
+    "status": "rss 59",
+    "items": 59
+   },
+   {
+    "id": "gnews_lo",
     "status": "rss 55",
     "items": 55
    },
    {
-    "id": "gnews_lo",
-    "status": "rss 54",
-    "items": 54
-   },
-   {
     "id": "gnews_arh",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_vol",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_klg",
-    "status": "rss 66",
-    "items": 66
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_mur",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_kar",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_psk",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_nov",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "rosbalt",
@@ -609,6 +560,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "gnews_klg",
+   "name": "Google Новости · Калининградская область",
+   "status": "error: HTTP 429"
+  }
+ ]
 }

@@ -1,49 +1,17 @@
 {
- "date": "2026-12-18",
- "new": [
-  {
-   "type": "title",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Республика Коми",
-   "title": "Заслуженный спасатель Коми Александр Князев: \"Один день соревнований равен двум годам обучения\"",
-   "summary": "Сотрудники Сыктывкарского аварийно-спасательного отряда \"СПАС-КОМИ\" Службы ГО и ЧС получили почетные награды из рук главы Коми Ростислава Гольдштейна. Торжественная встреча состоялась в администрации главы 18 декабря. За заслуги перед Республикой Коми и многолетнюю добросовестную работу почётное звание \"Заслуженный работник Республики Коми\" присвоено врачу-физиологу Сыктывкарского аварийно-спасате",
-   "link": "https://komiinform.ru/news/304383",
-   "date": "2026-12-18",
-   "source": "Комиинформ",
-   "source_id": "komiinform",
-   "rank": 3,
-   "person": "Александр Князев",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Новый состав детсовета избрали в Псковской области",
-   "summary": "Состав детсовета VIII созыва при уполномоченном по правам ребёнка в Псковской области объявили на торжественном заседании, посвящённом семилетию со дня образования, которое проходит на площадке регионального Дома молодёжи в пятницу, 18 декабря, передаёт корреспондент ПАИ. «Для каждого уполномоченного по правам ребёнка одна из самых приоритетных задач – наладить доверительные отношения с детской и ",
-   "link": "https://informpskov.ru/news/525632.html",
-   "date": "2026-12-18",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "date": "2026-12-19",
+ "new": [],
  "diagnostics": {
-  "items_received": 3591,
-  "items_fresh": 3419,
-  "detected": 54,
-  "relevance_accepted": 35,
-  "relevance_rejected": 22,
+  "items_received": 3438,
+  "items_fresh": 3172,
+  "detected": 51,
+  "relevance_accepted": 33,
+  "relevance_rejected": 18,
   "region_rejected": 0,
-  "candidates": 35,
+  "candidates": 33,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 11,
-   "foreign_event_geography_overrides_org_dictionary": 8,
-   "invalid_article_url": 3
+   "missing_regional_event_anchor": 8,
+   "foreign_event_geography_overrides_org_dictionary": 10
   },
   "rejected_examples": [
    {
@@ -57,14 +25,9 @@
     "source": "Кремль. Новости (Telegram)"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин осмотрел переданные Большому театру уникальные струнные инструменты",
-    "source": "РИА Новости"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин присвоил Лантратову и Овчаренко звание народного артиста России",
-    "source": "РИА Новости"
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Poder360: глава МИД Бразилии покинет пост после разногласий с Лулой да Силвой",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -75,11 +38,6 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Ставропольский край занял второе место в России по росту выдачи кредитных карт",
     "source": "АБН24"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Военнослужащие Северо-Кавказского округа Росгвардии удостоены государственных и ведомственных наград",
-    "source": "Росгвардия"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -118,13 +76,23 @@
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Назначен новый прокурор Ставропольского края",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Назначен новый прокурор Ставропольского края",
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3365,
+  "not_detected": 3121,
   "duplicates": 33,
-  "new_events": 2,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -148,8 +116,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 90",
-    "items": 90
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -158,8 +126,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 162",
-    "items": 162
+    "status": "rss 123",
+    "items": 123
    },
    {
     "id": "vedomosti",
@@ -198,8 +166,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "dp",
@@ -208,8 +176,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 54",
-    "items": 54
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "genproc_78",
@@ -233,8 +201,8 @@
    },
    {
     "id": "47news",
-    "status": "html 114",
-    "items": 114
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
@@ -263,8 +231,8 @@
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -348,8 +316,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 49",
-    "items": 49
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -358,8 +326,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -398,8 +366,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 79",
-    "items": 79
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -423,8 +391,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -498,53 +466,53 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_lo",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 54",
+    "items": 54
    },
    {
     "id": "gnews_arh",
-    "status": "rss 50",
-    "items": 50
-   },
-   {
-    "id": "gnews_vol",
-    "status": "rss 38",
-    "items": 38
-   },
-   {
-    "id": "gnews_klg",
-    "status": "error: HTTP 429",
-    "items": 0
-   },
-   {
-    "id": "gnews_mur",
     "status": "rss 51",
     "items": 51
    },
    {
-    "id": "gnews_kar",
-    "status": "rss 44",
-    "items": 44
-   },
-   {
-    "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
-   },
-   {
-    "id": "gnews_komi",
+    "id": "gnews_vol",
     "status": "rss 39",
     "items": 39
    },
    {
-    "id": "gnews_nov",
+    "id": "gnews_klg",
+    "status": "rss 66",
+    "items": 66
+   },
+   {
+    "id": "gnews_mur",
+    "status": "rss 50",
+    "items": 50
+   },
+   {
+    "id": "gnews_kar",
     "status": "rss 46",
     "items": 46
+   },
+   {
+    "id": "gnews_psk",
+    "status": "rss 54",
+    "items": 54
+   },
+   {
+    "id": "gnews_komi",
+    "status": "rss 38",
+    "items": 38
+   },
+   {
+    "id": "gnews_nov",
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "rosbalt",
@@ -563,9 +531,9 @@
  "sources_failed": 1,
  "failed": [
   {
-   "id": "gnews_klg",
-   "name": "Google Новости · Калининградская область",
-   "status": "error: HTTP 429"
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
   }
  ]
 }

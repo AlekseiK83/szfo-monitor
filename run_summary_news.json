@@ -1,62 +1,14 @@
 {
  "date": "2026-12-19",
- "new": [
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "В преддверии Дня энергетика сделали ещё один важный шаг для обеспечения теплом новых жилых кварталов и социальных объектов на юго-западе Петербурга – запустили четвёртый водогрейный котёл на Юго-Западной ТЭЦ.",
-   "summary": "В преддверии Дня энергетика сделали ещё один важный шаг для обеспечения теплом новых жилых кварталов и социальных объектов на юго-западе Петербурга – запустили четвёртый водогрейный котёл на Юго-Западной ТЭЦ. Масштабный проект по развитию станции завершён. Она вышла на проектную тепловую мощность – 710 Гкал/ч. Всё новое оборудование произведено на российских предприятиях – это важный вклад в техно",
-   "link": "https://t.me/a_beglov/15954",
-   "date": "2026-12-19",
-   "source": "Александр Беглов (Telegram)",
-   "source_id": "spb_beglov_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "company",
-   "region": "Санкт-Петербург",
-   "title": "СПбПУ запустил Научно-производственный центр наукоемкой продукции",
-   "summary": "",
-   "link": "https://ria.ru/20261219/prioritet-2139735174.html",
-   "date": "2026-12-19",
-   "source": "РИА Новости",
-   "source_id": "ria",
-   "rank": 2,
-   "person": "",
-   "orgs": [
-    "СПбПУ"
-   ]
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Петербург вошел в тройку регионов-лидеров по закупкам новогодних подарков",
-   "summary": "Петербург занял третье место среди регионов России по числу тендеров на новогодние подарки. Городские компании провели 257 закупок.",
-   "link": "https://www.kommersant.ru/doc/9203546",
-   "date": "2026-12-19",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3514,
-  "items_fresh": 3281,
-  "detected": 51,
-  "relevance_accepted": 33,
+  "items_received": 3485,
+  "items_fresh": 3258,
+  "detected": 50,
+  "relevance_accepted": 32,
   "relevance_rejected": 21,
   "region_rejected": 1,
-  "candidates": 32,
+  "candidates": 31,
   "rejection_reasons": {
    "missing_regional_event_anchor": 7,
    "foreign_event_geography_overrides_org_dictionary": 11,
@@ -139,9 +91,9 @@
     "source": "Google Новости · Псковская область"
    }
   ],
-  "not_detected": 3230,
-  "duplicates": 29,
-  "new_events": 3,
+  "not_detected": 3208,
+  "duplicates": 31,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -165,8 +117,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 87",
+    "items": 87
    },
    {
     "id": "interfax",
@@ -225,8 +177,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 58",
-    "items": 58
+    "status": "html 70",
+    "items": 70
    },
    {
     "id": "genproc_78",
@@ -240,8 +192,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "lo_zaks",
@@ -265,8 +217,8 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "29ru",
@@ -295,8 +247,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "krassever",
@@ -315,13 +267,13 @@
    },
    {
     "id": "klops",
-    "status": "html 26",
-    "items": 26
+    "status": "error: на странице нет заголовков",
+    "items": 0
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 87",
-    "items": 87
+    "status": "rss 80",
+    "items": 80
    },
    {
     "id": "genproc_39",
@@ -340,8 +292,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -365,8 +317,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 20",
-    "items": 20
+    "status": "html 22",
+    "items": 22
    },
    {
     "id": "genproc_10",
@@ -375,8 +327,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "informpskov",
@@ -465,8 +417,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
@@ -480,8 +432,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "komiinform_tg",
@@ -515,8 +467,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_lo",
@@ -525,18 +477,18 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_klg",
-    "status": "rss 67",
-    "items": 67
+    "status": "rss 66",
+    "items": 66
    },
    {
     "id": "gnews_mur",
@@ -545,23 +497,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_nov",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "rosbalt",
@@ -577,6 +529,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 0,
- "failed": []
+ "sources_failed": 1,
+ "failed": [
+  {
+   "id": "klops",
+   "name": "Клопс",
+   "status": "error: на странице нет заголовков"
+  }
+ ]
 }

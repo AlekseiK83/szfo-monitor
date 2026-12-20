@@ -1,18 +1,17 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "new": [],
  "diagnostics": {
-  "items_received": 3485,
-  "items_fresh": 3258,
-  "detected": 50,
-  "relevance_accepted": 32,
-  "relevance_rejected": 21,
+  "items_received": 3213,
+  "items_fresh": 2957,
+  "detected": 27,
+  "relevance_accepted": 19,
+  "relevance_rejected": 8,
   "region_rejected": 1,
-  "candidates": 31,
+  "candidates": 18,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 7,
-   "foreign_event_geography_overrides_org_dictionary": 11,
-   "invalid_article_url": 3
+   "missing_regional_event_anchor": 2,
+   "foreign_event_geography_overrides_org_dictionary": 6
   },
   "rejected_examples": [
    {
@@ -31,54 +30,9 @@
     "source": "Росгвардия"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Даурен Омаров возглавил департамент госслужбы Костанайской области",
     "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Александр Кержаков возглавил областной комитет по физкультуре и спорту",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Российский аукционный дом возглавил экс-руководитель управления Росимущества",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Владимир Путин назначил нового прокурора Ставрополья",
-    "source": "Google Новости · Ленинградская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Новым главой УФСБ по Воронежской области стал генерал-майор Владимир Рындя",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Губернатору Александру Гусеву представили нового начальника управления ФСБ",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Новым главой УФСБ по Воронежской области стал генерал-майор Владимир Рындя",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Новым начальником воронежского УФСБ стал генерал-майор Владимир Рындя",
-    "source": "Google Новости · Архангельская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен новый прокурор Ставропольского края",
-    "source": "Google Новости · Архангельская область"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -89,10 +43,20 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Назначен новый прокурор Ставропольского края",
     "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Владимир Путин назначил нового прокурора Ставрополья",
+    "source": "Google Новости · Псковская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Вице-губернатор Тамбовской области ушел в отставку",
+    "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3208,
-  "duplicates": 31,
+  "not_detected": 2930,
+  "duplicates": 18,
   "new_events": 0,
   "sources": [
    {
@@ -117,8 +81,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 87",
-    "items": 87
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "interfax",
@@ -127,8 +91,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 141",
-    "items": 141
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "vedomosti",
@@ -177,8 +141,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 70",
-    "items": 70
+    "status": "html 71",
+    "items": 71
    },
    {
     "id": "genproc_78",
@@ -207,8 +171,8 @@
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "genproc_47",
@@ -242,13 +206,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "krassever",
@@ -267,8 +231,8 @@
    },
    {
     "id": "klops",
-    "status": "error: на странице нет заголовков",
-    "items": 0
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
@@ -317,8 +281,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 22",
-    "items": 22
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -327,8 +291,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 47",
-    "items": 47
+    "status": "html 94",
+    "items": 94
    },
    {
     "id": "informpskov",
@@ -367,8 +331,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 79",
-    "items": 79
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -432,8 +396,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "komiinform_tg",
@@ -472,18 +436,18 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 55",
-    "items": 55
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_arh",
-    "status": "rss 45",
-    "items": 45
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_vol",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_klg",
@@ -492,23 +456,23 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_kar",
-    "status": "rss 47",
-    "items": 47
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_psk",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_komi",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_nov",
@@ -529,12 +493,32 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 5,
  "failed": [
   {
-   "id": "klops",
-   "name": "Клопс",
-   "status": "error: на странице нет заголовков"
+   "id": "online47",
+   "name": "Online47",
+   "status": "error: ReadTimeout"
+  },
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
+  },
+  {
+   "id": "gnews_lo",
+   "name": "Google Новости · Ленинградская область",
+   "status": "error: HTTP 429"
+  },
+  {
+   "id": "gnews_arh",
+   "name": "Google Новости · Архангельская область",
+   "status": "error: HTTP 429"
+  },
+  {
+   "id": "gnews_kar",
+   "name": "Google Новости · Республика Карелия",
+   "status": "error: HTTP 429"
   }
  ]
 }

@@ -1,33 +1,17 @@
 {
  "date": "2026-12-20",
- "new": [
-  {
-   "type": "leave",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Архангельская область",
-   "title": "В Северодвинске потребовали заморозить тарифы ЖКХ и отправить в отставку губернатора Александра Цибульского",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOTNSdHhPd2UtRnUxUG45RWdZZ3E3UG9YSU0wNHlkWUVxeElBbUpsR0ZRUXhFdElITmMzcElkc0gzemtfRmVVaVVOLTRCY2tkZzdFWmQwZmI4NFBhR0Uxa2VDZk5LWm5ETHJyblZnbGNfY01KMjN1ampreXB6cEl2T0ZNQXIwZldPN1I1Wk1YMnJYNVMtMkpEQWVSTm8ta3A1cFZLMUVTLUlDRl95Z3FoMXJhNUFZeG5EYWhJMEtvR1BTNFJoLVFVSFp1UGlvbklqbzRzUnJaSQ?oc=5",
-   "date": "2026-12-19",
-   "source": "Google Новости · Архангельская область",
-   "source_id": "gnews_arh",
-   "rank": 4,
-   "person": "Александра Цибульского",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
-  "items_received": 3447,
-  "items_fresh": 3142,
+  "items_received": 3403,
+  "items_fresh": 3126,
   "detected": 36,
-  "relevance_accepted": 26,
-  "relevance_rejected": 13,
+  "relevance_accepted": 25,
+  "relevance_rejected": 14,
   "region_rejected": 1,
-  "candidates": 25,
+  "candidates": 24,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 4,
-   "foreign_event_geography_overrides_org_dictionary": 5,
+   "missing_regional_event_anchor": 6,
+   "foreign_event_geography_overrides_org_dictionary": 4,
    "invalid_article_url": 3,
    "regional_deputy_appointee_not_identified": 1
   },
@@ -68,9 +52,9 @@
     "source": "Google Новости · Архангельская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
-    "source": "Google Новости · Псковская область"
+    "reason": "missing_regional_event_anchor",
+    "title": "Антонина Евсина стала почётным гражданином Юсьвинского района",
+    "source": "Google Новости · Республика Коми"
    },
    {
     "reason": "regional_deputy_appointee_not_identified",
@@ -78,14 +62,19 @@
     "source": "Google Новости · Республика Коми"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Почётному гражданину Шимского округа Василию Иванову вручили награду",
+    "source": "Google Новости · Новгородская область"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Вице-губернатор Тамбовской области ушел в отставку",
     "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3106,
+  "not_detected": 3090,
   "duplicates": 24,
-  "new_events": 1,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -109,8 +98,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 92",
+    "items": 92
    },
    {
     "id": "interfax",
@@ -119,8 +108,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 70",
+    "items": 70
    },
    {
     "id": "vedomosti",
@@ -134,13 +123,13 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "mchs_tg",
@@ -159,8 +148,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "dp",
@@ -169,8 +158,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 70",
-    "items": 70
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "genproc_78",
@@ -184,8 +173,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lo_zaks",
@@ -194,13 +183,13 @@
    },
    {
     "id": "47news",
-    "status": "html 115",
-    "items": 115
+    "status": "html 114",
+    "items": 114
    },
    {
     "id": "online47",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "genproc_47",
@@ -209,13 +198,13 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "29ru",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "region29",
@@ -234,8 +223,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "newsvo",
@@ -264,8 +253,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 80",
-    "items": 80
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "genproc_39",
@@ -294,8 +283,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "genproc_51",
@@ -309,8 +298,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 3",
-    "items": 3
+    "status": "html 13",
+    "items": 13
    },
    {
     "id": "genproc_10",
@@ -319,8 +308,8 @@
    },
    {
     "id": "pln",
-    "status": "html 96",
-    "items": 96
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "informpskov",
@@ -384,8 +373,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -394,23 +383,23 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "lentv24_tg",
@@ -439,8 +428,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "mchs_10_tg",
@@ -459,23 +448,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_lo",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_arh",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_vol",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 29",
+    "items": 29
    },
    {
     "id": "gnews_klg",
@@ -484,18 +473,18 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_kar",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_psk",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_komi",
@@ -504,8 +493,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "rosbalt",
@@ -521,12 +510,6 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
- "failed": [
-  {
-   "id": "online47",
-   "name": "Online47",
-   "status": "error: ReadTimeout"
-  }
- ]
+ "sources_failed": 0,
+ "failed": []
 }

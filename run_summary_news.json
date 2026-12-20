@@ -1,17 +1,35 @@
 {
  "date": "2026-12-20",
- "new": [],
+ "new": [
+  {
+   "type": "leave",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Архангельская область",
+   "title": "В Северодвинске потребовали заморозить тарифы ЖКХ и отправить в отставку губернатора Александра Цибульского",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOTNSdHhPd2UtRnUxUG45RWdZZ3E3UG9YSU0wNHlkWUVxeElBbUpsR0ZRUXhFdElITmMzcElkc0gzemtfRmVVaVVOLTRCY2tkZzdFWmQwZmI4NFBhR0Uxa2VDZk5LWm5ETHJyblZnbGNfY01KMjN1ampreXB6cEl2T0ZNQXIwZldPN1I1Wk1YMnJYNVMtMkpEQWVSTm8ta3A1cFZLMUVTLUlDRl95Z3FoMXJhNUFZeG5EYWhJMEtvR1BTNFJoLVFVSFp1UGlvbklqbzRzUnJaSQ?oc=5",
+   "date": "2026-12-19",
+   "source": "Google Новости · Архангельская область",
+   "source_id": "gnews_arh",
+   "rank": 4,
+   "person": "Александра Цибульского",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "items_received": 3213,
-  "items_fresh": 2957,
-  "detected": 27,
-  "relevance_accepted": 19,
-  "relevance_rejected": 8,
+  "items_received": 3447,
+  "items_fresh": 3142,
+  "detected": 36,
+  "relevance_accepted": 26,
+  "relevance_rejected": 13,
   "region_rejected": 1,
-  "candidates": 18,
+  "candidates": 25,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 2,
-   "foreign_event_geography_overrides_org_dictionary": 6
+   "missing_regional_event_anchor": 4,
+   "foreign_event_geography_overrides_org_dictionary": 5,
+   "invalid_article_url": 3,
+   "regional_deputy_appointee_not_identified": 1
   },
   "rejected_examples": [
    {
@@ -35,19 +53,29 @@
     "source": "Google Новости · Санкт-Петербург"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Александр Кержаков возглавил областной комитет по физкультуре и спорту",
+    "source": "Google Новости · Ленинградская область"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Губернатору Александру Гусеву представили нового начальника управления ФСБ",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Новым начальником воронежского УФСБ стал генерал-майор Владимир Рындя",
+    "source": "Google Новости · Архангельская область"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Государственную жилищную инспекцию Брянской области возглавила Оксана Калинина",
     "source": "Google Новости · Псковская область"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен новый прокурор Ставропольского края",
-    "source": "Google Новости · Псковская область"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Владимир Путин назначил нового прокурора Ставрополья",
-    "source": "Google Новости · Псковская область"
+    "reason": "regional_deputy_appointee_not_identified",
+    "title": "Бывшая заместительница губернатора Агафонова возглавила брянскую больницу",
+    "source": "Google Новости · Республика Коми"
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
@@ -55,9 +83,9 @@
     "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 2930,
-  "duplicates": 18,
-  "new_events": 0,
+  "not_detected": 3106,
+  "duplicates": 24,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -81,8 +109,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -141,8 +169,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 71",
-    "items": 71
+    "status": "html 70",
+    "items": 70
    },
    {
     "id": "genproc_78",
@@ -181,8 +209,8 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "29ru",
@@ -191,8 +219,8 @@
    },
    {
     "id": "region29",
-    "status": "html 81",
-    "items": 81
+    "status": "html 82",
+    "items": 82
    },
    {
     "id": "news29",
@@ -206,8 +234,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "newsvo",
@@ -281,8 +309,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 3",
+    "items": 3
    },
    {
     "id": "genproc_10",
@@ -291,8 +319,8 @@
    },
    {
     "id": "pln",
-    "status": "html 94",
-    "items": 94
+    "status": "html 96",
+    "items": 96
    },
    {
     "id": "informpskov",
@@ -331,8 +359,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -436,18 +464,18 @@
    },
    {
     "id": "gnews_lo",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_arh",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_vol",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_klg",
@@ -456,23 +484,23 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_kar",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_psk",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_nov",
@@ -493,32 +521,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 5,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "online47",
    "name": "Online47",
    "status": "error: ReadTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
-  },
-  {
-   "id": "gnews_lo",
-   "name": "Google Новости · Ленинградская область",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "gnews_arh",
-   "name": "Google Новости · Архангельская область",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "gnews_kar",
-   "name": "Google Новости · Республика Карелия",
-   "status": "error: HTTP 429"
   }
  ]
 }

@@ -47,6 +47,21 @@
   "orgs": []
  },
  {
+  "type": "leave",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Архангельская область",
+  "title": "В Северодвинске потребовали заморозить тарифы ЖКХ и отправить в отставку губернатора Александра Цибульского",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOTNSdHhPd2UtRnUxUG45RWdZZ3E3UG9YSU0wNHlkWUVxeElBbUpsR0ZRUXhFdElITmMzcElkc0gzemtfRmVVaVVOLTRCY2tkZzdFWmQwZmI4NFBhR0Uxa2VDZk5LWm5ETHJyblZnbGNfY01KMjN1ampreXB6cEl2T0ZNQXIwZldPN1I1Wk1YMnJYNVMtMkpEQWVSTm8ta3A1cFZLMUVTLUlDRl95Z3FoMXJhNUFZeG5EYWhJMEtvR1BTNFJoLVFVSFp1UGlvbklqbzRzUnJaSQ?oc=5",
+  "date": "2026-12-19",
+  "source": "Google Новости · Архангельская область",
+  "source_id": "gnews_arh",
+  "rank": 4,
+  "person": "Александра Цибульского",
+  "orgs": []
+ },
+ {
   "type": "launch",
   "level": "head",
   "org_class": "business",

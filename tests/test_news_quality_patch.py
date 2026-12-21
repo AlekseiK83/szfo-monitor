@@ -431,6 +431,67 @@ def test_listing_prefix_does_not_strip_middle_of_title():
     raw = 'Светлана Щукина 15 декабря назначена председателем комитета'
     assert news.clean_listing_headline(raw) == raw
 
+# 20 December: a political demand is not an actual resignation.
+def test_demand_to_dismiss_governor_is_not_personnel_event():
+    title = ('В Северодвинске потребовали заморозить тарифы ЖКХ и '
+             'отправить в отставку губернатора Александра Цибульского')
+    assert news.unfulfilled_dismissal_demand(title)
+    assert news.detect_all(title, '', {}) is None
+
+
+def test_call_for_dismissal_is_not_resignation():
+    assert news.detect_all('Общественники призвали отправить в отставку губернатора '
+                           'Архангельской области', '', {}) is None
+    assert news.detect_all('Депутаты предложили снять губернатора с поста', '', {}) is None
+
+
+def test_completed_governor_dismissal_not_suppressed():
+    assert not news.unfulfilled_dismissal_demand(
+        'Губернатора Архангельской области отправили в отставку')
+    assert not news.unfulfilled_dismissal_demand(
+        'Президент снял с поста губернатора Архангельской области')
+
+
+def _kerzhakov_event(title, region='Ленинградская область', when='2026-12-17', level='head'):
+    return {'type': 'appointment', 'level': level, 'region': region,
+            'title': title, 'summary': '', 'date': when,
+            'person': '', 'orgs': [], 'org_class': 'gov'}
+
+
+def test_sports_committee_same_person_full_name_and_surname():
+    a = _kerzhakov_event('Комитет по физической культуре и спорту Ленинградской области '
+                         'возглавил Александр Кержаков')
+    b = _kerzhakov_event('Кержаков вступил в должность председателя комитета '
+                         'по физической культуре и спорту Ленинградской области')
+    assert news.regional_sports_chair_surname(a) == 'кержаков'
+    assert news.regional_sports_chair_surname(b) == 'кержаков'
+    assert news.same_regional_sports_chair(a, b)
+    assert news.similar(a, b) and news.similar(b, a)
+
+
+def test_sports_committee_different_people_do_not_merge():
+    a = _kerzhakov_event('Комитет по спорту Ленинградской области возглавил Александр Кержаков')
+    b = _kerzhakov_event('Петров вступил в должность председателя комитета по спорту '
+                         'Ленинградской области')
+    assert not news.similar(a, b)
+
+
+def test_sports_committee_deputy_is_a_separate_appointment():
+    a = _kerzhakov_event('Комитет по спорту Ленинградской области возглавил Александр Кержаков')
+    b = _kerzhakov_event('Кержаков вступил в должность заместителя председателя '
+                         'комитета по спорту Ленинградской области', level='deputy')
+    assert not news.similar(a, b)
+
+
+def test_sports_committee_region_and_time_protection():
+    a = _kerzhakov_event('Комитет по спорту Ленинградской области возглавил Александр Кержаков')
+    b = _kerzhakov_event('Кержаков вступил в должность председателя комитета по спорту '
+                         'Ленинградской области', region='Вологодская область')
+    assert not news.similar(a, b)
+    c = _kerzhakov_event(b['title'], when='2026-12-01')
+    assert not news.similar(a, c)
+
+
 # GitHub uses `python -m unittest discover -s tests` rather than pytest.
 # Register all accumulated function-style regressions with unittest so they
 # actually execute in CI (not merely import successfully).

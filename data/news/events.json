@@ -1,5 +1,55 @@
 [
  {
+  "type": "status",
+  "level": "head",
+  "org_class": "company",
+  "region": "Санкт-Петербург",
+  "title": "Дом молодежи «Пулковец» вошел в тройку лидеров федеральной сети арт-резиденций Таврида.АРТ за 2026 год",
+  "summary": "",
+  "link": "https://spbdnevnik.ru/news/2026-12-21/dom-molodezi-pulkovec-vosel-v-troiku-liderov-federalnoi-seti-art-rezidencii-tavridaart-za-2026-god",
+  "date": "2026-12-21",
+  "source": "Петербургский дневник",
+  "source_id": "spbdnevnik",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Пулково"
+  ]
+ },
+ {
+  "type": "status",
+  "level": "head",
+  "org_class": "business",
+  "region": "Санкт-Петербург",
+  "title": "\"Газпром трансгаз Ухта\" – победитель Всероссийского конкурса \"Российская организация высокой социальной эффективности\"",
+  "summary": "\"Газпром трансгаз Ухта\" признано победителем в двух номинациях и получило два призовых места Всероссийского конкурса \"Российская организация высокой социальной эффективности\". Награждение состоялось в Москве на площадке Всероссийского кадрового форума. Победителей поздравили заместитель председателя Правительства РФ Татьяна Голикова, министр труда и социальной защиты РФ Антон Котяков, председатель",
+  "link": "https://komiinform.ru/news/304440",
+  "date": "2026-12-21",
+  "source": "Комиинформ",
+  "source_id": "komiinform",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Газпром",
+   "Газпром трансгаз Ухта"
+  ]
+ },
+ {
+  "type": "launch",
+  "level": "head",
+  "org_class": "podved",
+  "region": "Вологодская область",
+  "title": "Обновленный стадион «Череповец» открыт для занятий спортом",
+  "summary": "",
+  "link": "https://krassever.ru/news/obnovlennyy-stadion-cherepovets-otkryt-dlya-zanyatiy-sportom",
+  "date": "2026-12-21",
+  "source": "Красный Север",
+  "source_id": "krassever",
+  "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "launch",
   "level": "head",
   "org_class": "company",

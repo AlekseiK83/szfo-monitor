@@ -1,14 +1,14 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "new": [],
  "diagnostics": {
-  "items_received": 3305,
-  "items_fresh": 3048,
-  "detected": 44,
-  "relevance_accepted": 28,
+  "items_received": 3270,
+  "items_fresh": 2944,
+  "detected": 43,
+  "relevance_accepted": 27,
   "relevance_rejected": 17,
   "region_rejected": 1,
-  "candidates": 27,
+  "candidates": 26,
   "rejection_reasons": {
    "missing_regional_event_anchor": 7,
    "foreign_event_geography_overrides_org_dictionary": 8,
@@ -28,7 +28,7 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Мирзиёев примет участие в неформальном саммите СНГ и заседании Высшего Евразийского экономического совета в Петербурге",
+    "title": "Тестовый запуск корабля Starship перенесен из-за утечки топлива",
     "source": "Интерфакс"
    },
    {
@@ -92,8 +92,8 @@
     "source": "Google Новости · Новгородская область"
    }
   ],
-  "not_detected": 3003,
-  "duplicates": 27,
+  "not_detected": 2900,
+  "duplicates": 26,
   "new_events": 0,
   "sources": [
    {
@@ -118,8 +118,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 93",
-    "items": 93
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -128,8 +128,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 73",
-    "items": 73
+    "status": "rss 29",
+    "items": 29
    },
    {
     "id": "vedomosti",
@@ -178,8 +178,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 71",
-    "items": 71
+    "status": "html 68",
+    "items": 68
    },
    {
     "id": "genproc_78",
@@ -268,8 +268,8 @@
    },
    {
     "id": "klops",
-    "status": "html 27",
-    "items": 27
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
@@ -318,8 +318,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 15",
-    "items": 15
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -328,8 +328,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 41",
-    "items": 41
+    "status": "html 94",
+    "items": 94
    },
    {
     "id": "informpskov",
@@ -393,8 +393,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
@@ -468,23 +468,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_lo",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_arh",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_vol",
-    "status": "rss 28",
-    "items": 28
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_klg",
@@ -498,23 +498,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_psk",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 26",
+    "items": 26
    },
    {
     "id": "gnews_nov",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "rosbalt",
@@ -530,12 +530,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "nov_gov",
    "name": "Правительство Новгородской области",
    "status": "error: ConnectionError"
+  },
+  {
+   "id": "gnews_vol",
+   "name": "Google Новости · Вологодская область",
+   "status": "error: HTTP 429"
   }
  ]
 }

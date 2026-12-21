@@ -1781,6 +1781,8 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "historical_appointment_not_new_event"
     if detection["type"] == "launch" and uncompleted_hospitality_launch(title, summary):
         return False, "hotel_project_not_opened"
+    if detection["type"] == "launch" and routine_energy_equipment_start(title, summary):
+        return False, "energy_unit_without_significant_project_milestone"
     if detection["type"] == "launch" and routine_water_treatment_technical_start(title, summary):
         return False, "water_treatment_technical_start_not_major_opening"
     if detection["type"] == "launch" and minor_local_utility_launch(title, summary):
@@ -2239,6 +2241,64 @@ def telegram_implicit_lead(text):
     return text
 
 
+# Completed energy modernization is a significant launch, but a routine
+# commissioning of one boiler/turbine without evidence of project scale is not.
+_ENERGY_UNIT_START = re.compile(
+    r"\b(?:запустил[аи]?|ввели|введ[её]н[аоы]?|пустил[аи]?)\b"
+    r"[^.!?]{0,125}\b(?:кот[её]л\w*|турбин\w*|энергоблок\w*)\b", re.I)
+_ENERGY_PLANT = re.compile(r"\b(?:ТЭЦ|ГРЭС|электростанци\w*)\b", re.I)
+_ENERGY_COMPLETED_PROJECT = re.compile(
+    r"\b(?:проект\w*[^.!?]{0,90}заверш[её]н\w*|"
+    r"заверш[её]н\w*[^.!?]{0,90}проект\w*|"
+    r"вышл[ао]?\s+на\s+проектн\w*\s+(?:теплов\w*\s+)?мощност\w*|"
+    r"достигл[аио]?\s+проектн\w*\s+мощност\w*)\b", re.I)
+_ENERGY_BIG_INVESTMENT = re.compile(
+    r"\b(?:\d+(?:[.,]\d+)?\s*(?:млрд|миллиард\w*)\s*(?:рубл\w*|₽)|"
+    r"нов\w*\s+(?:ТЭЦ|ГРЭС|электростанци\w*))\b", re.I)
+_ENERGY_COMPLETION_CLAIM = re.compile(
+    r"\b(?:проект\w*[^.!?]{0,90}заверш[её]н\w*|"
+    r"заверш[её]н\w*[^.!?]{0,90}проект\w*)\b", re.I)
+_ENERGY_UNIT_AND_PLANT = re.compile(
+    r"\bзапустил[аи]?\s+((?:(?:перв\w*|втор\w*|трет\w*|четв[её]рт\w*|"
+    r"пят\w*|нов\w*|водогрейн\w*)\s+){0,4}"
+    r"(?:водогрейн\w*\s+)?(?:кот[её]л|турбин\w*|энергоблок\w*))"
+    r"\s+на\s+([А-ЯЁа-яё0-9«»\- ]{3,70}?\s+(?:ТЭЦ|ГРЭС))\b", re.I)
+
+
+def energy_project_milestone(title, summary=""):
+    """A completed station expansion, not just installation of a single unit."""
+    lead = normalize(title or "") + " " + normalize(summary or "")[:450]
+    return bool(_ENERGY_PLANT.search(lead) and _ENERGY_UNIT_START.search(title or "")
+                and (_ENERGY_COMPLETED_PROJECT.search(lead)
+                     or _ENERGY_BIG_INVESTMENT.search(lead)))
+
+
+def routine_energy_equipment_start(title, summary=""):
+    """Reject unscaled boiler/turbine commissioning; keep completed expansion."""
+    title = normalize(title or "")
+    if not (_ENERGY_PLANT.search(title + " " + normalize(summary or "")[:180])
+            and _ENERGY_UNIT_START.search(title)):
+        return False
+    return not energy_project_milestone(title, summary)
+
+
+def energy_launch_headline(title, summary=""):
+    """Shorten first-person Telegram posts only when unit and plant are explicit.
+
+    Never invent the project completion: include it only if the source says so.
+    Applies both to new RSS/Telegram items and archived cards in --rebuild.
+    """
+    title = normalize(title or "").strip()
+    match = _ENERGY_UNIT_AND_PLANT.search(title)
+    if not match or len(title) < 150:
+        return title
+    unit, plant = match.groups()
+    result = f"На {plant.strip()} запустили {unit.strip()}"
+    if _ENERGY_COMPLETION_CLAIM.search(title + " " + normalize(summary or "")[:400]):
+        result += " — завершён проект расширения станции"
+    return result
+
+
 def telegram_post_title(text):
     """Первая осмысленная строка/заголовок Telegram, включая перенос посреди фразы.
 
@@ -2359,7 +2419,7 @@ def parse_telegram(page_html):
         text = strip_telegram_greeting(text)
         if not text:
             continue
-        title = telegram_post_title(text)
+        title = energy_launch_headline(telegram_post_title(text), text)
         if not title:
             continue
         time_m = TG_TIME_RE.search(block)
@@ -3997,6 +4057,7 @@ def reconcile(events, cfg):
             # Also repair an old saved card when its summary was shortened and
             # no longer starts with the original, excessively long headline.
             ev["title"] = telegram_implicit_lead(ev["title"])
+        ev["title"] = energy_launch_headline(ev["title"], raw_summary)
         ev["summary"] = clean_news_text(raw_summary)
         if len(ev["title"]) > 260:                       # только очевидно слипшийся заголовок с аннотацией
             ev["title"], tail = split_anchor(html_module.escape(ev["title"]))

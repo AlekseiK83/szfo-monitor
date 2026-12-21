@@ -793,7 +793,7 @@ def detect(title, summary, organizations):
     {"type": "appointment"|"title"|"leave", "level": "head"|"deputy",
      "org_class": ..., "orgs": [...], "hints": [...]}"""
     title, summary = split_editorial_headline(title, summary)
-    if speculative_office_story(title):
+    if unfulfilled_dismissal_demand(title) or speculative_office_story(title):
         return None
     text = f"{title}\n{summary}"
     head = title + " " + summary[:300]            # должность и организация — заголовок и начало текста
@@ -1219,9 +1219,35 @@ def routine_sports_result(title, summary=""):
 PERSONAL_FAMILY_TITLE = re.compile(r"\bмать[\s-]+героин[яеию]\b", re.I)
 
 
+# An appeal to dismiss an official is not a completed personnel decision.
+# This guard checks the grammatical action in the headline, not the mere
+# occurrence of the word "отставка" in an unrelated summary sentence.
+_DISMISSAL_DEMAND = re.compile(
+    r"\b(?:потребовал\w*|призвал\w*|предложил\w*|" 
+    r"выступил\w*\s+за|настоял\w*\s+на)\b"
+    r"[^.!?;]{0,170}?"
+    r"\b(?:отправить\b[^.!?;]{0,80}?\bв\s+отставку|"
+    r"уволить\b|снять\b[^.!?;]{0,65}?\bс\s+поста|"
+    r"отставк\w*)", re.I)
+_CONFIRMED_DISMISSAL_IN_HEADLINE = re.compile(
+    r"\b(?:отправил[аи]?|отправили|снял[аи]?|сняли|уволил[аи]?|уволили|"
+    r"освободил[аи]?|освободили)\b[^.!?;]{0,85}?"
+    r"\b(?:губернатор\w*|министр\w*|главу|руководител\w*)\b|"
+    r"\b(?:губернатор\w*|министр\w*|глав\w*|руководител\w*)\b"
+    r"[^.!?;]{0,85}?\b(?:отправлен\w*\s+в\s+отставку|"
+    r"снят\w*\s+с\s+поста|уволен\w*)\b", re.I)
+
+
+def unfulfilled_dismissal_demand(title):
+    """A demand/proposal, not a confirmed dismissal of the office holder."""
+    title = normalize(title or "")
+    return bool(_DISMISSAL_DEMAND.search(title)
+                and not _CONFIRMED_DISMISSAL_IN_HEADLINE.search(title))
+
+
 def detect_all(title, summary, organizations):
     title, summary = split_editorial_headline(title, summary)
-    if speculative_office_story(title):
+    if unfulfilled_dismissal_demand(title) or speculative_office_story(title):
         return None
     if (PERSONAL_FAMILY_TITLE.search(title or "")
             and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
@@ -3572,8 +3598,70 @@ def same_transport_stage(a, b):
         return False
 
 
+# A single-seat regional committee chair can be reported as
+# "Комитет ... возглавил Александр Иванов" or
+# "Иванов вступил в должность председателя комитета ...".
+# Keep this conservative: the sector and appointee surname MUST match.
+_REGIONAL_SPORT_COMMITTEE = re.compile(
+    r"\bкомитет\w*\s+по\s+(?:физическ\w*\s+культур\w*\s+и\s+)?спорт\w*\b",
+    re.I)
+_SPORT_CHAIR_ACTION = re.compile(
+    r"\b(?:возглавил[аи]?|назначен\w*|назначил[аи]?|"
+    r"вступил[аи]?\s+в\s+должност\w*|"
+    r"председател\w*\s+стал[аи]?|стал[аи]?\s+председател\w*)\b",
+    re.I)
+_SPORT_DEPUTY = re.compile(r"\b(?:заместител\w*|зампред\w*|вице[- ]председател\w*)\b", re.I)
+_PERSON_AFTER_ACTION = re.compile(
+    r"\b(?:возглавил[аи]?|назначен[аоы]?|назначили|"
+    r"стал[аи]?\s+председател\w*)\s+"
+    r"([А-ЯЁ][а-яё-]+)(?:\s+([А-ЯЁ][а-яё-]+))?\b")
+_PERSON_BEFORE_ACTION = re.compile(
+    r"\b([А-ЯЁ][а-яё-]+)(?:\s+([А-ЯЁ][а-яё-]+))?\s+"
+    r"(?:вступил[аи]?\s+в\s+должност\w*|возглавил[аи]?)\b")
+
+
+def regional_sports_chair_surname(ev):
+    if ev.get("type") != "appointment" or ev.get("level") == "deputy":
+        return ""
+    title = normalize(ev.get("title", ""))
+    if (not _REGIONAL_SPORT_COMMITTEE.search(title)
+            or not _SPORT_CHAIR_ACTION.search(title)
+            or _SPORT_DEPUTY.search(title)):
+        return ""
+    if not re.search(r"\b(?:председател\w*|возглавил[аи]?)\b", title, re.I):
+        return ""
+    # Prefer an explicit person mentioned in the title, not one derived from
+    # a summary with the appointing governor or an unrelated commentator.
+    for rx in (_PERSON_AFTER_ACTION, _PERSON_BEFORE_ACTION):
+        m = rx.search(title)
+        if not m:
+            continue
+        parts = [part for part in m.groups() if part]
+        # "Комитет ... возглавил Александр Кержаков" -> Kержаков.
+        # "Кержаков вступил ..." -> Кержаков.
+        candidate = parts[-1].casefold().replace("ё", "е")
+        if candidate not in NAME_STOP and len(candidate) >= 5:
+            return name_stem(candidate)
+    return ""
+
+
+def same_regional_sports_chair(a, b):
+    if a.get("region") != b.get("region"):
+        return False
+    pa, pb = regional_sports_chair_surname(a), regional_sports_chair_surname(b)
+    if not pa or not pb or pa != pb:
+        return False
+    try:
+        return abs((date.fromisoformat(a["date"]) -
+                    date.fromisoformat(b["date"])).days) <= 7
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    if same_regional_sports_chair(a, b):
+        return True
     # Opening ceremony and start of service are the same transport-line stage,
     # even if one of the stories is initially classified as a VIP visit.
     ta, tb = transport_stage_identity(a), transport_stage_identity(b)
@@ -4098,7 +4186,10 @@ def run(today=None, verbose=True):
     status_cut = (today - timedelta(days=21)).isoformat()
     skr_cut = (today - timedelta(days=21)).isoformat()
     transport_cut = (today - timedelta(days=7)).isoformat()
+    sports_chair_cut = (today - timedelta(days=7)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= sports_chair_cut and regional_sports_chair_surname(e)
+    ) or (
         e.get("date", "") >= transport_cut and transport_stage_identity(e)
     ) or (
         e.get("date", "") >= skr_cut and regional_skr_chief_identity(e)

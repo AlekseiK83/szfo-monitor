@@ -3982,6 +3982,36 @@ def visit_location_terms(ev):
             for m in _VISIT_LOCATION.finditer(head)}
 
 
+# A subsidiary can be named either by its own legal/institutional name or
+# as a branch of its parent. Canonicalize only an identifiable physical site:
+# "Kurchatov Institute" by itself is NOT a synonym for its Gatchina branch.
+_PNPI_NAMED_SITE = re.compile(
+    r"\b(?:ПИЯФ\b|"
+    r"Петербургск\w*\s+институт\w*\s+ядерн\w*\s+физик\w*|"
+    r"институт\w*\s+ядерн\w*\s+физик\w*\s+в\s+Гатчин\w*)",
+    re.I)
+_PNPI_PARENT_BRANCH = re.compile(
+    r"\bфилиал\w*\b[^.!?;]{0,70}\bКурчатовск\w*\s+институт\w*\b|"
+    r"\bКурчатовск\w*\s+институт\w*\b[^.!?;]{0,70}\bфилиал\w*\b",
+    re.I)
+_PNPI_GATCHINA_GEO = re.compile(
+    r"\b(?:Гатчин\w*|Ленинградск\w*\s+област\w*)\b", re.I)
+
+
+def visit_canonical_site(ev):
+    """Resolve a *specific venue* from the headline, never from background text.
+
+    The second title may omit the visitor; actor identification still uses its
+    short summary. Avoid merging an unrelated meeting with the parent institute.
+    """
+    title = normalize(ev.get("title", "") or "")
+    if _PNPI_NAMED_SITE.search(title):
+        return "pnpi:gatchina"
+    if _PNPI_PARENT_BRANCH.search(title) and _PNPI_GATCHINA_GEO.search(title):
+        return "pnpi:gatchina"
+    return ""
+
+
 def same_named_institution_visit(a, b):
     """Cross-media duplicate: same visitor, distinctive venue, and 3-day window.
 
@@ -3994,13 +4024,26 @@ def same_named_institution_visit(a, b):
     actor_a, actor_b = visit_principal(a), visit_principal(b)
     if not actor_a or actor_a != actor_b:
         return False
+    site_a, site_b = visit_canonical_site(a), visit_canonical_site(b)
+    try:
+        gap = abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days)
+    except (KeyError, ValueError, TypeError):
+        return False
+    if gap > 3:
+        return False
+    if site_a or site_b:
+        # Parent-level news, a different site and an unrelated meeting must not
+        # merge with a visit to the Gatchina branch.
+        if not (site_a and site_a == site_b):
+            return False
+        # Historical cards sometimes carry the publisher's region (Petersburg)
+        # instead of the Gatchina venue. Accept that only when both stories
+        # independently name the same physical city in their title/lead.
+        if a.get("region") != b.get("region"):
+            return bool(visit_location_terms(a) & visit_location_terms(b))
+        return a.get("region") == "Ленинградская область"
     ta, tb = visit_named_institution_terms(a), visit_named_institution_terms(b)
     if len(ta & tb) < 2:
-        return False
-    try:
-        if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 3:
-            return False
-    except (KeyError, ValueError, TypeError):
         return False
     if a.get("region") != b.get("region") and not (
             visit_location_terms(a) & visit_location_terms(b)):
@@ -4017,6 +4060,10 @@ def similar(a, b):
             and a.get('type') == b.get('type') == 'appointment'):
         return same_arbitration_chair_appointment(a, b)
     if a.get("type") == b.get("type") == "visit":
+        # Use venue identity before lexical overlap: a parent/branch alias may
+        # have no shared headline stems with the subsidiary's own name.
+        if visit_canonical_site(a) or visit_canonical_site(b):
+            return same_named_institution_visit(a, b)
         va, vb = visit_principal(a), visit_principal(b)
         ia, ib = visit_named_institution_terms(a), visit_named_institution_terms(b)
         if va and vb and len(ia) >= 2 and len(ib) >= 2:

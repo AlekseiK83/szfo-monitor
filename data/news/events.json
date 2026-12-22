@@ -38,14 +38,14 @@
   "level": "deputy",
   "org_class": "force",
   "region": "Псковская область",
-  "title": "Назначен заместитель прокурора Псковской области",
-  "summary": "",
-  "link": "https://epp.genproc.gov.ru/ru/proc_60/mass-media/news/main/e8775595/",
+  "title": "Артём Зайцев стал новым зампрокурора Псковской области",
+  "summary": "Приказом Генерального прокурора РФ на должность заместителя прокурора Псковской области назначен старший советник юстиции Артём Зайцев, сообщили ПАИ в пресс-службе областной прокуратуры. Ранее Артём Зайцев проходил службу в прокуратуре Ленинградской области.",
+  "link": "https://informpskov.ru/news/525958.html",
   "date": "2026-12-22",
-  "source": "Прокуратура Псковской области",
-  "source_id": "genproc_60",
-  "rank": 1,
-  "person": "",
+  "source": "ПАИ",
+  "source_id": "informpskov",
+  "rank": 3,
+  "person": "Артём Зайцев",
   "orgs": []
  },
  {
@@ -66,21 +66,6 @@
   ]
  },
  {
-  "type": "launch",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Новгородская область",
-  "title": "Великий Новгород ограничил запуск новогодней пиротехники пятью площадками",
-  "summary": "В Великом Новгороде новогоднюю пиротехнику разрешили запускать только в пяти специально отведенных местах — в одном из парков, на набережной Волхова, у волховского причала и на двух стадионах. Об этом сообщила городская администрация.",
-  "link": "https://www.kommersant.ru/doc/9206076",
-  "date": "2026-12-22",
-  "source": "Коммерсантъ Санкт-Петербург",
-  "source_id": "kommersant_spb",
-  "rank": 2,
-  "person": "Великом Новгороде",
-  "orgs": []
- },
- {
   "type": "obituary",
   "level": "head",
   "org_class": "business",
@@ -97,36 +82,6 @@
    "Кольская ГМК",
    "Кольской ГМК"
   ]
- },
- {
-  "type": "visit",
-  "level": "head",
-  "org_class": "podved",
-  "region": "Ленинградская область",
-  "title": "Путин в Гатчине: он посетил институт ядерной физики",
-  "summary": "",
-  "link": "https://47news.ru/articles/297451/",
-  "date": "2026-12-22",
-  "source": "47news",
-  "source_id": "47news",
-  "rank": 3,
-  "person": "",
-  "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "deputy",
-  "org_class": "force",
-  "region": "Ленинградская область",
-  "title": "Артём Зайцев стал новым зампрокурора Псковской области",
-  "summary": "Приказом Генерального прокурора РФ на должность заместителя прокурора Псковской области назначен старший советник юстиции Артём Зайцев, сообщили ПАИ в пресс-службе областной прокуратуры. Ранее Артём Зайцев проходил службу в прокуратуре Ленинградской области.",
-  "link": "https://informpskov.ru/news/525958.html",
-  "date": "2026-12-22",
-  "source": "ПАИ",
-  "source_id": "informpskov",
-  "rank": 3,
-  "person": "Артём Зайцев",
-  "orgs": []
  },
  {
   "type": "visit",
@@ -192,21 +147,6 @@
    "Газпром",
    "Газпром трансгаз Ухта"
   ]
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "force",
-  "region": "Республика Карелия",
-  "title": "Новый председатель Арбитражного суда Карелии Чапаев приступил к работе",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaFVaRnV5YjVRMDE4XzV1MWFFbklaM2JfQ3djSzV5RnpuUkl2YWducEVSSDJWbjB5WldWN1dwak8wWjFrejl0WG93OHkyLXpZTmxDQV9iQVhOeTFMQW10d29xTTVTc3I4eXVVS0xyY0Fha0I2c0V6czNyQnB3TmVXeUY5clVHZktYTXloZzJZYU1ZYnVTSEE?oc=5",
-  "date": "2026-12-21",
-  "source": "Google Новости · Вологодская область",
-  "source_id": "gnews_vol",
-  "rank": 4,
-  "person": "",
-  "orgs": []
  },
  {
   "type": "status",

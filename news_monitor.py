@@ -793,7 +793,9 @@ def detect(title, summary, organizations):
     {"type": "appointment"|"title"|"leave", "level": "head"|"deputy",
      "org_class": ..., "orgs": [...], "hints": [...]}"""
     title, summary = split_editorial_headline(title, summary)
-    if unfulfilled_dismissal_demand(title) or speculative_office_story(title):
+    if (unfulfilled_dismissal_demand(title) or speculative_office_story(title)
+            or scheduled_court_hearing_only(title)
+            or visibly_truncated_headline(title)):
         return None
     text = f"{title}\n{summary}"
     head = title + " " + summary[:300]            # должность и организация — заголовок и начало текста
@@ -1245,9 +1247,81 @@ def unfulfilled_dismissal_demand(title):
                 and not _CONFIRMED_DISMISSAL_IN_HEADLINE.search(title))
 
 
+# Editorial safety checks before the general event detectors. Verbs like
+# «назначено» can refer to a court hearing, while «Министр» can be a nickname.
+_COURT_HEARING_SUBJECT = re.compile(
+    r"\b(?:рассмотрени\w*|слушани\w*|заседани\w*|"
+    r"апелляционн\w*\s+жалоб\w*|судебн\w*\s+заседани\w*)\b", re.I)
+_COURT_HEARING_SCHEDULE = re.compile(
+    r"\bназначен[аоы]?\b(?:\s+на\b|\s+(?:дат\w*|врем\w*)|"
+    r"\s+(?:(?:судебн\w*|апелляционн\w*)\s+)?"
+    r"(?:рассмотрени\w*|заседани\w*|слушани\w*))|"
+    r"\b(?:дат\w*|врем\w*)\s+(?:назначен\w*|определен\w*|определён\w*)", re.I)
+_ANIMAL_NEWS_SUBJECT = re.compile(
+    r"\b(?:макак\w*|обезьян\w*|тигр\w*|"
+    r"крокодил\w*|слон\w*|медвед\w*|пингвин\w*|"
+    r"питомец\w*|питомиц\w*)\b", re.I)
+_ANIMAL_DEATH = re.compile(
+    r"\b(?:умер\w*|скончал\w*|погиб\w*|уш[её]л\s+из\s+жизни)\b", re.I)
+_PROTOCOL_ARRIVAL = re.compile(
+    r"\bвстретил[аи]?\b[^.!?;]{0,175}\b"
+    r"(?:в|на)\s+(?:аэропорт\w*|вокзал\w*)\b|"
+    r"\b(?:в|на)\s+(?:аэропорт\w*|вокзал\w*)\b[^.!?;]{0,145}"
+    r"\bвстретил[аи]?\b", re.I)
+_SUBSTANTIVE_VISIT_ACTION = re.compile(
+    r"\b(?:пров[её]л[аи]?\s+(?:переговор\w*|совещани\w*|встреч\w*)|"
+    r"подписал[аи]?\s+(?:соглашени\w*|договор\w*)|"
+    r"открыл[аи]?\s+(?:нов\w*\s+)?(?:завод\w*|комплекс\w*|объект\w*))\b", re.I)
+_TRAILING_PREPOSITION = re.compile(
+    r"\b(?:на|в|во|из|по|для|от|к|о|об|с|со|при|и|или|что)\s*$", re.I)
+
+
+def scheduled_court_hearing_only(title):
+    """A hearing date is scheduled, not a new official appointed to office."""
+    title = normalize(title or "")
+    separate_appointment = re.search(
+        r"\bназначен[аы]?\s+(?:нов\w+\s+)?"
+        r"(?:глав\w*|министр\w*|председател\w*|директор\w*|"
+        r"начальник\w*|прокурор\w*|руководител\w*)\b", title, re.I)
+    return bool(_COURT_HEARING_SUBJECT.search(title)
+                and _COURT_HEARING_SCHEDULE.search(title)
+                and not (_EXPLICIT_OFFICE_APPOINTMENT.search(title)
+                         or separate_appointment))
+
+
+def routine_animal_obituary(title):
+    """A deceased animal named «Министр» is not a public official."""
+    title = normalize(title or "")
+    # When the deceased person is explicitly identified as an office-holder,
+    # a background reference to animals is not an animal obituary.
+    if re.search(r"^(?:Умер\w*|Скончал\w*|Погиб\w*)\s+"
+                 r"(?:бывш\w*\s+|экс[- ]?)?"
+                 r"(?:министр\w*|губернатор\w*|директор\w*)\b", title, re.I):
+        return False
+    death, animal = _ANIMAL_DEATH.search(title), _ANIMAL_NEWS_SUBJECT.search(title)
+    return bool(death and animal and abs(death.start() - animal.start()) <= 100)
+
+
+def routine_protocol_arrival(title):
+    """Airport greeting alone is not a regional working visit."""
+    title = normalize(title or "")
+    return bool(_PROTOCOL_ARRIVAL.search(title)
+                and not _SUBSTANTIVE_VISIT_ACTION.search(title))
+
+
+def visibly_truncated_headline(title):
+    """Avoid showing incomplete headlines as verified events."""
+    title = normalize(title or "").strip()
+    return len(title) >= 35 and bool(_TRAILING_PREPOSITION.search(title))
+
+
 def detect_all(title, summary, organizations):
     title, summary = split_editorial_headline(title, summary)
-    if unfulfilled_dismissal_demand(title) or speculative_office_story(title):
+    if (unfulfilled_dismissal_demand(title) or speculative_office_story(title)
+            or scheduled_court_hearing_only(title)
+            or routine_animal_obituary(title)
+            or routine_protocol_arrival(title)
+            or visibly_truncated_headline(title)):
         return None
     if (PERSONAL_FAMILY_TITLE.search(title or "")
             and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
@@ -1747,6 +1821,14 @@ def routine_exhibition_opening(title, summary=""):
 
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
+    if scheduled_court_hearing_only(title):
+        return False, "court_hearing_schedule_not_office_appointment"
+    if routine_animal_obituary(title):
+        return False, "animal_obituary_not_public_official"
+    if routine_protocol_arrival(title):
+        return False, "routine_airport_protocol_arrival"
+    if visibly_truncated_headline(title):
+        return False, "incomplete_news_headline"
     # Ranking leadership is NOT a staff appointment, but may be evaluated
     # under the existing status criteria. The lexical guard should reject
     # only personnel false positives, not a correctly classified status.
@@ -1839,7 +1921,20 @@ def appointment_target_organization_region(title, detection):
     return next(iter(mentioned)) if len(mentioned) == 1 else None
 
 
+# Give the *physical site* of a visit precedence over adjectival names of
+# organizations (e.g. «Петербургский институт», located in Gatchina).
+_VISIT_VENUE_IN_CITY = re.compile(
+    r"\b(?:расположенн\w*\s+в|посетил[аи]?\b[^.!?;]{0,120}?\s+в)\s+"
+    r"([А-ЯЁ][а-яё-]{4,})\b", re.I)
+
+
 def event_region(source, title, summary, detection):
+    if detection["type"] == "visit":
+        venue_context = title + " " + first_sentence(summary or "", limit=300)
+        for match in _VISIT_VENUE_IN_CITY.finditer(venue_context):
+            physical_region = news_region(match.group(1))
+            if physical_region:
+                return physical_region
     if detection["type"] == "workforce":
         return staffing_region_for_story(title, summary)
     target_region = appointment_target_organization_region(title, detection)
@@ -2021,7 +2116,7 @@ _LISTING_DATE_AND_RUBRIC = re.compile(
     r"сентября|октября|ноября|декабря)"
     r"(?:\s+20\d{2})?\s+(?=(?:Общество|Регион|Регионы|Политика|"
     r"Экономика|Новости|Культура|Спорт|Происшествия|Власть|Город|"
-    r"Главное|Бизнес|Люди|Здоровье|Образование|Наука|Кадры|"
+    r"Промышленность|Энергетика|Инвестиции|Транспорт|Главное|Бизнес|Люди|Здоровье|Образование|Наука|Кадры|"
     r"Назначения|Официально|Важное|Лента|Фото|Видео|Эксклюзив|"
     r"Интервью|Мнения|Репортаж)\s+)", re.I)
 
@@ -2034,9 +2129,14 @@ def clean_listing_headline(title):
     prefix = _LISTING_DATE_AND_RUBRIC.match(title)
     if prefix:
         remaining = title[prefix.end():].strip()
-        # Reject an apparent rubric if the next word looks like a
-        # grammatical continuation, not the start of a separate headline.
-        if RUBRICS.match(remaining):
+        # This small set is ONLY removed after a full listing date. Without
+        # the date, "Промышленность ..." may be part of a genuine headline.
+        industrial = re.match(
+            r"^(?:Промышленность|Энергетика|Инвестиции|Транспорт)\s+"
+            r"(?=[А-ЯЁ«\"])", remaining, re.I)
+        if industrial:
+            title = remaining[industrial.end():].strip()
+        elif RUBRICS.match(remaining):
             title = remaining
     rubric = RUBRICS.match(title)
     if rubric and title[rubric.end():rubric.end() + 1].isupper():
@@ -2625,7 +2725,7 @@ NEWS_FOREIGN = re.compile(
 # Разговорные и газетные имена регионов, которых нет в словаре для указов
 NEWS_REGION_EXTRA = {
     "Санкт-Петербург": [r"\bпетербург\w*", r"\bпитер[аеу]?\b", r"\bсмольн\w+", r"\bпетербуржц\w*"],
-    "Ленинградская область": [r"\bленобласт\w*", r"\b47-\w+\s+регион", r"\bленинградц\w*", r"\bобластн\w+\s+правительств\w*\s+(?:47|ленобл)"],
+    "Ленинградская область": [r"\bленобласт\w*", r"\b47-\w+\s+регион", r"\bленинградц\w*", r"\bгатчин\w*", r"\bобластн\w+\s+правительств\w*\s+(?:47|ленобл)"],
     "Архангельская область": [r"\bпоморь\w*", r"\bархангелогородц\w*", r"\bсеверодвинск\w*", r"\bняо\b"],
     "Вологодская область": [r"\bвологодчин\w*", r"\bвологжан\w*", r"\bчереповц\w*", r"\bчереповчан\w*"],
     "Калининградская область": [r"\bянтарн\w+\s+кра[йяюе]", r"\bкалининградц\w*"],
@@ -3718,8 +3818,79 @@ def same_regional_sports_chair(a, b):
         return False
 
 
+# Compare visits by who actually arrived AND which named institution was
+# visited, not just the full headline or the publisher's region label.
+_VISIT_PRINCIPAL = re.compile(
+    r"\b(путин\w*|мишустин\w*|матвиенк\w*|володин\w*|"
+    r"патриарх\w*\s+кирилл\w*)\b", re.I)
+_VISIT_LOCATION = re.compile(r"\b(?:в|во|из|под)\s+([А-ЯЁ][а-яё-]{4,})\b")
+_VISIT_GENERIC_WORDS = frozenset({
+    "институт", "университет", "академи", "центр", "правительств",
+    "предприяти", "больниц", "компани", "завод", "посетил", "посещени",
+    "президент", "росси", "владимир", "петербургск", "гатчин",
+    "путин", "мишустин", "матвиенк", "володин", "патриарх", "кирилл",
+})
+
+
+def visit_principal(ev):
+    context = (ev.get("title", "") + " " + first_sentence(
+        ev.get("summary", "") or "", limit=260)).casefold().replace("ё", "е")
+    actors = set()
+    for match in _VISIT_PRINCIPAL.finditer(context):
+        key = match.group(1).split()[0].casefold().replace("ё", "е")
+        actors.add(key[:6])
+    return next(iter(actors)) if len(actors) == 1 else ""
+
+
+def visit_named_institution_terms(ev):
+    title = ev.get("title", "") or ""
+    if not _INSTITUTION_KIND.search(title):
+        return set()
+    return _institution_tokens(title) - _VISIT_GENERIC_WORDS
+
+
+def visit_location_terms(ev):
+    head = (ev.get("title", "") or "") + " " + first_sentence(
+        ev.get("summary", "") or "", limit=260)
+    return {name_stem(m.group(1)).casefold().replace("ё", "е")
+            for m in _VISIT_LOCATION.finditer(head)}
+
+
+def same_named_institution_visit(a, b):
+    """Cross-media duplicate: same visitor, distinctive venue, and 3-day window.
+
+    Publishers may label an institute by its city of registration rather than
+    physical location. Cross-region merging additionally requires shared
+    explicit locality; two unrelated visits to different sites are preserved.
+    """
+    if a.get("type") != "visit" or b.get("type") != "visit":
+        return False
+    actor_a, actor_b = visit_principal(a), visit_principal(b)
+    if not actor_a or actor_a != actor_b:
+        return False
+    ta, tb = visit_named_institution_terms(a), visit_named_institution_terms(b)
+    if len(ta & tb) < 2:
+        return False
+    try:
+        if abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) > 3:
+            return False
+    except (KeyError, ValueError, TypeError):
+        return False
+    if a.get("region") != b.get("region") and not (
+            visit_location_terms(a) & visit_location_terms(b)):
+        return False
+    return True
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    if a.get("type") == b.get("type") == "visit":
+        va, vb = visit_principal(a), visit_principal(b)
+        ia, ib = visit_named_institution_terms(a), visit_named_institution_terms(b)
+        if va and vb and len(ia) >= 2 and len(ib) >= 2:
+            # A president visiting two different institutions is two events,
+            # even though the person/date are shared. No fuzzy fallthrough.
+            return same_named_institution_visit(a, b)
     if same_regional_sports_chair(a, b):
         return True
     # Opening ceremony and start of service are the same transport-line stage,
@@ -4000,7 +4171,12 @@ def event_key(ev):
         # A single organization can win DIFFERENT rankings in one month.
         short = re.sub(r"[^а-яёa-z0-9 ]", "", ev.get("title", "").lower())[:70]
         return f"status:{ev['region']}:{ev['orgs'][0].lower()}:{short}"
-    if ev["type"] in ("visit", "anniversary", "award", "ownership") and ev.get("orgs"):
+    if ev["type"] == "visit":
+        # Date+headline are safer than organization+month: one institution may
+        # receive two separate leaders or visits during the same month.
+        headline = re.sub(r"[^а-яёa-z0-9]+", "-", ev.get("title", "").casefold()).strip("-")[:110]
+        return f"visit:{ev.get('region', '')}:{ev.get('date', '')}:{visit_principal(ev) or 'unknown'}:{headline}"
+    if ev["type"] in ("anniversary", "award", "ownership") and ev.get("orgs"):
         return f"{ev['type']}:{ev['region']}:{ev['orgs'][0].lower()}:{ev['date'][:7]}"
     if person:
         office = appointment_role(ev)

@@ -2,36 +2,48 @@
  "date": "2026-12-22",
  "new": [
   {
-   "type": "obituary",
-   "level": "head",
-   "org_class": "business",
-   "region": "Мурманская область",
-   "title": "Гендиректор Кольской ГМК погиб в ДТП",
-   "summary": "Роман Шаркий ехал из Мончегорска в Заполярный",
-   "link": "https://tass.ru/proisshestviya/28442255",
+   "type": "appointment",
+   "level": "deputy",
+   "org_class": "force",
+   "region": "Псковская область",
+   "title": "Назначен заместитель прокурора Псковской области",
+   "summary": "",
+   "link": "https://epp.genproc.gov.ru/ru/proc_60/mass-media/news/main/e8775595/",
    "date": "2026-12-22",
-   "source": "ТАСС",
-   "source_id": "tass",
+   "source": "Прокуратура Псковской области",
+   "source_id": "genproc_60",
+   "rank": 1,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "launch",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Новгородская область",
+   "title": "Великий Новгород ограничил запуск новогодней пиротехники пятью площадками",
+   "summary": "В Великом Новгороде новогоднюю пиротехнику разрешили запускать только в пяти специально отведенных местах — в одном из парков, на набережной Волхова, у волховского причала и на двух стадионах. Об этом сообщила городская администрация.",
+   "link": "https://www.kommersant.ru/doc/9206076",
+   "date": "2026-12-22",
+   "source": "Коммерсантъ Санкт-Петербург",
+   "source_id": "kommersant_spb",
    "rank": 2,
-   "person": "Гендиректор Кольской",
-   "orgs": [
-    "Кольская ГМК",
-    "Кольской ГМК"
-   ]
+   "person": "Великом Новгороде",
+   "orgs": []
   },
   {
    "type": "appointment",
-   "level": "head",
+   "level": "deputy",
    "org_class": "force",
-   "region": "Вологодская область",
-   "title": "В Арбитражном суде Карелии впервые за два года назначили нового председателя",
-   "summary": "18 декабря к исполнению обязанностей приступил Игорь Чапаев, бывший глава Арбитражного суда Вологодской области.",
-   "link": "https://stolicaonego.ru/news/v-arbitrazhnom-sude-karelii-vpervye-za-dva-goda-naznachili-novogo-predsedatelja/",
+   "region": "Ленинградская область",
+   "title": "Артём Зайцев стал новым зампрокурора Псковской области",
+   "summary": "Приказом Генерального прокурора РФ на должность заместителя прокурора Псковской области назначен старший советник юстиции Артём Зайцев, сообщили ПАИ в пресс-службе областной прокуратуры. Ранее Артём Зайцев проходил службу в прокуратуре Ленинградской области.",
+   "link": "https://informpskov.ru/news/525958.html",
    "date": "2026-12-22",
-   "source": "Столица на Onego",
-   "source_id": "stolicaonego",
+   "source": "ПАИ",
+   "source_id": "informpskov",
    "rank": 3,
-   "person": "Игорь Чапаев",
+   "person": "Артём Зайцев",
    "orgs": []
   },
   {
@@ -39,45 +51,75 @@
    "level": "head",
    "org_class": "podved",
    "region": "Ленинградская область",
-   "title": "Путин посетил филиал Курчатовского института в Ленинградской области",
+   "title": "Путин в Гатчине: он посетил институт ядерной физики",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZG9HbUtSY1RkNnNuYi1RX1ZfYWhjOVFlTFI1WFIyVFU3ZFlGNkM3WVFfZjhEQXFHOVNFZGRfaC10ODB4R1hvNHNBaFRaNU16eUViWlFBbFBKRlh0Y0RuS0tibnpPOXNyNE1fZ2FiYjV2R3JGYUZ4cFFQaEE3TldxbU40QjhuWUVURzJPdWJ0YWFvVjE0aEhHSXVLelhvMV9oNkNXVk9odlgzeFlFeTBnWQ?oc=5",
-   "date": "2026-12-21",
-   "source": "Google Новости · Архангельская область",
-   "source_id": "gnews_arh",
-   "rank": 4,
+   "link": "https://47news.ru/articles/297451/",
+   "date": "2026-12-22",
+   "source": "47news",
+   "source_id": "47news",
+   "rank": 3,
    "person": "",
    "orgs": []
   },
   {
-   "type": "title",
+   "type": "award",
    "level": "head",
-   "org_class": "person",
-   "region": "Республика Карелия",
-   "title": "Директору «Петрозаводскмаш» присвоено звание «Человек года»",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWjczWDcyaGx4bTNTdUFIcVZfLURsS3ptM3ZYSWViNFYwc051ZHRVYUFtVE1TdnhtOE9lR2xVYU5PMlJobEtsVEZEaHowa1RmYVNnekNIRTg0d0FTRGcyT2U1Ym5YMF9sMmpmTXhGNFIybnl6N2tHb1BhSnNlMFhGWUNCSFRiME1VSnluQ1c2QnRpODJoOHc?oc=5",
+   "org_class": "business",
+   "region": "Псковская область",
+   "title": "Сотрудников «Титан-Полимера» наградили в преддверии дня рождения завода",
+   "summary": "На заводе «Титан-Полимер» прошла церемония награждения сотрудников, приуроченная к четвёртой годовщине запуска производства. За профессионализм и личный вклад в развитие предприятия отмечены четыре сотрудника. Почётную грамоту и благодарственные письма вручил генеральный директор завода Борис Табаев, сообщили ПАИ в пресс-службе предприятия. Среди награждённых – представители производственных и тех",
+   "link": "https://informpskov.ru/news/525923.html",
    "date": "2026-12-22",
-   "source": "Google Новости · Республика Карелия",
-   "source_id": "gnews_kar",
-   "rank": 4,
+   "source": "ПАИ",
+   "source_id": "informpskov",
+   "rank": 3,
    "person": "",
    "orgs": [
-    "Петрозаводскмаш"
+    "Титан-Полимер"
    ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Мурманская область",
+   "title": "Алексей Смирников возглавил Арбитражный суд Мурманской области",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1RWUh2Z1VRaGQtLXVsRWQydUJLX0dEeDk3WGpnNTV2RjBPWUlhYW1vdjZyRFlMc3RaYzlscDdhWTBuMDJ6YWpzQXNNdWFvT2JLZkZGQzhzLUs5R3dOemxUQXdHV05qa2xzYzdBTThIRQ?oc=5",
+   "date": "2026-12-19",
+   "source": "Google Новости · Мурманская область",
+   "source_id": "gnews_mur",
+   "rank": 4,
+   "person": "Алексей Смирников",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Республика Карелия",
+   "title": "Новый председатель Арбитражного суда Карелии Чапаев приступил к работе",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaFVaRnV5YjVRMDE4XzV1MWFFbklaM2JfQ3djSzV5RnpuUkl2YWducEVSSDJWbjB5WldWN1dwak8wWjFrejl0WG93OHkyLXpZTmxDQV9iQVhOeTFMQW10d29xTTVTc3I4eXVVS0xyY0Fha0I2c0V6czNyQnB3TmVXeUY5clVHZktYTXloZzJZYU1ZYnVTSEE?oc=5",
+   "date": "2026-12-21",
+   "source": "Google Новости · Вологодская область",
+   "source_id": "gnews_vol",
+   "rank": 4,
+   "person": "",
+   "orgs": []
   }
  ],
  "diagnostics": {
-  "items_received": 3477,
-  "items_fresh": 3179,
-  "detected": 57,
-  "relevance_accepted": 28,
-  "relevance_rejected": 34,
+  "items_received": 3614,
+  "items_fresh": 3346,
+  "detected": 77,
+  "relevance_accepted": 33,
+  "relevance_rejected": 49,
   "region_rejected": 0,
-  "candidates": 28,
+  "candidates": 33,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 20,
-   "foreign_event_geography_overrides_org_dictionary": 8,
+   "missing_regional_event_anchor": 34,
+   "foreign_event_geography_overrides_org_dictionary": 9,
    "invalid_article_url": 4,
    "multi_story_roundup": 1,
    "regional_deputy_appointee_not_identified": 1
@@ -110,13 +152,13 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Первый зампред ЦБ Чистюхин покинет свой пост",
+    "title": "Аксаков в 2027 году покинет пост председателя совета Ассоциации банков России",
     "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Первый зампред Центробанка Чистюхин покинет должность в январе",
-    "source": "РИА Новости"
+    "title": "Мишустин назначил заместителя главы Росавиации",
+    "source": "Ведомости"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -144,24 +186,24 @@
     "source": "47news"
    },
    {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Запуск Харасавэйского месторождения уже дал Ямалу почти тысячу новых рабочих мест.",
+    "source": "Первый Арктический (Telegram)"
+   },
+   {
     "reason": "missing_regional_event_anchor",
-    "title": "Азамат Каримов назначен вице-министром торговли и интеграции",
-    "source": "Google Новости · Санкт-Петербург"
+    "title": "1 ⃣ Путин дал старт промышленной эксплуатации Харасавэйского месторождения",
+    "source": "Первый Арктический (Telegram)"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Назначен новый вице-министр торговли и интеграции Казахстана",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Даурен Омаров возглавил департамент госслужбы Костанайской области",
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
     "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3121,
-  "duplicates": 24,
-  "new_events": 4,
+  "not_detected": 3268,
+  "duplicates": 26,
+  "new_events": 7,
   "sources": [
    {
     "id": "kremlin",
@@ -185,8 +227,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "interfax",
@@ -195,8 +237,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 103",
+    "items": 103
    },
    {
     "id": "vedomosti",
@@ -235,8 +277,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "dp",
@@ -245,8 +287,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 73",
+    "items": 73
    },
    {
     "id": "genproc_78",
@@ -260,8 +302,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lo_zaks",
@@ -270,13 +312,13 @@
    },
    {
     "id": "47news",
-    "status": "html 113",
-    "items": 113
+    "status": "html 114",
+    "items": 114
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -285,23 +327,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 94",
+    "items": 94
    },
    {
     "id": "region29",
-    "status": "html 74",
-    "items": 74
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -310,13 +352,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 3",
+    "items": 3
    },
    {
     "id": "newsvo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "krassever",
@@ -335,13 +377,13 @@
    },
    {
     "id": "klops",
-    "status": "html 26",
-    "items": 26
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 87",
-    "items": 87
+    "status": "rss 113",
+    "items": 113
    },
    {
     "id": "genproc_39",
@@ -360,8 +402,8 @@
    },
    {
     "id": "bport",
-    "status": "html 37",
-    "items": 37
+    "status": "html 35",
+    "items": 35
    },
    {
     "id": "severpost",
@@ -370,8 +412,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "genproc_51",
@@ -380,13 +422,13 @@
    },
    {
     "id": "kar_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "stolicaonego",
-    "status": "html 25",
-    "items": 25
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "genproc_10",
@@ -395,8 +437,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 108",
+    "items": 108
    },
    {
     "id": "informpskov",
@@ -405,8 +447,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_60",
@@ -435,8 +477,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -460,33 +502,33 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "bport_tg",
-    "status": "telegram 17",
-    "items": 17
-   },
-   {
-    "id": "rusever_tg",
-    "status": "telegram 16",
-    "items": 16
-   },
-   {
-    "id": "first_arctic_tg",
-    "status": "telegram 13",
-    "items": 13
-   },
-   {
-    "id": "dp_tg",
     "status": "telegram 20",
     "items": 20
    },
    {
+    "id": "rusever_tg",
+    "status": "telegram 19",
+    "items": 19
+   },
+   {
+    "id": "first_arctic_tg",
+    "status": "telegram 18",
+    "items": 18
+   },
+   {
+    "id": "dp_tg",
+    "status": "telegram 17",
+    "items": 17
+   },
+   {
     "id": "online47_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
@@ -500,8 +542,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "komiinform_tg",
@@ -515,8 +557,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "mchs_10_tg",
@@ -535,23 +577,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_lo",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 51",
+    "items": 51
    },
    {
     "id": "gnews_arh",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "gnews_vol",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_klg",
@@ -560,28 +602,28 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_kar",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_psk",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 27",
-    "items": 27
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_nov",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "rosbalt",

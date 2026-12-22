@@ -1,5 +1,22 @@
 [
  {
+  "type": "title",
+  "level": "head",
+  "org_class": "person",
+  "region": "Республика Карелия",
+  "title": "Директору «Петрозаводскмаш» присвоено звание «Человек года»",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWjczWDcyaGx4bTNTdUFIcVZfLURsS3ptM3ZYSWViNFYwc051ZHRVYUFtVE1TdnhtOE9lR2xVYU5PMlJobEtsVEZEaHowa1RmYVNnekNIRTg0d0FTRGcyT2U1Ym5YMF9sMmpmTXhGNFIybnl6N2tHb1BhSnNlMFhGWUNCSFRiME1VSnluQ1c2QnRpODJoOHc?oc=5",
+  "date": "2026-12-22",
+  "source": "Google Новости · Республика Карелия",
+  "source_id": "gnews_kar",
+  "rank": 4,
+  "person": "",
+  "orgs": [
+   "Петрозаводскмаш"
+  ]
+ },
+ {
   "type": "status",
   "level": "head",
   "org_class": "business",
@@ -15,6 +32,39 @@
   "orgs": [
    "Трансвит"
   ]
+ },
+ {
+  "type": "obituary",
+  "level": "head",
+  "org_class": "business",
+  "region": "Мурманская область",
+  "title": "Гендиректор Кольской ГМК погиб в ДТП",
+  "summary": "Роман Шаркий ехал из Мончегорска в Заполярный",
+  "link": "https://tass.ru/proisshestviya/28442255",
+  "date": "2026-12-22",
+  "source": "ТАСС",
+  "source_id": "tass",
+  "rank": 2,
+  "person": "Гендиректор Кольской",
+  "orgs": [
+   "Кольская ГМК",
+   "Кольской ГМК"
+  ]
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "force",
+  "region": "Вологодская область",
+  "title": "В Арбитражном суде Карелии впервые за два года назначили нового председателя",
+  "summary": "18 декабря к исполнению обязанностей приступил Игорь Чапаев, бывший глава Арбитражного суда Вологодской области.",
+  "link": "https://stolicaonego.ru/news/v-arbitrazhnom-sude-karelii-vpervye-za-dva-goda-naznachili-novogo-predsedatelja/",
+  "date": "2026-12-22",
+  "source": "Столица на Onego",
+  "source_id": "stolicaonego",
+  "rank": 3,
+  "person": "Игорь Чапаев",
+  "orgs": []
  },
  {
   "type": "visit",
@@ -86,14 +136,14 @@
   "level": "head",
   "org_class": "force",
   "region": "Республика Карелия",
-  "title": "Новый председатель Арбитражного суда Карелии Чапаев приступил к работе",
+  "title": "Игорь Чапаев возглавил Арбитражный суд Карелии",
   "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaFVaRnV5YjVRMDE4XzV1MWFFbklaM2JfQ3djSzV5RnpuUkl2YWducEVSSDJWbjB5WldWN1dwak8wWjFrejl0WG93OHkyLXpZTmxDQV9iQVhOeTFMQW10d29xTTVTc3I4eXVVS0xyY0Fha0I2c0V6czNyQnB3TmVXeUY5clVHZktYTXloZzJZYU1ZYnVTSEE?oc=5",
+  "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSWdWYkVBaV9ZSlRIU3JJYTkzRWRRZlNEVkJLSGVvZ01ZVmZSS0xRc3pIbWU4YVNiby1YRFRGcEEyT0RnZDJyY2Qtek5KekZHQ0FpdHBXSkNlallRQy1aV0VqaUhMZmU4QXV0YVEtNjctY1hrdy1Ea0cwUmQxRDNKX1c4UQ?oc=5",
   "date": "2026-12-21",
   "source": "Google Новости · Вологодская область",
   "source_id": "gnews_vol",
   "rank": 4,
-  "person": "",
+  "person": "Игорь Чапаев",
   "orgs": []
  },
  {
@@ -112,6 +162,21 @@
   "orgs": [
    "Акрон"
   ]
+ },
+ {
+  "type": "visit",
+  "level": "head",
+  "org_class": "podved",
+  "region": "Ленинградская область",
+  "title": "Путин посетил филиал Курчатовского института в Ленинградской области",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZG9HbUtSY1RkNnNuYi1RX1ZfYWhjOVFlTFI1WFIyVFU3ZFlGNkM3WVFfZjhEQXFHOVNFZGRfaC10ODB4R1hvNHNBaFRaNU16eUViWlFBbFBKRlh0Y0RuS0tibnpPOXNyNE1fZ2FiYjV2R3JGYUZ4cFFQaEE3TldxbU40QjhuWUVURzJPdWJ0YWFvVjE0aEhHSXVLelhvMV9oNkNXVk9odlgzeFlFeTBnWQ?oc=5",
+  "date": "2026-12-21",
+  "source": "Google Новости · Архангельская область",
+  "source_id": "gnews_arh",
+  "rank": 4,
+  "person": "",
+  "orgs": []
  },
  {
   "type": "visit",

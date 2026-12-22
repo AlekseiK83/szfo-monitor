@@ -1921,6 +1921,128 @@ def appointment_target_organization_region(title, detection):
     return next(iter(mentioned)) if len(mentioned) == 1 else None
 
 
+# A transfer between regional arbitration courts is a personnel decision
+# about the NEW court, not the former court in an accompanying biography.
+# Example: «В Арбитражном суде Карелии ... назначили председателя»;
+# «бывший глава Арбитражного суда Вологодской области» is context only.
+_ARBITRATION_COURT_TARGET = re.compile(
+    r"\bарбитражн\w*\s+суд\w*\s+"
+    r"((?:Республик\w+\s+[А-ЯЁа-яё-]+)|"
+    r"(?:[А-ЯЁа-яё-]+\s+област\w*)|"
+    r"Карели\w*|Коми|Санкт-Петербурга|Петербурга)\b", re.I)
+_ARBITRATION_CHAIR_ROLE = re.compile(
+    r"\b(?:председател\w*|возглавил[аи]?|возглавит|"
+    r"глав[аыуой]\s+суд\w*|руководител\w*\s+суд\w*)\b", re.I)
+_ARBITRATION_DEPUTY_ROLE = re.compile(
+    r"\b(?:заместител\w*\s+председател\w*|зампред\w*)\b", re.I)
+_ARBITRATION_OLD_COURT = re.compile(
+    r"(?:бывш\w*|экс[- ]|ранее\s+возглавля\w*|прежн\w*)"
+    r"[^.!?;,]{0,65}$", re.I)
+_COURT_SURNAME_ACTION = re.compile(
+    r"\b([А-ЯЁ][а-яё-]{4,})\s+(?:вступил[аи]?\s+в\s+должност|"
+    r"приступил[аи]?\s+к\s+исполнению|возглавил[аи]?)\b")
+_COURT_NONPERSON_SURNAMES = {
+    'суд', 'суда', 'арбитражный', 'арбитражного', 'председатель',
+    'руководитель', 'карелии', 'вологодской', 'коми', 'новый', 'нового',
+}
+COURT_CHAIR_REPEAT_DAYS = 45
+
+
+def arbitration_chair_target_region(title):
+    """Region of the new arbitration-court chair, based on the target court.
+
+    Use the *headline* rather than a lead with biographical former positions.
+    Among two courts prefer the one not modified by «бывший / экс»; when
+    an appointment verb separates them, prefer the court after that verb.
+    """
+    title = normalize(title or '')
+    if not _ARBITRATION_CHAIR_ROLE.search(title):
+        return None
+    options = []
+    for match in _ARBITRATION_COURT_TARGET.finditer(title):
+        region = news_region(match.group(1))
+        if not region:
+            continue
+        preceding = title[max(0, match.start()-85):match.start()]
+        if _ARBITRATION_OLD_COURT.search(preceding):
+            continue
+        action_before = bool(re.search(
+            r"\b(?:назнач\w*|возглавил[аи]?|вступил[аи]?|приступил[аи]?)\b",
+            title[:match.start()], re.I))
+        options.append((int(action_before), match.start(), region))
+    if not options:
+        return None
+    # A later target following the action is preferable to a former employer.
+    return max(options, key=lambda row: (row[0], row[1]))[2]
+
+
+def arbitration_chair_surnames(ev):
+    """Names of chair appointees, not names of reporters or appointing VIPs."""
+    names = set()
+    person = ev.get('person', '') or ''
+    for _first, family in name_pairs(person):
+        names.add(family)
+    # The lead often names the chair when an otherwise generic headline does not.
+    # Use normal name extraction only in the opening sentence, avoiding long bio.
+    if not names:
+        lead = first_sentence(ev.get('summary', '') or '', limit=320)
+        for _first, family in name_pairs(lead):
+            names.add(family)
+    if not names:
+        for match in _COURT_SURNAME_ACTION.finditer(ev.get('title', '') or ''):
+            candidate = match.group(1).casefold().replace('ё', 'е')
+            if candidate not in _COURT_NONPERSON_SURNAMES:
+                names.add(name_stem(candidate))
+    return names
+
+
+def arbitration_chair_identity(ev):
+    """Only a regional arbitration-court *chair* appointment, never deputies."""
+    if ev.get('type') != 'appointment' or ev.get('level') == 'deputy':
+        return ''
+    title = ev.get('title', '') or ''
+    if (_ARBITRATION_DEPUTY_ROLE.search(title)
+            or not _ARBITRATION_CHAIR_ROLE.search(title)):
+        return ''
+    region = arbitration_chair_target_region(title)
+    if not region:
+        return ''
+    names = arbitration_chair_surnames(ev)
+    if len(names) != 1:
+        return ''
+    return f"courtchair:arbitration:{region}:{next(iter(names))}"
+
+
+def same_arbitration_chair_appointment(a, b):
+    """Merge a decree and later taking office, without merging other judges.
+
+    A named person can recur weeks later on the same posting; a genuinely
+    different person's appointment must not be merged under a position-only key.
+    Unnamed reports match only in a short window with no contradictions.
+    """
+    if a.get('type') != 'appointment' or b.get('type') != 'appointment':
+        return False
+    if a.get('level') == 'deputy' or b.get('level') == 'deputy':
+        return False
+    if (_ARBITRATION_DEPUTY_ROLE.search(a.get('title', ''))
+            or _ARBITRATION_DEPUTY_ROLE.search(b.get('title', ''))):
+        return False
+    ta = arbitration_chair_target_region(a.get('title', ''))
+    tb = arbitration_chair_target_region(b.get('title', ''))
+    if not ta or ta != tb:
+        return False
+    try:
+        gap = abs((date.fromisoformat(a['date']) - date.fromisoformat(b['date'])).days)
+    except (KeyError, TypeError, ValueError):
+        return False
+    if gap > COURT_CHAIR_REPEAT_DAYS:
+        return False
+    sa, sb = arbitration_chair_surnames(a), arbitration_chair_surnames(b)
+    if sa and sb:
+        return bool(len(sa) == len(sb) == 1 and sa == sb)
+    return gap <= 3 and not (sa and sb and sa != sb)
+
+
 # Give the *physical site* of a visit precedence over adjectival names of
 # organizations (e.g. «Петербургский институт», located in Gatchina).
 _VISIT_VENUE_IN_CITY = re.compile(
@@ -1937,6 +2059,10 @@ def event_region(source, title, summary, detection):
                 return physical_region
     if detection["type"] == "workforce":
         return staffing_region_for_story(title, summary)
+    if detection["type"] == "appointment":
+        court_region = arbitration_chair_target_region(title)
+        if court_region:
+            return court_region
     target_region = appointment_target_organization_region(title, detection)
     if target_region:
         return target_region
@@ -3884,6 +4010,12 @@ def same_named_institution_visit(a, b):
 
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    # The appointment decree and a later taking-office report are one decision,
+    # irrespective of publication date within 45 days or a former job's region.
+    if (arbitration_chair_target_region(a.get('title', ''))
+            and arbitration_chair_target_region(b.get('title', ''))
+            and a.get('type') == b.get('type') == 'appointment'):
+        return same_arbitration_chair_appointment(a, b)
     if a.get("type") == b.get("type") == "visit":
         va, vb = visit_principal(a), visit_principal(b)
         ia, ib = visit_named_institution_terms(a), visit_named_institution_terms(b)
@@ -4072,6 +4204,15 @@ def blocked_by_seen(keys, seen, today):
     for k in keys:
         if k not in seen:
             continue
+        if k.startswith("courtchair:"):
+            # Archive retains events longer than this dedup horizon; never
+            # suppress a genuinely new appointment indefinitely on rebuild.
+            try:
+                if abs((today - date.fromisoformat(seen[k])).days) <= COURT_CHAIR_REPEAT_DAYS:
+                    return True
+            except (TypeError, ValueError):
+                return True
+            continue
         if k.startswith("honorary_citizen:"):
             try:
                 if abs((today - date.fromisoformat(seen[k])).days) <= HONOR_REPEAT_DAYS:
@@ -4099,6 +4240,9 @@ def blocked_by_seen(keys, seen, today):
 
 
 def event_keys(ev):
+    chair_id = arbitration_chair_identity(ev)
+    if chair_id:
+        return [chair_id]
     sk_id = regional_skr_chief_identity(ev)
     if sk_id:
         return [sk_id]
@@ -4134,6 +4278,9 @@ def event_keys(ev):
 
 
 def event_key(ev):
+    chair_id = arbitration_chair_identity(ev)
+    if chair_id:
+        return chair_id
     sk_id = regional_skr_chief_identity(ev)
     if sk_id:
         return sk_id
@@ -4424,7 +4571,10 @@ def run(today=None, verbose=True):
     skr_cut = (today - timedelta(days=21)).isoformat()
     transport_cut = (today - timedelta(days=7)).isoformat()
     sports_chair_cut = (today - timedelta(days=7)).isoformat()
+    court_chair_cut = (today - timedelta(days=COURT_CHAIR_REPEAT_DAYS)).isoformat()
     recent = [e for e in events if e.get("date", "") >= recent_cut or (
+        e.get("date", "") >= court_chair_cut and arbitration_chair_target_region(e.get("title", ""))
+    ) or (
         e.get("date", "") >= sports_chair_cut and regional_sports_chair_surname(e)
     ) or (
         e.get("date", "") >= transport_cut and transport_stage_identity(e)

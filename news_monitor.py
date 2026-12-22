@@ -58,6 +58,8 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
+QUALITY_POLICY_VERSION = "2026-12-22-identity-gate-v1"
+
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
 FRESH_DAYS = 4               # новости старше не берём (ленты дают историю)
@@ -1315,6 +1317,170 @@ def visibly_truncated_headline(title):
     return len(title) >= 35 and bool(_TRAILING_PREPOSITION.search(title))
 
 
+# A nominal "launch" governed by a restriction is not a completed project.
+_LAUNCH_REGULATION = re.compile(
+    r"\b(?:огранич\w*|запрет\w*|разреш\w*|регламентир\w*|согласова\w*|"
+    r"определ\w*|утверд\w*|выдел\w*)\b[^.!?;]{0,110}\b"
+    r"(?:запуск\w*|пуск\w*|мест\w*\s+для\s+запуска|площад\w*\s+для\s+запуска)\b|"
+    r"\b(?:запуск\w*|пуск\w*)\b[^.!?;]{0,90}\b"
+    r"(?:огранич\w*|запрет\w*|разреш\w*|допускается|регламентир\w*)\b", re.I)
+_SEASONAL_FIREWORKS = re.compile(
+    r"\b(?:запуск\w*|пуск\w*|запуст\w*)\s+(?:(?:новогодн\w*|праздничн\w*|"
+    r"бытов\w*)\s+){0,2}(?:пиротехник\w*|фейерверк\w*|салют\w*)\b|"
+    r"\b(?:пиротехник\w*|фейерверк\w*|салют\w*)\b[^.!?;]{0,65}\b"
+    r"(?:запрещ\w*|разреш\w*|огранич\w*|запуст\w*)\b", re.I)
+# Keep this conservative: do not discard a genuine industrial opening merely
+# because the plant manufactures pyrotechnics or a permit is also mentioned.
+def headline_scope_rejection(title, summary=""):
+    title = normalize(title or "")
+    if _SEASONAL_FIREWORKS.search(title):
+        return "seasonal_fireworks_not_significant_project"
+    if _LAUNCH_REGULATION.search(title) and not ACTUAL_LAUNCH_HEADLINE.search(title):
+        return "launch_regulation_not_commissioning"
+    return ""
+
+
+# Regional prosecutor offices: the office, not the publisher or the former job,
+# owns both the region and the identity of the appointment.
+_PROSECUTOR_DEPUTY = (
+    r"(?P<first>перв\w*\s+)?(?:заместител\w*\s+прокурор\w*|"
+    r"зам\.?\s*прокурор\w*)")
+_PROSECUTOR_REGION = (
+    r"(?P<region>[А-ЯЁа-яё-]+\s+област\w*|"
+    r"Республик\w*\s+[А-ЯЁа-яё-]+|Карели\w*|Коми|Санкт-Петербурга|Петербурга|"
+    r"Ненецк\w*\s+автономн\w*\s+округ\w*)")
+_PROSECUTOR_TARGET = re.compile(r"\b" + _PROSECUTOR_DEPUTY + r"\s+" + _PROSECUTOR_REGION + r"\b", re.I)
+_PROSECUTOR_DECISION = re.compile(
+    r"\b(?:назначен[аоы]?|назначил[аи]?|назначили|утвержд[её]н[аы]?|"
+    r"стал[аи]?\s+(?:нов\w*\s+)?|вступил[аи]?\s+в\s+должност\w*|"
+    r"приступил[аи]?\s+к\s+(?:работе|исполнению))\b", re.I)
+_PROSECUTOR_PASSIVE_AFTER = re.compile(
+    r"\b(?:назначен[аоы]?|утвержд[её]н[аы]?|вступил[аи]?\s+в\s+должност\w*|"
+    r"приступил[аи]?\s+к\s+(?:работе|исполнению))\b", re.I)
+_PROSECUTOR_OLD = re.compile(r"(?:\bбывш\w*|\bэкс[- ]|\bранее)\s*[^.!?;,]{0,30}$", re.I)
+PROSECUTOR_REPEAT_DAYS = 21
+VISIT_REPEAT_DAYS = 3
+
+
+def prosecutor_deputy_target(title):
+    """Explicit regional deputy prosecutor posting, excluding former jobs/actors."""
+    title = normalize(title or "")
+    targets = set()
+    for role in _PROSECUTOR_TARGET.finditer(title):
+        before, after = title[:role.start()], title[role.end():]
+        if _PROSECUTOR_OLD.search(before[-55:]):
+            continue
+        if not (_PROSECUTOR_DECISION.search(before[-120:])
+                or _PROSECUTOR_PASSIVE_AFTER.search(after[:100])):
+            continue
+        # A different target after a former/current deputy acting as the
+        # appointing official is not an appointment TO this deputy post.
+        if re.search(r"\b(?:назначил[аи]?|назначили|утвердил[аи]?)\b", after[:90], re.I):
+            continue
+        region = news_region(role.group("region"))
+        if region:
+            targets.add((region, "first" if role.group("first") else "deputy"))
+    return next(iter(targets)) if len(targets) == 1 else None
+
+
+_OFFICE_NAME_TOKEN = r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁ][а-яё]+)?"
+_OFFICE_NAME_RUN = re.compile(r"(?:\b" + _OFFICE_NAME_TOKEN + r"\s*){2,}")
+_OFFICE_PATRONYMIC = re.compile(r"(?:вич|вна|чна|ич)(?:а|у|ем|ей|е|и)?$", re.I)
+# NAME_STOP is defined later in this module. These are additional terms
+# encountered in appointment press releases, not names.
+_OFFICE_RELEASE_WORDS = {"приказом", "указом", "генерального", "генеральный",
+                         "генпрокурор", "зампрокурора", "прокуратура",
+                         "заслуженный", "советник", "юстиции"}
+
+
+def _office_name_edge(text, tail=False):
+    """Name next to a decision verb; multi-word official names are not a person."""
+    text = text.strip(" ,:—-")
+    runs = list(_OFFICE_NAME_RUN.finditer(text))
+    if not runs:
+        return None
+    run = runs[-1] if tail else runs[0]
+    if (tail and text[run.end():].strip()) or (not tail and text[:run.start()].strip()):
+        return None
+    words = run.group(0).split()
+    for count in (3, 2):
+        if len(words) < count:
+            continue
+        chunk = words[-count:] if tail else words[:count]
+        if any(w.casefold().replace("ё", "е") in (NAME_STOP | _OFFICE_RELEASE_WORDS)
+               or name_stem(w) in APPOINTERS for w in chunk):
+            continue
+        if count == 3:
+            if _OFFICE_PATRONYMIC.search(chunk[1]):       # Имя Отчество Фамилия
+                first, family = chunk[0], chunk[2]
+            elif _OFFICE_PATRONYMIC.search(chunk[2]):     # Фамилия Имя Отчество
+                first, family = chunk[1], chunk[0]
+            else:
+                continue
+        else:
+            if any(_OFFICE_PATRONYMIC.search(w) for w in chunk):
+                continue
+            first, family = chunk
+        if len(first) < 3 or len(family) < 4:
+            continue
+        # At least four letters to distinguish e.g. Артём and Артур.
+        return first.casefold().replace("ё", "е")[:4], name_stem(family)
+    return None
+
+
+def prosecutor_deputy_names(title, summary=""):
+    """Identify a named appointee adjacent to the action, not the appointing VIP.
+
+    Accept first/last, first/patronymic/last, and official last/first/patronymic.
+    Named headlines win over biographical content in the summary.
+    """
+    title_target = prosecutor_deputy_target(title)
+    for text in (normalize(title or ""), first_sentence(normalize(summary or ""), limit=360)):
+        local_target = prosecutor_deputy_target(text)
+        if not local_target:
+            # The official headline supplies the region and the lead supplies
+            # the full name and the same role, without repeating its region.
+            # Do not accept a different explicit target or a former job.
+            if (not title_target or _PROSECUTOR_TARGET.search(text)
+                    or not re.search(r"\b" + _PROSECUTOR_DEPUTY + r"\b", text, re.I)
+                    or _PROSECUTOR_OLD.search(text[:max(0, text.lower().find("прокурор"))])):
+                continue
+        elif title_target and local_target != title_target:
+            continue
+        names = set()
+        for action in _PROSECUTOR_DECISION.finditer(text):
+            before, after = text[:action.start()], text[action.end():]
+            if not re.match(r"назначил[аи]?\b|назначили\b", action.group(0), re.I):
+                candidate = _office_name_edge(before, tail=True)
+                if candidate:
+                    names.add(candidate)
+                    continue
+            # «назначил Артёма Зайцева», «назначен Зайцев Артём ...»
+            candidate = _office_name_edge(after)
+            if candidate:
+                names.add(candidate)
+            else:
+                target = _PROSECUTOR_TARGET.search(after)
+                if target:
+                    candidate = _office_name_edge(after[target.end():])
+                    if candidate:
+                        names.add(candidate)
+        if names:
+            return names if len(names) == 1 else set()
+    return set()
+
+
+def prosecutor_deputy_identity(ev):
+    if ev.get("type") != "appointment":
+        return ""
+    target = prosecutor_deputy_target(ev.get("title", ""))
+    names = prosecutor_deputy_names(ev.get("title", ""), ev.get("summary", ""))
+    if not target or len(names) != 1:
+        return ""
+    first, family = next(iter(names))
+    return f"prosecutor_deputy:{target[0]}:{target[1]}:{first}:{family}"
+
+
 def detect_all(title, summary, organizations):
     title, summary = split_editorial_headline(title, summary)
     if (unfulfilled_dismissal_demand(title) or speculative_office_story(title)
@@ -1326,7 +1492,7 @@ def detect_all(title, summary, organizations):
     if (PERSONAL_FAMILY_TITLE.search(title or "")
             and not (APPOINT_VERB.search(title or "") and POSITION.search(title or ""))):
         return None
-    if routine_sports_result(title, summary):
+    if routine_sports_result(title, summary) or headline_scope_rejection(title, summary):
         return None
     # Подтверждённое процессуальное событие о должностном лице сохраняем.
     proceeding = detect_proceedings(title, summary)
@@ -1334,6 +1500,11 @@ def detect_all(title, summary, organizations):
         return proceeding
     if bankruptcy_administrator_appointment(title, summary):
         return None
+    if (prosecutor_deputy_target(title) and not UNCERTAIN.search(title)
+            and not unconfirmed_personnel_headline(title, summary)
+            and not nonpersonnel_penalty_appointment(title)):
+        return {"type": "appointment", "level": "deputy", "org_class": "force",
+                "orgs": find_org_names(title, organizations)}
     if national_rector_award(title):
         return {"type": "award", "level": "head", "org_class": "podved",
                 "orgs": find_org_names(title, organizations)}
@@ -1821,6 +1992,14 @@ def routine_exhibition_opening(title, summary=""):
 
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
+    scope_reason = headline_scope_rejection(title, summary)
+    if scope_reason:
+        return False, scope_reason
+    if (detection.get("type") == "appointment" and prosecutor_deputy_target(title)
+            and not prosecutor_deputy_names(title, summary)):
+        # Multiple deputy posts exist. A nameless report is insufficient to
+        # assert a separate new appointment; wait for an identified appointee.
+        return False, "regional_prosecutor_deputy_appointee_not_identified"
     if scheduled_court_hearing_only(title):
         return False, "court_hearing_schedule_not_office_appointment"
     if routine_animal_obituary(title):
@@ -1875,6 +2054,10 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "product_assortment_not_new_industrial_facility"
     if detection["type"] == "launch" and minor_greenhouse_launch(title, summary):
         return False, "greenhouse_without_major_investment_or_scale"
+    if detection["type"] == "appointment" and prosecutor_deputy_target(title):
+        # The explicitly identified new regional post is the local anchor.
+        # A former office in the biography cannot negate it.
+        return True, "confirmed_regional_prosecutor_deputy"
     if detection["type"] not in ("workforce", "proceeding") and outside_szfo_event_focus(
             title, summary, source, detection.get("orgs", ()), detection["type"]):
         return False, "foreign_event_geography_overrides_org_dictionary"
@@ -1940,7 +2123,7 @@ _ARBITRATION_OLD_COURT = re.compile(
     r"[^.!?;,]{0,65}$", re.I)
 _COURT_SURNAME_ACTION = re.compile(
     r"\b([А-ЯЁ][а-яё-]{4,})\s+(?:вступил[аи]?\s+в\s+должност|"
-    r"приступил[аи]?\s+к\s+исполнению|возглавил[аи]?)\b")
+    r"приступил[аи]?\s+к\s+(?:исполнению|работе)|возглавил[аи]?)\b")
 _COURT_NONPERSON_SURNAMES = {
     'суд', 'суда', 'арбитражный', 'арбитражного', 'председатель',
     'руководитель', 'карелии', 'вологодской', 'коми', 'новый', 'нового',
@@ -1978,22 +2161,26 @@ def arbitration_chair_target_region(title):
 
 def arbitration_chair_surnames(ev):
     """Names of chair appointees, not names of reporters or appointing VIPs."""
-    names = set()
-    person = ev.get('person', '') or ''
-    for _first, family in name_pairs(person):
-        names.add(family)
-    # The lead often names the chair when an otherwise generic headline does not.
-    # Use normal name extraction only in the opening sentence, avoiding long bio.
-    if not names:
-        lead = first_sentence(ev.get('summary', '') or '', limit=320)
-        for _first, family in name_pairs(lead):
-            names.add(family)
-    if not names:
-        for match in _COURT_SURNAME_ACTION.finditer(ev.get('title', '') or ''):
-            candidate = match.group(1).casefold().replace('ё', 'е')
-            if candidate not in _COURT_NONPERSON_SURNAMES:
-                names.add(name_stem(candidate))
-    return names
+    title = ev.get('title', '') or ''
+    names = {family for _first, family in name_pairs(title)}
+    if len(names) == 1:
+        return names
+    direct = set()
+    for match in _COURT_SURNAME_ACTION.finditer(title):
+        candidate = match.group(1).casefold().replace('ё', 'е')
+        if candidate not in _COURT_NONPERSON_SURNAMES:
+            direct.add(name_stem(candidate))
+    if len(direct) == 1:
+        return direct
+    # A nameless headline can be resolved by the lead. A historical metadata
+    # person may refer to the preceding office or an appointing official.
+    lead = first_sentence(ev.get('summary', '') or '', limit=320)
+    names = {family for _first, family in name_pairs(lead)}
+    if len(names) == 1:
+        return names
+    if names:
+        return names
+    return {family for _first, family in name_pairs(ev.get('person', '') or '')}
 
 
 def arbitration_chair_identity(ev):
@@ -2052,6 +2239,8 @@ _VISIT_VENUE_IN_CITY = re.compile(
 
 def event_region(source, title, summary, detection):
     if detection["type"] == "visit":
+        if visit_canonical_site({"title": title}) == "pnpi:gatchina":
+            return "Ленинградская область"
         venue_context = title + " " + first_sentence(summary or "", limit=300)
         for match in _VISIT_VENUE_IN_CITY.finditer(venue_context):
             physical_region = news_region(match.group(1))
@@ -2060,6 +2249,9 @@ def event_region(source, title, summary, detection):
     if detection["type"] == "workforce":
         return staffing_region_for_story(title, summary)
     if detection["type"] == "appointment":
+        prosecutor_target = prosecutor_deputy_target(title)
+        if prosecutor_target:
+            return prosecutor_target[0]
         court_region = arbitration_chair_target_region(title)
         if court_region:
             return court_region
@@ -3998,17 +4190,31 @@ _PNPI_GATCHINA_GEO = re.compile(
     r"\b(?:Гатчин\w*|Ленинградск\w*\s+област\w*)\b", re.I)
 
 
-def visit_canonical_site(ev):
-    """Resolve a *specific venue* from the headline, never from background text.
+_PNPI_VISIT_ACTION = re.compile(
+    r"\b(?:посетил\w*|посещени\w*|побывал\w*|визит\w*|осмотрел\w*)\b", re.I)
+_PNPI_NUCLEAR_INSTITUTE = re.compile(r"\bинститут\w*\s+ядерн\w*\s+физик\w*", re.I)
+_PNPI_VISIT_FILLER = re.compile(
+    r"^\s*(?:(?:в|на|к|по|расположенн\w*|находящ\w*|"
+    r"Гатчин\w*|Ленинградск\w*|област\w*|научн\w*|исследовательск\w*)\s+)*$",
+    re.I)
 
-    The second title may omit the visitor; actor identification still uses its
-    short summary. Avoid merging an unrelated meeting with the parent institute.
-    """
+
+def visit_canonical_site(ev):
+    """Specific visited venue, not every mention of the parent or the institute."""
     title = normalize(ev.get("title", "") or "")
-    if _PNPI_NAMED_SITE.search(title):
-        return "pnpi:gatchina"
-    if _PNPI_PARENT_BRANCH.search(title) and _PNPI_GATCHINA_GEO.search(title):
-        return "pnpi:gatchina"
+    sites = list(_PNPI_NAMED_SITE.finditer(title))
+    if re.search(r"\bГатчин\w*\b", title, re.I):
+        sites += list(_PNPI_NUCLEAR_INSTITUTE.finditer(title))
+    if _PNPI_GATCHINA_GEO.search(title):
+        sites += list(_PNPI_PARENT_BRANCH.finditer(title))
+    for action in _PNPI_VISIT_ACTION.finditer(title):
+        for site in sites:
+            between = title[action.end():site.start()] if action.end() <= site.start() else None
+            if between is not None and _PNPI_VISIT_FILLER.fullmatch(between):
+                return "pnpi:gatchina"
+            # Inversion: «ПИЯФ посетил Путин».
+            if site.end() <= action.start() and not title[site.end():action.start()].strip():
+                return "pnpi:gatchina"
     return ""
 
 
@@ -4051,8 +4257,57 @@ def same_named_institution_visit(a, b):
     return True
 
 
+def canonical_visit_identity(ev):
+    if ev.get("type") != "visit" or ev.get("region") != "Ленинградская область":
+        return ""
+    site, person = visit_canonical_site(ev), visit_principal(ev)
+    return f"visit_site:{site}:{person}" if site and person else ""
+
+
+def semantic_window(key):
+    """Single policy for canonical keys in archive and seen; None = legacy key."""
+    if key.startswith("visit_site:"):
+        return VISIT_REPEAT_DAYS
+    if key.startswith("prosecutor_deputy:"):
+        return PROSECUTOR_REPEAT_DAYS
+    if key.startswith("courtchair:"):
+        return COURT_CHAIR_REPEAT_DAYS
+    return None
+
+
+def same_dated_identity(a, b, key_a, key_b):
+    if not key_a or key_a != key_b:
+        return False
+    window = semantic_window(key_a)
+    if window is None:
+        return False
+    try:
+        return abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) <= window
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def publication_match(a, b, legacy_keys=True):
+    """One comparison for rebuild, run and URL audit.
+
+    For typed canonical events, respect role/person/site AND date window.
+    Never let the old generic key intersection bypass a negative semantic
+    comparison. Other categories retain the established matching policy.
+    """
+    ka, kb = set(event_keys(a)), set(event_keys(b))
+    if any(semantic_window(k) is not None for k in ka | kb):
+        return similar(a, b)
+    return similar(a, b) or (legacy_keys and bool(ka & kb))
+
+
 def similar(a, b):
     """Дедупликация с учётом сущности и стадии, а не идентичности заголовков."""
+    prosecution_a = prosecutor_deputy_target(a.get("title", "")) if a.get("type") == "appointment" else None
+    prosecution_b = prosecutor_deputy_target(b.get("title", "")) if b.get("type") == "appointment" else None
+    if prosecution_a or prosecution_b:
+        # Different deputies / first deputy / prosecutor / department roles
+        # must never fall through to generic person or position matching.
+        return same_dated_identity(a, b, prosecutor_deputy_identity(a), prosecutor_deputy_identity(b))
     # The appointment decree and a later taking-office report are one decision,
     # irrespective of publication date within 45 days or a former job's region.
     if (arbitration_chair_target_region(a.get('title', ''))
@@ -4251,11 +4506,10 @@ def blocked_by_seen(keys, seen, today):
     for k in keys:
         if k not in seen:
             continue
-        if k.startswith("courtchair:"):
-            # Archive retains events longer than this dedup horizon; never
-            # suppress a genuinely new appointment indefinitely on rebuild.
+        window = semantic_window(k)
+        if window is not None:
             try:
-                if abs((today - date.fromisoformat(seen[k])).days) <= COURT_CHAIR_REPEAT_DAYS:
+                if abs((today - date.fromisoformat(seen[k])).days) <= window:
                     return True
             except (TypeError, ValueError):
                 return True
@@ -4287,6 +4541,9 @@ def blocked_by_seen(keys, seen, today):
 
 
 def event_keys(ev):
+    typed_id = prosecutor_deputy_identity(ev) or canonical_visit_identity(ev)
+    if typed_id:
+        return [typed_id]
     chair_id = arbitration_chair_identity(ev)
     if chair_id:
         return [chair_id]
@@ -4325,6 +4582,9 @@ def event_keys(ev):
 
 
 def event_key(ev):
+    deputy_id = prosecutor_deputy_identity(ev)
+    if deputy_id:
+        return deputy_id
     chair_id = arbitration_chair_identity(ev)
     if chair_id:
         return chair_id
@@ -4461,7 +4721,16 @@ def reconcile(events, cfg):
             continue
         ev["region"] = region
         keys = event_keys(ev)
-        if blocked_by_seen(keys, seen, date.fromisoformat(ev["date"])) or any(similar(ev, e) for e in kept):
+        match = next((e for e in kept if publication_match(ev, e, legacy_keys=False)), None)
+        if match is not None:
+            if any(semantic_window(k) is not None for k in keys):
+                match["date"] = min(match["date"], ev["date"])
+                for k in event_keys(match):
+                    seen[k] = match["date"]
+                for k in keys:
+                    seen[k] = match["date"]
+            continue
+        if blocked_by_seen(keys, seen, date.fromisoformat(ev["date"])):
             continue
         for k in keys:
             seen[k] = ev["date"]
@@ -4524,7 +4793,7 @@ def run(today=None, verbose=True):
 
     candidates, statuses = [], []
     trace_for_candidate = {}
-    diagnostics = {"items_received": 0, "items_fresh": 0, "detected": 0, "relevance_accepted": 0, "relevance_rejected": 0, "region_rejected": 0, "candidates": 0, "rejection_reasons": {}, "rejected_examples": [], "not_detected": 0, "duplicates": 0}
+    diagnostics = {"quality_policy": QUALITY_POLICY_VERSION, "items_received": 0, "items_fresh": 0, "detected": 0, "relevance_accepted": 0, "relevance_rejected": 0, "region_rejected": 0, "candidates": 0, "rejection_reasons": {}, "rejected_examples": [], "not_detected": 0, "duplicates": 0}
     trace = Trace(today.isoformat())
     for src in cfg["sources"]:
         if not src.get("enabled", True):
@@ -4565,6 +4834,12 @@ def run(today=None, verbose=True):
                 trace.update(trace_index, "relevance_rejected", promo_reason)
                 diagnostics["relevance_rejected"] += 1
                 diagnostics["rejection_reasons"][promo_reason] = diagnostics["rejection_reasons"].get(promo_reason, 0) + 1
+                continue
+            scope_reason = headline_scope_rejection(it["title"], it.get("summary", ""))
+            if scope_reason:
+                trace.update(trace_index, "relevance_rejected", scope_reason)
+                diagnostics["relevance_rejected"] += 1
+                diagnostics["rejection_reasons"][scope_reason] = diagnostics["rejection_reasons"].get(scope_reason, 0) + 1
                 continue
             det = detect_all(it["title"], it.get("summary", ""), organizations)
             if not det:
@@ -4642,7 +4917,14 @@ def run(today=None, verbose=True):
     )]
     for ev in candidates:
         keys = event_keys(ev)
-        match = next((e for e in recent + new_events if similar(ev, e) or set(keys) & set(event_keys(e))), None)
+        # Compare the entire archive using type-specific temporal rules.
+        # The old four-day shortlist only controls legacy key-only matching;
+        # a supported semantic match can never be lost due to the shortlist.
+        match = next((e for e in recent + new_events if publication_match(ev, e)), None)
+        if match is None:
+            recent_ids = {id(e) for e in recent}
+            match = next((e for e in events if id(e) not in recent_ids
+                          and publication_match(ev, e, legacy_keys=False)), None)
         if match is not None:
             diagnostics["duplicates"] += 1
             trace.update(trace_for_candidate[id(ev)], "duplicate", "same_event_existing_or_in_run")
@@ -4651,22 +4933,29 @@ def run(today=None, verbose=True):
                 ev["upgraded"] = True
                 ev["date"] = min(ev["date"], match["date"])
                 events.remove(match)
-                recent.remove(match)
+                if match in recent:
+                    recent.remove(match)
                 new_events.append(ev)
                 trace.update(trace_for_candidate[id(ev)], "upgraded", "better_source")
             elif priority(ev) < priority(match):
                 trace.update(trace_for_candidate[id(match)], "duplicate", "superseded_by_better_source")
+                ev["date"] = min(ev["date"], match["date"])
+                if match.get("upgraded"):
+                    ev["upgraded"] = True
                 new_events[new_events.index(match)] = ev
                 trace.update(trace_for_candidate[id(ev)], "upgraded", "better_source")
             for k in keys:
-                seen[k] = today.isoformat()
+                # Reprints don't extend the canonical event window endlessly.
+                seen[k] = min(ev["date"], match["date"]) if semantic_window(k) is not None else today.isoformat()
             continue
-        if blocked_by_seen(keys, seen, today):
+        seen_date = date.fromisoformat(ev["date"]) if any(
+            semantic_window(k) is not None for k in keys) else today
+        if blocked_by_seen(keys, seen, seen_date):
             diagnostics["duplicates"] += 1
             trace.update(trace_for_candidate[id(ev)], "duplicate", "seen_key")
             continue
         for k in keys:
-            seen[k] = today.isoformat()
+            seen[k] = ev["date"] if semantic_window(k) is not None else today.isoformat()
         new_events.append(ev)
         trace.update(trace_for_candidate[id(ev)], "new")
     fresh_new = [e for e in new_events if not e.pop("upgraded", False)]
@@ -4690,6 +4979,7 @@ def run(today=None, verbose=True):
                             "failed": [{"id": s[0], "name": s[1], "status": s[2]} for s in errors]})
     render_page(events, today)
     if verbose:
+        print(f"QUALITY_POLICY: {QUALITY_POLICY_VERSION}")
         print(f"\nИсточников: {len(statuses)}, с ошибкой: {len(errors)}; новых событий: {len(fresh_new)}")
         print("Фильтр: получено {items_received}, свежих {items_fresh}, детектор {detected}, "
               "принято {relevance_accepted}, отклонено {relevance_rejected}, "
@@ -4744,7 +5034,8 @@ def audit_url(url, title_override=None, summary_override=""):
             result["analysis"] = {"status": "unreadable", "reason": "article_title_unavailable"}
         else:
             title, summary = item["title"], item.get("summary", "")
-            promo_reason = promotional_material_reason(url, title, summary)
+            promo_reason = (promotional_material_reason(url, title, summary)
+                            or headline_scope_rejection(title, summary))
             det = None if promo_reason else detect_all(title, summary, cfg.get("organizations", {}))
             if promo_reason:
                 result["analysis"] = {"status": "rejected", "reason": promo_reason, "title": title}
@@ -4764,9 +5055,7 @@ def audit_url(url, title_override=None, summary_override=""):
                              "person": detected_person(det, title, summary)}
                     if det["type"] == "proceeding":
                         probe["procedure_stage"] = det["stage"]
-                    probe_keys = set(event_keys(probe))
-                    duplicate = any(similar(probe, e) or bool(probe_keys & set(event_keys(e)))
-                                    for e in events)
+                    duplicate = any(publication_match(probe, e) for e in events)
                 result["analysis"] = {"title": title, "event_type": det["type"], "relevant": ok,
                                       "reason": reason, "region": region,
                                       "duplicate_existing": duplicate,
@@ -5594,6 +5883,7 @@ def main():
         after, _seen = reconcile(candidate, cfg)
         before_links = {ev.get("link", "") for ev in before}
         after_links = {ev.get("link", "") for ev in after}
+        print(f"QUALITY_POLICY: {QUALITY_POLICY_VERSION}")
         print(f"PREVIEW: событий было {len(before)}, останется {len(after)}; "
               f"удалено/объединено {len(before) - len(after)}")
         for ev in before:
@@ -5604,6 +5894,8 @@ def main():
                 orig = next((x for x in before if x.get("link") == ev.get("link")), None)
                 if orig and orig.get("title") != ev.get("title"):
                     print(f"  TITLE: {orig.get('title', '')[:100]} => {ev.get('title', '')[:100]}")
+                if orig and orig.get("region") != ev.get("region"):
+                    print(f"  REGION: {orig.get('region', '')} => {ev.get('region', '')}: {ev.get('title', '')[:100]}")
         print("PREVIEW: данные, HTML и Telegram не изменены")
         return 0
     if args.rebuild:
@@ -5617,6 +5909,7 @@ def main():
         # authoritative 120-day archive (seen has only a 45-day horizon).
         save_json(SEEN_FILE, seen)
         render_page(events, g.msk_today())
+        print(f"QUALITY_POLICY: {QUALITY_POLICY_VERSION}")
         print(f"news.html пересобран: событий было {len(before)}, осталось {len(events)}")
         return 0
     if args.notify:

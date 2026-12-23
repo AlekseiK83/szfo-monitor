@@ -899,5 +899,96 @@ class TestReview1117(Base):
         self.assertEqual(rec["award"], "Звание ГЕРОЯ ТРУДА РОССИЙСКОЙ ФЕДЕРАЦИИ")
 
 
+class TestPositionOcrDash(unittest.TestCase):
+    # Actual OCR excerpt from Decree 981, dated 22.12.2026, page 6.
+    RAW = ('\f\n' * 5 +
+           '"ЗАСЛУЖЕННЫЙ РАБОТНИК ЗДРАВООХРАНЕНИЯ\n'
+           'РОССИЙСКОЙ ФЕДЕРАЦИИ"\n\n'
+           'ЛЮБОВОЙ — Оксане Юрьевне - главному — врачу\n'
+           'государственного автономного учреждения здравоохранения\n'
+           'Архангельской области "Архангельская областная клиническая\n\n'
+           'стоматологическая поликлиника".\n')
+    DECREE = {"number":"981", "date":"22.12.2026", "eo":"0001202612220004"}
+    POSITION = ('главному врачу государственного автономного учреждения здравоохранения '
+                'Архангельской области "Архангельская областная клиническая стоматологическая поликлиника".')
+
+    def test_actual_decree_981_position(self):
+        recs = g.parse_awardees(self.RAW, self.DECREE)
+        self.assertEqual(len(recs), 1)
+        rec = recs[0]
+        self.assertEqual(rec["fio"], "Любовой Оксане Юрьевне")
+        self.assertEqual(rec["position_org"], self.POSITION)
+        self.assertIn("главному — врачу", rec["raw"])
+        self.assertEqual(rec["page"], 6)
+        self.assertEqual(region_of(rec), ARKH)
+
+    def test_ocr_dash_in_role_phrases(self):
+        for input_text, expected in (
+            ("главному — врачу", "главному врачу"),
+            ("главного – врача", "главного врача"),
+            ("главный - врач", "главный врач"),
+            ("Главным—врачом", "Главным врачом"),
+            ("главному-врачу", "главному врачу"),
+            ("генерального — директора", "генерального директора"),
+            ("первому — заместителю", "первому заместителю"),
+            ("главному — инженеру", "главному инженеру"),
+            ("исполнительному – директору", "исполнительному директору"),
+            ("ведущему — специалисту", "ведущему специалисту"),
+            ("научному — руководителю", "научному руководителю"),
+            ("старшему — научному — сотруднику", "старшему научному сотруднику"),
+        ):
+            with self.subTest(input_text=input_text):
+                self.assertEqual(g.normalize_position_org(input_text), expected)
+                self.assertEqual(g.normalize_position_org(expected), expected)
+
+    def test_meaningful_punctuation_and_organization_names_preserved(self):
+        for text in (
+            "генеральному директору — художественному руководителю театра",
+            "заместителя директора - начальника управления",
+            "главному врачу — заместителю министра",
+            "врачу-терапевту, Санкт-Петербург",
+            "вице-губернатору — руководителю аппарата",
+            'редактору журнала "Главный — врач"',
+            'директору издания «Главный — врач»',
+            "заместителя — директора департамента",
+            "сотруднику научно-исследовательского института",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(g.normalize_position_org(text), text)
+
+    def test_saved_ocr_rebuild_and_both_renderers(self):
+        data = {"date":"2026-12-22", "generated_at":"2026-12-23T00:30:00Z",
+                "stats":{"documents":1,"awarding":1},
+                "raw_texts":{self.DECREE["eo"]:{**self.DECREE,"text":self.RAW}}}
+        output = g.rebuild_report_from_json(data)
+        self.assertEqual(output["raw_texts"], data["raw_texts"])
+        person = output["regions"][0]["awards"][0]["people"][0]
+        self.assertEqual(person["position_org"], self.POSITION)
+        daily = g.render_report_html(output)
+        regional = g.render_region_html(ARKH, [{**person,"iso_date":"2026-12-22"}], {ARKH:1})
+        for rendered in (daily, regional):
+            self.assertIn("главному врачу государственного автономного", rendered)
+            self.assertNotIn("главному — врачу", rendered)
+
+    def test_legacy_without_raw_ocr_and_nonmutating_normalization(self):
+        rec = {"fio":"Любовой Оксане Юрьевне","position_org":self.POSITION.replace("главному врачу","главному — врачу"),
+               "raw":"ЛЮБОВОЙ — Оксане Юрьевне - главному — врачу","award":"Звание","decree":self.DECREE,
+               "page":6,"kind":"person"}
+        data = {"date":"2026-12-22","stats":{"documents":1,"awarding":1},"all_awardees":[rec]}
+        output = g.rebuild_report_from_json(data)
+        self.assertEqual(output["stats"]["szfo"], 1)
+        self.assertEqual(output["all_awardees"][0]["position_org"], self.POSITION)
+        self.assertIn("главному — врачу", rec["position_org"])
+        self.assertEqual(output["all_awardees"][0]["raw"], rec["raw"])
+
+    def test_inline_parser_normalizes_position(self):
+        text = ('наградить орденом МУЖЕСТВА главного — врача больницы Архангельской области '
+                'ИВАНОВА Ивана Ивановича.')
+        recs = g.parse_inline_single(text,self.DECREE)
+        self.assertEqual(len(recs), 1)
+        self.assertIn("главного врача", recs[0]["position_org"])
+        self.assertIn("главного — врача", recs[0]["raw"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

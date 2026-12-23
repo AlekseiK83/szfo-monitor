@@ -1,55 +1,44 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "new": [
   {
    "type": "appointment",
-   "level": "head",
-   "org_class": "force",
-   "region": "Республика Карелия",
-   "title": "В Арбитражном суде Карелии впервые за два года назначили нового председателя",
+   "level": "deputy",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Кадры задержания первого зампреда правительства республики Коми Антона Виноградова в купе поезда опубликовали после вынесения ему приговора. Виноградову назначили 12... 2026",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYmttQ3lObzNnQldic0pCbmVPWmxvN2ltRUw3em5HSGVTQmNkZWRQbXBYZUJvY0lveUI3WlZqcGVRUEhGQTF3VWcwRmZtY2d6eVpiampOajl3UEdLZHZzSGh6T2FTZDduOHRROHplUWJUZGdULWRQdVBKdkd0SEwtdlpWU3VmN2F5WXZMNl9EUmgteUVHTGVVRDZFSDZoSXkyM1NfYUcwbDZ0Mkd5OHc?oc=5",
-   "date": "2026-12-21",
-   "source": "Google Новости · Вологодская область",
-   "source_id": "gnews_vol",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54c1B6TklHNUd0dXN6NWpOYUZac0VkenowY1E0UnJISFFSd0RRMFNyRmRzTHl5X3NpWklENjdCVll3QXFYQ3pDWUlNSQ?oc=5",
+   "date": "2026-12-22",
+   "source": "Google Новости · Республика Коми",
+   "source_id": "gnews_komi",
    "rank": 4,
-   "person": "",
+   "person": "Антона Виноградова",
    "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-22-identity-gate-v1",
-  "items_received": 3618,
-  "items_fresh": 3350,
-  "detected": 74,
-  "relevance_accepted": 28,
-  "relevance_rejected": 54,
+  "items_received": 3481,
+  "items_fresh": 3115,
+  "detected": 66,
+  "relevance_accepted": 26,
+  "relevance_rejected": 48,
   "region_rejected": 0,
-  "candidates": 28,
+  "candidates": 26,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 34,
+   "missing_regional_event_anchor": 31,
    "seasonal_fireworks_not_significant_project": 3,
-   "foreign_event_geography_overrides_org_dictionary": 8,
+   "foreign_event_geography_overrides_org_dictionary": 6,
    "invalid_article_url": 4,
    "multi_story_roundup": 1,
-   "regional_prosecutor_deputy_appointee_not_identified": 3,
-   "regional_deputy_appointee_not_identified": 1
+   "regional_prosecutor_deputy_appointee_not_identified": 3
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
     "title": "Ввод в эксплуатацию Харасавэйского месторождения",
     "source": "Президент России"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "250-летие Большого театра",
-    "source": "Президент России"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Владимир Путин принял участие в церемонии передачи Большому театру старинных струнных инструментов",
-    "source": "Кремль. Новости (Telegram)"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -63,7 +52,7 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Аксаков в 2027 году покинет пост председателя совета Ассоциации банков России",
+    "title": "В Забайкалье в 2026 году открыли месторождение с запасами 37 тонн золота",
     "source": "ТАСС"
    },
    {
@@ -110,10 +99,20 @@
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Запуск Харасавэйского месторождения уже дал Ямалу почти тысячу новых рабочих мест.",
     "source": "Первый Арктический (Telegram)"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "1 ⃣ Путин дал старт промышленной эксплуатации Харасавэйского месторождения",
+    "source": "Первый Арктический (Telegram)"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
+    "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3272,
-  "duplicates": 27,
+  "not_detected": 3045,
+  "duplicates": 25,
   "new_events": 1,
   "sources": [
    {
@@ -138,8 +137,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -148,8 +147,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 103",
-    "items": 103
+    "status": "rss 92",
+    "items": 92
    },
    {
     "id": "vedomosti",
@@ -228,8 +227,8 @@
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -253,8 +252,8 @@
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -263,8 +262,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
@@ -288,8 +287,8 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
@@ -338,8 +337,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 49",
-    "items": 49
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -348,8 +347,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 109",
-    "items": 109
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -413,8 +412,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -453,8 +452,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "komiinform_tg",
@@ -488,13 +487,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_lo",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_arh",
@@ -508,8 +507,8 @@
    },
    {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_mur",
@@ -518,23 +517,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_psk",
-    "status": "rss 54",
-    "items": 54
+    "status": "rss 59",
+    "items": 59
    },
    {
     "id": "gnews_komi",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_nov",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "rosbalt",

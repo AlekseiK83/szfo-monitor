@@ -1,5 +1,53 @@
 [
  {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "force",
+  "region": "Республика Карелия",
+  "title": "Экс-сотрудник ФСБ возглавил Карельскую региональную поисково-спасательную службу",
+  "summary": "Об этом сообщил руководитель Госкомитета Карелии по безопасности Олег Поляков.",
+  "link": "https://stolicaonego.ru/news/eks-sotrudnik-fsb-vozglavil-karelskuju-regionalnuju-poiskovo-spasatelnuju-sluzhbu/",
+  "date": "2026-12-23",
+  "source": "Столица на Onego",
+  "source_id": "stolicaonego",
+  "rank": 3,
+  "person": "Олег Поляков",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "deputy",
+  "org_class": "force",
+  "region": "Псковская область",
+  "title": "Заместителем прокурора Псковской области назначили Артёма Зайцева",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fSk1YUm9CaVoyNmpod0NzZ2ZWa2g5UTlFOHY3V1RIRzBRbEpPaHhkeVFhSUdXZzE0bHpPa20wcmRPZUZ2TjlGbDJZdWEzQ0xyYVE?oc=5",
+  "date": "2026-12-23",
+  "source": "Google Новости · Псковская область",
+  "source_id": "gnews_psk",
+  "rank": 4,
+  "person": "Артёма Зайцева",
+  "orgs": []
+ },
+ {
+  "type": "ownership",
+  "level": "head",
+  "org_class": "business",
+  "region": "Мурманская область",
+  "title": "Уголовное дело возбудили после смертельного ДТП с гендиректором «Кольской ГМК»",
+  "summary": "",
+  "link": "https://b-port.com/news/371235",
+  "date": "2026-12-23",
+  "source": "Б-порт",
+  "source_id": "bport",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Кольская ГМК",
+   "Кольской ГМК"
+  ]
+ },
+ {
   "type": "title",
   "level": "head",
   "org_class": "person",
@@ -193,6 +241,21 @@
   "source_id": "kremlin",
   "rank": 1,
   "person": "Посещение Петербургского",
+  "orgs": []
+ },
+ {
+  "type": "visit",
+  "level": "head",
+  "org_class": "podved",
+  "region": "Ленинградская область",
+  "title": "Поездка в Ленинградскую область и Санкт-Петербург. Саммит СНГ. Заседание ВЕЭС",
+  "summary": "В Санкт-Петербурге Владимир Путин выступил на неформальном саммите СНГ и заседании ВЕЭС. По видеосвязи глава государства принял участие во вводе в эксплуатацию Харасавэйского месторождения и открытии объектов транспортной инфраструктуры. В Гатчине Президент посетил Петербургский институт ядерной физики, встретился с главой Курчатовского института Михаилом Ковальчуком и губернатором Ленинградской о",
+  "link": "http://kremlin.ru/events/president/trips/81660",
+  "date": "2026-12-21",
+  "source": "Президент России",
+  "source_id": "kremlin",
+  "rank": 1,
+  "person": "",
   "orgs": []
  },
  {

@@ -2,37 +2,85 @@
  "date": "2026-12-23",
  "new": [
   {
+   "type": "visit",
+   "level": "head",
+   "org_class": "podved",
+   "region": "Ленинградская область",
+   "title": "Поездка в Ленинградскую область и Санкт-Петербург. Саммит СНГ. Заседание ВЕЭС",
+   "summary": "В Санкт-Петербурге Владимир Путин выступил на неформальном саммите СНГ и заседании ВЕЭС. По видеосвязи глава государства принял участие во вводе в эксплуатацию Харасавэйского месторождения и открытии объектов транспортной инфраструктуры. В Гатчине Президент посетил Петербургский институт ядерной физики, встретился с главой Курчатовского института Михаилом Ковальчуком и губернатором Ленинградской о",
+   "link": "http://kremlin.ru/events/president/trips/81660",
+   "date": "2026-12-21",
+   "source": "Президент России",
+   "source_id": "kremlin",
+   "rank": 1,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "force",
+   "region": "Республика Карелия",
+   "title": "Экс-сотрудник ФСБ возглавил Карельскую региональную поисково-спасательную службу",
+   "summary": "Об этом сообщил руководитель Госкомитета Карелии по безопасности Олег Поляков.",
+   "link": "https://stolicaonego.ru/news/eks-sotrudnik-fsb-vozglavil-karelskuju-regionalnuju-poiskovo-spasatelnuju-sluzhbu/",
+   "date": "2026-12-23",
+   "source": "Столица на Onego",
+   "source_id": "stolicaonego",
+   "rank": 3,
+   "person": "Олег Поляков",
+   "orgs": []
+  },
+  {
+   "type": "ownership",
+   "level": "head",
+   "org_class": "business",
+   "region": "Мурманская область",
+   "title": "Уголовное дело возбудили после смертельного ДТП с гендиректором «Кольской ГМК»",
+   "summary": "",
+   "link": "https://b-port.com/news/371235",
+   "date": "2026-12-23",
+   "source": "Б-порт",
+   "source_id": "bport",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Кольская ГМК",
+    "Кольской ГМК"
+   ]
+  },
+  {
    "type": "appointment",
    "level": "deputy",
-   "org_class": "gov",
-   "region": "Республика Коми",
-   "title": "Кадры задержания первого зампреда правительства республики Коми Антона Виноградова в купе поезда опубликовали после вынесения ему приговора. Виноградову назначили 12... 2026",
+   "org_class": "force",
+   "region": "Псковская область",
+   "title": "Заместителем прокурора Псковской области назначили Артёма Зайцева",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54c1B6TklHNUd0dXN6NWpOYUZac0VkenowY1E0UnJISFFSd0RRMFNyRmRzTHl5X3NpWklENjdCVll3QXFYQ3pDWUlNSQ?oc=5",
-   "date": "2026-12-22",
-   "source": "Google Новости · Республика Коми",
-   "source_id": "gnews_komi",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fSk1YUm9CaVoyNmpod0NzZ2ZWa2g5UTlFOHY3V1RIRzBRbEpPaHhkeVFhSUdXZzE0bHpPa20wcmRPZUZ2TjlGbDJZdWEzQ0xyYVE?oc=5",
+   "date": "2026-12-23",
+   "source": "Google Новости · Псковская область",
+   "source_id": "gnews_psk",
    "rank": 4,
-   "person": "Антона Виноградова",
+   "person": "Артёма Зайцева",
    "orgs": []
   }
  ],
  "diagnostics": {
-  "quality_policy": "2026-12-22-identity-gate-v1",
-  "items_received": 3481,
-  "items_fresh": 3115,
-  "detected": 66,
-  "relevance_accepted": 26,
-  "relevance_rejected": 48,
+  "quality_policy": "2026-12-23-headline-scope-v1",
+  "items_received": 3555,
+  "items_fresh": 3264,
+  "detected": 62,
+  "relevance_accepted": 25,
+  "relevance_rejected": 50,
   "region_rejected": 0,
-  "candidates": 26,
+  "candidates": 25,
   "rejection_reasons": {
    "missing_regional_event_anchor": 31,
-   "seasonal_fireworks_not_significant_project": 3,
-   "foreign_event_geography_overrides_org_dictionary": 6,
-   "invalid_article_url": 4,
-   "multi_story_roundup": 1,
-   "regional_prosecutor_deputy_appointee_not_identified": 3
+   "seasonal_fireworks_not_significant_project": 5,
+   "regional_prosecutor_deputy_appointee_not_identified": 2,
+   "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 4,
+   "detention_footage_not_new_procedural_event": 5
   },
   "rejected_examples": [
    {
@@ -52,11 +100,6 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "В Забайкалье в 2026 году открыли месторождение с запасами 37 тонн золота",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Мишустин назначил заместителя главы Росавиации",
     "source": "Ведомости"
    },
@@ -71,24 +114,9 @@
     "source": "Ведомости"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Путин открыл новый терминал аэропорта Казани",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин принял участие в запуске Харасавэйского месторождения",
-    "source": "Ведомости"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "Ушёл сам. Депутат, ждавший компромат на губернатора Дрозденко, сложил полномочия",
     "source": "47news"
-   },
-   {
-    "reason": "regional_prosecutor_deputy_appointee_not_identified",
-    "title": "На должность заместителя прокурора Псковской области назначен старший советник юстиции Артём Зайцев",
-    "source": "Псковская лента новостей"
    },
    {
     "reason": "regional_prosecutor_deputy_appointee_not_identified",
@@ -109,11 +137,31 @@
     "reason": "missing_regional_event_anchor",
     "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
     "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Санкт-Петербурга Игоря Гуришева назначили Кировским городским прокурором Ленинградской области • Портал РуМафия",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сына петербургского прокурора назначили прокурором Кировска МР7.ру › Новости Санкт-Петербурга",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Санкт-Петербурга Игоря Гуришева назначили Кировским городским прокурором Ленинградской области",
+    "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Игорь Гуришев возглавил Кировскую городскую прокуратуру Ленобласти",
+    "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3045,
-  "duplicates": 25,
-  "new_events": 1,
+  "not_detected": 3192,
+  "duplicates": 21,
+  "new_events": 4,
   "sources": [
    {
     "id": "kremlin",
@@ -137,8 +185,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 93",
+    "items": 93
    },
    {
     "id": "interfax",
@@ -147,8 +195,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 92",
-    "items": 92
+    "status": "rss 118",
+    "items": 118
    },
    {
     "id": "vedomosti",
@@ -167,8 +215,8 @@
    },
    {
     "id": "genproc_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "mchs_tg",
@@ -197,8 +245,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "genproc_78",
@@ -212,18 +260,18 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "lo_zaks",
-    "status": "html 43",
-    "items": 43
+    "status": "html 42",
+    "items": 42
    },
    {
     "id": "47news",
-    "status": "html 114",
-    "items": 114
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
@@ -242,8 +290,8 @@
    },
    {
     "id": "29ru",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "region29",
@@ -252,8 +300,8 @@
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -262,18 +310,18 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "newsvo",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "krassever",
-    "status": "html 82",
-    "items": 82
+    "status": "html 83",
+    "items": 83
    },
    {
     "id": "cherinfo",
@@ -287,13 +335,13 @@
    },
    {
     "id": "klops",
-    "status": "html 31",
-    "items": 31
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 113",
-    "items": 113
+    "status": "rss 119",
+    "items": 119
    },
    {
     "id": "genproc_39",
@@ -302,8 +350,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 54",
-    "items": 54
+    "status": "html 53",
+    "items": 53
    },
    {
     "id": "mur_gub_tg",
@@ -312,8 +360,8 @@
    },
    {
     "id": "bport",
-    "status": "html 35",
-    "items": 35
+    "status": "html 34",
+    "items": 34
    },
    {
     "id": "severpost",
@@ -322,8 +370,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "genproc_51",
@@ -337,8 +385,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_10",
@@ -347,8 +395,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 29",
+    "items": 29
    },
    {
     "id": "informpskov",
@@ -407,13 +455,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 45",
-    "items": 45
+    "status": "html 44",
+    "items": 44
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "bport_tg",
@@ -422,8 +470,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "first_arctic_tg",
@@ -432,13 +480,13 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "lentv24_tg",
@@ -452,8 +500,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -467,8 +515,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "mchs_10_tg",
@@ -477,8 +525,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "mvd_53_tg",
@@ -487,53 +535,53 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 62",
-    "items": 62
-   },
-   {
-    "id": "gnews_lo",
-    "status": "rss 49",
-    "items": 49
-   },
-   {
-    "id": "gnews_arh",
-    "status": "rss 52",
-    "items": 52
-   },
-   {
-    "id": "gnews_vol",
-    "status": "rss 33",
-    "items": 33
-   },
-   {
-    "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
-   },
-   {
-    "id": "gnews_mur",
-    "status": "rss 53",
-    "items": 53
-   },
-   {
-    "id": "gnews_kar",
-    "status": "rss 34",
-    "items": 34
-   },
-   {
-    "id": "gnews_psk",
     "status": "rss 59",
     "items": 59
    },
    {
+    "id": "gnews_lo",
+    "status": "rss 47",
+    "items": 47
+   },
+   {
+    "id": "gnews_arh",
+    "status": "rss 55",
+    "items": 55
+   },
+   {
+    "id": "gnews_vol",
+    "status": "rss 29",
+    "items": 29
+   },
+   {
+    "id": "gnews_klg",
+    "status": "rss 62",
+    "items": 62
+   },
+   {
+    "id": "gnews_mur",
+    "status": "rss 50",
+    "items": 50
+   },
+   {
+    "id": "gnews_kar",
+    "status": "rss 38",
+    "items": 38
+   },
+   {
+    "id": "gnews_psk",
+    "status": "rss 60",
+    "items": 60
+   },
+   {
     "id": "gnews_komi",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_nov",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "rosbalt",

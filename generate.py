@@ -377,6 +377,47 @@ def fix_ocr_roman(text):
     return _ROMAN_IN_TEXT.sub(lambda m: {"П": "II", "Ш": "III"}[m.group(1)], text)
 
 
+# OCR may insert a long dash between grammatically linked words in a job
+# title: "главному — врачу", "генерального — директора". Restrict cleanup
+# to explicit adjective + office collocations, never remove all dashes.
+_ROLE_ADJ_END = r"(?:ый|ий|ой|ая|яя|ое|ее|ые|ие|ого|его|ому|ему|ую|юю|ым|им|ом|ем|ых|их|ыми|ими|ей)"
+_ROLE_NOUN_END = r"(?:а|у|ом|ем|е|ы|и|ей|ов|ам|ям|ами|ями|ах|ях)?"
+_ROLE_DASH = r"\s*[-—–]\s*"
+_ROLE_PAIRS = (
+    (r"главн", r"(?:врач|инженер|бухгалтер|конструктор|технолог|редактор|механик|экономист|архитектор|агроном)" + _ROLE_NOUN_END),
+    (r"(?:генеральн|исполнительн|техническ|коммерческ|финансов|управляющ)", r"директор" + _ROLE_NOUN_END),
+    (r"(?:перв|втор)", r"заместител(?:ь|я|ю|ем|е|и|ей|ям|ями|ях)"),
+    (r"(?:научн|художественн|техническ)", r"руководител(?:ь|я|ю|ем|е|и|ей|ям|ями|ях)"),
+    (r"(?:старш|ведущ|младш|научн)", r"(?:специалист|сотрудник|инженер)" + _ROLE_NOUN_END),
+)
+_ROLE_DASH_PATTERNS = tuple(
+    re.compile(r"(?<![\w-])(" + adj + _ROLE_ADJ_END + r")" + _ROLE_DASH
+               + r"(" + noun + r")\b", re.I)
+    for adj, noun in _ROLE_PAIRS
+)
+# "старшему — научному — сотруднику": repair the first pair only if the
+# next word is the explicit job noun, not an organization adjective.
+_ROLE_RESEARCH_DASH = re.compile(
+    r"(?<![\w-])((?:старш|ведущ|младш)" + _ROLE_ADJ_END + r")" + _ROLE_DASH
+    + r"(научн" + _ROLE_ADJ_END + r")(?=\s*(?:[-—–]\s*)?сотрудник" + _ROLE_NOUN_END + r"\b)",
+    re.I)
+# Keep the literal spelling of quoted organization and publication names.
+_POSITION_QUOTED = re.compile(r'("[^"]*"|«[^»]*»|„[^“]*“|“[^”]*”)')
+
+
+def normalize_position_org(text):
+    """Repair only known OCR-split role phrases; keep raw OCR and other dashes."""
+    if not text or not any(dash in text for dash in "-—–"):
+        return text
+    parts = _POSITION_QUOTED.split(text)
+    for i in range(0, len(parts), 2):
+        part = _ROLE_RESEARCH_DASH.sub(r"\1 \2", parts[i])
+        for pattern in _ROLE_DASH_PATTERNS:
+            part = pattern.sub(r"\1 \2", part)
+        parts[i] = part
+    return "".join(parts)
+
+
 # Строка степени/срока под заголовком награды, в том числе искажённая OCR:
 # «П СТЕПЕНИ», «ГСТЕПЕНИ», «ПП СТЕПЕНИ», «П СТЕНЕНИ», «{Г СТЕПЕНИ», «ХХХ ЛЕТ», «СЛЕТ»
 DEGREE_LINE = re.compile(r'^[{(\[|]?\s*([A-Za-zА-ЯЁ0-9]{1,4})\s*(СТЕ[ПН]ЕНИ|ЛЕТ)\.?$')
@@ -448,6 +489,8 @@ def parse_awardees(raw_text, decree_ref):
             return
         cur_rec["position_org"] = fix_ocr_roman(re.sub(r"^[\s\-—–,]+", "",
                                          trim_by_markers(cur_rec["position_org"])))
+        if cur_rec["kind"] == "person":
+            cur_rec["position_org"] = normalize_position_org(cur_rec["position_org"])
         key = (cur_rec["fio"].lower(), cur_award.lower())
         if cur_rec["kind"] == "collective":
             key = key + (cur_rec["position_org"][:120].lower(),)
@@ -635,7 +678,7 @@ def parse_inline_single(text, decree_ref):
     tail = flat[fm.end():fm.end() + 200].split(".")[0].strip()
     position = (flat[am.end():fm.start()].strip(" ,") + (" " + tail if tail else "")).strip()
     fio = f"{fm.group(1)} {fm.group(2)} {fm.group(3)}"
-    return [{"fio": normalize_fio(fio), "position_org": position, "raw": flat[am.start():fm.end() + 200],
+    return [{"fio": normalize_fio(fio), "position_org": normalize_position_org(position), "raw": flat[am.start():fm.end() + 200],
              "page": 1 if "\f" in text else None, "kind": "person",
              "award": normalize_award(award.upper()),
              "decree": decree_ref}]
@@ -1011,6 +1054,14 @@ def _which_pattern_matched(text, patterns):
 def build_result_from_awardees(all_awardees, docs_count, awarding_count):
     """Строит итоговый result dict из уже извлечённых awardees.
     Каждый awardee: {fio, award, position_org, raw, decree}"""
+    # Also apply text-only corrections to old reports without raw_texts.
+    # Copies preserve the caller's records and the OCR evidence in "raw".
+    all_awardees = [
+        {**rec, "position_org": normalize_position_org(rec["position_org"])}
+        if rec.get("kind", "person") == "person" and isinstance(rec.get("position_org"), str)
+        else rec
+        for rec in all_awardees
+    ]
     all_szfo = []
     for rec in all_awardees:
         region = match_region(rec.get("position_org", "")) or match_region(rec.get("raw", ""))
@@ -1101,8 +1152,8 @@ def rebuild_report_from_json(json_data):
        АКТУАЛЬНЫЙ парсер. Все правки парсера (склейка многострочных заголовков,
        новые splitter-маркеры и т.п.) применятся. Без OCR — за миллисекунды.
     2. Если raw_texts нет (старый JSON) — используем сохранённый all_awardees,
-       но переприменяем только матчер регионов. Правки парсера НЕ применятся —
-       для этого нужен новый OCR.
+       переприменяем нормализацию должностей и матчер регионов. Правки
+       структуры извлечения НЕ применятся — для этого нужен новый OCR.
     """
     raw_texts = json_data.get("raw_texts", {})
     date_str = json_data.get("date", "")

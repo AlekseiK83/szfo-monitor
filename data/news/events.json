@@ -15,39 +15,6 @@
   "orgs": []
  },
  {
-  "type": "appointment",
-  "level": "deputy",
-  "org_class": "force",
-  "region": "Псковская область",
-  "title": "Заместителем прокурора Псковской области назначили Артёма Зайцева",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5fSk1YUm9CaVoyNmpod0NzZ2ZWa2g5UTlFOHY3V1RIRzBRbEpPaHhkeVFhSUdXZzE0bHpPa20wcmRPZUZ2TjlGbDJZdWEzQ0xyYVE?oc=5",
-  "date": "2026-12-23",
-  "source": "Google Новости · Псковская область",
-  "source_id": "gnews_psk",
-  "rank": 4,
-  "person": "Артёма Зайцева",
-  "orgs": []
- },
- {
-  "type": "ownership",
-  "level": "head",
-  "org_class": "business",
-  "region": "Мурманская область",
-  "title": "Уголовное дело возбудили после смертельного ДТП с гендиректором «Кольской ГМК»",
-  "summary": "",
-  "link": "https://b-port.com/news/371235",
-  "date": "2026-12-23",
-  "source": "Б-порт",
-  "source_id": "bport",
-  "rank": 3,
-  "person": "",
-  "orgs": [
-   "Кольская ГМК",
-   "Кольской ГМК"
-  ]
- },
- {
   "type": "title",
   "level": "head",
   "org_class": "person",

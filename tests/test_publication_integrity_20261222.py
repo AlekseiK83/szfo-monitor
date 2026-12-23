@@ -27,6 +27,7 @@ KREMLIN = "Посещение Петербургского института я
 KREMLIN_LEAD = "Владимир Путин посетил расположенный в Гатчине Петербургский институт ядерной физики имени Б. П. Константинова."
 BRANCH = "Путин посетил филиал Курчатовского института в Ленинградской области"
 ZY = "Артём Зайцев стал новым зампрокурора Псковской области"
+ZY_REVERSE = "Заместителем прокурора Псковской области назначили Артёма Зайцева"
 OFFICIAL = "Назначен заместитель прокурора Псковской области"
 # Synthetic lead, representative of an official release, not a quoted article.
 OFFICIAL_LEAD = "Приказом Генерального прокурора Российской Федерации Артём Зайцев назначен заместителем прокурора Псковской области."
@@ -45,6 +46,7 @@ SOURCES = [
     {"id":"prosecutor","name":"Прокуратура Псковской области","region":PS,"rank":1,"type":"rss"},
     {"id":"google_v","name":"Google Новости · Вологодская область","region":V,"rank":3,"type":"rss"},
     {"id":"google_m","name":"Google Новости · Мурманская область","region":MU,"rank":3,"type":"rss"},
+    {"id":"google_psk","name":"Google Новости · Псковская область","region":PS,"rank":4,"type":"rss"},
     {"id":"kommersant","name":"Коммерсантъ Санкт-Петербург","region":"Санкт-Петербург","rank":2,"type":"rss"},
 ]
 CFG = {"sources":SOURCES, "organizations":{}}
@@ -60,6 +62,123 @@ def event(title, day="2026-12-22", summary="", source="pai", region=PS, kind="ap
             "source":src["name"],"source_id":source,"rank":src["rank"],
             "region":region,"type":kind,"level":"head","org_class":"force",
             "person":"","orgs":[]}
+
+
+# Actual archive headlines from 22-23 December; no new facts inferred.
+LOSS = "Гендиректор Кольской ГМК погиб в ДТП"
+LOSS_LEAD = "Роман Шаркий ехал из Мончегорска в Заполярный"
+CASE_FOLLOWUP = "Уголовное дело возбудили после смертельного ДТП с гендиректором «Кольской ГМК»"
+INCIDENT_CFG = {
+    "sources": [
+        {"id":"tass","name":"ТАСС","region":None,"rank":2,"type":"rss"},
+        {"id":"bport","name":"Б-порт","region":MU,"rank":3,"type":"rss"},
+    ],
+    "organizations": {MU:["Кольская ГМК","Кольской ГМК","Северный завод"]},
+}
+
+
+class IncidentInvestigationScope(unittest.TestCase):
+    def test_accident_investigation_is_not_a_new_management_event(self):
+        orgs = INCIDENT_CFG["organizations"]
+        # Alternative phrasings with a fictional company, not factual claims.
+        for title, lead in (
+            (CASE_FOLLOWUP, ""),
+            ("После ДТП с директором Северного завода возбуждено уголовное дело", ""),
+            ("Уголовное дело о смертельном ДТП с директором Северного завода возбудили", ""),
+            ("После того как директор Северного завода погиб в ДТП, возбудили уголовное дело", ""),
+            ("СК возбудил уголовное дело по факту гибели директора Северного завода", ""),
+            ("По факту смерти руководителя Северного завода возбудили дело", ""),
+            ("Следственный комитет возбудил уголовное дело по факту гибели губернатора Мурманской области", ""),
+            ("Возбуждено уголовное дело в связи с гибелью руководителя Северного завода",
+             "Дело возбудили в отношении водителя, в ДТП пострадал директор предприятия."),
+            ("Уголовное дело возбудили после ДТП с директором Северного завода",
+             "Дело возбуждено в отношении водителя, сбившего директора."),
+            ("После несчастного случая на Северном заводе возбуждено уголовное дело",
+             "Директор предприятия рассказал о происшествии."),
+            ("Следственный комитет возбудил уголовное дело о пожаре на Северном заводе",
+             "Директор предприятия сообщил о ходе расследования."),
+        ):
+            with self.subTest(title=title):
+                self.assertEqual(n.headline_scope_rejection(title, lead),
+                                 "incident_investigation_without_leader_target")
+                self.assertIsNone(n.detect_all(title, lead, orgs))
+                self.assertIsNone(n.detect_extra(title, lead, orgs))
+                for kind in ("ownership", "proceeding", "obituary"):
+                    accepted, reason = n.event_relevance(title, lead, {"type":kind},
+                                                        INCIDENT_CFG["sources"][1], orgs)
+                    self.assertFalse(accepted)
+                    self.assertEqual(reason, "incident_investigation_without_leader_target")
+
+    def test_actual_new_decisions_are_not_suppressed(self):
+        orgs = INCIDENT_CFG["organizations"]
+        # All hypothetical examples below use a fictional organization or no named person.
+        for title, lead, expected in (
+            (LOSS, LOSS_LEAD, "obituary"),
+            ("Гендиректор Северного завода погиб в ДТП, возбуждено уголовное дело", "", "obituary"),
+            ("После гибели директора Северного завода назначен новый гендиректор предприятия", "", "appointment"),
+            ("Следственный комитет возбудил уголовное дело в отношении губернатора Мурманской области после ДТП",
+             "", "proceeding"),
+            ("В отношении гендиректора Северного завода возбудили уголовное дело после несчастного случая",
+             "", "ownership"),
+            ("После аварии на Северном заводе возбудили уголовное дело",
+             "Уголовное дело возбуждено в отношении директора Северного завода.", "ownership"),
+            ("Задержан гендиректор Северного завода по делу о пожаре", "", "ownership"),
+            ("Северный завод сменил собственника после гибели директора", "", "ownership"),
+            ("Суд признал банкротом Северный завод", "", "ownership"),
+        ):
+            with self.subTest(title=title):
+                self.assertFalse(n.headline_scope_rejection(title, lead))
+                detected = n.detect_all(title, lead, orgs)
+                self.assertIsNotNone(detected)
+                self.assertEqual(detected["type"], expected)
+
+    def test_actual_accident_pair_rebuild_keeps_only_loss(self):
+        records = [
+            {**item(LOSS,"2026-12-22",LOSS_LEAD,"loss"),"type":"obituary",
+             "source_id":"tass","source":"ТАСС","rank":2,"region":MU,"orgs":[],"person":""},
+            {**item(CASE_FOLLOWUP,"2026-12-23",slug="case"),"type":"ownership",
+             "source_id":"bport","source":"Б-порт","rank":3,"region":MU,"orgs":[],"person":""},
+        ]
+        kept, _ = n.reconcile(deepcopy(records), INCIDENT_CFG)
+        self.assertEqual([(e["type"],e["date"],e["title"]) for e in kept],
+                         [("obituary","2026-12-22",LOSS)])
+        self.assertEqual(n.reconcile(deepcopy(kept),INCIDENT_CFG)[0], kept)
+
+    def test_accident_followup_does_not_enter_next_day_notification(self):
+        with TemporaryDirectory() as td, ExitStack() as stack:
+            root = Path(td)
+            for attr, name in {"SOURCES_FILE":"sources.json", "EVENTS_FILE":"events.json",
+                               "SEEN_FILE":"seen.json", "FEEDS_CACHE":"feeds.json",
+                               "RUN_SUMMARY":"run_summary.json", "PAGE_FILE":"news.html",
+                               "TRACE_FILE":"trace.json"}.items():
+                stack.enter_context(patch.object(n, attr, root/name))
+            stack.enter_context(patch("news_diagnostics.TRACE_FILE", root/"trace.json"))
+            stack.enter_context(patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN":"test",
+                                                        "TELEGRAM_CHAT_ID":"123"}))
+            sender = stack.enter_context(patch("notify_telegram.send", return_value=True))
+            n.save_json(n.SOURCES_FILE, INCIDENT_CFG)
+            feeds = {"tass":[item(LOSS,"2026-12-22",LOSS_LEAD,"loss")]}
+            stack.enter_context(patch.object(n, "fetch_source",
+                side_effect=lambda src,cache:(feeds.get(src["id"], []), "ok")))
+            first, _ = n.run(date(2026,12,22), verbose=False)
+            self.assertEqual([e["type"] for e in first], ["obituary"])
+            with redirect_stdout(StringIO()):
+                self.assertEqual(n.notify(), 0)
+            self.assertEqual(sender.call_count, 1)
+            feeds.clear()
+            feeds["bport"] = [item(CASE_FOLLOWUP,"2026-12-23",slug="case")]
+            for day in (date(2026,12,23), date(2026,12,24)):
+                fresh, _ = n.run(day, verbose=False)
+                self.assertEqual(fresh, [])
+                result = n.load_json(n.RUN_SUMMARY,{})
+                self.assertEqual(result["new"], [])
+                self.assertEqual(result["diagnostics"]["rejection_reasons"]
+                    ["incident_investigation_without_leader_target"], 1)
+                self.assertEqual(len(n.load_json(n.EVENTS_FILE,[])), 1)
+                self.assertNotIn(CASE_FOLLOWUP,n.PAGE_FILE.read_text(encoding="utf-8"))
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(n.notify(), 0)
+                self.assertEqual(sender.call_count, 1)
 
 
 class PublicationIntegrity(unittest.TestCase):
@@ -136,6 +255,98 @@ class PublicationIntegrity(unittest.TestCase):
             "Заместитель прокурора Псковской области Артём Зайцев назначил начальника управления"))
         self.assertIsNone(n.prosecutor_deputy_target(
             "Бывший заместитель прокурора Псковской области Артём Зайцев назначен директором завода"))
+
+    def test_fronted_deputy_role_active_and_passive_variants(self):
+        original = event(ZY, "2026-12-22")
+        for title in (
+            ZY_REVERSE,
+            "Зампрокурором Псковской области назначили Артема Зайцева",
+            "Заместителем прокурора Псковской области назначен Артём Зайцев",
+            "Заместителем прокурора Псковской области стал Артём Зайцев",
+            "На должность заместителя прокурора Псковской области назначили Артёма Зайцева",
+            "Заместителем прокурора Псковской области Артёма Зайцева назначили",
+            "Заместителем прокурора Псковской области назначили Артёма Александровича Зайцева",
+        ):
+            with self.subTest(title=title):
+                incoming = event(title, "2026-12-23", source="google_psk")
+                self.assertEqual(n.prosecutor_deputy_target(title), (PS, "deputy"))
+                self.assertEqual(n.event_keys(original), n.event_keys(incoming))
+                self.assertTrue(n.publication_match(original, incoming))
+                det = n.detect_all(title, "", {})
+                self.assertEqual(det["type"], "appointment")
+                self.assertEqual(det["level"], "deputy")
+
+    def test_fronted_deputy_role_keeps_distinct_appointments_separate(self):
+        original = event(ZY)
+        for title in (
+            "Заместителем прокурора Псковской области назначили Артёма Петрова",
+            "Заместителем прокурора Псковской области назначили Артура Зайцева",
+            "Первым заместителем прокурора Псковской области назначили Артёма Зайцева",
+            "Заместителем прокурора Мурманской области назначили Артёма Зайцева",
+        ):
+            with self.subTest(title=title):
+                self.assertTrue(n.prosecutor_deputy_identity(event(title)))
+                self.assertFalse(n.publication_match(original, event(title)))
+        for title in (
+            "Заместитель прокурора Псковской области назначил Артёма Зайцева начальником управления",
+            "Первый заместитель прокурора Псковской области утвердил назначение начальника управления",
+            "Бывший заместитель прокурора Псковской области Артём Зайцев назначен директором завода",
+        ):
+            with self.subTest(title=title):
+                self.assertIsNone(n.prosecutor_deputy_target(title))
+                self.assertFalse(n.publication_match(original, event(title)))
+        self.assertFalse(n.publication_match(original, event(ZY_REVERSE, "2027-01-20")))
+        for title in (
+            "Заместителем прокурора Псковской области могут назначить Артёма Зайцева",
+            "Заместителем прокурора Псковской области назначили штраф",
+            "На должность заместителя прокурора Псковской области утвердили кандидатуру Артёма Зайцева",
+        ):
+            with self.subTest(title=title):
+                det = n.detect_all(title, "", {})
+                self.assertFalse(det and n.event_relevance(title, "", det, SOURCES[-2], {})[0])
+
+    def test_fronted_deputy_role_rebuild_preserves_earliest_date(self):
+        old = event(ZY, "2026-12-22", source="pai")
+        new = event(ZY_REVERSE, "2026-12-23", source="google_psk")
+        kept, seen = n.reconcile(deepcopy([new, old]), CFG)
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["title"], ZY)
+        self.assertEqual(kept[0]["date"], "2026-12-22")
+        self.assertTrue(n.blocked_by_seen(n.event_keys(new), seen, date(2026,12,23)))
+        self.assertEqual(n.reconcile(deepcopy(kept), CFG)[0], kept)
+
+    def test_fronted_deputy_role_replayed_next_day_no_notification(self):
+        with TemporaryDirectory() as td, ExitStack() as stack:
+            root = Path(td)
+            for attr, name in {"SOURCES_FILE":"sources.json", "EVENTS_FILE":"events.json",
+                               "SEEN_FILE":"seen.json", "FEEDS_CACHE":"feeds.json",
+                               "RUN_SUMMARY":"run_summary.json", "PAGE_FILE":"news.html",
+                               "TRACE_FILE":"trace.json"}.items():
+                stack.enter_context(patch.object(n, attr, root/name))
+            stack.enter_context(patch("news_diagnostics.TRACE_FILE", root/"trace.json"))
+            stack.enter_context(patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN":"test",
+                                                        "TELEGRAM_CHAT_ID":"123"}))
+            sender = stack.enter_context(patch("notify_telegram.send", return_value=True))
+            n.save_json(n.SOURCES_FILE, CFG)
+            feeds = {"pai":[item(ZY,"2026-12-22",slug="original")]}
+            stack.enter_context(patch.object(n, "fetch_source",
+                side_effect=lambda src,cache:(feeds.get(src["id"], []), "ok")))
+            first, _ = n.run(date(2026,12,22), verbose=False)
+            self.assertEqual(len(first), 1)
+            with redirect_stdout(StringIO()):
+                self.assertEqual(n.notify(), 0)
+            self.assertEqual(sender.call_count, 1)
+            feeds.clear()
+            feeds.update({"google_psk":[item(ZY_REVERSE,"2026-12-23",slug="reverse")]})
+            for day in (date(2026,12,23), date(2026,12,24)):
+                fresh, _ = n.run(day, verbose=False)
+                self.assertEqual(fresh, [])
+                self.assertEqual(n.load_json(n.RUN_SUMMARY, {})["new"], [])
+                self.assertEqual(len(n.load_json(n.EVENTS_FILE, [])), 1)
+                self.assertNotIn(ZY_REVERSE, n.PAGE_FILE.read_text(encoding="utf-8"))
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(n.notify(), 0)
+                self.assertEqual(sender.call_count, 1)
 
     def test_chapaev_headline_surname_even_with_bad_metadata(self):
         a=event(COURT_OLD,"2026-12-18",COURT_LEAD,"google_v",KA)

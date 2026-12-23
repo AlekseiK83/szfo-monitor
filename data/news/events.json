@@ -1,20 +1,5 @@
 [
  {
-  "type": "appointment",
-  "level": "deputy",
-  "org_class": "gov",
-  "region": "Республика Коми",
-  "title": "Кадры задержания первого зампреда правительства республики Коми Антона Виноградова в купе поезда опубликовали после вынесения ему приговора. Виноградову назначили 12... 2026",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE54c1B6TklHNUd0dXN6NWpOYUZac0VkenowY1E0UnJISFFSd0RRMFNyRmRzTHl5X3NpWklENjdCVll3QXFYQ3pDWUlNSQ?oc=5",
-  "date": "2026-12-22",
-  "source": "Google Новости · Республика Коми",
-  "source_id": "gnews_komi",
-  "rank": 4,
-  "person": "Антона Виноградова",
-  "orgs": []
- },
- {
   "type": "title",
   "level": "head",
   "org_class": "person",

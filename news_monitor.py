@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-23-headline-scope-v1"
+QUALITY_POLICY_VERSION = "2026-12-23-incident-scope-v1"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -997,6 +997,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
     lead = title + " " + first_sentence(summary)
     if UNCERTAIN_EXTRA.search(lead) or NOT_OUR_SCOPE.search(lead):
         return None
+    if incident_investigation_without_leader_target(title, summary):
+        return None
     if pending_launch_without_completion(title) or temporary_airport_reopening(title, summary):
         return None
     if future_project_only(title, summary):
@@ -1094,7 +1096,7 @@ def detect_extra(title, summary, organizations, region_hint=None):
             return None
         if criminal and org_class == "business" and not orgs:   # «глава турфирмы», «директор ООО» без имени в базе — не наш уровень
             return None
-        if not criminal or has_pos:        # «задержан гендиректор» — да, «возбудили дело после ДТП» — нет
+        if not criminal or has_pos:        # происшествия отфильтрованы выше по роли участника
             return {"type": "ownership", "level": "head", "org_class": org_class or "company", "orgs": orgs}
     return None
 
@@ -1362,6 +1364,61 @@ def detention_footage_publication(title):
     return not _PRIMARY_DECISION.search(prefix)
 
 
+# The mere mention of a director in reports investigating an accident or
+# death does not establish prosecution of that director. Match the action
+# and incident in the primary headline, not incidental biography in the lead.
+_CASE_OPENING = re.compile(
+    r"\b(?:возбудил[аи]?|возбужден[аоы]?|возбужд[её]н[аоы]?)\s+"
+    r"(?:уголовн\w*\s+)?дел\w*\b|"
+    r"\b(?:уголовн\w*\s+)?дел[оае]\b[^.!?;]{0,120}?"
+    r"\b(?:возбудил[аи]?|возбужд[её]н[аоы]?)\b", re.I)
+_INVESTIGATED_INCIDENT = re.compile(
+    r"\b(?:ДТП|дорожно[- ]транспортн\w*\s+происшеств\w*|"
+    r"автоавари\w*|авари\w*|гибел\w*|смерт\w*|"
+    r"пожар\w*|крушени\w*|авиакатастроф\w*|"
+    r"несчастн\w*\s+случа\w*)\b", re.I)
+_CASE_TARGET_PREFIX = re.compile(
+    r"\b(?:в\s+отношении|против)\s+(?:(?:бывш\w*|врио|и\.\s*о\.)\s+|экс[- ])?", re.I)
+_DIRECT_PROSECUTION_PREFIX = re.compile(
+    r"\b(?:задержал[аи]?|задержан[аы]?|арестовал[аи]?|арестован[аы]?|"
+    r"предъявил[аи]?\s+обвинени\w*|предъявлен[оы]?\s+обвинени\w*)\s+"
+    r"(?:(?:бывш\w*|врио)\s+|экс[- ])?", re.I)
+
+
+def _explicit_prosecuted_leader(text):
+    """Explicit legal target, not the victim, witness or quoted executive."""
+    for prefix in (_CASE_TARGET_PREFIX, _DIRECT_PROSECUTION_PREFIX):
+        if any(POSITION.match(text, m.end()) for m in prefix.finditer(text)):
+            return True
+    return False
+
+
+def incident_investigation_without_leader_target(title, summary=""):
+    """Reject accident investigation updates, not actual new legal decisions.
+
+    A separately stated case against a leader remains eligible for the
+    existing relevance and regional-scope rules. Do not turn a mention of a
+    leader AFTER e.g. "в отношении водителя" into a legal target.
+    """
+    primary = re.split(r"[.!?;]\s+", normalize(title or ""), maxsplit=1)[0]
+    if not (_CASE_OPENING.search(primary) and _INVESTIGATED_INCIDENT.search(primary)):
+        return False
+    # A primary death report must still be eligible as an obituary even
+    # when its headline appends a separate clause about the investigation.
+    first_clause = re.split(r"[,;:—]", primary, maxsplit=1)[0]
+    if (first_clause != primary and not _CASE_OPENING.search(first_clause)
+            and OBITUARY.search(first_clause) and POSITION.search(first_clause)
+            and not re.search(r"\b(?:после|вследствие|по\s+факту|в\s+связи\s+с)\b",
+                              first_clause, re.I)):
+        return False
+    if _explicit_prosecuted_leader(primary):
+        return False
+    lead = first_sentence(normalize(summary or ""), limit=360)
+    if _CASE_OPENING.search(lead) and _explicit_prosecuted_leader(lead):
+        return False
+    return True
+
+
 # A nominal "launch" governed by a restriction is not a completed project.
 _LAUNCH_REGULATION = re.compile(
     r"\b(?:огранич\w*|запрет\w*|разреш\w*|регламентир\w*|согласова\w*|"
@@ -1380,6 +1437,8 @@ def headline_scope_rejection(title, summary=""):
     title = normalize(title or "")
     if detention_footage_publication(title):
         return "detention_footage_not_new_procedural_event"
+    if incident_investigation_without_leader_target(title, summary):
+        return "incident_investigation_without_leader_target"
     if _SEASONAL_FIREWORKS.search(title):
         return "seasonal_fireworks_not_significant_project"
     if _LAUNCH_REGULATION.search(title) and not ACTUAL_LAUNCH_HEADLINE.search(title):
@@ -1404,6 +1463,20 @@ _PROSECUTOR_DECISION = re.compile(
 _PROSECUTOR_PASSIVE_AFTER = re.compile(
     r"\b(?:назначен[аоы]?|утвержд[её]н[аы]?|вступил[аи]?\s+в\s+должност\w*|"
     r"приступил[аи]?\s+к\s+(?:работе|исполнению))\b", re.I)
+# Instrumental role ("заместителем ...", "зампрокурором ...") and
+# explicit "на должность/на пост" mark the destination, not the appointing actor.
+_PROSECUTOR_INSTRUMENTAL = re.compile(
+    r"^(?:первым\s+)?(?:заместителем\s+прокурора|зам\.?\s*прокурором)\b", re.I)
+_PROSECUTOR_POST_PREFIX = re.compile(
+    r"\bна\s+(?:должность|пост)\s+(?:нового\s+)?$", re.I)
+_PROSECUTOR_ACTIVE = re.compile(r"\b(?:назначил[аи]?|утвердил[аи]?)\b", re.I)
+
+
+def _prosecutor_fronted_destination(role, before):
+    return bool(_PROSECUTOR_INSTRUMENTAL.match(role.group(0))
+                or _PROSECUTOR_POST_PREFIX.search(before))
+
+
 _PROSECUTOR_OLD = re.compile(r"(?:\bбывш\w*|\bэкс[- ]|\bранее)\s*[^.!?;,]{0,30}$", re.I)
 PROSECUTOR_REPEAT_DAYS = 21
 VISIT_REPEAT_DAYS = 3
@@ -1417,12 +1490,18 @@ def prosecutor_deputy_target(title):
         before, after = title[:role.start()], title[role.end():]
         if _PROSECUTOR_OLD.search(before[-55:]):
             continue
+        # Restrict fronted-role evidence to its own clause. A following
+        # news sentence about another appointment is not evidence for this role.
+        following = re.split(r"[.!?;]", after, maxsplit=1)[0][:100]
+        destination = _prosecutor_fronted_destination(role, before)
         if not (_PROSECUTOR_DECISION.search(before[-120:])
-                or _PROSECUTOR_PASSIVE_AFTER.search(after[:100])):
+                or _PROSECUTOR_PASSIVE_AFTER.search(following)
+                or (destination and _PROSECUTOR_DECISION.search(following))):
             continue
-        # A different target after a former/current deputy acting as the
-        # appointing official is not an appointment TO this deputy post.
-        if re.search(r"\b(?:назначил[аи]?|назначили|утвердил[аи]?)\b", after[:90], re.I):
+        # Active voice after a nominative current deputy is normally an
+        # appointment BY that official. After an explicit destination, the
+        # same active voice is an appointment TO the deputy post.
+        if _PROSECUTOR_ACTIVE.search(following) and not destination:
             continue
         region = news_region(role.group("region"))
         if region:
@@ -1497,7 +1576,7 @@ def prosecutor_deputy_names(title, summary=""):
         names = set()
         for action in _PROSECUTOR_DECISION.finditer(text):
             before, after = text[:action.start()], text[action.end():]
-            if not re.match(r"назначил[аи]?\b|назначили\b", action.group(0), re.I):
+            if not _PROSECUTOR_ACTIVE.fullmatch(action.group(0)):
                 candidate = _office_name_edge(before, tail=True)
                 if candidate:
                     names.add(candidate)
@@ -1512,6 +1591,17 @@ def prosecutor_deputy_names(title, summary=""):
                     candidate = _office_name_edge(after[target.end():])
                     if candidate:
                         names.add(candidate)
+                # Impersonal plural with the named object before the verb:
+                # "Заместителем прокурора ... Артёма Зайцева назначили".
+                # Do NOT accept the nominative appointer of a singular verb.
+                if (not candidate and not after.strip(" .,!?:;—-")
+                        and action.group(0).casefold() == "назначили"):
+                    for role in _PROSECUTOR_TARGET.finditer(before):
+                        if (_prosecutor_fronted_destination(role, before[:role.start()])
+                                and not _PROSECUTOR_OLD.search(before[:role.start()][-55:])):
+                            candidate = _office_name_edge(before[role.end():], tail=True)
+                            if candidate:
+                                names.add(candidate)
         if names:
             return names if len(names) == 1 else set()
     return set()

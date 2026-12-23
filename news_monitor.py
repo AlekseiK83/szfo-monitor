@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-22-identity-gate-v1"
+QUALITY_POLICY_VERSION = "2026-12-23-headline-scope-v1"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -687,6 +687,12 @@ _NONPERSONNEL_YEARS_BEFORE_APPOINTMENT = re.compile(
     r"девять|десять|двенадцать|пятнадцать|двадцать)\s+"
     r"(?:лет|год\w*|месяц\w*)\s+(?:колони\w*|лишени\w*|заключени\w*)\b[^.!?;]{0,35}?" +
     _SENTENCE_APPOINTMENT_VERB, re.I)
+_NONPERSONNEL_YEARS_AFTER_APPOINTMENT = re.compile(
+    _SENTENCE_APPOINTMENT_VERB + r"\b[^.!?;]{0,45}?\b"
+    r"(?:\d+|один|два|три|четыре|пять|шесть|семь|восемь|"
+    r"девять|десять|двенадцать|пятнадцать|двадцать)\s+"
+    r"(?:лет|год\w*|месяц\w*)\s+(?:колони\w*|лишени\w*|заключени\w*|тюрьм\w*)\b",
+    re.I)
 # Защита смешанных заголовков: «после штрафа назначили НОВОГО начальника».
 _EXPLICIT_OFFICE_APPOINTMENT = re.compile(
     r"\bназнач\w+\s+(?:(?:нов\w+|времен\w+)\s+)?"
@@ -712,7 +718,8 @@ def nonpersonnel_penalty_appointment(title):
         return False
     penalty = bool(_NONPERSONNEL_BEFORE_APPOINTMENT.search(title) or
                    _NONPERSONNEL_AFTER_APPOINTMENT.search(title) or
-                   _NONPERSONNEL_YEARS_BEFORE_APPOINTMENT.search(title))
+                   _NONPERSONNEL_YEARS_BEFORE_APPOINTMENT.search(title) or
+                   _NONPERSONNEL_YEARS_AFTER_APPOINTMENT.search(title))
     return penalty and not _EXPLICIT_OFFICE_APPOINTMENT.search(title)
 
 
@@ -797,7 +804,8 @@ def detect(title, summary, organizations):
     title, summary = split_editorial_headline(title, summary)
     if (unfulfilled_dismissal_demand(title) or speculative_office_story(title)
             or scheduled_court_hearing_only(title)
-            or visibly_truncated_headline(title)):
+            or visibly_truncated_headline(title)
+            or headline_scope_rejection(title, summary)):
         return None
     text = f"{title}\n{summary}"
     head = title + " " + summary[:300]            # должность и организация — заголовок и начало текста
@@ -1314,7 +1322,44 @@ def routine_protocol_arrival(title):
 def visibly_truncated_headline(title):
     """Avoid showing incomplete headlines as verified events."""
     title = normalize(title or "").strip()
-    return len(title) >= 35 and bool(_TRAILING_PREPOSITION.search(title))
+    # Google can append a year to a cut-off social post: "назначили 12... 2026".
+    # Neither the year nor the ellipsis supplies the missing event wording.
+    # A completed headline can have a clipped annotation (especially Telegram).
+    # Reject an orphan action/number or Google's ellipsis + year, not every
+    # trailing ellipsis: that would discard otherwise complete archived events.
+    return len(title) >= 35 and bool(
+        _TRAILING_PREPOSITION.search(title)
+        or re.search(r"(?:…|\.{3})\s+20\d{2}\s*$", title)
+        or re.search(r"\b(?:назнач\w*|возглав\w*|избра\w*|арестова\w*|"
+                     r"задержа\w*|\d+)\s*(?:…|\.{3})\s*$", title, re.I))
+
+
+_DETENTION_FOOTAGE = re.compile(
+    r"\b(?:кадр\w*|видео(?:запис\w*)?|съ[её]мк\w*|запис\w*)\s+"
+    r"(?:(?:оперативн\w*|момент\w*|процесс\w*)\s+){0,2}"
+    r"(?:задержан\w*|арест\w*)\b", re.I)
+_FOOTAGE_PUBLICATION = re.compile(
+    r"\b(?:опублик\w*|появил\w*|показал\w*|обнарод\w*|"
+    r"распростран\w*|предоставил\w*|выложил\w*)\b", re.I)
+_PRIMARY_DECISION = re.compile(
+    r"\b(?:назнач\w*|избран\w*|избрал\w*|утвержд\w*|возглав\w*|"
+    r"задержал\w*|задержан\w*|арестовал\w*|арестован\w*|"
+    r"приговор\w*|осудил\w*|осужд\w*|освобожд\w*|прекрат\w*)\b", re.I)
+
+
+def detention_footage_publication(title):
+    """Newly published footage does not establish a new detention/appointment.
+
+    Assess the headline's first sentence, not background in the annotation.
+    Keep a distinct decision stated before a reference to supporting footage.
+    """
+    primary = re.split(r"[.!?;]\s+", normalize(title or ""), maxsplit=1)[0]
+    footage = _DETENTION_FOOTAGE.search(primary)
+    publication = _FOOTAGE_PUBLICATION.search(primary)
+    if not footage or not publication:
+        return False
+    prefix = primary[:min(footage.start(), publication.start())]
+    return not _PRIMARY_DECISION.search(prefix)
 
 
 # A nominal "launch" governed by a restriction is not a completed project.
@@ -1333,6 +1378,8 @@ _SEASONAL_FIREWORKS = re.compile(
 # because the plant manufactures pyrotechnics or a permit is also mentioned.
 def headline_scope_rejection(title, summary=""):
     title = normalize(title or "")
+    if detention_footage_publication(title):
+        return "detention_footage_not_new_procedural_event"
     if _SEASONAL_FIREWORKS.search(title):
         return "seasonal_fireworks_not_significant_project"
     if _LAUNCH_REGULATION.search(title) and not ACTUAL_LAUNCH_HEADLINE.search(title):

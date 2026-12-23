@@ -204,5 +204,128 @@ class Dec22NewsQualityTests(unittest.TestCase):
                 self.assertEqual(reason, expected)
 
 
+class Dec23HeadlineScopeTests(unittest.TestCase):
+    # Exact RSS title from the reported run; test links below are synthetic.
+    BROKEN = ('Кадры задержания первого зампреда правительства республики Коми '
+              'Антона Виноградова в купе поезда опубликовали после вынесения ему '
+              'приговора. Виноградову назначили 12... 2026')
+    SOURCE = {'id': 'gnews_komi', 'name': 'Google Новости · Республика Коми',
+              'type': 'rss', 'region': 'Республика Коми', 'rank': 4}
+
+    def test_exact_incident_rejected_by_all_publication_entrypoints(self):
+        self.assertTrue(news.visibly_truncated_headline(self.BROKEN))
+        self.assertIsNone(news.detect(self.BROKEN, '', {}))
+        self.assertIsNone(news.detect_all(self.BROKEN, '', {}))
+        self.assertEqual(news.event_relevance(
+            self.BROKEN, '', {'type': 'appointment'}, self.SOURCE, {}),
+            (False, 'detention_footage_not_new_procedural_event'))
+
+    def test_ellipsis_and_google_year_are_incomplete(self):
+        # Synthetic variants isolate the incomplete-title guard.
+        for end in ('...', '…', '... 2026', '… 2026'):
+            title = 'В Коми председателем правительства назначили' + end
+            with self.subTest(end=end):
+                self.assertTrue(news.visibly_truncated_headline(title))
+                self.assertIsNone(news.detect_all(title, '', {}))
+
+    def test_internal_ellipsis_and_year_are_not_automatic_rejections(self):
+        for title in ('В 2026 году министром Коми назначен Иван Петров',
+                      'В Коми назначили... нового министра транспорта Ивана Петрова'):
+            self.assertFalse(news.visibly_truncated_headline(title))
+
+    def test_completed_event_with_clipped_annotation_is_preserved(self):
+        for title in (
+            'Министром транспорта Коми назначен Иван Петров Подробности решения правительства…',
+            'В Псковской области открыли новый завод по производству оборудования…'):
+            self.assertFalse(news.visibly_truncated_headline(title))
+
+    def test_complete_footage_post_is_not_a_new_event(self):
+        for title in (
+            self.BROKEN.replace('12... 2026', '12 лет колонии'),
+            'ФСБ показала кадры задержания губернатора Мурманской области',
+            'Опубликовано видео задержания первого зампреда правительства Коми',
+            'Кадры ареста министра Коми появились в интернете'):
+            with self.subTest(title=title):
+                self.assertEqual(news.headline_scope_rejection(title),
+                                 'detention_footage_not_new_procedural_event')
+                self.assertIsNone(news.detect_all(title, 'МВД подтвердило задержание.', {}))
+
+    def test_appointed_prison_term_is_not_an_office(self):
+        # Synthetic wording with different order, units and numeric spelling.
+        for title in (
+            'Первому зампреду правительства Коми назначили 12 лет колонии',
+            'Министру Коми назначили двенадцать лет лишения свободы',
+            'Губернатору Мурманской области назначили 18 месяцев заключения'):
+            with self.subTest(title=title):
+                self.assertTrue(news.nonpersonnel_penalty_appointment(title))
+                self.assertIsNone(news.detect_all(title, '', {}))
+
+    def test_independent_appointment_after_penalty_still_detected(self):
+        title = ('После приговора прежнему министру в Коми назначили '
+                 'нового министра транспорта Ивана Петрова')
+        self.assertFalse(news.nonpersonnel_penalty_appointment(title))
+        self.assertEqual(news.detect_all(title, '', {})['type'], 'appointment')
+
+    def test_real_decision_before_supporting_footage_is_not_blocked(self):
+        for title in (
+            'МВД задержало губернатора Мурманской области: опубликованы кадры задержания',
+            'Суд арестовал губернатора Мурманской области: ФСБ показала кадры задержания'):
+            self.assertFalse(news.headline_scope_rejection(title))
+            self.assertEqual(news.detect_all(title, '', {})['type'], 'proceeding')
+
+    def test_footage_in_annotation_does_not_override_primary_appointment(self):
+        title = 'Министром транспорта Коми назначен Иван Петров'
+        summary = 'ФСБ показала кадры задержания прежнего министра.'
+        self.assertFalse(news.headline_scope_rejection(title, summary))
+        self.assertEqual(news.detect_all(title, summary, {})['type'], 'appointment')
+
+    def test_exact_rss_parse_preserves_evidence_but_classifier_rejects(self):
+        xml = ('<rss><channel><link>https://news.google.com/</link><item><title>'
+               + self.BROKEN + ' - ВКонтакте</title><link>https://example.test/post</link>'
+               '</item></channel></rss>')
+        item = news.parse_feed(xml)[0]
+        self.assertEqual(item['title'], self.BROKEN)
+        self.assertIsNone(news.detect_all(item['title'], item['summary'], {}))
+
+    def test_archived_card_removed_and_next_two_runs_send_no_alert(self):
+        from contextlib import ExitStack, redirect_stdout
+        from io import StringIO
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import notify_telegram as nt
+        record = {**self.SOURCE, 'source_id': self.SOURCE['id'],
+                  'source': self.SOURCE['name'], 'title': self.BROKEN, 'summary': '',
+                  'link': 'https://example.test/footage', 'date': '2026-12-22',
+                  'type': 'appointment', 'level': 'deputy', 'org_class': 'gov',
+                  'person': 'Антона Виноградова', 'orgs': []}
+        cfg = {'sources': [self.SOURCE], 'organizations': {}}
+        with TemporaryDirectory() as td, ExitStack() as stack:
+            root = Path(td)
+            for attr, filename in {'SOURCES_FILE': 'sources.json', 'EVENTS_FILE': 'events.json',
+                    'SEEN_FILE': 'seen.json', 'FEEDS_CACHE': 'feeds.json',
+                    'RUN_SUMMARY': 'summary.json', 'PAGE_FILE': 'news.html',
+                    'TRACE_FILE': 'trace.json'}.items():
+                stack.enter_context(patch.object(news, attr, root / filename))
+            stack.enter_context(patch('news_diagnostics.TRACE_FILE', root / 'trace.json'))
+            stack.enter_context(patch.object(news, 'fetch_source', return_value=([record], 'ok')))
+            stack.enter_context(patch.dict('os.environ', {
+                'TELEGRAM_BOT_TOKEN': 'test-token', 'TELEGRAM_CHAT_ID': '123'}))
+            sender = stack.enter_context(patch.object(nt, 'send'))
+            stack.enter_context(redirect_stdout(StringIO()))
+            news.save_json(news.SOURCES_FILE, cfg)
+            news.save_json(news.EVENTS_FILE, [record])
+            for _ in range(2):
+                fresh, _statuses = news.run(date(2026, 12, 23), verbose=False)
+                self.assertEqual(fresh, [])
+                self.assertEqual(news.load_json(news.EVENTS_FILE, []), [])
+                summary = news.load_json(news.RUN_SUMMARY, {})
+                self.assertEqual(summary['new'], [])
+                self.assertEqual(summary['diagnostics']['rejection_reasons'].get(
+                    'detention_footage_not_new_procedural_event'), 1)
+                self.assertNotIn('Виноградов', news.PAGE_FILE.read_text('utf-8'))
+                self.assertEqual(news.notify(), 0)
+            sender.assert_not_called()
+
+
 if __name__ == '__main__':
     unittest.main()

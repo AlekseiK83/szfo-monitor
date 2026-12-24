@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-23-incident-scope-v1"
+QUALITY_POLICY_VERSION = "2026-12-24-editorial-scope-v1"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -526,6 +526,24 @@ _COMPANY_SODRUZHESTVO = re.compile(
 )
 
 
+def organization_name_in_text(name, text):
+    """A short common alias is not a substring of another legal name."""
+    matches = list(org_pattern(name).finditer(text))
+    # Corporate group brands may intentionally match subsidiaries (Газпром
+    # межрегионгаз). Ambiguous ordinary words do not have that relationship.
+    if name.casefold() not in {"содружество", "звезда", "балтика", "янтарь",
+                                "заря", "спутник", "прогресс", "авангард",
+                                "пролетарий", "восход", "арктика", "полярный",
+                                "северный", "русский", "пилигрим"}:
+        return bool(matches)
+    quoted = list(re.finditer(r'«[^»]*(?:»|$)|"[^"]*(?:"|$)', text))
+    return any(not any(q.start() < m.start() and m.end() <= q.end()
+                       and not (q.group().endswith(("»", '"'))
+                                and len(q.group()) > 1
+                                and org_pattern(name).fullmatch(q.group()[1:-1].strip()))
+                       for q in quoted) for m in matches)
+
+
 def find_org_names(text, organizations):
     """Названия организаций из словаря, упомянутые в тексте → [(регион, название)]."""
     found = []
@@ -536,7 +554,7 @@ def find_org_names(text, organizations):
                     and _NONCOMPANY_SODRUZHESTVO.search(text)
                     and not _COMPANY_SODRUZHESTVO.search(text)):
                 continue
-            if org_pattern(name).search(text):
+            if organization_name_in_text(name, text):
                 found.append((region, name))
     return found
 
@@ -915,6 +933,32 @@ ACTUAL_LAUNCH_HEADLINE = re.compile(
 )
 
 
+_LAUNCH_INTENT = re.compile(
+    r"\b(?:план(?:ы|ах|ов|ам|ами|ом)?\s+(?:по\s+)?(?:запуск\w*|открыти\w*|вводу)|"
+    r"подготовк\w*\s+к\s+(?:запуск\w*|открыти\w*|вводу)|"
+    r"перед\s+(?:запуском|открытием|вводом))\b", re.I)
+_BINDING_PROJECT_CONTRACT = re.compile(
+    r"\b(?:подписал\w*|заключил\w*|подписан\w*|заключ[её]н\w*)\b"
+    r"[^.!?;]{0,70}\bконтракт\w*\b", re.I)
+
+
+def uncommitted_launch_plan(title):
+    title = title or ""
+    intent = _LAUNCH_INTENT.search(title)
+    if not intent:
+        return False
+    # Do not suppress an independently reported appointment or award just
+    # because a future launch appears in its context.
+    primary = title[:intent.start()]
+    if (_EXPLICIT_OFFICE_APPOINTMENT.search(primary)
+            or (ORG_AWARD.search(primary) and ORG_AWARD_NOUN.search(primary))
+            or OBITUARY.search(primary)):
+        return False
+    return not (ACTUAL_LAUNCH_HEADLINE.search(title)
+                or PROJECT_REAL_START.search(title)
+                or _BINDING_PROJECT_CONTRACT.search(title))
+
+
 def pending_launch_without_completion(title):
     return bool(PENDING_LAUNCH_HEADLINE.search(title or "")
                 and not ACTUAL_LAUNCH_HEADLINE.search(title or ""))
@@ -964,6 +1008,69 @@ OBITUARY_OFFICIAL_SPEAKER = re.compile(
     r"выразил\w*\s+соболезновани\w*|передал\w*\s+соболезновани\w*)\b", re.I)
 
 
+_CONDOLENCE_PREFIX = re.compile(
+    r"^Соболезновани[ея]\s+(?:губернатор\w*|глав[ыа]\s+[^.!?]{1,60}|"
+    r"мэр\w*|председател\w*)[^.!?]{0,110}?\s+в связи с "
+    r"(?:кончиной|смертью|гибелью)\s+", re.I)
+_CONDOLENCE_PERSON = (
+    r"[А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+(?:вича|ича|вны|чны)\s+[А-ЯЁ][а-яё-]+")
+_CONDOLENCE_BODY = re.compile(
+    r"\s+(?=(?:Наш\s+город|Наш[аи]\s+республик\w*|"
+    r"Уш[её]л\s+из\s+жизни|Ушла\s+из\s+жизни|Выражаю\s+соболезновани\w*)\b)")
+_CONDOLENCE_PUBLIC_ROLE = re.compile(
+    r"\b(?:заместител\w*\s+)?председател\w*\s+(?:совет\w*|правлени\w*)"
+    r"[^.!?;]{0,180}\b(?:общественн\w*\s+организаци\w*|организаци\w*\s+ветеран\w*)", re.I)
+_CONDOLENCE_SHORT = re.compile(
+    r"^Соболезнование губернатора в связи с кончиной (" + _CONDOLENCE_PERSON + r") — (.+)$")
+
+
+def condolence_card(title, summary=""):
+    """Recover role and name before shortening an official condolence."""
+    raw_title, raw_summary = title, summary
+    title, summary = clean_news_text(title), clean_news_text(summary)
+    if not _CONDOLENCE_PREFIX.match(title) or _CONDOLENCE_SHORT.match(title):
+        return title, summary
+    use_summary = summary.startswith(title[:min(len(title), 40)])
+    original = summary if use_summary else title
+    raw = raw_summary if use_summary else raw_title
+    prefix = _CONDOLENCE_PREFIX.match(original)
+    if not prefix:
+        return title, summary
+    split = _CONDOLENCE_BODY.search(original, prefix.end())
+    boundary = split.start() if split else len(original)
+    # An intact first physical line is a stronger separator than a guessed
+    # sentence boundary. Never cut a wrapped name or an incomplete role.
+    first_line = clean_news_text((raw or "").split("\n", 1)[0])
+    if ("\n" in (raw or "") and original.startswith(first_line)
+            and re.search(_CONDOLENCE_PERSON + r"[.]?$", first_line)
+            and _CONDOLENCE_PREFIX.match(first_line)):
+        boundary = min(boundary, len(first_line))
+    raw_header = original[prefix.end():boundary]
+    if raw_header.endswith(("…", "...")):
+        return title, summary
+    header = raw_header.rstrip(" .")
+    match = re.fullmatch(r"(.+?)\s+(" + _CONDOLENCE_PERSON + r")", header)
+    if not match:
+        return title, summary
+    role, person = match.groups()
+    if not (_CONDOLENCE_PUBLIC_ROLE.search(role) or OBITUARY_PUBLIC_LEADER.search(role)
+            or OBITUARY_ORG_LEADER.search(role) or OBITUARY_HONORARY_CITIZEN.search(role)):
+        return title, summary
+    role = re.sub(r"общественной организации ветеранов\s*\(пенсионеров, инвалидов\)"
+                  r"\s+войны, труда, Вооруж[её]нных Сил и правоохранительных органов",
+                  "организации ветеранов", role, flags=re.I)
+    role = re.sub(r"городского регионального отделения Общероссийской общественной организации",
+                  "отделения общественной организации", role, flags=re.I)
+    lead = re.match(r"^Соболезновани[ея]\s+(губернатор\w*)", original, re.I)
+    if not lead or "в связи с кончиной" not in prefix.group().casefold():
+        return title, summary
+    short = f"Соболезнование губернатора в связи с кончиной {person} — {role}"
+    if len(short) > 260:
+        return title, summary
+    body = original[boundary:].strip() if boundary < len(original) else ("" if use_summary else summary)
+    return short, body
+
+
 def significant_obituary_subject(title, organizations):
     """Только утрата руководителя значимого учреждения / публичного лица.
 
@@ -972,6 +1079,13 @@ def significant_obituary_subject(title, organizations):
     """
     if not OBITUARY.search(title) or routine_private_tragedy(title):
         return False
+    prefix = _CONDOLENCE_PREFIX.match(title)
+    if prefix:
+        # The author of a condolence is not its subject.
+        subject = title[prefix.end():]
+        if _CONDOLENCE_PUBLIC_ROLE.search(subject):
+            return bool(news_region(subject))
+        title = subject
     if OBITUARY_HONORARY_CITIZEN.search(title):
         return True
     title_class = classify_org(title)
@@ -984,6 +1098,39 @@ def significant_obituary_subject(title, organizations):
     if OBITUARY_ORG_LEADER.search(title) and not OBITUARY_MINOR_LEADER.search(title):
         return bool(title_class in ("gov", "force", "business", "podved") or title_orgs)
     return False
+
+
+_TRACKED_LEGAL_ROLE = re.compile(
+    r"\b(?:генеральн\w*\s+директор\w*|гендиректор\w*|директор\w*|"
+    r"руководител\w*|ректор\w*|главврач\w*|глав[аыуой]|начальник\w*|председател\w*)\s+", re.I)
+_TRACKED_ORG_PREFIX = re.compile(
+    r"\s*(?:(?:ООО|АО|ПАО|ОАО|ЗАО|ГК|ГУП|МУП|ФГУП|ГОБУЗ|ГБУЗ|"
+    r"ФГБУ|ГБУ|компани\w*|предприяти\w*|завод\w*|"
+    r"национальн\w*\s+парк\w*)\s+){0,3}[«\"]?\s*", re.I)
+
+
+def criminal_leader_orgs(title, summary, organizations):
+    """Require the investigated executive's own organization in the lead."""
+    lead = first_sentence(normalize(summary or ""), limit=400)
+    direct = []
+    for text in (title, lead):
+        if not CRIMINAL.search(text):
+            continue
+        # The role must directly govern the organization name; a separate
+        # mention of the client, contractor, victim or speaker is insufficient.
+        for role in _TRACKED_LEGAL_ROLE.finditer(text):
+            tail = text[role.end():]
+            if re.search(r"\b(?:сообщил\w*|прокомментировал\w*|рассказал\w*|"
+                         r"потерпевш\w*|свидетел\w*)\b", tail[:110], re.I):
+                continue
+            # Ignore ordinary department heads; do not turn them into CEOs.
+            if re.match(r"(?:отдел\w*|сектор\w*|филиал\w*)\b", tail, re.I):
+                continue
+            for region, name in find_org_names(tail, organizations):
+                if any(_TRACKED_ORG_PREFIX.fullmatch(tail[:m.start()])
+                       for m in org_pattern(name).finditer(tail)):
+                    direct.append((region, name))
+    return list(dict.fromkeys(direct))
 
 
 def detect_extra(title, summary, organizations, region_hint=None):
@@ -999,7 +1146,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
         return None
     if incident_investigation_without_leader_target(title, summary):
         return None
-    if pending_launch_without_completion(title) or temporary_airport_reopening(title, summary):
+    if (pending_launch_without_completion(title) or uncommitted_launch_plan(title)
+            or temporary_airport_reopening(title, summary)):
         return None
     if future_project_only(title, summary):
         return None
@@ -1014,9 +1162,13 @@ def detect_extra(title, summary, organizations, region_hint=None):
     if OBITUARY.search(lead):
         if not significant_obituary_subject(title, organizations):
             return None
-        title_orgs = find_org_names(title, organizations)
+        prefix = _CONDOLENCE_PREFIX.match(title)
+        subject = title[prefix.end():] if prefix else title
+        title_orgs = find_org_names(subject, organizations)
+        org_class = ("person" if _CONDOLENCE_PUBLIC_ROLE.search(subject)
+                     else classify_org(subject) or "person")
         return {"type": "obituary", "level": "head",
-                "org_class": classify_org(title) or "person", "orgs": title_orgs}
+                "org_class": org_class, "orgs": title_orgs}
 
     # Спуск/закладка/ввод судна — одно предметное событие независимо от
     # того, упоминается ли президент как участник церемонии.
@@ -1094,10 +1246,12 @@ def detect_extra(title, summary, organizations, region_hint=None):
         # судебная рутина прокуратуры (приговоры, гособвинение, дела бывших чиновников) — не кадровое событие
         if criminal and COURT_ROUTINE.search(lead):
             return None
-        if criminal and org_class == "business" and not orgs:   # «глава турфирмы», «директор ООО» без имени в базе — не наш уровень
-            return None
-        if not criminal or has_pos:        # происшествия отфильтрованы выше по роли участника
-            return {"type": "ownership", "level": "head", "org_class": org_class or "company", "orgs": orgs}
+        if criminal and not re.match(r"арест\w*\s+(?:имуществ|акций|счет)", om.group(), re.I):
+            orgs = criminal_leader_orgs(title, summary, organizations)
+            if not orgs:
+                return None
+        return {"type": "ownership", "level": "head",
+                "org_class": org_class or "company", "orgs": orgs}
     return None
 
 
@@ -1178,6 +1332,11 @@ def rector_award_actor(title):
 
 
 def detected_person(det, title, summary=""):
+    if det["type"] == "obituary":
+        m = _CONDOLENCE_SHORT.match(title)
+        if m:
+            parts = m.group(1).split()
+            return parts[0] + " " + parts[-1]
     if det["type"] == "workforce":
         return ""
     if det["type"] == "proceeding":
@@ -1439,6 +1598,11 @@ def headline_scope_rejection(title, summary=""):
         return "detention_footage_not_new_procedural_event"
     if incident_investigation_without_leader_target(title, summary):
         return "incident_investigation_without_leader_target"
+    if (_CONDOLENCE_PREFIX.match(title) and not _CONDOLENCE_SHORT.match(title)
+            and (title.endswith(("…", "...")) or _CONDOLENCE_BODY.search(title))):
+        return "incomplete_condolence_headline"
+    if uncommitted_launch_plan(title):
+        return "uncommitted_project_plan"
     if _SEASONAL_FIREWORKS.search(title):
         return "seasonal_fireworks_not_significant_project"
     if _LAUNCH_REGULATION.search(title) and not ACTUAL_LAUNCH_HEADLINE.search(title):
@@ -1620,6 +1784,8 @@ def prosecutor_deputy_identity(ev):
 
 def detect_all(title, summary, organizations):
     title, summary = split_editorial_headline(title, summary)
+    if _CONDOLENCE_PREFIX.match(title):
+        title, summary = condolence_card(title, summary)
     if (unfulfilled_dismissal_demand(title) or speculative_office_story(title)
             or scheduled_court_hearing_only(title)
             or routine_animal_obituary(title)
@@ -2375,6 +2541,12 @@ _VISIT_VENUE_IN_CITY = re.compile(
 
 
 def event_region(source, title, summary, detection):
+    if detection["type"] == "launch":
+        endpoint = re.search(r"\b[Тт]рамва\w*[^.!?;]{0,100}?\bдо\s+([А-ЯЁ][а-яё-]+)", title)
+        if endpoint and ACTUAL_LAUNCH_HEADLINE.search(title):
+            destination_region = news_region(endpoint.group(1))
+            if destination_region:
+                return destination_region
     if detection["type"] == "visit":
         if visit_canonical_site({"title": title}) == "pnpi:gatchina":
             return "Ленинградская область"
@@ -2860,6 +3032,10 @@ def telegram_post_title(text):
     Не склеиваем обычную новостную шапку с началом следующего абзаца.
     """
     text = strip_telegram_greeting(text)
+    if _CONDOLENCE_PREFIX.match(clean_news_text(text)):
+        short, _ = condolence_card(text)
+        if _CONDOLENCE_SHORT.match(short):
+            return short
     lines = text.split("\n")
     first = lines[0].strip() if lines else ""
     if len(lines) > 1 and lines[1].strip():
@@ -2975,11 +3151,16 @@ def parse_telegram(page_html):
         if not text:
             continue
         title = energy_launch_headline(telegram_post_title(text), text)
+        summary = text
+        if _CONDOLENCE_PREFIX.match(clean_news_text(text)):
+            short, body = condolence_card(text)
+            if _CONDOLENCE_SHORT.match(short):
+                title, summary = short, body
         if not title:
             continue
         time_m = TG_TIME_RE.search(block)
         items.append({"title": title, "link": f"https://t.me/{post.group(1)}",
-                      "date": time_m.group(1) if time_m else "", "summary": text[:800]})
+                      "date": time_m.group(1) if time_m else "", "summary": summary[:800]})
     return items
 
 
@@ -3180,7 +3361,7 @@ NEWS_FOREIGN = re.compile(
 # Разговорные и газетные имена регионов, которых нет в словаре для указов
 NEWS_REGION_EXTRA = {
     "Санкт-Петербург": [r"\bпетербург\w*", r"\bпитер[аеу]?\b", r"\bсмольн\w+", r"\bпетербуржц\w*"],
-    "Ленинградская область": [r"\bленобласт\w*", r"\b47-\w+\s+регион", r"\bленинградц\w*", r"\bгатчин\w*", r"\bобластн\w+\s+правительств\w*\s+(?:47|ленобл)"],
+    "Ленинградская область": [r"\bленобласт\w*", r"\b47-\w+\s+регион", r"\bленинградц\w*", r"\bгатчин\w*", r"\bкудрово\b", r"\bобластн\w+\s+правительств\w*\s+(?:47|ленобл)"],
     "Архангельская область": [r"\bпоморь\w*", r"\bархангелогородц\w*", r"\bсеверодвинск\w*", r"\bняо\b"],
     "Вологодская область": [r"\bвологодчин\w*", r"\bвологжан\w*", r"\bчереповц\w*", r"\bчереповчан\w*"],
     "Калининградская область": [r"\bянтарн\w+\s+кра[йяюе]", r"\bкалининградц\w*"],
@@ -4817,6 +4998,8 @@ def reconcile(events, cfg):
             ev["title"] = strip_telegram_greeting(ev["title"])
         ev["title"] = clean_news_text(clean_listing_headline(ev["title"]))
         ev["title"] = remove_source_tail(ev["title"], ev.get("source_id", ""))
+        if _CONDOLENCE_PREFIX.match(ev["title"]):
+            ev["title"], raw_summary = condolence_card(ev["title"], raw_summary)
         if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
             # Preserve newlines until the Telegram headline is reconstructed.
             ev["title"] = clean_news_text(telegram_post_title(raw_summary))
@@ -4948,6 +5131,8 @@ def run(today=None, verbose=True):
             it["title"], it["summary"] = split_editorial_headline(
                 it.get("title", ""), it.get("summary", ""))
             it["title"] = remove_source_tail(clean_listing_headline(it["title"]), src.get("id", ""))
+            if _CONDOLENCE_PREFIX.match(it["title"]):
+                it["title"], it["summary"] = condolence_card(it["title"], it["summary"])
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
             diagnostics["items_received"] += 1
             if not safe_news_url(it.get("link", "")):

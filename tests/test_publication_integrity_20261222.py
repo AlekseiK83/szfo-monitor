@@ -477,5 +477,226 @@ class PublicationIntegrity(unittest.TestCase):
             self.assertEqual(sender.call_count,1)
             self.assertEqual(len(n.load_json(n.EVENTS_FILE,[])),4)
 
+
+# Recorded from the 24 December repository snapshot.
+EDITORIAL_CASES = [{'title': 'Соболезнование губернатора Александра Беглова в связи с кончиной заместителя председателя Совета '
+           'Санкт-Петербургской общественной организации ветеранов (пенсионеров, инвалидов) войны, труда, '
+           'Вооружённых Сил и правоохранительных органов Исая Моисеевича Кузинца…',
+  'summary': 'Соболезнование губернатора Александра Беглова в связи с кончиной заместителя председателя '
+             'Совета Санкт-Петербургской общественной организации ветеранов (пенсионеров, инвалидов) войны, '
+             'труда, Вооружённых Сил и правоохранительных органов Исая Моисеевича Кузинца Наш город понёс '
+             'большую утрату. Ушёл из жизни житель блокадного Ленинграда, заместитель председателя Совета '
+             'Санкт-Петербургской общественной',
+  'region': 'Санкт-Петербург',
+  'type': 'obituary',
+  'source_id': 'spb_smolny_tg',
+  'source': 'Смольный (Telegram)',
+  'rank': 1,
+  'date': '2026-12-23',
+  'link': 'https://t.me/smolnypress/5974',
+  'level': 'head',
+  'person': 'Вооружённых Сил',
+  'orgs': [],
+  'org_class': 'gov'},
+ {'title': 'Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления '
+           'Санкт-Петербургского городского регионального отделения Общероссийской общественной организации '
+           '«Дети войны» Виктора Валентиновича Белякова Наш город понес большую утрату.',
+  'summary': 'Соболезнование губернатора Александра Беглова в связи с кончиной председателя правления '
+             'Санкт-Петербургского городского регионального отделения Общероссийской общественной '
+             'организации «Дети войны» Виктора Валентиновича Белякова Наш город понес большую утрату. Ушел '
+             'из жизни Виктор Валентинович Беляков – человек, посвятивший себя сохранению памяти о Великой '
+             'Отечественной войне, заботе о людях, чье д',
+  'region': 'Санкт-Петербург',
+  'type': 'obituary',
+  'source_id': 'spb_smolny_tg',
+  'source': 'Смольный (Telegram)',
+  'rank': 1,
+  'date': '2026-12-15',
+  'link': 'https://t.me/smolnypress/5873',
+  'level': 'head',
+  'person': 'Виктора Валентиновича',
+  'orgs': [],
+  'org_class': 'gov'},
+ {'title': 'Дрозденко рассказал о планах запуска скоростного трамвая до Кудрово',
+  'summary': 'Линию скоростного трамвая из Петербурга в Кудрово могут реализовать за 3 года, сообщил '
+             'губернатор Ленобласти Александр Дрозденко. Для строительства линии потребуется согласование с '
+             'властями Петербурга. "Губернатору представили проект наземных станций скоростного трамвая. '
+             'Идею Александр Дрозденко поддержал, назвав её важным шагом для дальнейшего развития Кудрово. '
+             'Предполагается, что реализовать про',
+  'region': 'Санкт-Петербург',
+  'type': 'launch',
+  'source_id': 'dp',
+  'source': 'Деловой Петербург',
+  'rank': 3,
+  'date': '2026-12-23',
+  'link': 'https://www.dp.ru/a/2026/12/23/drozdenko-rasskazal-o-planah',
+  'level': 'head',
+  'person': 'Ленобласти Александр',
+  'orgs': [],
+  'org_class': 'gov'},
+ {'title': 'Суд заключил под стражу москвича, обвиняемого в мошенничестве при строительстве школ в Псковской '
+           'области',
+  'summary': 'Псковский городской суд заключил под стражу жителя Московской области, генерального директора '
+             'ООО «Строй Содружество» и ООО «Авто Содружество», обвиняемого в четырёх преступлениях по части '
+             '4 статьи 159 УК РФ (мошенничество). Об этом ПАИ сообщили в объединённой пресс-службе судов '
+             'Псковской области. Занимая должность гендиректора в других компаниях, обвиняемый фактически '
+             'определял деятельность ООО «',
+  'region': 'Калининградская область',
+  'type': 'ownership',
+  'source_id': 'informpskov',
+  'source': 'ПАИ',
+  'rank': 3,
+  'date': '2026-12-23',
+  'link': 'https://informpskov.ru/news/526043.html',
+  'level': 'head',
+  'person': 'Строй Содружество',
+  'orgs': ['Содружество'],
+  'org_class': 'gov'},
+ {'title': 'Ethiopian Airlines изучит рынок перед запуском рейсов из Петербурга в Эфиопию',
+  'summary': 'Из Санкт-Петербурга могут запустить прямые рейсы в Эфиопию в 2027 году. Заинтересованность в '
+             'этом проявила авиакомпания Ethiopian Airlines, участник Star Alliance, сообщил ТАСС со ссылкой '
+             'на управляющую аэропортом Пулково Оксану Алатаеву.',
+  'region': 'Санкт-Петербург',
+  'type': 'launch',
+  'source_id': 'kommersant_spb',
+  'source': 'Коммерсантъ Санкт-Петербург',
+  'rank': 2,
+  'date': '2026-12-11',
+  'link': 'https://www.kommersant.ru/doc/9168648',
+  'level': 'head',
+  'person': '',
+  'orgs': ['Пулково'],
+  'org_class': 'podved'},
+ {'title': 'Беглов: Петербург ускорил подготовку к запуску ВСМ',
+  'summary': 'Сейчас идет строительство одного из самых сложных участков Высокоскоростной магистрали, '
+             'сообщил губернатор региона',
+  'region': 'Санкт-Петербург',
+  'type': 'launch',
+  'source_id': 'tass',
+  'source': 'ТАСС',
+  'rank': 2,
+  'date': '2026-12-10',
+  'link': 'https://tass.ru/ekonomika/28405853',
+  'level': 'head',
+  'person': '',
+  'orgs': [],
+  'org_class': 'gov'}]
+
+class EditorialScope20261224(unittest.TestCase):
+    def setUp(self):
+        self.orgs = {"Калининградская область": ["Содружество", "Куршская коса"],
+                     KA: ["Северный завод"], "Санкт-Петербург": ["Газпром"]}
+        self.cfg = {"organizations": self.orgs, "sources": [
+            {"id": e["source_id"], "name": e["source"], "region": e["region"],
+             "rank": e["rank"], "type": "telegram" if "t.me/" in e["link"] else "rss"}
+            for e in EDITORIAL_CASES]}
+
+    def test_condolence_full_name_and_summary_on_telegram(self):
+        e = EDITORIAL_CASES[0]
+        original = e["summary"].replace(" Наш город", "\nНаш город", 1)
+        from html import escape
+        markup = ('<div class="tgme_widget_message_wrap"><div data-post="smolnypress/5974">'
+                  '<div class="tgme_widget_message_text">' +
+                  escape(original).replace("\n", "<br>") + '</div></div></div>')
+        got = n.parse_telegram(markup)[0]
+        self.assertIn("Исая Моисеевича Кузинца", got["title"])
+        self.assertIn("заместителя председателя Совета", got["title"])
+        self.assertNotIn("Наш город", got["title"])
+        self.assertNotIn("пенсионеров, инвалидов", got["title"])
+        self.assertLess(len(got["title"]), 165)
+        self.assertTrue(got["summary"].startswith("Наш город"))
+        self.assertEqual(n.telegram_post_title(original), got["title"])
+        det = n.detect_all(got["title"], got["summary"], self.orgs)
+        self.assertEqual(det["type"], "obituary")
+        self.assertEqual(det["org_class"], "person")
+        self.assertEqual(n.detected_person(det,got["title"],got["summary"]), "Исая Кузинца")
+
+    def test_condolence_old_header_and_incomplete_name(self):
+        for e in EDITORIAL_CASES[:2]:
+            title, summary = n.condolence_card(e["title"], e["summary"])
+            self.assertTrue(title.startswith("Соболезнование губернатора в связи с кончиной"))
+            self.assertNotIn("Наш город",title)
+            self.assertIn(" — ",title)
+            self.assertTrue(summary.startswith("Наш город"))
+            self.assertEqual(n.condolence_card(title, summary), (title,summary))
+        incomplete = EDITORIAL_CASES[0]["title"][:190] + "…"
+        self.assertEqual(n.condolence_card(incomplete, "")[0], incomplete)
+        self.assertIsNone(n.detect_all(incomplete,"",self.orgs))
+        self.assertIsNone(n.detect_all("Соболезнование губернатора в связи с кончиной поэта", "", self.orgs))
+
+    def test_plans_are_not_completed_launch(self):
+        for e in (EDITORIAL_CASES[2], *EDITORIAL_CASES[4:]):
+            self.assertEqual(n.headline_scope_rejection(e["title"],e["summary"]), "uncommitted_project_plan")
+            self.assertIsNone(n.detect_all(e["title"],e["summary"],self.orgs))
+        title = "В Петербурге открыли новую линию скоростного трамвая до Кудрово"
+        # Synthetic positive control: a completed major launch, not a real report.
+        lead = "Губернатор сообщил о запуске транспортного проекта стоимостью 10 млрд рублей."
+        det = n.detect_all(title, lead, self.orgs)
+        self.assertEqual(det["type"], "launch")
+        self.assertEqual(n.event_region({"region":"Санкт-Петербург"},title,lead,det), LO)
+        self.assertFalse(n.uncommitted_launch_plan("Начали строительство линии трамвая до Кудрово в рамках планов запуска"))
+        self.assertFalse(n.uncommitted_launch_plan("Компания подписала контракт на строительство завода в рамках планов запуска"))
+        self.assertFalse(n.uncommitted_launch_plan("В Петербурге открыли завод и рассказали о планах запуска второй линии"))
+        self.assertFalse(n.uncommitted_launch_plan("Назначили нового директора Северного завода перед запуском линии"))
+
+    def test_partial_company_alias_and_direct_target(self):
+        e=EDITORIAL_CASES[3]
+        self.assertEqual(n.find_org_names(e["summary"],self.orgs),[])
+        self.assertIsNone(n.detect_all(e["title"],e["summary"],self.orgs))
+        self.assertEqual(n.find_org_names('ООО "Строй Содружество" и ООО «Авто Содружество»',self.orgs),[])
+        self.assertEqual(n.find_org_names('ООО «Строй Содружество',self.orgs),[])
+        self.assertIn(("Калининградская область","Содружество"),n.find_org_names('ГК «Содружество»',self.orgs))
+        self.assertIn(("Санкт-Петербург","Газпром"),n.find_org_names('ООО «Газпром межрегионгаз»',self.orgs))
+        self.assertIsNone(n.detect_all("Суд заключил под стражу подрядчика Северного завода",
+            "Задержан директор ООО «Другой подрядчик», выполнявшего работы на Северном заводе.",self.orgs))
+        self.assertIsNone(n.detect_all("Задержан предприниматель в Карелии",
+            "Руководитель Северного завода сообщил об аресте предпринимателя.",self.orgs))
+        for title in ("В отношении директора национального парка «Куршская коса» возбуждено уголовное дело",
+                      "Задержан бывший гендиректор Северного завода",
+                      "Северный завод сменил собственника"):
+            with self.subTest(title=title):
+                self.assertEqual(n.detect_all(title,"",self.orgs)["type"],"ownership")
+
+    def test_archive_and_fresh_run_share_policy(self):
+        kept,_=n.reconcile(deepcopy(EDITORIAL_CASES),self.cfg)
+        self.assertEqual(len(kept),2,[e["title"] for e in kept])
+        self.assertTrue(all(e["type"]=="obituary" for e in kept))
+        self.assertEqual(n.reconcile(deepcopy(kept),self.cfg)[0],kept)
+        with TemporaryDirectory() as td, ExitStack() as stack:
+            root=Path(td)
+            for attr,name in {"SOURCES_FILE":"sources.json","EVENTS_FILE":"events.json",
+                              "SEEN_FILE":"seen.json","FEEDS_CACHE":"feeds.json",
+                              "RUN_SUMMARY":"run_summary.json","PAGE_FILE":"news.html",
+                              "TRACE_FILE":"trace.json"}.items():
+                stack.enter_context(patch.object(n,attr,root/name))
+            stack.enter_context(patch("news_diagnostics.TRACE_FILE",root/"trace.json"))
+            # One source per ID; repeated feed sources checked on later runs.
+            cfg=deepcopy(self.cfg)
+            cfg["sources"]=list({s["id"]:s for s in cfg["sources"]}.values())
+            n.save_json(n.SOURCES_FILE,cfg)
+            feeds={}
+            for e in EDITORIAL_CASES[:4]:
+                feeds.setdefault(e["source_id"],[]).append({**e,"date":"2026-12-24"})
+            stack.enter_context(patch.object(n,"fetch_source",side_effect=lambda src,cache:(feeds.get(src["id"],[]),"ok")))
+            fresh,_=n.run(date(2026,12,24),verbose=False)
+            self.assertEqual(len(fresh),2,[e["title"] for e in fresh])
+            self.assertTrue(all(e["type"]=="obituary" for e in fresh))
+            page=n.PAGE_FILE.read_text(encoding="utf-8")
+            for e in EDITORIAL_CASES[2:4]:
+                self.assertNotIn(e["title"],page)
+            self.assertEqual(n.load_json(n.RUN_SUMMARY,{})["new"],fresh)
+            stack.enter_context(patch.dict(os.environ,{"TELEGRAM_BOT_TOKEN":"test","TELEGRAM_CHAT_ID":"123"}))
+            sender=stack.enter_context(patch("notify_telegram.send",return_value=True))
+            with redirect_stdout(StringIO()):
+                self.assertEqual(n.notify(),0)
+            self.assertEqual(sender.call_count,1)
+            message=sender.call_args.args[2]
+            self.assertIn("Исая Моисеевича Кузинца",message)
+            self.assertNotIn(EDITORIAL_CASES[2]["title"],message)
+            self.assertNotIn(EDITORIAL_CASES[3]["title"],message)
+            fresh2,_=n.run(date(2026,12,25),verbose=False)
+            self.assertEqual(fresh2,[])
+            self.assertEqual(n.load_json(n.RUN_SUMMARY,{})["new"],[])
+
 if __name__ == "__main__":
     unittest.main()

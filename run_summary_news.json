@@ -1,167 +1,23 @@
 {
- "date": "2026-12-23",
- "new": [
-  {
-   "type": "obituary",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Санкт-Петербург",
-   "title": "Соболезнование губернатора Александра Беглова в связи с кончиной заместителя председателя Совета Санкт-Петербургской общественной организации ветеранов (пенсионеров, инвалидов) войны, труда, Вооружённых Сил и правоохранительных органов Исая Моисеевича Кузинца",
-   "summary": "Соболезнование губернатора Александра Беглова в связи с кончиной заместителя председателя Совета Санкт-Петербургской общественной организации ветеранов (пенсионеров, инвалидов) войны, труда, Вооружённых Сил и правоохранительных органов Исая Моисеевича Кузинца Наш город понёс большую утрату. Ушёл из жизни житель блокадного Ленинграда, заместитель председателя Совета Санкт-Петербургской общественной",
-   "link": "https://t.me/smolnypress/5974",
-   "date": "2026-12-23",
-   "source": "Смольный (Telegram)",
-   "source_id": "spb_smolny_tg",
-   "rank": 1,
-   "person": "Вооружённых Сил",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "В Кудрово досрочно открыли движение по новой транспортной развязке",
-   "summary": "Губернатор Александр Дрозденко открыл рабочее движение на подъезде к транспортно-пересадочному узлу «Кудрово». Объект обеспечит транспортную связь будущего ТПУ с федеральной трассой Р-21 «Кола» и улучшит сообщение между Ленинградской областью и Санкт-Петербургом. Работы велись в рамках национального проекта «Инфраструктура для жизни». 23 декабря 2026",
-   "link": "https://lenobl.ru/ru/dlya-smi/news/101362/",
-   "date": "2026-12-23",
-   "source": "Правительство Ленинградской области",
-   "source_id": "lo_gov",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "force",
-   "region": "Санкт-Петербург",
-   "title": "На петербургском заводе заложили новый минный тральщик «Евгений Никонов»",
-   "summary": "На Средне-Невском судостроительном заводе ОСК 23 декабря заложили новый тральщик проекта 12700 «Александрит», который предназначен для обнаружения и уничтожения морских мин. Этот корабль назвали в честь Героя Советского Союза, моряка Балтийского флота Евгения Никонова, сообщил губернатор Александр Беглов.",
-   "link": "https://www.kommersant.ru/doc/9207053",
-   "date": "2026-12-23",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "Евгений Никонов",
-   "orgs": [
-    "Балтийский флот",
-    "ОСК"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Совет директоров «Газпром нефти» продлил контракт с Дюковым еще на пять лет",
-   "summary": "",
-   "link": "https://www.vedomosti.ru/business/news/2026/12/23/1423408-prodlil-kontrakt-s-dyukovim",
-   "date": "2026-12-23",
-   "source": "Ведомости",
-   "source_id": "vedomosti",
-   "rank": 2,
-   "person": "",
-   "orgs": [
-    "Газпром",
-    "Газпром нефть"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Санкт-Петербург",
-   "title": "Эйфман пригласил Путина на открытие Дворца танца в Петербурге в следующем году",
-   "summary": "Руководитель Театра балета и Академии танца Борис Эйфман поблагодарил президента РФ Владимира Путина за содействие при строительстве Дворца танца в Петербурге и пригласил его на торжественное открытие, это произошло на церемонии вручения госнаград в преддверии Нового года в Кремле. Торжественное открытие Дворца танца запланировано на 2027 год. \"Сегодня я могу вам доложить, что в будущем году театр",
-   "link": "https://www.dp.ru/a/2026/12/23/jejfman-priglasil-putina-na",
-   "date": "2026-12-23",
-   "source": "Деловой Петербург",
-   "source_id": "dp",
-   "rank": 3,
-   "person": "Борис Эйфман",
-   "orgs": []
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Санкт-Петербург",
-   "title": "Дрозденко рассказал о планах запуска скоростного трамвая до Кудрово",
-   "summary": "Линию скоростного трамвая из Петербурга в Кудрово могут реализовать за 3 года, сообщил губернатор Ленобласти Александр Дрозденко. Для строительства линии потребуется согласование с властями Петербурга. \"Губернатору представили проект наземных станций скоростного трамвая. Идею Александр Дрозденко поддержал, назвав её важным шагом для дальнейшего развития Кудрово. Предполагается, что реализовать про",
-   "link": "https://www.dp.ru/a/2026/12/23/drozdenko-rasskazal-o-planah",
-   "date": "2026-12-23",
-   "source": "Деловой Петербург",
-   "source_id": "dp",
-   "rank": 3,
-   "person": "Ленобласти Александр",
-   "orgs": []
-  },
-  {
-   "type": "ownership",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Калининградская область",
-   "title": "Суд заключил под стражу москвича, обвиняемого в мошенничестве при строительстве школ в Псковской области",
-   "summary": "Псковский городской суд заключил под стражу жителя Московской области, генерального директора ООО «Строй Содружество» и ООО «Авто Содружество», обвиняемого в четырёх преступлениях по части 4 статьи 159 УК РФ (мошенничество). Об этом ПАИ сообщили в объединённой пресс-службе судов Псковской области. Занимая должность гендиректора в других компаниях, обвиняемый фактически определял деятельность ООО «",
-   "link": "https://informpskov.ru/news/526043.html",
-   "date": "2026-12-23",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Строй Содружество",
-   "orgs": [
-    "Содружество"
-   ]
-  },
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Санкт-Петербург",
-   "title": "Дворцовый мост открыл движение 110 лет назад",
-   "summary": "",
-   "link": "https://spbdnevnik.ru/news/2026-12-23/dvorcovyi-most-otkryl-dvizenie-110-let-nazad",
-   "date": "2026-12-23",
-   "source": "Петербургский дневник",
-   "source_id": "spbdnevnik",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Мурманск вошел в десятку призеров премии за качество жизни",
-   "summary": "Мурманск вошел в десятку призеров премии за качество жизни Заполярную столицу отметили эксперты Финансового университета при Правительстве России. При оценке городов учитывали сразу несколько показателей, которые напрямую влияют на повседневную жизнь горожан. В Мурманске эксперты отметили рост благосостояния жителей, снижение уровня преступности, улучшение экологической обстановки и доступность ку",
-   "link": "https://t.me/tv21_life/17168",
-   "date": "2026-12-23",
-   "source": "ТВ-21 (Telegram)",
-   "source_id": "tv21_tg",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "date": "2026-12-24",
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-23-incident-scope-v1",
-  "items_received": 3663,
-  "items_fresh": 3419,
-  "detected": 60,
-  "relevance_accepted": 26,
-  "relevance_rejected": 51,
+  "items_received": 3498,
+  "items_fresh": 3220,
+  "detected": 56,
+  "relevance_accepted": 24,
+  "relevance_rejected": 48,
   "region_rejected": 0,
-  "candidates": 26,
+  "candidates": 24,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 28,
-   "seasonal_fireworks_not_significant_project": 4,
-   "incident_investigation_without_leader_target": 4,
+   "missing_regional_event_anchor": 27,
+   "seasonal_fireworks_not_significant_project": 3,
+   "incident_investigation_without_leader_target": 3,
    "regional_prosecutor_deputy_appointee_not_identified": 2,
    "invalid_article_url": 3,
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "detention_footage_not_new_procedural_event": 6
+   "foreign_event_geography_overrides_org_dictionary": 3,
+   "detention_footage_not_new_procedural_event": 7
   },
   "rejected_examples": [
    {
@@ -178,11 +34,6 @@
     "reason": "missing_regional_event_anchor",
     "title": "Владимир Путин по видеосвязи принял участие в открытии объектов транспортной инфраструктуры",
     "source": "Кремль. Новости (Telegram)"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Никитин стал председателем комиссии по вопросам развития БАС",
-    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -236,13 +87,18 @@
    },
    {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Даурен Омаров возглавил департамент госслужбы Костанайской области",
+    "title": "Кошанов назначен председателем Счётной палаты Узбекистана",
     "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
+    "source": "Google Новости · Ленинградская область"
    }
   ],
-  "not_detected": 3345,
-  "duplicates": 17,
-  "new_events": 9,
+  "not_detected": 3151,
+  "duplicates": 24,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -266,8 +122,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -276,8 +132,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 152",
-    "items": 152
+    "status": "rss 119",
+    "items": 119
    },
    {
     "id": "vedomosti",
@@ -306,7 +162,7 @@
    },
    {
     "id": "rosguard",
-    "status": "error: SSLError",
+    "status": "error: ConnectTimeout",
     "items": 0
    },
    {
@@ -326,8 +182,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 74",
-    "items": 74
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -371,8 +227,8 @@
    },
    {
     "id": "29ru",
-    "status": "rss 93",
-    "items": 93
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "region29",
@@ -381,8 +237,8 @@
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -391,8 +247,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "newsvo",
@@ -416,8 +272,8 @@
    },
    {
     "id": "klops",
-    "status": "html 31",
-    "items": 31
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
@@ -466,8 +322,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 56",
-    "items": 56
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -476,8 +332,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "informpskov",
@@ -541,8 +397,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "bport_tg",
@@ -616,23 +472,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 58",
+    "items": 58
    },
    {
     "id": "gnews_lo",
-    "status": "rss 45",
-    "items": 45
-   },
-   {
-    "id": "gnews_arh",
     "status": "rss 47",
     "items": 47
    },
    {
+    "id": "gnews_arh",
+    "status": "rss 43",
+    "items": 43
+   },
+   {
     "id": "gnews_vol",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_klg",
@@ -646,8 +502,8 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_psk",
@@ -656,13 +512,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_nov",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "rosbalt",
@@ -683,7 +539,7 @@
   {
    "id": "rosguard",
    "name": "Росгвардия",
-   "status": "error: SSLError"
+   "status": "error: ConnectTimeout"
   }
  ]
 }

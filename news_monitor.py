@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-24-editorial-scope-v1"
+QUALITY_POLICY_VERSION = "2026-12-24-editorial-integrity-v2"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -460,9 +460,15 @@ def split_editorial_headline(title, summary=""):
 
 
 def first_sentence(text, limit=180):
-    text = text.strip()
-    m = re.search(r"[.!?]\s", text)
-    return text[:m.end()] if m and m.end() <= limit else text[:limit]
+    text = (text or "").strip()
+    for m in re.finditer(r"[.!?]\s", text):
+        # Initials, honorifics and abbreviations are not a new sentence.
+        if m.group(0).startswith(".") and re.search(
+                r"(?:\b[А-ЯЁA-Z]|\b(?:им|ул|г|д|стр|пр|руб|млн|млрд|т|е|и))$",
+                text[:m.start()]):
+            continue
+        return text[:m.end()] if m.end() <= limit else text[:limit]
+    return text[:limit]
 
 
 def classify_org(text):
@@ -528,6 +534,10 @@ _COMPANY_SODRUZHESTVO = re.compile(
 
 def organization_name_in_text(name, text):
     """A short common alias is not a substring of another legal name."""
+    # Airport toponym is indeclinable in formal names. Do not turn the
+    # youth centre «Пулковец» or Пулковское шоссе into the airport.
+    if name.casefold() == "пулково":
+        return bool(re.search(r"\bПулков(?:о|а|у|е|ом)\b", text, re.I))
     matches = list(org_pattern(name).finditer(text))
     # Corporate group brands may intentionally match subsidiaries (Газпром
     # межрегионгаз). Ambiguous ordinary words do not have that relationship.
@@ -1153,6 +1163,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
         return None
     orgs = find_org_names(head, organizations)
     org_class = classify_org(head)
+    if re.search(r"\bдом\w*\s+молод[её]ж\w*\b", title, re.I):
+        org_class = "podved"
     known = bool(orgs) or org_class in ("gov", "force", "podved")
     has_pos = POSITION.search(head)
 
@@ -1182,7 +1194,8 @@ def detect_extra(title, summary, organizations, region_hint=None):
 
     # 2. Визит первого лица в регион / на предприятие
     vm, vv = VISIT.search(head), VISIT_VERB.search(head)
-    if vm and vv and vm.start() < vv.start() and not re.search(r"\b(?:о|об|про|памяти|посвящ\w+|служени\w+|выставк\w*|концерт\w*|фестивал\w*|книг\w*|фильм\w*|спектакл\w*)\b[^.]{0,40}$", head[:vm.start()], re.I) \
+    if (vm and vv and vm.start() < vv.start()
+            and not (_VISIT_COMMENTARY.search(title) and not VISIT_VERB.search(title))) and not re.search(r"\b(?:о|об|про|памяти|посвящ\w+|служени\w+|выставк\w*|концерт\w*|фестивал\w*|книг\w*|фильм\w*|спектакл\w*)\b[^.]{0,40}$", head[:vm.start()], re.I) \
             and not re.search(r"\b(?:выставк|концерт|фестивал|служени|богослужени|литурги|молебен|премьер\w+\s+(?:спектакл|фильм))", head, re.I) \
             and (orgs or org_class in ("business", "podved", "force") or LAUNCH_SCALE.search(head)):
         return {"type": "visit", "level": "head", "org_class": org_class or "company", "orgs": orgs}
@@ -1232,6 +1245,18 @@ def detect_extra(title, summary, organizations, region_hint=None):
     if ORG_AWARD.search(lead) and ORG_AWARD_NOUN.search(head) and orgs \
             and (not anniversary_person_subject(title) or ORG_AWARD.search(title)):
         return {"type": "award", "level": "head", "org_class": org_class or "company", "orgs": orgs}
+
+    # A city named as a prize recipient, with the federal awarding body
+    # identified explicitly, is an award rather than a mere ranking.
+    municipal_prize = re.match(
+        r"^([А-ЯЁ][а-яё-]+(?:\s+[А-ЯЁ][а-яё-]+)?)\s+"
+        r"(?:вош[её]л[аи]?\s+в\s+(?:десятку|число|тройку|пят[её]рку)\s+"
+        r"(?:приз[её]р\w*|лауреат\w*)|стал[аи]?\s+лауреат\w*)\s+преми\w*\b",
+        title)
+    if (municipal_prize and news_region(municipal_prize.group(1))
+            and re.search(r"\b(?:при\s+Правительстве\s+(?:России|РФ|Российской\s+Федерации)|"
+                          r"всероссийск\w*\s+преми\w*)\b", head, re.I)):
+        return {"type": "award", "level": "head", "org_class": "gov", "orgs": []}
 
     # 6. Федеральный статус, рейтинг, победа во всероссийском конкурсе
     if STATUS.search(lead) and not MEDIA_SELF.search(head) and not CONSUMER_RATING.search(head) \
@@ -1341,6 +1366,15 @@ def detected_person(det, title, summary=""):
         return ""
     if det["type"] == "proceeding":
         return det.get("subject", "")
+    if det["type"] == "appointment":
+        presented = regional_skr_presented_person(title, summary)
+        if presented:
+            return presented
+        if arbitration_chair_target_region(title):
+            full = re.search(r"\b([А-ЯЁ][а-яё-]+)\s+[А-ЯЁ][а-яё-]+(?:вич|вна|ична)[ауеы]?\s+([А-ЯЁ][а-яё-]+)\b",
+                             first_sentence(summary, limit=320))
+            if full and arbitration_chair_surnames({"title": title, "summary": summary}) == {name_stem(full.group(2))}:
+                return full.group(1) + " " + full.group(2)
     if det["type"] == "award" and national_rector_award(title):
         return rector_award_actor(title) or extract_person(title)
     return extract_person(title) or extract_person(first_sentence(summary))
@@ -1360,7 +1394,8 @@ _SPORTS_CONTEXT = re.compile(
     r"футбол\w*|хокке\w*|теннис\w*|пловц\w*|пловец\w*|плавани\w*|"
     r"фигурист\w*|легкоатлет\w*|баскетбол\w*|волейбол\w*|"
     r"спортсмен\w*|спринт\w*|забег\w*|масс[- ]?старт\w*|"
-    r"велогонк\w*|лыжн\w*\s+гонк\w*|самб\w*|самбист\w*)\b", re.I,
+    r"велогонк\w*|лыжн\w*\s+гонк\w*|самб\w*|самбист\w*|"
+    r"пилотировани\w*\s+дронов)\b", re.I,
 )
 _SPORTS_COMPETITION = re.compile(
     r"\b(?:кубк\w*|чемпионат\w*|первенств\w*|турнир\w*|"
@@ -1371,7 +1406,9 @@ _SPORTS_VICTORY = re.compile(
     r"выиграл[аи]?\s+(?:\S+\s+){0,3}?(?:спринт\w*|гонк\w*|матч\w*|турнир\w*|кубк\w*|чемпионат\w*)|"
     r"одержал[аи]?\s+побед\w*|победил[аи]?\s+(?:в|на)\b|"
     r"занял[аи]?\s+(?:перв\w*|втор\w*|треть\w*|\d+-?[её]?)\s+мест\w*|"
-    r"(?:завоевал[аи]?|взял[аи]?)\s+(?:золот\w*|серебр\w*|бронз\w*|медал\w*))", re.I,
+    r"(?:завоевал[аи]?|взял[аи]?|выиграл[аи]?)\s+"
+    r"(?:(?:\d+|одну|две|три|четыре|пять|шесть)\s+)?"
+    r"(?:золот\w*|серебр\w*|бронз\w*|медал\w*))", re.I,
 )
 
 
@@ -1592,8 +1629,94 @@ _SEASONAL_FIREWORKS = re.compile(
     r"(?:запрещ\w*|разреш\w*|огранич\w*|запуст\w*)\b", re.I)
 # Keep this conservative: do not discard a genuine industrial opening merely
 # because the plant manufactures pyrotechnics or a permit is also mentioned.
+# The primary headline must report an event, not the invitation, historical
+# reference, a promise of a future decision or a statistical comparison.
+_FUTURE_OPENING_INVITE = re.compile(
+    r"\b(?:пригласил\w*|приглаш[её]н\w*|приглашени\w*)\b[^.!?;]{0,100}"
+    r"\bна\s+(?:торжественн\w*\s+)?(?:открыти\w*|запуск\w*|церемони\w*)\b", re.I)
+_HISTORICAL_LAUNCH = re.compile(
+    r"\b(?:открыл\w*|запустил\w*|ввели|построил\w*|открыт[аоы]?)\b"
+    r"[^.!?;]{0,100}\b\d{1,3}\s+(?:лет|год\w*)\s+назад\b|"
+    r"\b\d{1,3}\s+(?:лет|год\w*)\s+назад\b[^.!?;]{0,90}"
+    r"\b(?:открыл\w*|запустил\w*|построил\w*|ввели)\b", re.I)
+_AGGREGATE_LAUNCH = re.compile(
+    r"\b(?:нарастил\w*|увеличил\w*|сократил\w*|снизил\w*)\s+"
+    r"(?:объ[её]м\w*\s+)?(?:запуск\w*|строительств\w*)\s+(?:проект\w*|жиль\w*)\b", re.I)
+_BUDGET_NOT_LAUNCH = re.compile(
+    r"\b(?:в\s+бюджет\w*[^.!?;]{0,45}\bзаложил\w*|"
+    r"заложил\w*[^.!?;]{0,55}\b(?:под\s+кредит|в\s+залог))\b", re.I)
+_OFFICE_PROMISE = re.compile(
+    r"\b(?:пообещал\w*|обещал\w*|заявил\w*|сообщил\w*)\b[^.!?;]{0,120}"
+    r"\b(?:будет|будут)\s+назначен\w*\b|\bпросит\s+об\s+отставк\w*\b", re.I)
+_NOT_ACTUAL_OFFICE = re.compile(
+    r"\b(?:избрал\w*|избрали|избран\w*)\s+(?:меру\s+пресечени\w*|"
+    r"запрет\s+(?:определ[её]нн\w*\s+)?действи\w*)\b|"
+    r"\b(?:стал\w*|назначен\w*)\s+подставн\w*\s+директор\w*\b|"
+    r"\bназначен\w*\s+ответственн\w*\s+за\b|"
+    r"\b(?:нов\w*\s+состав\w*\s+)?детсовет\w*\b", re.I)
+_NOT_NEW_TITLE = re.compile(
+    r"\b(?:поспорил\w*|обсудил\w*|обсужда\w*)\b[^.!?;]{0,100}"
+    r"\b(?:порядк\w*|правил\w*|услови\w*)\s+присвоени\w*\s+звани\w*\b", re.I)
+_ROUNDUP_MEETING = re.compile(
+    r"\bподв[её]л\w*\s+итоги\s+(?:заседани\w*|сесси\w*)\b", re.I)
+_PRIVATE_FAMILY_CONTEST = re.compile(r'\bконкурс\w*\s+[«"]Семья года[»"]', re.I)
+_SEASONAL_SPORTS_OPENING = re.compile(
+    r"\b(?:лыжн\w*\s+трасс\w*|каток\w*)\b[^.!?;]{0,100}"
+    r"\b(?:открыт\w*|подготовлен\w*)\s+для\s+(?:катани\w*|посещени\w*)\b", re.I)
+_COMPETITION_CEREMONY = re.compile(
+    r"\b(?:дал\w*\s+(?:символическ\w*\s+)?старт\s+(?:чемпионат\w*|турнир\w*)|"
+    r"(?:открыли|открылся|стартовал\w*)\s+(?:всероссийск\w*\s+)?(?:чемпионат\w*|турнир\w*))\b", re.I)
+_SEASONAL_MARKET_RANKING = re.compile(
+    r"\b(?:лидер\w*|место|топ\w*)\b[^.!?;]{0,90}"
+    r"\bзакупк\w*\s+новогодн\w*\s+подарк\w*\b", re.I)
+_UNCONFIRMED_INSOLVENCY = re.compile(r"\bгрозит\s+банкротств\w*\b", re.I)
+_VISIT_COMMENTARY = re.compile(
+    r"\b(?:допустил\w*|рассказал\w*|заявил\w*|объяснил\w*|"
+    r"прокомментировал\w*|оценил\w*|предложил\w*|сообщил\w*)\b", re.I)
+_VISIT_TRIP_ROUNDUP = re.compile(
+    r"^Поездка\b[^.!?]+\.\s+[^.!?]+\.\s+[^.!?]+", re.I)
+
+
+def primary_scope_reason(title, summary=""):
+    # Reject only a clearly non-event headline, not a separate action reported
+    # before contextual information in the same headline.
+    for pattern, reason in (
+        (_FUTURE_OPENING_INVITE, "invitation_not_project_launch"),
+        (_HISTORICAL_LAUNCH, "historical_launch_not_new_event"),
+        (_AGGREGATE_LAUNCH, "aggregate_launch_statistics"),
+        (_BUDGET_NOT_LAUNCH, "budget_or_collateral_not_project_launch"),
+        (_OFFICE_PROMISE, "office_decision_not_confirmed"),
+        (_NOT_ACTUAL_OFFICE, "not_an_executive_office_decision"),
+        (_NOT_NEW_TITLE, "honor_rules_not_new_award"),
+        (_ROUNDUP_MEETING, "meeting_roundup_not_atomic_event"),
+        (_PRIVATE_FAMILY_CONTEST, "private_family_contest"),
+        (_SEASONAL_SPORTS_OPENING, "seasonal_sports_facility_not_major_launch"),
+        (_COMPETITION_CEREMONY, "competition_ceremony_not_facility_launch"),
+        (_SEASONAL_MARKET_RANKING, "routine_seasonal_market_ranking"),
+        (_UNCONFIRMED_INSOLVENCY, "insolvency_not_confirmed"),
+        (_VISIT_TRIP_ROUNDUP, "multi_event_trip_roundup"),
+    ):
+        match = pattern.search(title)
+        if not match:
+            continue
+        before = title[:match.start()]
+        after = title[match.end():]
+        if re.search(r"[;.!?]", before) and (
+                _EXPLICIT_OFFICE_APPOINTMENT.search(before)
+                or ACTUAL_LAUNCH_HEADLINE.search(before)):
+            continue
+        if reason == "historical_launch_not_new_event" and (
+                PROJECT_REAL_START.search(after) or ACTUAL_LAUNCH_HEADLINE.search(after)):
+            continue
+        return reason
+    return ""
+
+
 def headline_scope_rejection(title, summary=""):
     title = normalize(title or "")
+    reason = primary_scope_reason(title, summary)
+    if reason:
+        return reason
     if detention_footage_publication(title):
         return "detention_footage_not_new_procedural_event"
     if incident_investigation_without_leader_target(title, summary):
@@ -1807,6 +1930,9 @@ def detect_all(title, summary, organizations):
             and not unconfirmed_personnel_headline(title, summary)
             and not nonpersonnel_penalty_appointment(title)):
         return {"type": "appointment", "level": "deputy", "org_class": "force",
+                "orgs": find_org_names(title, organizations)}
+    if regional_skr_presented_person(title, summary):
+        return {"type": "appointment", "level": "head", "org_class": "force",
                 "orgs": find_org_names(title, organizations)}
     if national_rector_award(title):
         return {"type": "award", "level": "head", "org_class": "podved",
@@ -2303,6 +2429,11 @@ def event_relevance(title, summary, detection, source, organizations):
         # Multiple deputy posts exist. A nameless report is insufficient to
         # assert a separate new appointment; wait for an identified appointee.
         return False, "regional_prosecutor_deputy_appointee_not_identified"
+    if (detection.get("type") == "appointment"
+            and detection.get("level") != "deputy"
+            and arbitration_chair_target_region(title)
+            and not arbitration_chair_surnames({"title": title, "summary": summary})):
+        return False, "regional_court_chair_appointee_not_identified"
     if scheduled_court_hearing_only(title):
         return False, "court_hearing_schedule_not_office_appointment"
     if routine_animal_obituary(title):
@@ -2415,7 +2546,7 @@ _ARBITRATION_COURT_TARGET = re.compile(
     r"\bарбитражн\w*\s+суд\w*\s+"
     r"((?:Республик\w+\s+[А-ЯЁа-яё-]+)|"
     r"(?:[А-ЯЁа-яё-]+\s+област\w*)|"
-    r"Карели\w*|Коми|Санкт-Петербурга|Петербурга)\b", re.I)
+    r"Карели\w*|Коми|Заполярь[еяю]|Санкт-Петербурга|Петербурга)\b", re.I)
 _ARBITRATION_CHAIR_ROLE = re.compile(
     r"\b(?:председател\w*|возглавил[аи]?|возглавит|"
     r"глав[аыуой]\s+суд\w*|руководител\w*\s+суд\w*)\b", re.I)
@@ -2478,6 +2609,9 @@ def arbitration_chair_surnames(ev):
     # A nameless headline can be resolved by the lead. A historical metadata
     # person may refer to the preceding office or an appointing official.
     lead = first_sentence(ev.get('summary', '') or '', limit=320)
+    # First name + patronymic + surname (frequent in official notices).
+    lead = re.sub(r"\b([А-ЯЁ][а-яё-]+)\s+[А-ЯЁ][а-яё-]+(?:вич|вна|ична)[ауеы]?\s+([А-ЯЁ][а-яё-]+)\b",
+                  r"\1 \2", lead)
     names = {family for _first, family in name_pairs(lead)}
     if len(names) == 1:
         return names
@@ -2567,6 +2701,19 @@ def event_region(source, title, summary, detection):
     target_region = appointment_target_organization_region(title, detection)
     if target_region:
         return target_region
+    if detection["type"] in ("status", "award", "ownership", "anniversary"):
+        named = [(r, name) for r, name in detection.get("orgs", ())
+                 if organization_name_in_text(name, title)]
+        # A full named subsidiary is stronger than a parent brand contained in it.
+        specific = [(r, name) for r, name in named if not any(
+            other != name and len(other) > len(name)
+            and org_pattern(name).search(other) for _, other in named)]
+        regions = {r for r, _ in specific}
+        explicit = news_region(title)
+        if explicit:
+            return explicit
+        if len(regions) == 1:
+            return next(iter(regions))
     return attribute_region(source, title + " " + summary[:300], detection["orgs"])
 
 
@@ -2684,7 +2831,7 @@ def parse_feed(xml_text):
                       "date": _text(it.find("atom:published", ns)) or _text(it.find("atom:updated", ns)),
                       "summary": _text(it.find("atom:summary", ns)) or _text(it.find("atom:content", ns))})
     for it in items:
-        it["summary"] = strip_tags(it["summary"])[:800]
+        it["summary"] = safe_excerpt(strip_tags(it["summary"]))
         it["title"] = strip_tags(it["title"])
         if "news.google.com" in xml_text[:600]:          # «Заголовок - Издание» → «Заголовок»
             parts = re.split(r"\s+[-—–]\s+", it["title"])
@@ -2790,10 +2937,10 @@ def split_anchor(inner):
     if hm and len(_clean(hm.group(1))) >= 20:
         title = _clean(hm.group(1))
         rest = _clean(inner.replace(hm.group(0), " "))
-        return title, rest[:800]
+        return title, safe_excerpt(rest)
     blocks = [b for b in (_clean(x) for x in BLOCK_TAG_RE.split(inner)) if len(b) >= 20]
     if len(blocks) > 1:
-        return blocks[0], " ".join(blocks[1:])[:800]
+        return blocks[0], safe_excerpt(" ".join(blocks[1:]))
     text = _clean(inner)
     if len(text) > 140:
         cuts = []
@@ -2810,7 +2957,7 @@ def split_anchor(inner):
                 break
         if cuts:
             end, start = min(cuts)
-            return text[:end].rstrip(), text[start:][:800]
+            return text[:end].rstrip(), safe_excerpt(text[start:])
     return text, ""
 
 
@@ -2913,6 +3060,21 @@ _TG_SKR_CASE_ACTION = re.compile(
 )
 
 
+_TG_INDEPENDENT_LEAD = re.compile(
+    r"\s+(?=(?:"
+    r"[А-ЯЁ][а-яё-]+\s+столиц\w*\s+(?:отметил\w*|наградил\w*|признал\w*)|"
+    r"Сегодня,?\s+\d{1,2}\s+[а-яё]+,?|"
+    r"На\s+базе\b[^.!?]{0,100}\b(?:заработал\w*|открыл\w*|запустил\w*)|"
+    r"Президент\s+(?:РФ|России)\s+(?:Владимир\s+Путин\s+)?(?:подписал|назначил|присвоил)|"
+    r"Следственн\w*\s+департамент\s+МВД\s+России\s+продолжает|"
+    r"[А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+,\s+занимавш\w*\s+пост|"
+    r"Комитет\s+по\s+[^.!?]{0,110}\s+признан\w*)\b)"
+)
+_TG_COMPACT_EVENT = re.compile(
+    r"\b(?:вош[её]л\w*|отметил\w*|запущен\w*|открыт\w*|спущен\w*|"
+    r"назначен\w*|задержан\w*|присвоил\w*|признал\w*|признан\w*)\b", re.I)
+
+
 def telegram_implicit_lead(text):
     """Trim a missing-dot explanatory sentence from a Telegram headline.
 
@@ -2920,6 +3082,16 @@ def telegram_implicit_lead(text):
     full stop; this helper only finds a strong *implicit* sentence boundary.
     """
     text = text or ""
+    for m in _TG_INDEPENDENT_LEAD.finditer(text):
+        primary = text[:m.start()].rstrip()
+        if (len(primary) >= 40 and len(primary.split()) >= 6
+                and not primary.endswith((",", ";", ":", "—", "-"))
+                and not _TELEGRAM_INCOMPLETE_CLAUSE.search(primary)
+                and primary.count("«") == primary.count("»")
+                and primary.count('"') % 2 == 0
+                and (_TG_COMPACT_EVENT.search(primary) or LAUNCH.search(primary)
+                     or APPOINT_VERB.search(primary) or STATUS.search(primary))):
+            return primary
     # The same official report may begin immediately after a complete headline:
     # "... возбуждено уголовное дело ... Следственными органами ... возбуждено..."
     # This applies equally to fresh Telegram items and archived cards in --rebuild.
@@ -3110,6 +3282,29 @@ def clean_news_text(text):
     return re.sub(r"\s+", " ", DECORATIVE_EMOJI.sub(" ", text or "")).strip()
 
 
+EVIDENCE_LIMIT = 800
+
+
+def safe_excerpt(text, limit=EVIDENCE_LIMIT, clipped=False):
+    """No mid-word cuts, including old 400/800-character saved fragments."""
+    text = clean_news_text(text)
+    if not text:
+        return ""
+    if len(text) <= limit and not clipped:
+        return text
+    # If a legacy producer already clipped the input, the final token is
+    # untrusted; remove it, even if it resembles a complete word.
+    if clipped and len(text) <= limit:
+        end = text.rfind(" ")
+        text = text[:end] if end > 0 else ""
+    elif len(text) > limit:
+        end = text.rfind(" ", 0, limit)
+        if end <= 0:
+            return ""
+        text = text[:end]
+    return text.rstrip(" ,;:—-….") + "…" if text else ""
+
+
 def remove_source_tail(title, source_id=""):
     """Remove navigation/publisher tags, not semantic words from a headline.
 
@@ -3117,10 +3312,12 @@ def remove_source_tail(title, source_id=""):
     the same word from arbitrary publisher headlines where it may be content.
     """
     title = clean_news_text(title)
+    title = re.sub(r"\s+https?://[^\s<>]+\s*$", "", title)
     if len(title) > 45:
         title = re.sub(r"\s+СМИ\s+о\s+нас\s*$", "", title, flags=re.I)
         if (source_id or "").startswith("gnews_"):
             title = re.sub(r"\s+Фактор\s*$", "", title, flags=re.I)
+            title = re.sub(r"\s+[\w.-]+\.(?:ru|ру|рф|com|net)\s+›\s+Новости[^.!?]{0,80}$", "", title, flags=re.I)
     return title
 
 
@@ -3137,6 +3334,45 @@ def multi_story_roundup(title, summary=""):
     return False
 
 
+def normalized_card_text(title, summary, source_id="", is_telegram=False, archived=False):
+    """One preparation contract before detecting, deduplicating and persisting.
+
+    Raw Telegram line boundaries must survive until headline reconstruction.
+    Rebuild and live collection see the same bounded evidence, not different
+    excerpts. Never restore letters missing from old stored summaries.
+    """
+    title, summary = split_editorial_headline(title, summary)
+    raw_summary = summary or ""
+    if is_telegram:
+        title = strip_telegram_greeting(title)
+        raw_summary = strip_telegram_greeting(raw_summary)
+    title = remove_source_tail(clean_listing_headline(title), source_id)
+    if _CONDOLENCE_PREFIX.match(title):
+        title, raw_summary = condolence_card(title, raw_summary)
+    if is_telegram:
+        if (len(title) >= 20 and clean_news_text(raw_summary).startswith(title[:40])):
+            rebuilt = clean_news_text(telegram_post_title(raw_summary))
+            if (len(rebuilt) < len(title) or "\n" in raw_summary
+                    or title.endswith(("…", "..."))
+                    or _TELEGRAM_INCOMPLETE_CLAUSE.search(title)):
+                title = rebuilt
+        title = telegram_implicit_lead(title)
+    title = remove_source_tail(energy_launch_headline(title, raw_summary), source_id)
+    if len(title) > 260:
+        short, tail = split_anchor(html_module.escape(title))
+        if short != title and tail:
+            title = html_module.unescape(short)
+            if not raw_summary:
+                raw_summary = html_module.unescape(tail)
+    # Old hard limits (400/800) may have lost several spaces during cleaning.
+    # Apply the same conservative rule in both modes. Do not strip a sentence
+    # that ends in punctuation or already has an ellipsis.
+    clipped = ((395 <= len(raw_summary) <= 400 or 795 <= len(raw_summary) <= 800)
+               and not raw_summary.endswith((".", "!", "?", "…", '"', "»")))
+    summary = safe_excerpt(raw_summary, EVIDENCE_LIMIT, clipped=clipped)
+    return title, summary
+
+
 def parse_telegram(page_html):
     items = []
     for block in TG_MSG_RE.findall(page_html):
@@ -3144,13 +3380,19 @@ def parse_telegram(page_html):
         text_m = TG_TEXT_RE.search(block)
         if not post or not text_m:
             continue
-        text = html_module.unescape(re.sub(r"<br\s*/?>", "\n", text_m.group(1)))
+        raw = text_m.group(1)
+        marked = re.match(r"\s*<(?:b|strong)\b[^>]*>(.*?)</(?:b|strong)>\s*(?:<br\s*/?>|$)", raw, re.S | re.I)
+        text = html_module.unescape(re.sub(r"<br\s*/?>", "\n", raw))
         text = strip_tags(text)
         text = re.sub(r"[ \t]+", " ", text).strip()
         text = strip_telegram_greeting(text)
         if not text:
             continue
         title = energy_launch_headline(telegram_post_title(text), text)
+        if marked:
+            candidate = clean_news_text(strip_tags(marked.group(1)))
+            if len(candidate) >= 25 and not _TELEGRAM_INCOMPLETE_CLAUSE.search(candidate):
+                title = telegram_implicit_lead(candidate)
         summary = text
         if _CONDOLENCE_PREFIX.match(clean_news_text(text)):
             short, body = condolence_card(text)
@@ -3160,7 +3402,7 @@ def parse_telegram(page_html):
             continue
         time_m = TG_TIME_RE.search(block)
         items.append({"title": title, "link": f"https://t.me/{post.group(1)}",
-                      "date": time_m.group(1) if time_m else "", "summary": summary[:800]})
+                      "date": time_m.group(1) if time_m else "", "summary": (summary if len(summary) <= EVIDENCE_LIMIT else safe_excerpt(summary))})
     return items
 
 
@@ -3667,6 +3909,12 @@ def same_unique_regional_force_office(a, b, days_apart=0):
             return ""
         if UNIQUE_FORCE_OFFICE.search(title):
             return "explicit"
+        if (news_region(title) and re.search(
+                r"\bглавой\s+ФСБ\s+(?:в|по)\s+[^.!?]{0,55}\b(?:област\w*|республик\w*)\b",
+                title, re.I)):
+            # A short regional title is usable only against an explicit
+            # directorate appointment within the existing three-day window.
+            return "generic"
         # The word 'подразделение' can mean a district section, so require
         # an explicit regional modifier in the headline and one solid match.
         generic = _FSB_GENERIC_UNIT.search(title)
@@ -4125,6 +4373,17 @@ _REGIONAL_SKR_NONCHIEF = re.compile(
     r"районн\w*|межрайонн\w*|городск\w*|отделени\w*|отдел\w*)\b", re.I)
 
 
+def regional_skr_presented_person(title, summary):
+    """A named new regional director introduced by an appointing official."""
+    if not re.search(r"\bпредставил[аи]?\s+нового\s+руководителя\s+следственного\s+управления\b", title, re.I):
+        return ""
+    if not news_region(title):
+        return ""
+    lead = first_sentence(summary, limit=500)
+    m = re.search(r"\bпредставил[аи]?\s+нового\s+руководителя\s+следственного\s+управления[^.!?;]{0,240}?\b(?:полковника|генерал(?:а|-майора|-лейтенанта))\s+юстиции\s+([А-ЯЁ][а-яё-]+\s+[А-ЯЁ][а-яё-]+)\s*,?\s+назначенного\b", lead)
+    return m.group(1) if m and len(name_pairs(m.group(1))) == 1 else ""
+
+
 def regional_skr_chief_identity(ev):
     """Named appointee + explicitly named region + regional SK office."""
     if ev.get("type") != "appointment" or ev.get("level") == "deputy":
@@ -4135,7 +4394,7 @@ def regional_skr_chief_identity(ev):
             not _REGIONAL_SKR_NONCHIEF.search(title)):
         return ""
     region = news_region(title)  # explicit region in article, NOT source metadata
-    people = name_pairs(title)
+    people = name_pairs(regional_skr_presented_person(title, ev.get("summary", "")) or title)
     if not region or len(people) != 1:
         return ""
     first, last = next(iter(people))
@@ -4403,7 +4662,7 @@ _REGIONAL_SPORT_COMMITTEE = re.compile(
     re.I)
 _SPORT_CHAIR_ACTION = re.compile(
     r"\b(?:возглавил[аи]?|назначен\w*|назначил[аи]?|"
-    r"вступил[аи]?\s+в\s+должност\w*|"
+    r"вступил[аи]?\s+в\s+должност\w*|приступил[аи]?\s+к\s+работе\s+главой|"
     r"председател\w*\s+стал[аи]?|стал[аи]?\s+председател\w*)\b",
     re.I)
 _SPORT_DEPUTY = re.compile(r"\b(?:заместител\w*|зампред\w*|вице[- ]председател\w*)\b", re.I)
@@ -4413,7 +4672,7 @@ _PERSON_AFTER_ACTION = re.compile(
     r"([А-ЯЁ][а-яё-]+)(?:\s+([А-ЯЁ][а-яё-]+))?\b")
 _PERSON_BEFORE_ACTION = re.compile(
     r"\b([А-ЯЁ][а-яё-]+)(?:\s+([А-ЯЁ][а-яё-]+))?\s+"
-    r"(?:вступил[аи]?\s+в\s+должност\w*|возглавил[аи]?)\b")
+    r"(?:вступил[аи]?\s+в\s+должност\w*|приступил[аи]?\s+к\s+работе\s+главой|возглавил[аи]?)\b")
 
 
 def regional_sports_chair_surname(ev):
@@ -4424,7 +4683,7 @@ def regional_sports_chair_surname(ev):
             or not _SPORT_CHAIR_ACTION.search(title)
             or _SPORT_DEPUTY.search(title)):
         return ""
-    if not re.search(r"\b(?:председател\w*|возглавил[аи]?)\b", title, re.I):
+    if not re.search(r"\b(?:председател\w*|возглавил[аи]?|главой)\b", title, re.I):
         return ""
     # Prefer an explicit person mentioned in the title, not one derived from
     # a summary with the appointing governor or an unrelated commentator.
@@ -4582,6 +4841,59 @@ def canonical_visit_identity(ev):
     return f"visit_site:{site}:{person}" if site and person else ""
 
 
+def editorial_event_identity(ev):
+    """Typed identity: specific subject AND action/stage. No broad org-only key."""
+    title = ev.get("title", "")
+    region = ev.get("region", "")
+    if not region:
+        return ""
+    if ev.get("type") == "appointment":
+        person = regional_sports_chair_surname(ev)
+        if person:
+            return f"sportschair:{region}:{person}"
+    if ev.get("type") == "anniversary":
+        age = re.search(r"\b(\d{1,3})\s*[-– ]\s*лети\w*\b", title, re.I)
+        if not age:
+            return ""
+        if re.search(r"\bминистерств\w*\s+имущественн\w*\s+отношени\w*\b", title, re.I):
+            institution = "regional_property_ministry"
+        elif (re.search(r"\bобластн\w*\s+(?:клиническ\w*\s+)?больниц\w*\b", title, re.I)
+                and not re.search(r"\b(?:детск\w*|психиатрическ\w*|инфекционн\w*|онкологическ\w*|городск\w*|районн\w*|ветеран\w*)\b|№|\bномер\b", title, re.I)):
+            institution = "regional_general_hospital"
+        else:
+            return ""
+        return f"institution_anniversary:{region}:{institution}:{age.group(1)}"
+    if ev.get("type") == "launch":
+        # Product identity is separate from plant identity. The validated
+        # cylinder-block/cast-block aliases apply to any unambiguous named
+        # manufacturer, not to every launch at one particular plant.
+        orgs = {name.casefold().replace("ё", "е") for name in ev.get("orgs", []) if name}
+        if (len(orgs) == 1
+                and re.search(r"\b(?:чугунн\w*\s+блок\w*|блок\w*\s+цилиндр\w*)\b", title, re.I)
+                and re.search(r"\bблок\w*\b[^.!?]{0,65}\bдвигател\w*\b", title, re.I)
+                and re.search(r"\b(?:производств\w*|участ\w*)\b", title, re.I)
+                and re.search(r"\b(?:открыли|открыт\w*|запустили|запущен\w*)\b", title, re.I)
+                and not re.search(r"\b(?:перв\w*|втор\w*|трет\w*|нов\w*)\s+(?:этап\w*|очеред\w*|лини\w*)\b|№", title, re.I)):
+            return f"production_launch:{region}:{next(iter(orgs))}:engine_blocks"
+    return ""
+
+
+def regional_honor_recipient(ev):
+    if ev.get("type") not in ("title", "award") or not ev.get("region"):
+        return None
+    title = ev.get("title", "")
+    if not re.search(r"\bпоч[её]тн\w*\s+граждан\w*\s+(?:(?:[А-ЯЁа-яё-]+)\s+)?(?:област\w*|республик\w*)\b", title, re.I):
+        return None
+    names = name_pairs(title)
+    if len(names) == 1:
+        first, family = next(iter(names))
+        return first, family
+    m = re.search(r"\bпризнал(?:и|а)?\s+([А-ЯЁ][а-яё-]{4,})\s+поч[её]тн\w*\s+граждан\w*", title)
+    if m and m.group(1).casefold() not in NAME_STOP:
+        return "", name_stem(m.group(1))
+    return None
+
+
 def semantic_window(key):
     """Single policy for canonical keys in archive and seen; None = legacy key."""
     if key.startswith("visit_site:"):
@@ -4590,6 +4902,14 @@ def semantic_window(key):
         return PROSECUTOR_REPEAT_DAYS
     if key.startswith("courtchair:"):
         return COURT_CHAIR_REPEAT_DAYS
+    if key.startswith("appointment:regional_skr:"):
+        return 21
+    if key.startswith(("sportschair:", "production_launch:")):
+        return 7
+    if key.startswith("institution_anniversary:"):
+        return 45
+    if key.startswith("regional_honor:"):
+        return 45
     return None
 
 
@@ -4643,6 +4963,22 @@ def similar(a, b):
             # A president visiting two different institutions is two events,
             # even though the person/date are shared. No fuzzy fallthrough.
             return same_named_institution_visit(a, b)
+    ea, eb = editorial_event_identity(a), editorial_event_identity(b)
+    if ea and eb:
+        return same_dated_identity(a, b, ea, eb)
+    ha, hb = regional_honor_recipient(a), regional_honor_recipient(b)
+    if ha and hb:
+        if (a.get("region") != b.get("region") or ha[1] != hb[1]
+                or (ha[0] and hb[0] and ha[0] != hb[0])):
+            return False
+        try:
+            return abs((date.fromisoformat(a["date"])-date.fromisoformat(b["date"])).days) <= 45
+        except (KeyError, TypeError, ValueError):
+            return False
+    if ha or hb:
+        # Regional and municipal honors are different awards.
+        if _HONOR.search((b if ha else a).get("title", "")):
+            return False
     if same_regional_sports_chair(a, b):
         return True
     # Opening ceremony and start of service are the same transport-line stage,
@@ -4799,6 +5135,12 @@ def similar(a, b):
             return False
     if days_apart > 3:
         return False
+    if a["type"] == b["type"] == "award":
+        named_prize = re.compile(r'\b(?:преми\w*|наград\w*|конкурс\w*)\s+[«"]([^»"]+)[»"]', re.I)
+        # Prevent general recipient/stem matching from combining separate named prizes.
+        prize_a, prize_b = named_prize.search(a["title"]), named_prize.search(b["title"])
+        if prize_a and prize_b and prize_a.group(1).casefold() != prize_b.group(1).casefold():
+            return False
     if name_pairs(a["title"]) & name_pairs(b["title"]):      # одно «Имя Фамилия» (в любом падеже) в обоих заголовках
         return True
     pa, pb = position_key(a).split(":")[-1].split(), position_key(b).split(":")[-1].split()
@@ -4859,7 +5201,10 @@ def blocked_by_seen(keys, seen, today):
 
 
 def event_keys(ev):
-    typed_id = prosecutor_deputy_identity(ev) or canonical_visit_identity(ev)
+    typed_id = prosecutor_deputy_identity(ev) or canonical_visit_identity(ev) or editorial_event_identity(ev)
+    honor = regional_honor_recipient(ev)
+    if honor and honor[0]:
+        return [f"regional_honor:{ev['region']}:{honor[0]}:{honor[1]}"]
     if typed_id:
         return [typed_id]
     chair_id = arbitration_chair_identity(ev)
@@ -4939,17 +5284,18 @@ def event_key(ev):
         if not obj:
             obj = re.sub(r"[^а-яёa-z0-9 ]", "", ev.get("title", "").casefold())[:75]
         return f"launch:{ev['region']}:{org}:{obj}:{ev.get('date', '')}"
-    if ev["type"] == "status" and ev.get("orgs"):
-        # A single organization can win DIFFERENT rankings in one month.
-        short = re.sub(r"[^а-яёa-z0-9 ]", "", ev.get("title", "").lower())[:70]
-        return f"status:{ev['region']}:{ev['orgs'][0].lower()}:{short}"
     if ev["type"] == "visit":
         # Date+headline are safer than organization+month: one institution may
         # receive two separate leaders or visits during the same month.
         headline = re.sub(r"[^а-яёa-z0-9]+", "-", ev.get("title", "").casefold()).strip("-")[:110]
         return f"visit:{ev.get('region', '')}:{ev.get('date', '')}:{visit_principal(ev) or 'unknown'}:{headline}"
-    if ev["type"] in ("anniversary", "award", "ownership") and ev.get("orgs"):
-        return f"{ev['type']}:{ev['region']}:{ev['orgs'][0].lower()}:{ev['date'][:7]}"
+    if ev["type"] in ("anniversary", "award", "ownership", "status"):
+        # One organization/person can win different awards, celebrate different
+        # anniversaries or undergo several property decisions in one month.
+        # Without a verified typed identity, only the full headline is a key;
+        # actual paraphrases are compared using similar(), never org/month.
+        normalized = re.sub(r"[^а-яёa-z0-9]+", " ", ev.get("title", "").casefold()).strip()
+        return f"headline:{ev['type']}:{ev['region']}:{hashlib.sha256(normalized.encode()).hexdigest()[:24]}"
     if person:
         office = appointment_role(ev)
         if office:
@@ -4986,37 +5332,17 @@ def reconcile(events, cfg):
     # Otherwise skipped entries would still be revisited below.
     events = [ev for ev in events if not multi_story_roundup(ev.get("title", ""), ev.get("summary", ""))]
     for ev in events:
-        ev["title"], ev["summary"] = split_editorial_headline(
-            ev.get("title", ""), ev.get("summary", ""))
         archived_link = safe_news_url(ev.get("link", ""))
         is_telegram = (srcs.get(ev.get("source_id"), {}).get("type") == "telegram"
                        or (bool(archived_link) and urlparse(archived_link).hostname
                            in ("t.me", "www.t.me", "telegram.me")))
-        raw_summary = ev.get("summary", "")
-        if is_telegram:
-            raw_summary = strip_telegram_greeting(raw_summary)
-            ev["title"] = strip_telegram_greeting(ev["title"])
-        ev["title"] = clean_news_text(clean_listing_headline(ev["title"]))
-        ev["title"] = remove_source_tail(ev["title"], ev.get("source_id", ""))
-        if _CONDOLENCE_PREFIX.match(ev["title"]):
-            ev["title"], raw_summary = condolence_card(ev["title"], raw_summary)
-        if is_telegram and clean_news_text(raw_summary).startswith(ev["title"][:40]):
-            # Preserve newlines until the Telegram headline is reconstructed.
-            ev["title"] = clean_news_text(telegram_post_title(raw_summary))
-        if is_telegram:
-            # Also repair an old saved card when its summary was shortened and
-            # no longer starts with the original, excessively long headline.
-            ev["title"] = telegram_implicit_lead(ev["title"])
-        ev["title"] = energy_launch_headline(ev["title"], raw_summary)
-        ev["summary"] = clean_news_text(raw_summary)
-        if len(ev["title"]) > 260:                       # только очевидно слипшийся заголовок с аннотацией
-            ev["title"], tail = split_anchor(html_module.escape(ev["title"]))
-            ev["title"] = html_module.unescape(ev["title"])
-            if tail and not ev.get("summary"):
-                ev["summary"] = html_module.unescape(tail)
+        ev["title"], ev["summary"] = normalized_card_text(
+            ev.get("title", ""), ev.get("summary", ""),
+            ev.get("source_id", ""), is_telegram, archived=True)
         ev["rank"] = ranks.get(ev.get("source_id"), ev.get("rank", 3))
         ev["person"] = ev.get("person") or extract_person(ev["title"])
-    for ev in sorted(events, key=priority):
+    qualified = []
+    for ev in events:
         if ev.get("link") and not safe_news_url(ev["link"]):
             continue
         if promotional_material_reason(ev.get("link", ""), ev.get("title", ""), ev.get("summary", "")):
@@ -5030,6 +5356,7 @@ def reconcile(events, cfg):
         if not relevant:
             continue
         ev["type"], ev["level"], ev["org_class"] = det["type"], det["level"], det["org_class"]
+        ev["orgs"] = sorted({o[1] for o in det["orgs"]})
         if det["type"] == "proceeding":
             ev["procedure_stage"] = det["stage"]
         else:
@@ -5040,6 +5367,8 @@ def reconcile(events, cfg):
         if not region:
             continue
         ev["region"] = region
+        qualified.append(ev)
+    for ev in sorted(qualified, key=priority):
         keys = event_keys(ev)
         match = next((e for e in kept if publication_match(ev, e, legacy_keys=False)), None)
         if match is not None:
@@ -5055,7 +5384,14 @@ def reconcile(events, cfg):
         for k in keys:
             seen[k] = ev["date"]
         kept.append(ev)
-    return kept, seen
+    # Rebuild is a deterministic projection of retained cards. Temporary
+    # aliases from discarded reprints can aid this pass, but must not create
+    # a different on-disk index on every subsequent rebuild.
+    stable = {}
+    for ev in kept:
+        for key in event_keys(ev):
+            stable[key] = max(stable.get(key, ""), ev["date"])
+    return kept, dict(sorted(stable.items()))
 
 
 def discarded_false_positive_keys(events):
@@ -5089,6 +5425,7 @@ def run(today=None, verbose=True):
     # Это касается как склеенных Telegram-обзоров, так и судебных штрафов,
     # ошибочно сохранённых ранее как кадровые назначения.
     discarded_keys = discarded_false_positive_keys(archive)
+    original_keys = {id(ev): event_keys(ev) for ev in archive}
     events, seen_from_events = reconcile(archive, cfg)
     # Current classifiers can reject old cards for new reasons not yet known
     # to the narrow legacy fingerprint blacklist. Only purge keys belonging
@@ -5102,8 +5439,11 @@ def run(today=None, verbose=True):
         src = next((src for src in cfg.get("sources", []) if src.get("id") == old.get("source_id")),
                    {"region": old.get("region")})
         if (not safe_news_url(old.get("link", "")) or not det
+                or promotional_material_reason(old.get("link", ""), old.get("title", ""), old.get("summary", ""))
                 or not event_relevance(old.get("title", ""), old.get("summary", ""),
-                                       det, src, organizations)[0]):
+                                       det, src, organizations)[0]
+                or not event_region(src, old.get("title", ""), old.get("summary", ""), det)):
+            discarded_keys.update(original_keys[id(old)])
             discarded_keys.update(event_keys(old))
     seen = load_json(SEEN_FILE, {})
     for k in discarded_keys - seen_from_events.keys():
@@ -5128,11 +5468,11 @@ def run(today=None, verbose=True):
             print(f"  {src['id']:<16} {status:<40} {time.time() - t0:4.1f}s", flush=True)
         for raw_it in items:
             it = dict(raw_it)
-            it["title"], it["summary"] = split_editorial_headline(
-                it.get("title", ""), it.get("summary", ""))
-            it["title"] = remove_source_tail(clean_listing_headline(it["title"]), src.get("id", ""))
-            if _CONDOLENCE_PREFIX.match(it["title"]):
-                it["title"], it["summary"] = condolence_card(it["title"], it["summary"])
+            link = safe_news_url(it.get("link", ""))
+            is_telegram = (src.get("type") == "telegram" or
+                           (bool(link) and urlparse(link).hostname in ("t.me", "www.t.me", "telegram.me")))
+            it["title"], it["summary"] = normalized_card_text(
+                it.get("title", ""), it.get("summary", ""), src.get("id", ""), is_telegram)
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
             diagnostics["items_received"] += 1
             if not safe_news_url(it.get("link", "")):
@@ -5189,7 +5529,7 @@ def run(today=None, verbose=True):
                 continue
             ev = {"type": det["type"], "level": det["level"], "org_class": det["org_class"],
                   "region": region, "title": clean_news_text(normalize(it["title"])),
-                  "summary": clean_news_text(normalize(it.get("summary", "")))[:400],
+                  "summary": it.get("summary", ""),
                   "link": it.get("link", ""), "date": (d or today).isoformat(),
                   "source": src["name"], "source_id": src["id"], "rank": src.get("rank", 3),
                   "person": detected_person(det, it["title"], it.get("summary", "")),
@@ -5355,7 +5695,9 @@ def audit_url(url, title_override=None, summary_override=""):
         if not item:
             result["analysis"] = {"status": "unreadable", "reason": "article_title_unavailable"}
         else:
-            title, summary = item["title"], item.get("summary", "")
+            title, summary = normalized_card_text(
+                item["title"], item.get("summary", ""), (matched or {}).get("id", ""),
+                host in ("t.me", "www.t.me", "telegram.me"))
             promo_reason = (promotional_material_reason(url, title, summary)
                             or headline_scope_rejection(title, summary))
             det = None if promo_reason else detect_all(title, summary, cfg.get("organizations", {}))
@@ -5513,11 +5855,9 @@ def render_page(events, today):
             if safe_link and urlparse(safe_link).hostname in ("t.me", "www.t.me", "telegram.me"):
                 if summary.strip().startswith(display_title):
                     summary = summary.strip()[len(display_title):].strip()
-                summary = re.sub(r"https?://[^\s<>]+", "", summary).strip(" \n—-;,.:")
+                summary = re.sub(r"https?://[^\s<>]+", "", summary).lstrip(" \n—-;,.:").strip()
             if summary and summary.strip() != display_title:
-                if len(summary) > 280:
-                    end = summary.rfind(" ", 180, 280)
-                    summary = summary[:end if end > 0 else 280].rstrip(" ,;:—-") + "…"
+                summary = safe_excerpt(summary, 280)
             else:
                 summary = ""
             display_link = (f'<a href="{link}" target="_blank" rel="noopener noreferrer">'
@@ -6218,6 +6558,9 @@ def main():
                     print(f"  TITLE: {orig.get('title', '')[:100]} => {ev.get('title', '')[:100]}")
                 if orig and orig.get("region") != ev.get("region"):
                     print(f"  REGION: {orig.get('region', '')} => {ev.get('region', '')}: {ev.get('title', '')[:100]}")
+                if orig and (orig.get("type"), orig.get("level")) != (ev.get("type"), ev.get("level")):
+                    print(f"  CLASS: {orig.get('type', '')}/{orig.get('level', '')} => "
+                          f"{ev.get('type', '')}/{ev.get('level', '')}: {ev.get('title', '')[:100]}")
         print("PREVIEW: данные, HTML и Telegram не изменены")
         return 0
     if args.rebuild:

@@ -1,5 +1,69 @@
 [
  {
+  "type": "status",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Республика Коми",
+  "title": "Ростислав Гольдштейн: \"Детский лагерь \"Черноморская зорька\" признан лучшим в России\"",
+  "summary": "ДОЛ \"Черноморская зорька\", действующий в Анапе, стал победителем Всероссийского конкурса \"Лучший детский лагерь России – 2026\" и вошёл в пятёрку лучших сезонных лагерей страны. Об этом глава Республики Коми сообщил в своём МАХ-канале. Конкурс проводили Министерство просвещения Российской Федерации и Центр всестороннего развития детей \"Прогресс\". Руководитель региона отметил, что победа – это признание многолетней работы команды лагеря. \"За наградой – конкретные дела. В лагере строится новый спальный корпус на 50 мест, его планируем открыть к лету 2027 года. Обустроили для детей с особыми потребностями комнату психологической разгрузки и зал адаптивной физической культуры, санитарно-гигиеническое помещение. В прошлом году капитально отремонтировали первый корпус и вестибюль клуба-столовой…",
+  "link": "https://komiinform.ru/news/304605",
+  "date": "2026-12-24",
+  "source": "Комиинформ",
+  "source_id": "komiinform",
+  "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "title",
+  "level": "head",
+  "org_class": "person",
+  "region": "Республика Карелия",
+  "title": "Сотрудники «Республики» стали заслуженными журналистами Карелии",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZEQxRWJYVEh5cVJVckd0b2pCVUtnV2pEWDBGTGFpYXNRNWRqY1pmS0F5YUpQSjJVVHpGWEItaDA2SndKOGE4QVNNYzg4c0c5YUFiWkhwclcwRE4yOWV1NzRzYXJCLVZnd0EtNkdUQzZjYUhNb2tKTzJqbEZadVRyTXlfZkRXTzY2d2RwMGJJaVhKRWNQSHpJMg?oc=5",
+  "date": "2026-12-24",
+  "source": "Google Новости · Республика Карелия",
+  "source_id": "gnews_kar",
+  "rank": 4,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "anniversary",
+  "level": "head",
+  "org_class": "business",
+  "region": "Вологодская область",
+  "title": "Череповецкая ГРЭС отметила 50-летний юбилей",
+  "summary": "",
+  "link": "https://krassever.ru/news/cherepovetskaya-gr-es-otmetila-50-letniy-yubiley",
+  "date": "2026-12-24",
+  "source": "Красный Север",
+  "source_id": "krassever",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Череповецкая ГРЭС"
+  ]
+ },
+ {
+  "type": "anniversary",
+  "level": "head",
+  "org_class": "company",
+  "region": "Архангельская область",
+  "title": "В Архангельске матчем «Ледокола» и «Севмаша» отметили 80-летие хоккея",
+  "summary": "",
+  "link": "https://region29.ru/2026/12/24/6b2c594f1a7ac3415b068143.html",
+  "date": "2026-12-24",
+  "source": "Регион 29",
+  "source_id": "region29",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Севмаш"
+  ]
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "business",

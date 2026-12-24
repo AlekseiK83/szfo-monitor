@@ -1,28 +1,96 @@
 {
  "date": "2026-12-24",
- "new": [],
+ "new": [
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "company",
+   "region": "Архангельская область",
+   "title": "В Архангельске матчем «Ледокола» и «Севмаша» отметили 80-летие хоккея",
+   "summary": "",
+   "link": "https://region29.ru/2026/12/24/6b2c594f1a7ac3415b068143.html",
+   "date": "2026-12-24",
+   "source": "Регион 29",
+   "source_id": "region29",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Севмаш"
+   ]
+  },
+  {
+   "type": "anniversary",
+   "level": "head",
+   "org_class": "business",
+   "region": "Вологодская область",
+   "title": "Череповецкая ГРЭС отметила 50-летний юбилей",
+   "summary": "",
+   "link": "https://krassever.ru/news/cherepovetskaya-gr-es-otmetila-50-letniy-yubiley",
+   "date": "2026-12-24",
+   "source": "Красный Север",
+   "source_id": "krassever",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Череповецкая ГРЭС"
+   ]
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Ростислав Гольдштейн: \"Детский лагерь \"Черноморская зорька\" признан лучшим в России\"",
+   "summary": "ДОЛ \"Черноморская зорька\", действующий в Анапе, стал победителем Всероссийского конкурса \"Лучший детский лагерь России – 2026\" и вошёл в пятёрку лучших сезонных лагерей страны. Об этом глава Республики Коми сообщил в своём МАХ-канале. Конкурс проводили Министерство просвещения Российской Федерации и Центр всестороннего развития детей \"Прогресс\". Руководитель региона отметил, что победа – это признание многолетней работы команды лагеря. \"За наградой – конкретные дела. В лагере строится новый спальный корпус на 50 мест, его планируем открыть к лету 2027 года. Обустроили для детей с особыми потребностями комнату психологической разгрузки и зал адаптивной физической культуры, санитарно-гигиеническое помещение. В прошлом году капитально отремонтировали первый корпус и вестибюль клуба-столовой…",
+   "link": "https://komiinform.ru/news/304605",
+   "date": "2026-12-24",
+   "source": "Комиинформ",
+   "source_id": "komiinform",
+   "rank": 3,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "title",
+   "level": "head",
+   "org_class": "person",
+   "region": "Республика Карелия",
+   "title": "Сотрудники «Республики» стали заслуженными журналистами Карелии",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZEQxRWJYVEh5cVJVckd0b2pCVUtnV2pEWDBGTGFpYXNRNWRqY1pmS0F5YUpQSjJVVHpGWEItaDA2SndKOGE4QVNNYzg4c0c5YUFiWkhwclcwRE4yOWV1NzRzYXJCLVZnd0EtNkdUQzZjYUhNb2tKTzJqbEZadVRyTXlfZkRXTzY2d2RwMGJJaVhKRWNQSHpJMg?oc=5",
+   "date": "2026-12-24",
+   "source": "Google Новости · Республика Карелия",
+   "source_id": "gnews_kar",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "quality_policy": "2026-12-23-incident-scope-v1",
-  "items_received": 3498,
-  "items_fresh": 3220,
-  "detected": 56,
-  "relevance_accepted": 24,
-  "relevance_rejected": 48,
+  "quality_policy": "2026-12-24-editorial-integrity-v2",
+  "items_received": 3535,
+  "items_fresh": 3302,
+  "detected": 55,
+  "relevance_accepted": 20,
+  "relevance_rejected": 53,
   "region_rejected": 0,
-  "candidates": 24,
+  "candidates": 20,
   "rejection_reasons": {
    "missing_regional_event_anchor": 27,
+   "incident_investigation_without_leader_target": 4,
    "seasonal_fireworks_not_significant_project": 3,
-   "incident_investigation_without_leader_target": 3,
+   "invitation_not_project_launch": 1,
+   "uncommitted_project_plan": 1,
+   "foreign_event_geography_overrides_org_dictionary": 4,
    "regional_prosecutor_deputy_appointee_not_identified": 2,
    "invalid_article_url": 3,
-   "foreign_event_geography_overrides_org_dictionary": 3,
-   "detention_footage_not_new_procedural_event": 7
+   "regional_court_chair_appointee_not_identified": 2,
+   "detention_footage_not_new_procedural_event": 6
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Ввод в эксплуатацию Харасавэйского месторождения",
+    "title": "Главе МЧС Александру Куренкову присвоено воинское звание генерала армии",
     "source": "Президент России"
    },
    {
@@ -37,8 +105,23 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Мишустин назначил заместителя главы Росавиации",
-    "source": "Ведомости"
+    "title": "Куренкову присвоили звание генерала армии",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин присвоил главе МЧС звание генерала армии",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Звание генерала армии присвоено главе МЧС России Куренкову",
+    "source": "Интерфакс"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Женщина впервые в истории возглавит ООН",
+    "source": "Псковская лента новостей"
    },
    {
     "reason": "regional_prosecutor_deputy_appointee_not_identified",
@@ -67,7 +150,7 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Сына петербургского прокурора назначили прокурором Кировска МР7.ру › Новости Санкт-Петербурга",
+    "title": "Сына петербургского прокурора назначили прокурором Кировска",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -79,26 +162,11 @@
     "reason": "missing_regional_event_anchor",
     "title": "Сын прокурора Санкт-Петербурга Игоря Гуришева назначили Кировским городским прокурором Ленинградской области • Портал РЕПОСТ",
     "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Игорь Гуришев возглавил прокуратуру Кировска в Ленинградской области",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Кошанов назначен председателем Счётной палаты Узбекистана",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
-    "source": "Google Новости · Ленинградская область"
    }
   ],
-  "not_detected": 3151,
-  "duplicates": 24,
-  "new_events": 0,
+  "not_detected": 3232,
+  "duplicates": 16,
+  "new_events": 4,
   "sources": [
    {
     "id": "kremlin",
@@ -117,13 +185,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 96",
+    "items": 96
    },
    {
     "id": "interfax",
@@ -132,8 +200,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 119",
-    "items": 119
+    "status": "rss 140",
+    "items": 140
    },
    {
     "id": "vedomosti",
@@ -147,8 +215,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_tg",
@@ -182,8 +250,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "genproc_78",
@@ -197,8 +265,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "lo_zaks",
@@ -207,13 +275,13 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -222,18 +290,18 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "29ru",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 93",
+    "items": 93
    },
    {
     "id": "region29",
-    "status": "html 79",
-    "items": 79
+    "status": "html 82",
+    "items": 82
    },
    {
     "id": "news29",
@@ -247,13 +315,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -272,13 +340,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 113",
-    "items": 113
+    "status": "rss 112",
+    "items": 112
    },
    {
     "id": "genproc_39",
@@ -307,8 +375,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "genproc_51",
@@ -322,8 +390,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "genproc_10",
@@ -332,8 +400,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "informpskov",
@@ -342,8 +410,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "genproc_60",
@@ -372,8 +440,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -382,8 +450,8 @@
    },
    {
     "id": "53news",
-    "status": "html 42",
-    "items": 42
+    "status": "html 41",
+    "items": 41
    },
    {
     "id": "novgorod_ru",
@@ -397,8 +465,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
@@ -407,8 +475,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "first_arctic_tg",
@@ -417,18 +485,18 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "stolicaonego_tg",
@@ -437,8 +505,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -452,8 +520,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "mchs_10_tg",
@@ -472,48 +540,48 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_lo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_arh",
-    "status": "rss 43",
-    "items": 43
-   },
-   {
-    "id": "gnews_vol",
     "status": "rss 37",
     "items": 37
    },
    {
+    "id": "gnews_vol",
+    "status": "rss 35",
+    "items": 35
+   },
+   {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "gnews_kar",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_psk",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_komi",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_nov",

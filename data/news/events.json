@@ -15,6 +15,56 @@
   "orgs": []
  },
  {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Республика Карелия",
+  "title": "Ректор ПетрГУ стал новым председателем Общественной палаты Карелии",
+  "summary": "Новым председателем Общественной палаты Республики Карелия избрали ректора ПетрГУ Анатолия Воронина. Решение приняли 24 декабря на заседании организации в Петрозаводске.",
+  "link": "https://stolicaonego.ru/news/rektor-petrgu-stal-novym-predsedatelem-obschestvennoj-palaty-karelii/",
+  "date": "2026-12-25",
+  "source": "Столица на Onego",
+  "source_id": "stolicaonego",
+  "rank": 3,
+  "person": "Анатолия Воронина",
+  "orgs": [
+   "ПетрГУ"
+  ]
+ },
+ {
+  "type": "status",
+  "level": "head",
+  "org_class": "business",
+  "region": "Мурманская область",
+  "title": "Кольская АЭС признана лучшей атомной станцией России по культуре безопасности в 2026 году",
+  "summary": "Награду станция получила за внедрение собственных цифровых решений в охране труда, дисциплину персонала и стабильную работу. Кольская атомная станция (филиал АО «Концерн Росэнергоатом»,...",
+  "link": "https://severpost.ru/read/217833",
+  "date": "2026-12-25",
+  "source": "СеверПост",
+  "source_id": "severpost",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "Кольская АЭС",
+   "Кольской АЭС"
+  ]
+ },
+ {
+  "type": "obituary",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Калининградская область",
+  "title": "Умер бывший глава регионального Росрыболовства в Калининграде",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTFA3SXI0V2ZJTFNFaERiekJuTk9raThzR3NScnFnbXBjYWZEMXlyRktzTE1Fa2ZVTWVDTVlrRDJHeEQ2c3B4?oc=5",
+  "date": "2026-12-25",
+  "source": "Google Новости · Калининградская область",
+  "source_id": "gnews_klg",
+  "rank": 4,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "status",
   "level": "head",
   "org_class": "gov",

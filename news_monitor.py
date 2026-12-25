@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-24-editorial-integrity-v2"
+QUALITY_POLICY_VERSION = "2026-12-25-service-rank-scope-v1"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -2379,6 +2379,88 @@ def central_federal_head_decision(title, detection):
     return False
 
 
+# A military/service promotion needs evidence of the recipient's regional
+# affiliation, not the publisher's region.  A federal minister's promotion
+# does not become a SZFO event even if the ceremony takes place in SZFO.
+# Match the assigned *rank*, not e.g. an existing general receiving a medal.
+_SERVICE_RANK_VALUE = (
+    r"(?:генерал\w*(?:[-–— ](?:майор|лейтенант|полковник)\w*|\s+арми\w*)?|"
+    r"маршал\w*|(?:контр[-–— ]|вице[-–— ])?адмирал\w*|"
+    r"полковник\w*|подполковник\w*|майор\w*|капитан\w*)"
+)
+_SERVICE_RANK_GRANT = re.compile(
+    r"\b(?:воинск\w*|специальн\w*)\s+звани\w*\b|"
+    r"\bзвани\w*\s+[«\"]?" + _SERVICE_RANK_VALUE + r"\b|"
+    r"\b(?:стал[аи]?|произвед[её]н\w*\s+в)\s+" + _SERVICE_RANK_VALUE + r"\b",
+    re.I,
+)
+_FEDERAL_RANK_BODY = (
+    r"(?:МЧС|МВД|ФСБ|ФСО|ФСИН|ФССП|Росгварди\w*|Минобороны|"
+    r"Министерств\w*\s+(?:обороны|внутренних\s+дел)|"
+    r"Следственн\w*\s+комитет\w*)"
+)
+_FEDERAL_RANK_DATIVE = re.compile(
+    r"\b(?:главе|руководителю|министру|директору)\s+" +
+    _FEDERAL_RANK_BODY + r"(?:\s+(?:России|РФ|Российской\s+Федерации))?\b", re.I)
+_FEDERAL_RANK_NOMINATIVE = re.compile(
+    r"\b(?:глава|руководитель|министр|директор)\s+" +
+    _FEDERAL_RANK_BODY + r"(?:\s+(?:России|РФ|Российской\s+Федерации))?\b", re.I)
+def service_rank_scope(title, summary, detection):
+    """None for other events; otherwise (region or None, rejection reason).
+
+    Source metadata is deliberately absent from this decision: if the local
+    link is missing or contradictory, defer the item, not guess its region.
+    """
+    if detection.get("type") not in ("title", "award"):
+        return None
+    headline = normalize(title or "")
+    lead = first_sentence(normalize(summary or ""), limit=320)
+    # A rank in the biography of another event is not a promotion.  The
+    # headline, or an explicitly titled grant with the rank in its lead,
+    # must report the promotion itself.
+    headline_rank = _SERVICE_RANK_GRANT.search(headline)
+    generic_rank_grant = (TITLE_VERB.search(headline) and
+                          re.search(r"\bзвани\w*\b", headline, re.I) and
+                          not re.search(r"\b(?:геро\w*|поч[её]тн\w*|заслуженн\w*|народн\w*)\b",
+                                        headline, re.I) and
+                          _SERVICE_RANK_GRANT.search(lead))
+    if not (headline_rank or generic_rank_grant):
+        return None
+    for clause in (headline, lead):
+        if clause != headline and not _SERVICE_RANK_GRANT.search(clause):
+            continue
+        roles = list(_FEDERAL_RANK_DATIVE.finditer(clause))
+        # Nominative office must receive the rank, not grant it to somebody
+        # else.  Limit to the immediately adjacent predicate (optional FIO).
+        roles += [m for m in _FEDERAL_RANK_NOMINATIVE.finditer(clause)
+                  if (re.match(r"\s+(?:[А-ЯЁ][а-яё-]+\s+){0,3}"
+                               r"(?i:получил[аи]?|удостоен[аы]?|стал[аи]?)\b",
+                               clause[m.end():])
+                      or re.search(r"\b(?:получил[аи]?|удостоен[аы]?)\s*$",
+                                   clause[:m.start()], re.I))]
+        for role in roles:
+            following = clause[role.end():].lstrip()
+            # E.g. «главе МЧС по Карелии» or «главе МЧС Коми» is a territorial
+            # role, not the nationwide chief. Do not treat a ceremony venue
+            # introduced by «в ...» as a territorial office.
+            loc = re.match(r"(?:(?:по)\s+)?(?:Республик\w*\s+)?"
+                           r"(?:[А-ЯЁ][а-яё-]+(?:\s+област\w*)?|СЗФО)\b", following)
+            if loc and news_region(loc.group(0)):
+                continue
+            return None, "central_federal_service_rank_not_szfo"
+    anchor = headline + " " + lead
+    region = news_region(anchor)
+    if region:
+        return region, ""
+    # An explicitly named regional institution in the same short evidence
+    # is sufficient even where the geographical name is omitted.
+    org_regions = {r for r, org in detection.get("orgs", ())
+                   if organization_name_in_text(org, anchor)}
+    if len(org_regions) == 1:
+        return next(iter(org_regions)), ""
+    return None, "service_rank_without_regional_recipient"
+
+
 # A seasonal light display or holiday decoration is not a launch of a
 # significant facility.  A genuine transport/industrial opening remains valid.
 _SEASONAL_DECORATIVE_OBJECT = re.compile(
@@ -2459,6 +2541,9 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "future_project_discussion_not_construction"
     if central_federal_head_decision(title, detection):
         return False, "national_federal_head_not_szfo_appointment"
+    rank_scope = service_rank_scope(title, summary, detection)
+    if rank_scope is not None and not rank_scope[0]:
+        return False, rank_scope[1]
     extra_reason = extra_quality_rejection(title, summary, detection)
     if extra_reason:
         return False, extra_reason
@@ -2675,6 +2760,9 @@ _VISIT_VENUE_IN_CITY = re.compile(
 
 
 def event_region(source, title, summary, detection):
+    rank_scope = service_rank_scope(title, summary, detection)
+    if rank_scope is not None:
+        return rank_scope[0]
     if detection["type"] == "launch":
         endpoint = re.search(r"\b[Тт]рамва\w*[^.!?;]{0,100}?\bдо\s+([А-ЯЁ][а-яё-]+)", title)
         if endpoint and ACTUAL_LAUNCH_HEADLINE.search(title):

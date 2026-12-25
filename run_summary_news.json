@@ -1,159 +1,73 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "new": [
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Гендиректором верфи «Эмпериум» в Ленобласти стал Артем Соловьев",
-   "summary": "Гендиректором верфи «Эмпериум» в Отрадном (Ленобласть) назначен Артем Соловьев, сообщили в пресс-службе компании. На этом посту он сменил Дениса Самсикова, занимавшего кресло руководителя судозавода с мая 2025 года.",
-   "link": "https://www.kommersant.ru/doc/9208371",
-   "date": "2026-12-24",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "Артем Соловьев",
-   "orgs": []
-  },
-  {
-   "type": "ownership",
-   "level": "head",
-   "org_class": "force",
-   "region": "Вологодская область",
-   "title": "СКР возбудил дело против гендиректора «Газпром межрегионгаз Вологда»",
-   "summary": "Следственный комитет России возбудил уголовное дело в отношении генерального директора АО «Газпром межрегионгаз Вологда» и АО «Газпром газораспределение Вологда» Юрия Шахбазова. Его обвиняют в присвоении или растрате в особо крупном размере (ч.",
-   "link": "https://www.kommersant.ru/doc/9208258",
-   "date": "2026-12-24",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "Юрия Шахбазова",
-   "orgs": [
-    "Газпром"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "business",
-   "region": "Мурманская область",
-   "title": "Прощание с погибшим руководителем Кольской ГМК назначено на воскресенье",
-   "summary": "В воскресенье, 27 декабря, в Мончегорске состоится прощание с погибшим генеральным директором Кольской ГМК Романом Шаркием. Как уточняется, гражданская панихида назначена на 9.30. Она пройдёт по...",
-   "link": "https://severpost.ru/read/217813",
-   "date": "2026-12-24",
-   "source": "СеверПост",
-   "source_id": "severpost",
-   "rank": 3,
-   "person": "Романом Шаркием",
-   "orgs": [
-    "Кольская ГМК",
-    "Кольской ГМК"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "Анатолий Бойцев назначен Уполномоченным по правам человека в Новгородской области",
-   "summary": "",
-   "link": "https://53news.ru/novosti/anatolij-bojczev-naznachen-upolnomochennym-po-pravam-cheloveka-v-novgorodskoj-oblasti.html",
-   "date": "2026-12-24",
-   "source": "53 новости",
-   "source_id": "53news",
-   "rank": 3,
-   "person": "Анатолий Бойцев",
-   "orgs": []
-  },
-  {
-   "type": "title",
-   "level": "head",
-   "org_class": "force",
-   "region": "Ленинградская область",
-   "title": "Путин присвоил главе МЧС воинское звание генерала армии",
-   "summary": "",
-   "link": "https://47news.ru/articles/297608/",
-   "date": "2026-12-24",
-   "source": "47news",
-   "source_id": "47news",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "title",
-   "level": "head",
-   "org_class": "force",
-   "region": "Мурманская область",
-   "title": "Путин присвоил Куренкову звание генерала армии",
-   "summary": "Главе МЧС России Александру Куренкову было присвоено воинское звание генерала армии.Соответствующий указ подписал Президент Российской Федерации Владимир Путин 24 декабря. «Присвоить воинское...",
-   "link": "https://severpost.ru/read/217796",
-   "date": "2026-12-24",
-   "source": "СеверПост",
-   "source_id": "severpost",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
   {
    "type": "launch",
    "level": "head",
-   "org_class": "podved",
-   "region": "Республика Карелия",
-   "title": "В Республиканской больнице в Петрозаводске открыли отделение томографии нового типа",
-   "summary": "В Республиканской больнице имени В. А. Баранова открылось отделение однофотонной эмиссионной компьютерной томографии (ОФЭКТ).",
-   "link": "https://stolicaonego.ru/news/v-karelii-otkryli-pervoe-otdelenie-ofekt-diagnostiki-dlja-uskorennogo-vyjavlenija-boleznej/",
-   "date": "2026-12-24",
-   "source": "Столица на Onego",
-   "source_id": "stolicaonego",
-   "rank": 3,
+   "org_class": "gov",
+   "region": "Санкт-Петербург",
+   "title": "В Петербурге заключили договор на строительство мемориала героям Ленинградской битвы",
+   "summary": "Работы завершат к 9 августа 2029 года, отметил глава города Александр Беглов",
+   "link": "https://tass.ru/obschestvo/28452199",
+   "date": "2026-12-25",
+   "source": "ТАСС",
+   "source_id": "tass",
+   "rank": 2,
    "person": "",
    "orgs": []
   },
   {
-   "type": "status",
-   "level": "head",
-   "org_class": "company",
-   "region": "Новгородская область",
-   "title": "«Акрон» вошёл в ТОП-5 рейтинга работодателей России среди молодёжи",
+   "type": "appointment",
+   "level": "deputy",
+   "org_class": "gov",
+   "region": "Республика Коми",
+   "title": "Евгений Зелинский стал первым заместителем руководителя администрации главы Коми",
    "summary": "",
-   "link": "https://53news.ru/novosti/akron-voshyol-v-top-5-rejtinga-rabotodatelej-rossii-sredi-molodyozhi.html",
-   "date": "2026-12-24",
-   "source": "53 новости",
-   "source_id": "53news",
-   "rank": 3,
-   "person": "",
-   "orgs": [
-    "Акрон"
-   ]
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wOTB5Yy11eWhuOWhNTGJyQjJ0M0lNb0hZNTJwSXNwMl9faWpVTmp0TlU3Qm1KRGZkN1FxMzFOSlZTM05yQ3JOSndkOHNrYTNqbTlxY2pJLWJ1QQ?oc=5",
+   "date": "2026-12-23",
+   "source": "Google Новости · Республика Коми",
+   "source_id": "gnews_komi",
+   "rank": 4,
+   "person": "Евгений Зелинский",
+   "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-24-editorial-integrity-v2",
-  "items_received": 3536,
-  "items_fresh": 3357,
+  "items_received": 3565,
+  "items_fresh": 3350,
   "detected": 56,
-  "relevance_accepted": 27,
-  "relevance_rejected": 40,
+  "relevance_accepted": 28,
+  "relevance_rejected": 42,
   "region_rejected": 0,
-  "candidates": 27,
+  "candidates": 28,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 23,
-   "seasonal_fireworks_not_significant_project": 4,
+   "missing_regional_event_anchor": 21,
+   "foreign_event_geography_overrides_org_dictionary": 5,
+   "seasonal_fireworks_not_significant_project": 2,
    "invitation_not_project_launch": 1,
    "uncommitted_project_plan": 1,
-   "foreign_event_geography_overrides_org_dictionary": 4,
    "regional_prosecutor_deputy_appointee_not_identified": 2,
    "invalid_article_url": 3,
    "incident_investigation_without_leader_target": 1,
-   "historical_launch_not_new_event": 1
+   "historical_launch_not_new_event": 1,
+   "detention_footage_not_new_procedural_event": 5
   },
   "rejected_examples": [
    {
     "reason": "missing_regional_event_anchor",
     "title": "Главе МЧС Александру Куренкову присвоено воинское звание генерала армии",
     "source": "Президент России"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Епископ Дубинин возглавил рождественскую мессу в кафедральном соборе в Москве",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Саддам Хафтар возглавил Ливийскую национальную армию",
+    "source": "Интерфакс"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -164,21 +78,6 @@
     "reason": "missing_regional_event_anchor",
     "title": "Главе МЧС России Александру Куренкову присвоено воинское звание генерала армии",
     "source": "МЧС России (Telegram)"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Пять сотрудников государственных СМИ стали «Заслуженными журналистами Карелии»",
-    "source": "Столица на Onego"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Президент РФ присвоил Полине Гагариной звание заслуженного артиста страны",
-    "source": "Псковская лента новостей"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Женщина впервые в истории возглавит ООН",
-    "source": "Псковская лента новостей"
    },
    {
     "reason": "regional_prosecutor_deputy_appointee_not_identified",
@@ -206,13 +105,13 @@
     "source": "Google Новости · Санкт-Петербург"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Прокурором Сочи и зампрокурора Краснодарского края назначен Иван Денисов",
+    "reason": "missing_regional_event_anchor",
+    "title": "Сына петербургского прокурора назначили прокурором Кировска",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Сына петербургского прокурора назначили прокурором Кировска",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Прокурором Сочи и зампрокурора Краснодарского края назначен Иван Денисов",
     "source": "Google Новости · Санкт-Петербург"
    },
    {
@@ -224,11 +123,16 @@
     "reason": "missing_regional_event_anchor",
     "title": "Игорь Гуришев возглавил прокуратуру Кировска в Ленинградской области",
     "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сын прокурора Санкт-Петербурга Игоря Гуришева назначили Кировским городским прокурором Ленинградской области • Портал РЕПОСТ",
+    "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3293,
-  "duplicates": 19,
-  "new_events": 8,
+  "not_detected": 3283,
+  "duplicates": 26,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -247,8 +151,8 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
@@ -262,8 +166,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 173",
-    "items": 173
+    "status": "rss 129",
+    "items": 129
    },
    {
     "id": "vedomosti",
@@ -312,8 +216,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 74",
-    "items": 74
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "genproc_78",
@@ -342,8 +246,8 @@
    },
    {
     "id": "online47",
-    "status": "html 27",
-    "items": 27
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -362,13 +266,13 @@
    },
    {
     "id": "region29",
-    "status": "html 79",
-    "items": 79
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -377,8 +281,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
@@ -402,8 +306,8 @@
    },
    {
     "id": "klops",
-    "status": "html 28",
-    "items": 28
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
@@ -452,8 +356,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 52",
-    "items": 52
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -462,8 +366,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 80",
-    "items": 80
+    "status": "html 95",
+    "items": 95
    },
    {
     "id": "informpskov",
@@ -527,8 +431,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -557,8 +461,8 @@
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "stolicaonego_tg",
@@ -602,23 +506,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_lo",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_arh",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_klg",
@@ -627,33 +531,33 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "gnews_kar",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_psk",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_nov",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "rosbalt",
-    "status": "error: rosbalt_no_articles: no_article_links; page_stats=/news:len=13602,links=0;/:len=13602,links=0; google_news: HTTPError",
-    "items": 0
+    "status": "rosbalt via Google News 20 (direct: error: rosbalt_no_articles: no_article_links; page_stats=/news:len=13602,links=0;/:len=13602,links=0)",
+    "items": 20
    },
    {
     "id": "herzen_official",
@@ -664,27 +568,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 4,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "gnews_lo",
-   "name": "Google Новости · Ленинградская область",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "gnews_komi",
-   "name": "Google Новости · Республика Коми",
-   "status": "error: HTTP 429"
-  },
-  {
-   "id": "rosbalt",
-   "name": "Росбалт",
-   "status": "error: rosbalt_no_articles: no_article_links; page_stats=/news:len=13602,links=0;/:len=13602,links=0; google_news: HTTPError"
   }
  ]
 }

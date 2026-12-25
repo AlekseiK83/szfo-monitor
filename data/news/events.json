@@ -1,5 +1,20 @@
 [
  {
+  "type": "launch",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Санкт-Петербург",
+  "title": "В Петербурге заключили договор на строительство мемориала героям Ленинградской битвы",
+  "summary": "Работы завершат к 9 августа 2029 года, отметил глава города Александр Беглов",
+  "link": "https://tass.ru/obschestvo/28452199",
+  "date": "2026-12-25",
+  "source": "ТАСС",
+  "source_id": "tass",
+  "rank": 2,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "status",
   "level": "head",
   "org_class": "gov",
@@ -240,6 +255,21 @@
    "Балтийский флот",
    "ОСК"
   ]
+ },
+ {
+  "type": "appointment",
+  "level": "deputy",
+  "org_class": "gov",
+  "region": "Республика Коми",
+  "title": "Евгений Зелинский стал первым заместителем руководителя администрации главы Коми",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0wOTB5Yy11eWhuOWhNTGJyQjJ0M0lNb0hZNTJwSXNwMl9faWpVTmp0TlU3Qm1KRGZkN1FxMzFOSlZTM05yQ3JOSndkOHNrYTNqbTlxY2pJLWJ1QQ?oc=5",
+  "date": "2026-12-23",
+  "source": "Google Новости · Республика Коми",
+  "source_id": "gnews_komi",
+  "rank": 4,
+  "person": "Евгений Зелинский",
+  "orgs": []
  },
  {
   "type": "appointment",

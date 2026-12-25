@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-25-service-rank-scope-v1"
+QUALITY_POLICY_VERSION = "2026-12-25-editorial-engine-v2.0"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -1712,8 +1712,25 @@ def primary_scope_reason(title, summary=""):
     return ""
 
 
+# A name/position/rank is evidence about the subject, not an event by itself.
+_FUNERAL_SCHEDULE = re.compile(
+    r"\b(?:прощани\w*|похорон\w*|церемони\w*\s+прощани\w*)\b"
+    r"[^.!?;]{0,150}\b(?:назначен\w*|состоится|пройд[её]т|перенесен\w*)\b|"
+    r"\b(?:назначен\w*|назначил\w*)\s+(?:дат\w*\s+)?(?:прощани\w*|похорон\w*)\b", re.I)
+# Existing honorific followed by an interview/quotation, without a new award.
+_HONOR_INTERVIEW = re.compile(
+    r"^\s*(?:заслуженн\w*|народн\w*|поч[её]тн\w*)\s+[^.!?;:]{5,130}:\s*[«\"„]", re.I)
+_NEW_HONOR_ACTION = re.compile(
+    r"\b(?:присво\w*|удосто\w*|наград\w*|вручил\w*|получил\w*|"
+    r"стал[аи]?\s+(?:заслуженн\w*|народн\w*|поч[её]тн\w*))\b", re.I)
+
+
 def headline_scope_rejection(title, summary=""):
     title = normalize(title or "")
+    if _FUNERAL_SCHEDULE.search(title):
+        return "funeral_schedule_not_personnel_event"
+    if _HONOR_INTERVIEW.search(title) and not _NEW_HONOR_ACTION.search(title.split(":", 1)[0]):
+        return "honorific_interview_not_new_award"
     reason = primary_scope_reason(title, summary)
     if reason:
         return reason
@@ -2384,7 +2401,7 @@ def central_federal_head_decision(title, detection):
 # does not become a SZFO event even if the ceremony takes place in SZFO.
 # Match the assigned *rank*, not e.g. an existing general receiving a medal.
 _SERVICE_RANK_VALUE = (
-    r"(?:генерал\w*(?:[-–— ](?:майор|лейтенант|полковник)\w*|\s+арми\w*)?|"
+    r"(?:генерал(?:а|у|ом|е|ы|ов|ам|ами|ах)?(?:[-–— ](?:майор|лейтенант|полковник)\w*|\s+арми\w*)?|"
     r"маршал\w*|(?:контр[-–— ]|вице[-–— ])?адмирал\w*|"
     r"полковник\w*|подполковник\w*|майор\w*|капитан\w*)"
 )
@@ -2405,6 +2422,128 @@ _FEDERAL_RANK_DATIVE = re.compile(
 _FEDERAL_RANK_NOMINATIVE = re.compile(
     r"\b(?:глава|руководитель|министр|директор)\s+" +
     _FEDERAL_RANK_BODY + r"(?:\s+(?:России|РФ|Российской\s+Федерации))?\b", re.I)
+# Editorial subject geography. These patterns are deliberately role-bound:
+# "в Москве" / "уроженец ..." do not establish a territorial workplace.
+# Other types (visit, launch, workforce, proceeding) keep their own location rules.
+_ROLE_OWNER = re.compile(
+    r"\b(?:начальник\w*|руководител\w*|глав[аеуыой]{1,3}|"
+    r"директор\w*|гендиректор\w*|командующ\w*|прокурор\w*|"
+    r"председател\w*|министр\w*|ректор\w*|главврач\w*|главн\w*\s+врач\w*)\b", re.I)
+_ROLE_BODY = re.compile(
+    r"\b(?:ГУ\s+МЧС|МЧС|УМВД|МВД|УФСБ|ФСБ|УФСИН|ФСИН|УФССП|ФССП|"
+    r"Росгварди\w*|управлени\w*|прокуратур\w*|правительств\w*|"
+    r"администраци\w*|комитет\w*|министерств\w*|суд\w*|"
+    r"больниц\w*|университет\w*|институт\w*|флот\w*)\b", re.I)
+_KINSHIP_ROLE = re.compile(
+    r"\b(?:сын\w*|доч\w*|брат\w*|сестр\w*|супруг\w*|жен[ауые]\w*|муж\w*|"
+    r"отец|мат[ьи])\s+(?:(?:бывш\w*|перв\w*|заместител\w*)\s+)?$", re.I)
+_RELATIVE_HEADLINE = re.compile(
+    r"^\s*(?:сын\w*|доч\w*|брат\w*|сестр\w*|супруг\w*|жен[ауые]\w*|муж\w*)\s+"
+    r"(?:бывш\w*\s+)?(?:прокурор\w*|губернатор\w*|глав\w*|"
+    r"министр\w*|директор\w*|начальник\w*|руководител\w*)\b", re.I)
+_FORMER_CONTEXT = re.compile(
+    r"\b(?:ранее|прежде|бывш\w*|экс[- ]|в\s+прошлом|до\s+этого|"
+    r"урожен\w*|родил\w*|выходец|ранее\s+работал\w*)", re.I)
+_REGION_ADJECTIVE = re.compile(r"(?:ск(?:ий|ая|ое|ого|ой|ому|им|ом|ую)|карельск\w*)$", re.I)
+
+def _recipient_role(role, remainder):
+    # Dative recipient or nominative subject explicitly receiving the rank.
+    return bool(re.search(r"(?:у|ю|е|ему|ому)$", role, re.I)
+                or re.search(r"\b(?:получил[аи]?|удостоен[аы]?|стал[аи]?|присвоено)\b", remainder, re.I)
+                   and not re.search(r"\bприсвоил[аи]?\b", remainder, re.I))
+
+
+def _role_region_candidates(text, detection, *, rank=False):
+    """Only a current role + explicitly attached territorial body is evidence.
+    Return a set, so conflicting equally strong targets cannot be guessed.
+    """
+    text = normalize(text or "")
+    # Biography after the actual decision is not part of the current role.
+    text = re.split(r"[;.!?]\s+|,\s+(?:ранее|бывш\w*|который\s+ранее)\b", text, maxsplit=1, flags=re.I)[0]
+    regions = set()
+    patterns = [(r, pats) for r, _, pats in g.SZFO_COMPILED] + list(_NEWS_REGION_COMPILED)
+    for region, pats in patterns:
+        for pat in pats:
+            for loc in pat.finditer(text):
+                before = text[:loc.start()]
+                after = text[loc.end():]
+                # Role followed by an attached institution/territory.
+                roles = list(_ROLE_OWNER.finditer(before[-105:]))
+                if roles:
+                    role = roles[-1]
+                    phrase = before[-105:][role.start():]
+                    prefix = before[:len(before)-len(phrase)]
+                    if _KINSHIP_ROLE.search(prefix):
+                        continue
+                    body = phrase[len(role.group(0)):]
+                    if rank and not _recipient_role(role.group(0), body + text[loc.start():]):
+                        continue
+                    if not rank and re.search(
+                            r"\b(?:назначил[аи]?|назначили|утвердил[аи]?|наградил[аи]?|"
+                            r"вручил[аи]?|присвоил[аи]?)\b", after[:90], re.I):
+                        # A regional appointing/awarding official is not the
+                        # target. Another role later in the clause can qualify.
+                        continue
+                    # No earlier role or prepositional venue, former post or
+                    # birth/origin inside the attachment.
+                    if (_FORMER_CONTEXT.search(prefix[-34:]) and
+                            not APPOINT_VERB.search(prefix[-34:])):
+                        continue
+                    if _FORMER_CONTEXT.search(body) or re.search(r"[,:;]|\b(?:в|во|из|на)\s*$", body, re.I):
+                        continue
+                    if (len(body) < 75 and
+                            (not body.strip() or _ROLE_BODY.search(body)
+                             or re.fullmatch(r"\s+(?:по\s+)?(?:Республик\w*\s+)?", body, re.I))
+                            and not re.search(r"\b(?:присво\w*|получил\w*|назнач\w*|возглав\w*|наград\w*)\b", body, re.I)):
+                        regions.add(region)
+                        continue
+                # Geographic adjective immediately qualifies a body, e.g.
+                # «начальнику карельского УМВД».
+                if (_REGION_ADJECTIVE.search(loc.group(0)) and
+                        _ROLE_BODY.match(after.lstrip()) and
+                        _ROLE_OWNER.search(before[-65:]) and
+                        (not rank or _recipient_role(list(_ROLE_OWNER.finditer(before[-65:]))[-1].group(0), after)) and
+                        not _FORMER_CONTEXT.search(before[-65:])):
+                    regions.add(region)
+    # A named institution is valid if it is attached to a recipient role,
+    # not solely mentioned by a source or in a biography.
+    for region, name in (detection.get("orgs", ()) if rank else ()):
+        if name.casefold().strip(' «»"') in AMBIGUOUS_GEO_ORGANIZATIONS:
+            continue
+        for match in org_pattern(name).finditer(text):
+            before = text[max(0, match.start()-85):match.start()]
+            role = list(_ROLE_OWNER.finditer(before))
+            if not role:
+                continue
+            tail = before[role[-1].end():]
+            if rank and not _recipient_role(role[-1].group(0), tail + text[match.start():]):
+                continue
+            if (len(tail) <= 35 and not _FORMER_CONTEXT.search(before)
+                    and not re.search(r"[,:;]|\b(?:в|во|из|на|присво\w*|наград\w*|назнач\w*|возглав\w*)\b", tail, re.I)):
+                regions.add(region)
+    return regions
+
+
+def subject_region_evidence(title, summary, detection, *, rank=False):
+    """Strong subject evidence for people-related categories; no source fallback.
+    Prefer role in headline. A biographical lead may not override it.
+    """
+    if detection.get("type") not in ("appointment", "leave", "title", "award"):
+        return None
+    for index, clause in enumerate((title, first_sentence(normalize(summary or ""), limit=320))):
+        if index and not rank:
+            action = (APPOINT_VERB if detection["type"] == "appointment" else
+                      LEAVE_VERB if detection["type"] == "leave" else _NEW_HONOR_ACTION)
+            if not action.search(clause):
+                continue
+        if _FORMER_CONTEXT.match((clause or "").lstrip()):
+            continue
+        candidates = _role_region_candidates(clause, detection, rank=rank)
+        if candidates:
+            return (next(iter(candidates)), "") if len(candidates) == 1 else (None, "conflicting_subject_regions")
+    return None
+
+
 def service_rank_scope(title, summary, detection):
     """None for other events; otherwise (region or None, rejection reason).
 
@@ -2448,16 +2587,9 @@ def service_rank_scope(title, summary, detection):
             if loc and news_region(loc.group(0)):
                 continue
             return None, "central_federal_service_rank_not_szfo"
-    anchor = headline + " " + lead
-    region = news_region(anchor)
-    if region:
-        return region, ""
-    # An explicitly named regional institution in the same short evidence
-    # is sufficient even where the geographical name is omitted.
-    org_regions = {r for r, org in detection.get("orgs", ())
-                   if organization_name_in_text(org, anchor)}
-    if len(org_regions) == 1:
-        return next(iter(org_regions)), ""
+    target = subject_region_evidence(headline, lead, detection, rank=True)
+    if target is not None:
+        return target
     return None, "service_rank_without_regional_recipient"
 
 
@@ -2506,6 +2638,11 @@ def event_relevance(title, summary, detection, source, organizations):
     scope_reason = headline_scope_rejection(title, summary)
     if scope_reason:
         return False, scope_reason
+    if detection.get("type") == "appointment" and _RELATIVE_HEADLINE.search(title):
+        lead = first_sentence(summary or "", limit=320)
+        if (_RELATIVE_HEADLINE.search(lead) or not APPOINT_VERB.search(lead)
+                or not name_pairs(lead)):
+            return False, "relative_appointee_not_identified"
     if (detection.get("type") == "appointment" and prosecutor_deputy_target(title)
             and not prosecutor_deputy_names(title, summary)):
         # Multiple deputy posts exist. A nameless report is insufficient to
@@ -2577,6 +2714,32 @@ def event_relevance(title, summary, detection, source, organizations):
         # The explicitly identified new regional post is the local anchor.
         # A former office in the biography cannot negate it.
         return True, "confirmed_regional_prosecutor_deputy"
+    if rank_scope is not None:
+        return True, "confirmed_regional_service_rank_recipient"
+    if detection["type"] == "appointment":
+        action = APPOINT_VERB.search(title)
+        if action:
+            target_text = title[action.end():]
+            # E.g. "Глава Коми назначил начальника УМВД по Омской области".
+            # A clearly foreign destination overrides the local grantor.
+            for foreign in foreign_place_matches(target_text):
+                prefix = target_text[max(0, foreign.start()-85):foreign.start()]
+                if _ROLE_OWNER.search(prefix) and _ROLE_BODY.search(prefix) and not _FORMER_CONTEXT.search(prefix):
+                    if not explicit_szfo_place(target_text):
+                        return False, "foreign_personnel_destination"
+    # Strong destination evidence takes precedence over a ceremony or previous
+    # employer. Do not override specific prosecutor/court/organization rules.
+    subject = subject_region_evidence(title, summary, detection)
+    if subject is not None:
+        if not subject[0]:
+            return False, subject[1]
+        if detection["type"] in ("title", "award"):
+            # Preserve all existing award exclusions in check_relevance.
+            ok, reason = check_relevance(title, summary, detection, source,
+                                        organizations, find_org_names, news_region)
+            if not ok and reason not in ("missing_regional_event_anchor", "generic_federal_without_local_anchor"):
+                return False, reason
+        return True, "confirmed_territorial_subject"
     if detection["type"] not in ("workforce", "proceeding") and outside_szfo_event_focus(
             title, summary, source, detection.get("orgs", ()), detection["type"]):
         return False, "foreign_event_geography_overrides_org_dictionary"
@@ -2789,6 +2952,9 @@ def event_region(source, title, summary, detection):
     target_region = appointment_target_organization_region(title, detection)
     if target_region:
         return target_region
+    subject = subject_region_evidence(title, summary, detection)
+    if subject is not None:
+        return subject[0]
     if detection["type"] in ("status", "award", "ownership", "anniversary"):
         named = [(r, name) for r, name in detection.get("orgs", ())
                  if organization_name_in_text(name, title)]
@@ -3445,6 +3611,10 @@ def normalized_card_text(title, summary, source_id="", is_telegram=False, archiv
                     or _TELEGRAM_INCOMPLETE_CLAUSE.search(title)):
                 title = rebuilt
         title = telegram_implicit_lead(title)
+    if not is_telegram and len(title) >= 55 and clean_news_text(raw_summary).startswith(clean_news_text(title)[:45]):
+        repaired = telegram_implicit_lead(title)
+        if repaired != title:
+            title = repaired
     title = remove_source_tail(energy_launch_headline(title, raw_summary), source_id)
     if len(title) > 260:
         short, tail = split_anchor(html_module.escape(title))
@@ -3458,7 +3628,7 @@ def normalized_card_text(title, summary, source_id="", is_telegram=False, archiv
     clipped = ((395 <= len(raw_summary) <= 400 or 795 <= len(raw_summary) <= 800)
                and not raw_summary.endswith((".", "!", "?", "…", '"', "»")))
     summary = safe_excerpt(raw_summary, EVIDENCE_LIMIT, clipped=clipped)
-    return title, summary
+    return clean_news_text(title), summary
 
 
 def parse_telegram(page_html):
@@ -4982,8 +5152,59 @@ def regional_honor_recipient(ev):
     return None
 
 
+def personnel_signature(ev):
+    """Named person + compact explicitly named employer + role + subunit.
+    A same person or position alone is not an identity. Use a quoted employer
+    only when attached to the position; ignore quotations in interviews.
+    """
+    if ev.get("type") != "appointment":
+        return None
+    title = normalize(ev.get("title", ""))
+    names = name_pairs(ev.get("person", "")) or name_pairs(title)
+    role = appointment_role(ev)
+    if len(names) != 1 or not role:
+        return None
+    # Accept either explicit employer quotation or a known unique named
+    # organization in the same grammatical slot (not source-only metadata).
+    tail = re.compile(r"\b(?:директор\w*|гендиректор\w*|ректор\w*|"
+                      r"министр\w*|прокурор\w*)\s+(?:(?:АО|ООО|ПАО|ФГУП|ГУП|"
+                      r"компани\w*|завод\w*|предприяти\w*|учреждени\w*|"
+                      r"университет\w*)\s+){0,3}$", re.I)
+    quoted = [m for m in re.finditer(r"[«\"]([^»\"]{2,100})[»\"]", title)
+              if tail.search(title[max(0, m.start()-100):m.start()])]
+    if len(quoted) == 1:
+        employer = quoted[0].group(1)
+    elif not quoted:
+        names_in_role = {name for name in _event_organization_names(ev)
+                         if name.casefold().strip(' «»"') not in AMBIGUOUS_GEO_ORGANIZATIONS
+                         and any(tail.search(title[max(0, m.start()-100):m.start()])
+                                 for m in org_pattern(name).finditer(title))}
+        # Do not pick between two genuinely distinct names.
+        maximal = {name for name in names_in_role if not any(
+            len(other) > len(name) and org_pattern(name).search(other)
+            for other in names_in_role)}
+        if len(maximal) != 1:
+            return None
+        employer = maximal.pop()
+    else:
+        return None
+    organization = re.sub(r"[^а-яa-z0-9]+", " ", employer.casefold().replace("ё", "е")).strip()
+    if not organization:
+        return None
+    first, last = next(iter(names))
+    return (ev.get("region", ""), organization, role, ev.get("level", ""),
+            _appointment_subunit(title), first, last)
+
+
+def personnel_identity(ev):
+    signature = personnel_signature(ev)
+    return "personnel_v2:" + ":".join(signature) if signature else ""
+
+
 def semantic_window(key):
     """Single policy for canonical keys in archive and seen; None = legacy key."""
+    if key.startswith("personnel_v2:"):
+        return 14
     if key.startswith("visit_site:"):
         return VISIT_REPEAT_DAYS
     if key.startswith("prosecutor_deputy:"):
@@ -5020,6 +5241,11 @@ def publication_match(a, b, legacy_keys=True):
     Never let the old generic key intersection bypass a negative semantic
     comparison. Other categories retain the established matching policy.
     """
+    link_a, link_b = safe_news_url(a.get("link", "")), safe_news_url(b.get("link", ""))
+    if (link_a and link_a == link_b and a.get("type") == b.get("type")
+            and a.get("date") == b.get("date")
+            and clean_news_text(a.get("title", "")).casefold() == clean_news_text(b.get("title", "")).casefold()):
+        return True
     ka, kb = set(event_keys(a)), set(event_keys(b))
     if any(semantic_window(k) is not None for k in ka | kb):
         return similar(a, b)
@@ -5144,6 +5370,11 @@ def similar(a, b):
                 return abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days) <= 21
             except (KeyError, ValueError, TypeError):
                 return False
+    person_a, person_b = personnel_identity(a), personnel_identity(b)
+    if person_a and person_b:
+        return same_dated_identity(a, b, person_a, person_b)
+    if (person_a or person_b) and a.get("type") != b.get("type"):
+        return False
     family = {"appointment", "leave"}
     if a["region"] != b["region"] or (a["type"] != b["type"] and not {a["type"], b["type"]} <= family):
         return False
@@ -5220,6 +5451,12 @@ def similar(a, b):
                      and _FSB_GENERIC_UNIT.search(b.get("title", ""))))):
             # Prevent generic name/stem matching from overriding a rejected
             # chief-vs-deputy / regional-vs-district FSB comparison.
+            return False
+    # Positive contradictions block fuzzy person/position matching even when
+    # the organization was not represented by a canonical key.
+    if a.get("type") == b.get("type") == "appointment":
+        sa, sb = _appointment_subunit(a.get("title", "")), _appointment_subunit(b.get("title", ""))
+        if sa and sb and sa != sb and _institution_match(a, b):
             return False
     if days_apart > 3:
         return False
@@ -5313,6 +5550,9 @@ def event_keys(ev):
         # Имеющие подтверждённое имя региональные заместители не должны
         # блокировать друг друга по общему ключу должности или одной фамилии.
         return [deputy]
+    personnel = personnel_identity(ev)
+    if personnel:
+        return [personnel]
     keys = [event_key(ev)]
     if is_regional_deputy_appointment(ev) or regional_election_board_chair(ev):
         # A generic position key must not hide a *different* confirmed chair;
@@ -5407,6 +5647,32 @@ def priority(ev):
             0 if (ev.get("person") or named_honor) else 1, ev.get("date", ""))
 
 
+def editorial_decision(item, source, organizations, *, allow_missing_url=False):
+    """Single decision contract for collection, archived records and URL audit.
+
+    Input has already passed normalized_card_text; return detection, region,
+    status and reason. Never infer an event from publisher metadata alone
+    where a type-specific subject veto applies.
+    """
+    title, summary, link = item.get("title", ""), item.get("summary", ""), item.get("link", "")
+    if not safe_news_url(link) and (link or not allow_missing_url):
+        return None, None, "relevance_rejected", "invalid_article_url"
+    reason = ("multi_story_roundup" if multi_story_roundup(title, summary) else
+              promotional_material_reason(link, title, summary) or headline_scope_rejection(title, summary))
+    if reason:
+        return None, None, "relevance_rejected", reason
+    det = detect_all(title, summary, organizations)
+    if not det:
+        return None, None, "not_detected", "event_not_recognized"
+    relevant, reason = event_relevance(title, summary, det, source, organizations)
+    if not relevant:
+        return det, None, "relevance_rejected", reason
+    region = event_region(source, title, summary, det)
+    if not region:
+        return det, None, "region_rejected", "region_not_confirmed"
+    return det, region, "candidate", reason
+
+
 def reconcile(events, cfg):
     """Перепроверить сохранённые события по текущим правилам: убрать то, что детектор
     больше не считает событием, и склеить дубли, оставив самый авторитетный источник.
@@ -5431,17 +5697,9 @@ def reconcile(events, cfg):
         ev["person"] = ev.get("person") or extract_person(ev["title"])
     qualified = []
     for ev in events:
-        if ev.get("link") and not safe_news_url(ev["link"]):
-            continue
-        if promotional_material_reason(ev.get("link", ""), ev.get("title", ""), ev.get("summary", "")):
-            continue
-        det = detect_all(ev["title"], ev.get("summary", ""), organizations)
-        if not det:
-            continue
-        relevance_source = srcs.get(ev.get("source_id"), {"region": ev.get("region")})
-        relevant, _reason = event_relevance(
-            ev["title"], ev.get("summary", ""), det, relevance_source, organizations)
-        if not relevant:
+        src = srcs.get(ev.get("source_id"), {"region": ev.get("region")})
+        det, region, status, _reason = editorial_decision(ev, src, organizations, allow_missing_url=True)
+        if status != "candidate":
             continue
         ev["type"], ev["level"], ev["org_class"] = det["type"], det["level"], det["org_class"]
         ev["orgs"] = sorted({o[1] for o in det["orgs"]})
@@ -5450,10 +5708,6 @@ def reconcile(events, cfg):
         else:
             ev.pop("procedure_stage", None)
         ev["person"] = detected_person(det, ev["title"], ev.get("summary", ""))
-        src = srcs.get(ev.get("source_id"), {"region": ev.get("region")})
-        region = event_region(src, ev["title"], ev.get("summary", ""), det)
-        if not region:
-            continue
         ev["region"] = region
         qualified.append(ev)
     for ev in sorted(qualified, key=priority):
@@ -5523,14 +5777,9 @@ def run(today=None, verbose=True):
         # reconcile mutates retained event objects in place, so identity holds.
         if id(old) in kept_ids:
             continue
-        det = detect_all(old.get("title", ""), old.get("summary", ""), organizations)
         src = next((src for src in cfg.get("sources", []) if src.get("id") == old.get("source_id")),
                    {"region": old.get("region")})
-        if (not safe_news_url(old.get("link", "")) or not det
-                or promotional_material_reason(old.get("link", ""), old.get("title", ""), old.get("summary", ""))
-                or not event_relevance(old.get("title", ""), old.get("summary", ""),
-                                       det, src, organizations)[0]
-                or not event_region(src, old.get("title", ""), old.get("summary", ""), det)):
+        if editorial_decision(old, src, organizations, allow_missing_url=True)[2] != "candidate":
             discarded_keys.update(original_keys[id(old)])
             discarded_keys.update(event_keys(old))
     seen = load_json(SEEN_FILE, {})
@@ -5573,48 +5822,22 @@ def run(today=None, verbose=True):
                 trace.update(trace_index, "old", "outside_freshness_window")
                 continue
             diagnostics["items_fresh"] += 1
-            if multi_story_roundup(it.get("title", ""), it.get("summary", "")):
-                reason = "multi_story_roundup"
-                trace.update(trace_index, "relevance_rejected", reason)
-                diagnostics["relevance_rejected"] += 1
-                diagnostics["rejection_reasons"][reason] = diagnostics["rejection_reasons"].get(reason, 0) + 1
-                continue
-            promo_reason = promotional_material_reason(it.get("link", ""), it.get("title", ""), it.get("summary", ""))
-            if promo_reason:
-                trace.update(trace_index, "relevance_rejected", promo_reason)
-                diagnostics["relevance_rejected"] += 1
-                diagnostics["rejection_reasons"][promo_reason] = diagnostics["rejection_reasons"].get(promo_reason, 0) + 1
-                continue
-            scope_reason = headline_scope_rejection(it["title"], it.get("summary", ""))
-            if scope_reason:
-                trace.update(trace_index, "relevance_rejected", scope_reason)
-                diagnostics["relevance_rejected"] += 1
-                diagnostics["rejection_reasons"][scope_reason] = diagnostics["rejection_reasons"].get(scope_reason, 0) + 1
-                continue
-            det = detect_all(it["title"], it.get("summary", ""), organizations)
-            if not det:
-                diagnostics["not_detected"] += 1
-                trace.update(trace_index, "not_detected", "event_not_recognized")
-                continue
-            diagnostics["detected"] += 1
-            relevant, reason = event_relevance(
-                it["title"], it.get("summary", ""), det, src, organizations)
-            if not relevant:
-                trace.update(trace_index, "relevance_rejected", reason)
-                diagnostics["relevance_rejected"] += 1
-                diagnostics["rejection_reasons"][reason] = diagnostics["rejection_reasons"].get(reason, 0) + 1
-                if len(diagnostics["rejected_examples"]) < 15:
-                    diagnostics["rejected_examples"].append({"reason": reason, "title": it["title"][:180], "source": src.get("name", "")})
-                if verbose:
-                    print(f"    [REJECT:{reason}] {it['title'][:110]}")
+            det, region, status, reason = editorial_decision(it, src, organizations)
+            if det:
+                diagnostics["detected"] += 1
+            if status != "candidate":
+                trace.update(trace_index, status, reason)
+                diagnostics[status] += 1
+                if status == "region_rejected":
+                    diagnostics["relevance_accepted"] += 1
+                if status == "relevance_rejected":
+                    diagnostics["rejection_reasons"][reason] = diagnostics["rejection_reasons"].get(reason, 0) + 1
+                    if len(diagnostics["rejected_examples"]) < 15:
+                        diagnostics["rejected_examples"].append({"reason": reason, "title": it["title"][:180], "source": src.get("name", "")})
+                    if verbose:
+                        print(f"    [REJECT:{reason}] {it['title'][:110]}")
                 continue
             diagnostics["relevance_accepted"] += 1
-            text = f"{it['title']} {it.get('summary', '')}"
-            region = event_region(src, it["title"], it.get("summary", ""), det)
-            if not region:
-                trace.update(trace_index, "region_rejected", "region_not_confirmed")
-                diagnostics["region_rejected"] += 1
-                continue
             ev = {"type": det["type"], "level": det["level"], "org_class": det["org_class"],
                   "region": region, "title": clean_news_text(normalize(it["title"])),
                   "summary": it.get("summary", ""),
@@ -5786,17 +6009,14 @@ def audit_url(url, title_override=None, summary_override=""):
             title, summary = normalized_card_text(
                 item["title"], item.get("summary", ""), (matched or {}).get("id", ""),
                 host in ("t.me", "www.t.me", "telegram.me"))
-            promo_reason = (promotional_material_reason(url, title, summary)
-                            or headline_scope_rejection(title, summary))
-            det = None if promo_reason else detect_all(title, summary, cfg.get("organizations", {}))
-            if promo_reason:
-                result["analysis"] = {"status": "rejected", "reason": promo_reason, "title": title}
-            elif not det:
-                result["analysis"] = {"status": "not_detected", "title": title}
+            src = matched or {"id": "audit_only", "region": None}
+            det, region, status, reason = editorial_decision(
+                {"title": title, "summary": summary, "link": url}, src, cfg.get("organizations", {}))
+            if not det:
+                result["analysis"] = {"status": "not_detected" if status == "not_detected" else "rejected",
+                                      "reason": reason, "title": title}
             else:
-                src = matched or {"id": "audit_only", "region": None}
-                ok, reason = event_relevance(title, summary, det, src, cfg.get("organizations", {}))
-                region = event_region(src, title, summary, det) if ok else None
+                ok = status == "candidate"
                 duplicate = False
                 if ok and region:
                     probe = {"title": title, "summary": summary, "link": url,
@@ -6075,6 +6295,17 @@ def notify():
         return 0
     summary = load_json(RUN_SUMMARY, {})
     new = summary.get("new", [])
+    policy = summary.get("diagnostics", {}).get("quality_policy")
+    if policy and policy != QUALITY_POLICY_VERSION:
+        print("Telegram: дайджест сформирован другой версией политики; требуется обычный прогон.")
+        return 0
+    if policy == QUALITY_POLICY_VERSION and new:
+        # A rebuild may have removed or changed some of the previous news.
+        # Never send a stale digest or partially resend a modified digest.
+        published = {ev.get("link"): ev for ev in load_json(EVENTS_FILE, [])}
+        if any(published.get(ev.get("link")) != ev for ev in new):
+            print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
+            return 1
     if not new:
         print("Новых событий нет — уведомление не нужно.")
         return 0

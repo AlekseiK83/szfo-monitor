@@ -1,88 +1,57 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "new": [
   {
    "type": "launch",
    "level": "head",
    "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
-   "summary": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение Как сообщил губернатор Александр Дронов, по этому маршруту ходят рейсовые автобусы и школьный транспорт, поэтому переправа нужна жителям сразу нескольких населённых пунктов. «Старый мост был аварийным. На его месте построили новую трёхпролётную арочную переправу длиной почти 32 метра. Обустроили тротуары, установили ограждения, нанесли разметку. Движение уже запущено, подрядчику осталось разобрать временный мост. Работы начались в конце 2024 года по нацпроекту «Инфраструктура для жизни». На реконструкцию направили 161 млн рублей, из них 127 млн — федеральные средства», - отметил глава региона.",
-   "link": "https://t.me/novgorodinfo/11556",
-   "date": "2026-12-26",
-   "source": "Официально 53. Новгородская область (Telegram)",
-   "source_id": "nov_official_tg",
+   "region": "Ленинградская область",
+   "title": "В Кудрово досрочно открыли движение по новой транспортной развязке",
+   "summary": "Губернатор Александр Дрозденко открыл рабочее движение на подъезде к транспортно-пересадочному узлу «Кудрово». Объект обеспечит транспортную связь будущего ТПУ с федеральной трассой Р-21 «Кола» и улучшит сообщение между Ленинградской областью и Санкт-Петербургом. Работы велись в рамках национального проекта «Инфраструктура для жизни». 23 декабря 2026",
+   "link": "https://lenobl.ru/ru/dlya-smi/news/101362/",
+   "date": "2026-12-27",
+   "source": "Правительство Ленинградской области",
+   "source_id": "lo_gov",
    "rank": 1,
    "person": "",
    "orgs": []
   },
   {
-   "type": "appointment",
+   "type": "status",
    "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "В Мурманскую область назначили самого молодого главу региона в России",
-   "summary": "",
-   "link": "https://b-port.com/news/371409",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Петербург и Ленобласть заняли второе место в России по числу магазинных краж",
+   "summary": "Петербург и Ленобласть заняли второе место среди регионов России по числу магазинных краж за девять месяцев 2026 года. На два региона пришлось 14% случаев из общей статистики, следует из данных компании BIT. Наибольший процент краж зафиксирован в Москве и Подмосковье — почти 29%, третье место у Свердловской области — 7,7%. В десятку регионов вошли Иркутская, Тюменская, Челябинская и Новосибирская области, Башкортостан, Пермский край и Татарстан. Такие данные аналитики BIT предоставили РБК. Всего за январь–сентябрь 2026 года в стране зафиксировано 250 337 случаев — на 7,6% больше, чем за аналогичный период 2025-го. За шесть лет количество магазинных краж выросло почти в шесть раз: с 58,1 тыс. в 2020 году до 328,4 тыс. в 2025-м. Меняется и характер краж: растёт число повторных инцидентов…",
+   "link": "https://www.dp.ru/a/2026/12/26/peterburg-i-lenoblast-zanjali",
    "date": "2026-12-26",
-   "source": "Б-порт",
-   "source_id": "bport",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
    "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Путин назначил нового главу Мурманской области",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONzBJQzNnM3haZ0ZPbGZBcTZqeU1rUVRxZ1pSbndETk5WQkV1bGtvOTVIZEVkeXNKZVZaWWZYQXFNOF9IcFJNT1JHS3hwZFVhYTlLb0V6cU15NERsanh1ajFzTkZlNExna3hQdGptSUI4MFRCbm5xRmxLVFpBZENvcGg2X2lielhDWmRZ?oc=5",
-   "date": "2026-12-26",
-   "source": "Google Новости · Мурманская область",
-   "source_id": "gnews_mur",
-   "rank": 4,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Бывший глава правительства Херсонщины назначен врио губернатора Мурманской области",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYVZnejktOFVIOVl0dkRPRkdTVlNtRzNmclJDckZoVlVyNU4xSXlzcmVLVzg2WU1ValN0SE43R2kyMWszajk1TWg1MGFnRzI4eTRGWkRBQUFCY3g5ZDF5dVBzQ0lkZzdTblVXVHNMZVFIVGljbE41QXdJWEV1a1ZzX1ZEWHE1dw?oc=5",
-   "date": "2026-12-26",
-   "source": "Google Новости · Мурманская область",
-   "source_id": "gnews_mur",
-   "rank": 4,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-26-editorial-engine-v2.0.1",
-  "items_received": 3441,
-  "items_fresh": 3265,
-  "detected": 105,
-  "relevance_accepted": 73,
-  "relevance_rejected": 45,
-  "region_rejected": 6,
-  "candidates": 67,
+  "items_received": 3472,
+  "items_fresh": 3177,
+  "detected": 90,
+  "relevance_accepted": 71,
+  "relevance_rejected": 32,
+  "region_rejected": 5,
+  "candidates": 66,
   "rejection_reasons": {
    "central_federal_service_rank_not_szfo": 2,
-   "missing_regional_event_anchor": 17,
-   "seasonal_fireworks_not_significant_project": 5,
+   "missing_regional_event_anchor": 10,
+   "seasonal_fireworks_not_significant_project": 6,
    "minor_local_utility_without_regional_scale": 1,
-   "regional_prosecutor_deputy_appointee_not_identified": 4,
+   "not_an_executive_office_decision": 2,
+   "regional_prosecutor_deputy_appointee_not_identified": 3,
+   "invalid_article_url": 3,
    "incident_investigation_without_leader_target": 1,
-   "relative_appointee_not_identified": 5,
    "foreign_event_geography_overrides_org_dictionary": 3,
-   "historical_launch_not_new_event": 1,
-   "not_an_executive_office_decision": 1,
-   "detention_footage_not_new_procedural_event": 5
+   "historical_launch_not_new_event": 1
   },
   "rejected_examples": [
    {
@@ -107,6 +76,11 @@
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
+    "title": "Праздник без происшествий: как правильно запускать салюты и жечь бенгальские огни",
+    "source": "Клопс"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
     "title": "В МЧС рассказали, как запускать новогодние фейерверки без риска получить травму",
     "source": "Клопс"
    },
@@ -118,6 +92,11 @@
    {
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "Стало известно, когда псковичам можно будет запускать салюты на новогодних праздниках",
+    "source": "Псковская лента новостей"
+   },
+   {
+    "reason": "not_an_executive_office_decision",
+    "title": "Псковичу, виновному в ДТП в Воронежской области, избрали меру пресечения",
     "source": "Псковская лента новостей"
    },
    {
@@ -146,24 +125,14 @@
     "source": "МВД 51 (Telegram)"
    },
    {
-    "reason": "relative_appointee_not_identified",
-    "title": "Сын прокурора Петербурга возглавил прокуратуру Кировска",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "relative_appointee_not_identified",
-    "title": "Сын прокурора Санкт-Петербурга Игоря Гуришева назначили Кировским городским прокурором Ленинградской области • Портал РуМафия",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "Сына петербургского прокурора назначили прокурором Кировска",
     "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3147,
-  "duplicates": 63,
-  "new_events": 4,
+  "not_detected": 3077,
+  "duplicates": 64,
+  "new_events": 2,
   "sources": [
    {
     "id": "kremlin",
@@ -187,8 +156,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "interfax",
@@ -197,8 +166,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 120",
-    "items": 120
+    "status": "rss 66",
+    "items": 66
    },
    {
     "id": "vedomosti",
@@ -247,8 +216,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 71",
+    "items": 71
    },
    {
     "id": "genproc_78",
@@ -312,13 +281,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "krassever",
@@ -342,8 +311,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 76",
-    "items": 76
+    "status": "rss 74",
+    "items": 74
    },
    {
     "id": "genproc_39",
@@ -387,8 +356,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 18",
-    "items": 18
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -397,8 +366,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 46",
-    "items": 46
+    "status": "html 102",
+    "items": 102
    },
    {
     "id": "informpskov",
@@ -437,8 +406,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "nov_official_tg",
@@ -462,8 +431,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "bport_tg",
@@ -472,8 +441,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
@@ -482,8 +451,8 @@
    },
    {
     "id": "dp_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "online47_tg",
@@ -492,8 +461,8 @@
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "stolicaonego_tg",
@@ -502,8 +471,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "komiinform_tg",
@@ -542,33 +511,33 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_arh",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_vol",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_klg",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_mur",
-    "status": "rss 93",
-    "items": 93
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "gnews_kar",
-    "status": "rss 33",
-    "items": 33
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_psk",
@@ -577,13 +546,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_nov",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "rosbalt",
@@ -607,9 +576,9 @@
    "status": "error: SSLError"
   },
   {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
+   "id": "gnews_kar",
+   "name": "Google Новости · Республика Карелия",
+   "status": "error: HTTP 429"
   }
  ]
 }

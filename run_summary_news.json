@@ -2,61 +2,31 @@
  "date": "2026-12-26",
  "new": [
   {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Семён Машкауцан назначен временно исполняющим обязанности губернатора Мурманской области",
-   "summary": "Президент подписал Указ «Об исполняющем обязанности Губернатора Мурманской области».",
-   "link": "http://kremlin.ru/events/president/news/81680",
-   "date": "2026-12-26",
-   "source": "Президент России",
-   "source_id": "kremlin",
-   "rank": 1,
-   "person": "Семён Машкауцан",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Путин назначил Машкауцана врио главы Мурманской области",
-   "summary": "",
-   "link": "https://ria.ru/20261226/putin--2141490801.html",
-   "date": "2026-12-26",
-   "source": "РИА Новости",
-   "source_id": "ria",
-   "rank": 2,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Губернатор под ёлочку: В Мурманской области новый глава",
-   "summary": "Президент РФ Владимир Путин подписал Указ «Об исполняющем обязанности Губернатора Мурманской области». «Назначить Машкауцана Семена Алексеевича временно исполняющим...",
-   "link": "https://severpost.ru/read/217877",
-   "date": "2026-12-26",
-   "source": "СеверПост",
-   "source_id": "severpost",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
    "type": "launch",
    "level": "head",
-   "org_class": "business",
-   "region": "Мурманская область",
-   "title": "В Мурманской области стартовало строительство магистрального газопровода «Волхов — Мурманск».",
-   "summary": "В Мурманской области стартовало строительство магистрального газопровода «Волхов — Мурманск». Проект реализуется по поручению Владимира Путина и имеет историческое значение для всей Арктической зоны. Его предполагаемая мощность — 40 млрд кубометров газа в год. Газопровод обеспечит голубым топливом Мурманскую область и потребителей Карелии, а также создаст условия для проекта «Мурманский СПГ». На площадках подрядчики уже приступили к строительно-монтажным работам. «Это не только вопрос энергетической безопасности: газотранспортная инфраструктура открывает следующий этап промышленного роста — реализацию масштабных проектов и создание новых производств», - отметила вице-губернатор Светлана Панфилова. Первый Арктический в МАКСЕ",
-   "link": "https://t.me/first_arctic/16962",
+   "org_class": "gov",
+   "region": "Новгородская область",
+   "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
+   "summary": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение Как сообщил губернатор Александр Дронов, по этому маршруту ходят рейсовые автобусы и школьный транспорт, поэтому переправа нужна жителям сразу нескольких населённых пунктов. «Старый мост был аварийным. На его месте построили новую трёхпролётную арочную переправу длиной почти 32 метра. Обустроили тротуары, установили ограждения, нанесли разметку. Движение уже запущено, подрядчику осталось разобрать временный мост. Работы начались в конце 2024 года по нацпроекту «Инфраструктура для жизни». На реконструкцию направили 161 млн рублей, из них 127 млн — федеральные средства», - отметил глава региона.",
+   "link": "https://t.me/novgorodinfo/11556",
    "date": "2026-12-26",
-   "source": "Первый Арктический (Telegram)",
-   "source_id": "first_arctic_tg",
+   "source": "Официально 53. Новгородская область (Telegram)",
+   "source_id": "nov_official_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "В Мурманскую область назначили самого молодого главу региона в России",
+   "summary": "",
+   "link": "https://b-port.com/news/371409",
+   "date": "2026-12-26",
+   "source": "Б-порт",
+   "source_id": "bport",
    "rank": 3,
    "person": "",
    "orgs": []
@@ -66,54 +36,24 @@
    "level": "head",
    "org_class": "gov",
    "region": "Мурманская область",
-   "title": "Новым губернатором Мурманской области назначен Семён Машкауцан кто он такой, где родился и работал",
+   "title": "Путин назначил нового главу Мурманской области",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeTBOREQ5bnU4VGJHcEZKeHVNc2FVSUdQV0JSNzlKcXBNT3NJOE5WQ2sydTVMZEZNTmZCUl9qOHp2WlVRUDktNGEtQzB3Tk9NUHBWZlN4MVE5WkxuVFNfZDZDUk1YbE9MWmt2QmhjY1dpRW9MZHFVUlhGVzAzbjRDamhCRno5bmRQMnh1WHVnaEpZUXJndEZqWFRSRUJvcW13RnVQbVZiV1JUNXVhcUtXRE5ZNGJlVXNlOUFDc3E5SU9iczJJM3dMLUc0WXdtZjlnSkZCcW11UXBfcHlr0gHkAUFVX3lxTE5ONjQ4azJDbkpXTGdxNVB0SGNvMkRPSlZMd1hodlpjRWVZWUducVhnOGhwVE42Z3RWZ3d1cExkVG4xMV9HZDBXUGpITE9mdEZobkpTMnpHSjNPQ05RQ0g0WTM2Z1pqWU81aERRWmJEZ242QkFDQ2pidVdLcFRmTTVNemE4bGpvSS12VWdNaFBEeldrdGlTNnZ3aThTZi1qZFN4WXNuUTVETlllQkZkVnpfZnJ4YzRjTzhwc05pRGdfdEtVakdkQllOSHVnbzRzd0xtMGh0MVdyWHBzaU85a05SbWJudQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONzBJQzNnM3haZ0ZPbGZBcTZqeU1rUVRxZ1pSbndETk5WQkV1bGtvOTVIZEVkeXNKZVZaWWZYQXFNOF9IcFJNT1JHS3hwZFVhYTlLb0V6cU15NERsanh1ajFzTkZlNExna3hQdGptSUI4MFRCbm5xRmxLVFpBZENvcGg2X2lielhDWmRZ?oc=5",
    "date": "2026-12-26",
    "source": "Google Новости · Мурманская область",
    "source_id": "gnews_mur",
    "rank": 4,
-   "person": "Семён Машкауцан",
-   "orgs": []
-  },
-  {
-   "type": "title",
-   "level": "head",
-   "org_class": "person",
-   "region": "Республика Коми",
-   "title": "Галине Лапшиной присвоено звание почетного гражданина Сыктывкара",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQlVFcGJrbkVHa2I1T0ZSWGh6SDVoZ3F4ODdhTUR2U1Fna0l3VDMzMmZ3UVdOdUE5aWJBTExuSnhPR3lHVGl6TWNYTzluLVNuUFpzZjQ2OTlLTDJIQ3NyQ1hEbVpHQUNwS2JMVWJkb3NvaEJ3bzJTbGJLV05Wb2xsYmtuc2w5WFFhQkhBbmVjQzl6aXBhWXMtZmlB?oc=5",
-   "date": "2026-12-26",
-   "source": "Google Новости · Республика Коми",
-   "source_id": "gnews_komi",
-   "rank": 4,
-   "person": "Галине Лапшиной",
+   "person": "",
    "orgs": []
   },
   {
    "type": "appointment",
    "level": "head",
    "org_class": "gov",
-   "region": "Новгородская область",
-   "title": "В Малой Вишере Общественная палата сменила совет: кто возглавил структуру",
-   "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiOkFVX3lxTFBiSHQtMTBCYXpuTG9XSUZ3ZlhNSjJucElnOFA1X1hjQlhYZHE4Q2JBWW5Lbno1RU1aLVE?oc=5",
-   "date": "2026-12-26",
-   "source": "Google Новости · Новгородская область",
-   "source_id": "gnews_nov",
-   "rank": 4,
-   "person": "Малой Вишере",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "force",
    "region": "Мурманская область",
-   "title": "Путин назначил главой Мурманской области чиновника из оккупационной администрации Херсонской области. Ранее на этот пост прочили бывшего сотрудника ФСБ",
+   "title": "Бывший глава правительства Херсонщины назначен врио губернатора Мурманской области",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQeTVXRGFNODVMTWlRS2xNU2NrSkQ4S1NVaUlnTVVPeV9UTjJqUF9HdXE5c3hJUW5mbnlSYzZJeUthOHhnNm4yU2hRY3lLcnRJYU11MUk5ZHFxY1I1Uk84OHJJOUtTRF9NY0dna2xGZkZqV3FoSG5wLUZNS3ZKemtsc09RWlhWT2R0UUlNS3lrU1J1S1BsRXJBUGtuQWRfd0wyNGhlYUdmbzhNYkdSMVVnQWVhRmJWXzJNWjFQekszS3pRSlhlNWRuSGRUNURqbFkzUmFRZFZNX3FLTVFHMk9iRlY2NUlwc0g5dGfSAe8BQVVfeXFMT0t3ai1Bc0pIZldYLTJMQXA5N2NiRkZQaHNwV2czYnNMaFNCdG5uWmhuN1Rpa3Z1dFNseXRCYzU1ejBHbFBacGNXeFZIdTV3WGZxT2RSa0lPdWpUdGJwSEZ0R0RJTnBnR3RrMGJRMENKQWlpQmVLQUtUaXhncWtKWEpYMl9Ba2hSczRsYjBkSFdHMlBTVG56Z3hxajFvNXVPV3ZibjdudkhnLWNCZDNoTmMyanZTUWc4dnd4YVZ6UkZoc0pDVENPb09ZbWt3Nm9zcFFQdlNBWnJPWHItc2RrVlYza0h5d3hvY2dMWDhKcWc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYVZnejktOFVIOVl0dkRPRkdTVlNtRzNmclJDckZoVlVyNU4xSXlzcmVLVzg2WU1ValN0SE43R2kyMWszajk1TWg1MGFnRzI4eTRGWkRBQUFCY3g5ZDF5dVBzQ0lkZzdTblVXVHNMZVFIVGljbE41QXdJWEV1a1ZzX1ZEWHE1dw?oc=5",
    "date": "2026-12-26",
    "source": "Google Новости · Мурманская область",
    "source_id": "gnews_mur",
@@ -123,26 +63,25 @@
   }
  ],
  "diagnostics": {
-  "quality_policy": "2026-12-25-editorial-engine-v2.0",
-  "items_received": 3470,
-  "items_fresh": 3267,
-  "detected": 70,
-  "relevance_accepted": 49,
-  "relevance_rejected": 36,
-  "region_rejected": 3,
-  "candidates": 46,
+  "quality_policy": "2026-12-26-editorial-engine-v2.0.1",
+  "items_received": 3441,
+  "items_fresh": 3265,
+  "detected": 105,
+  "relevance_accepted": 73,
+  "relevance_rejected": 45,
+  "region_rejected": 6,
+  "candidates": 67,
   "rejection_reasons": {
-   "central_federal_service_rank_not_szfo": 3,
-   "not_an_executive_office_decision": 2,
-   "missing_regional_event_anchor": 8,
-   "foreign_event_geography_overrides_org_dictionary": 3,
+   "central_federal_service_rank_not_szfo": 2,
+   "missing_regional_event_anchor": 17,
+   "seasonal_fireworks_not_significant_project": 5,
    "minor_local_utility_without_regional_scale": 1,
-   "seasonal_fireworks_not_significant_project": 3,
-   "regional_prosecutor_deputy_appointee_not_identified": 1,
-   "invalid_article_url": 3,
+   "regional_prosecutor_deputy_appointee_not_identified": 4,
    "incident_investigation_without_leader_target": 1,
    "relative_appointee_not_identified": 5,
+   "foreign_event_geography_overrides_org_dictionary": 3,
    "historical_launch_not_new_event": 1,
+   "not_an_executive_office_decision": 1,
    "detention_footage_not_new_procedural_event": 5
   },
   "rejected_examples": [
@@ -152,14 +91,14 @@
     "source": "Президент России"
    },
    {
-    "reason": "not_an_executive_office_decision",
-    "title": "Коломойскому избрали меру пресечения по делу о растрате имущества \"Укрнафты\"",
-    "source": "ТАСС"
-   },
-   {
     "reason": "missing_regional_event_anchor",
     "title": "Силуанов возглавил новый совет по развитию фондового рынка при правительстве",
     "source": "Ведомости"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "За запуск салютов в Волгоградской области грозят штрафы до 1 млн рублей",
+    "source": "АБН24"
    },
    {
     "reason": "central_federal_service_rank_not_szfo",
@@ -167,14 +106,9 @@
     "source": "МЧС России (Telegram)"
    },
    {
-    "reason": "central_federal_service_rank_not_szfo",
-    "title": "Путин присвоил главе МЧС воинское звание генерала армии",
-    "source": "47news"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "В Устьянском округе сегодня открыли новый животноводческий комплекс ООО «Ростово».",
-    "source": "Александр Цыбульский (Telegram)"
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В МЧС рассказали, как запускать новогодние фейерверки без риска получить травму",
+    "source": "Клопс"
    },
    {
     "reason": "minor_local_utility_without_regional_scale",
@@ -202,6 +136,11 @@
     "source": "53 новости"
    },
    {
+    "reason": "missing_regional_event_anchor",
+    "title": "Владимир Путин назначил председателя правительства Херсонской области Семена Машкауцана временно исполняющим обязанности губернатора Мурманской области.",
+    "source": "Первый Арктический (Telegram)"
+   },
+   {
     "reason": "incident_investigation_without_leader_target",
     "title": "Полиция Заполярья В Мурманской области по факту смертельной автоаварии на федеральной трассе «Кола» возбуждено уголовное дело Следователем ОМВД России «Печенгский» возбуждено уголо",
     "source": "МВД 51 (Telegram)"
@@ -222,9 +161,9 @@
     "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3185,
-  "duplicates": 38,
-  "new_events": 8,
+  "not_detected": 3147,
+  "duplicates": 63,
+  "new_events": 4,
   "sources": [
    {
     "id": "kremlin",
@@ -248,8 +187,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "interfax",
@@ -258,8 +197,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 112",
-    "items": 112
+    "status": "rss 120",
+    "items": 120
    },
    {
     "id": "vedomosti",
@@ -308,8 +247,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 73",
+    "items": 73
    },
    {
     "id": "genproc_78",
@@ -323,8 +262,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lo_zaks",
@@ -333,13 +272,13 @@
    },
    {
     "id": "47news",
-    "status": "html 114",
-    "items": 114
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
-    "status": "html 28",
-    "items": 28
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -353,13 +292,13 @@
    },
    {
     "id": "29ru",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 76",
-    "items": 76
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
@@ -373,13 +312,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "newsvo",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "krassever",
@@ -403,8 +342,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 94",
-    "items": 94
+    "status": "rss 76",
+    "items": 76
    },
    {
     "id": "genproc_39",
@@ -413,8 +352,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 54",
-    "items": 54
+    "status": "html 53",
+    "items": 53
    },
    {
     "id": "mur_gub_tg",
@@ -423,8 +362,8 @@
    },
    {
     "id": "bport",
-    "status": "html 34",
-    "items": 34
+    "status": "html 35",
+    "items": 35
    },
    {
     "id": "severpost",
@@ -448,8 +387,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 9",
-    "items": 9
+    "status": "html 18",
+    "items": 18
    },
    {
     "id": "genproc_10",
@@ -458,8 +397,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 17",
-    "items": 17
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "informpskov",
@@ -498,8 +437,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -523,18 +462,18 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 11",
-    "items": 11
-   },
-   {
-    "id": "bport_tg",
     "status": "telegram 14",
     "items": 14
    },
    {
+    "id": "bport_tg",
+    "status": "telegram 19",
+    "items": 19
+   },
+   {
     "id": "rusever_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "first_arctic_tg",
@@ -553,8 +492,8 @@
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "stolicaonego_tg",
@@ -563,8 +502,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "komiinform_tg",
@@ -578,8 +517,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "mchs_10_tg",
@@ -603,8 +542,8 @@
    },
    {
     "id": "gnews_lo",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_arh",
@@ -613,38 +552,38 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_mur",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 93",
+    "items": 93
    },
    {
     "id": "gnews_kar",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_psk",
-    "status": "rss 52",
-    "items": 52
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_komi",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_nov",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "rosbalt",
@@ -660,12 +599,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
+  },
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
   }
  ]
 }

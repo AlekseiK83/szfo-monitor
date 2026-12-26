@@ -30,6 +30,21 @@
   "orgs": []
  },
  {
+  "type": "launch",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Новгородская область",
+  "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
+  "summary": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение Как сообщил губернатор Александр Дронов, по этому маршруту ходят рейсовые автобусы и школьный транспорт, поэтому переправа нужна жителям сразу нескольких населённых пунктов. «Старый мост был аварийным. На его месте построили новую трёхпролётную арочную переправу длиной почти 32 метра. Обустроили тротуары, установили ограждения, нанесли разметку. Движение уже запущено, подрядчику осталось разобрать временный мост. Работы начались в конце 2024 года по нацпроекту «Инфраструктура для жизни». На реконструкцию направили 161 млн рублей, из них 127 млн — федеральные средства», - отметил глава региона.",
+  "link": "https://t.me/novgorodinfo/11556",
+  "date": "2026-12-26",
+  "source": "Официально 53. Новгородская область (Telegram)",
+  "source_id": "nov_official_tg",
+  "rank": 1,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "gov",
@@ -60,6 +75,36 @@
   "orgs": []
  },
  {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Мурманская область",
+  "title": "Путин назначил нового главу Мурманской области",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONzBJQzNnM3haZ0ZPbGZBcTZqeU1rUVRxZ1pSbndETk5WQkV1bGtvOTVIZEVkeXNKZVZaWWZYQXFNOF9IcFJNT1JHS3hwZFVhYTlLb0V6cU15NERsanh1ajFzTkZlNExna3hQdGptSUI4MFRCbm5xRmxLVFpBZENvcGg2X2lielhDWmRZ?oc=5",
+  "date": "2026-12-26",
+  "source": "Google Новости · Мурманская область",
+  "source_id": "gnews_mur",
+  "rank": 4,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Мурманская область",
+  "title": "В Мурманскую область назначили самого молодого главу региона в России",
+  "summary": "",
+  "link": "https://b-port.com/news/371409",
+  "date": "2026-12-26",
+  "source": "Б-порт",
+  "source_id": "bport",
+  "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
   "type": "launch",
   "level": "head",
   "org_class": "business",
@@ -71,6 +116,21 @@
   "source": "Первый Арктический (Telegram)",
   "source_id": "first_arctic_tg",
   "rank": 3,
+  "person": "",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
+  "region": "Мурманская область",
+  "title": "Бывший глава правительства Херсонщины назначен врио губернатора Мурманской области",
+  "summary": "",
+  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYVZnejktOFVIOVl0dkRPRkdTVlNtRzNmclJDckZoVlVyNU4xSXlzcmVLVzg2WU1ValN0SE43R2kyMWszajk1TWg1MGFnRzI4eTRGWkRBQUFCY3g5ZDF5dVBzQ0lkZzdTblVXVHNMZVFIVGljbE41QXdJWEV1a1ZzX1ZEWHE1dw?oc=5",
+  "date": "2026-12-26",
+  "source": "Google Новости · Мурманская область",
+  "source_id": "gnews_mur",
+  "rank": 4,
   "person": "",
   "orgs": []
  },

@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-25-editorial-engine-v2.0"
+QUALITY_POLICY_VERSION = "2026-12-26-editorial-engine-v2.0.1"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -4219,17 +4219,6 @@ def same_unique_regional_customs_chief(a, b):
 # Для единственной должности руководителя региона перефразировки с именем
 # и без имени должны образовывать одно событие. Не применяем эту эвристику
 # к заместителям, министрам и руководителям учреждений (там постов несколько).
-REGIONAL_ACTING_HEAD = re.compile(
-    r"\b(?:врио|в\.?\s*р\.?\s*и\.?\s*о\.?)\s+(?:глав[ыа]|губернатор\w*|руководител\w*)\s+"
-    r"(?:региона|области|края|республики|[А-ЯЁ][а-яё-]+\s+области)\b|"
-    r"\bвременн\w*\s+возглав\w*\s+(?:регион|област|республик)\w*\b|"
-    r"\b(?:регион|област|республик)\w*\s+временн\w*\s+возглав\w*\b",
-    re.I,
-)
-REGIONAL_GOVERNOR_LEAVE = re.compile(
-    r"\bгубернатор\w*\b|\bглав[ыуе]\s+(?:[А-ЯЁ][а-яё-]+\s+)?(?:области|республики|региона|края)\b",
-    re.I,
-)
 UNNAMED_GOVERNOR_FORECAST = re.compile(
     r"\b(?:станет|может\s+стать|предположительно\s+станет)\b.{0,90}?"
     r"\b(?:один|одна|кто[- ]то)\s+из\s+(?:замов|заместител\w*|кандидат\w*)\b",
@@ -4238,106 +4227,17 @@ UNNAMED_GOVERNOR_FORECAST = re.compile(
 
 
 def regional_governor_stage(ev):
-    """Только события о смене главы СУБЪЕКТА, не смена городского мэра."""
-    title = ev.get("title", "")
-    if ev.get("type") == "appointment" and REGIONAL_ACTING_HEAD.search(title):
-        # «врио главы города» не равно «врио главы области».
-        if re.search(r"\bврио\s+глав[ыа]\s+(?:города|района|муниципал)", title, re.I):
-            return ""
-        return "acting_governor"
-    if ev.get("type") == "leave" and REGIONAL_GOVERNOR_LEAVE.search(title):
-        # Упоминание «спецпредставителя губернатора» в сообщении об уходе
-        # главы комитета — НЕ отставка самого губернатора.
-        governor_is_target = bool(re.search(
-            r"\b(?:снял[аи]?|уволил[аи]?|отправил[аи]?\s+в\s+отставку|"
-            r"прекратил[аи]?\s+полномочия|освободил[аи]?\s+от\s+должности)"
-            # «отправил в отставку ... главу Мурманской области» — та же
-            # уникальная должность, что и «губернатора Мурманской области».
-            r"[^.!?]{0,100}?\b(?:с\s+поста\s+губернатора|губернатора\s+|"
-            r"глав[уа]\s+(?:[А-ЯЁ][а-яё-]+\s+)?(?:области|республики|региона|края)\b)",
-            title, re.I))
-        governor_is_subject = bool(re.search(
-            r"\bгубернатор\w*\b[^.!?]{0,75}?\b(?:уш\w*\s+в\s+отставку|"
-            r"освобожд\w*\s+от\s+должности|покинул\w*\s+пост|отправлен\w*\s+в\s+отставку)",
-            title, re.I))
-        if not (governor_is_target or governor_is_subject):
-            return ""
-        if re.search(r"\b(?:заместител\w*|замгубернатор\w*|вице[- ]губернатор\w*)\s+"
-                     r"(?:[А-ЯЁ][а-яё-]+\s+)?губернатор", title, re.I):
-            return ""
-        return "governor_departure"
-    return ""
+    """Compatibility alias: one governor decision classifier."""
+    return governor_stage(ev)
 
 
 def regional_governor_actor(ev, stage):
-    """Имя именно участника кадрового решения, без фамилии предшественника.
-
-    Если имя не установлено, сравниваем уникальную должность, но два
-    РАЗНЫХ явно названных человека никогда не склеиваем.
-    """
-    title = ev.get("title", "")
-    if stage == "acting_governor":
-        # «после ареста Андрея Чибиса» — это не фамилия нового врио;
-        # «один из замов Чибиса» — тем более не имя назначенного.
-        title = re.split(r"\bпосле\s+(?:ареста|задержания|отставки|увольнения)|"
-                         r"\b(?:один|одна)\s+из\s+зам", title, maxsplit=1, flags=re.I)[0]
-        names = {last for _first, last in name_pairs(title)}
-        for match in re.finditer(
-            r"\b([А-ЯЁ][а-яё-]{3,})\s+(?:стал[аи]?\s+врио|"
-            r"временн\w*\s+возглав\w*|назначен[аы]?\s+врио)\b|"
-            r"\b(?:правительства\s+)?региона\s+([А-ЯЁ][а-яё-]{3,})\s*$", title
-        ):
-            surname_token = next((v for v in match.groups() if v), "")
-            if surname_token and surname_token.lower() not in {"области", "региона", "глава", "главы"}:
-                names.add(name_stem(surname_token))
-        return names
-    # Берём только участника отставки, но не назначившего его президента.
-    # После «губернатора Мурманской области» стоит ТОПОНИМ, а не фамилия:
-    # именно эту ошибку раньше делал жадный regex («мурманск» вместо Чибиса).
-    names = set()
-    for role in re.finditer(
-        r"\b(?:губернатор[а-яё]*|глав[уа]\s+(?:[А-ЯЁ][а-яё-]+\s+)?"
-        r"(?:области|республики|региона|края))\b", title, re.I
-    ):
-        after = title[role.end():].lstrip()
-        # Сначала убираем полное наименование региона, только потом ищем имя.
-        after = re.sub(
-            r"^(?:(?:[А-ЯЁ][а-яё-]+\s+(?:области|края|округа))|"
-            r"(?:Республики\s+[А-ЯЁ][а-яё-]+))\b\s*", "", after
-        )
-        named = re.match(
-            r"([А-ЯЁ][а-яё-]{3,})(?:\s+([А-ЯЁ][а-яё-]{3,}))?\b", after
-        )
-        if named:
-            last = named.group(2) or named.group(1)
-            if last.lower() not in {
-                "области", "региона", "края", "республики", "мурманской",
-                "новгородской", "псковской", "архангельской", "вологодской",
-                "ленинградской", "калининградской", "губернатора",
-            }:
-                names.add(name_stem(last))
-    # «Снял Андрея Чибиса с поста губернатора» — имя до должности.
-    for match in re.finditer(
-        r"\b[А-ЯЁ][а-яё-]{3,}\s+([А-ЯЁ][а-яё-]{3,})\s+"
-        r"с\s+поста\s+губернатора\b", title
-    ):
-        names.add(name_stem(match.group(1)))
-    return names
+    identity = actor(ev, stage)
+    return {identity.split(":")[-1]} if identity else set()
 
 
 def same_regional_governor_decision(a, b, days_apart):
-    if a.get("region") != b.get("region"):
-        return False
-    stage = regional_governor_stage(a)
-    if not stage or stage != regional_governor_stage(b):
-        return False
-    # Повторные публикации о прекращении полномочий продолжают выходить
-    # несколько дней; для врио сохраняем прежний более короткий горизонт.
-    if days_apart > (10 if stage == "governor_departure" else 3):
-        return False
-    pa = regional_governor_actor(a, stage)
-    pb = regional_governor_actor(b, stage)
-    return not (pa and pb and pa.isdisjoint(pb))
+    return same_governor_event(a, b)
 
 
 REGIONAL_DEPUTY_GOV = re.compile(
@@ -5203,6 +5103,10 @@ def personnel_identity(ev):
 
 def semantic_window(key):
     """Single policy for canonical keys in archive and seen; None = legacy key."""
+    if key.startswith("govdecision:"):
+        if ":governor_departure:" in key:
+            return 10
+        return 3 if key.endswith(":unknown") else 14
     if key.startswith("personnel_v2:"):
         return 14
     if key.startswith("visit_site:"):
@@ -5246,6 +5150,8 @@ def publication_match(a, b, legacy_keys=True):
             and a.get("date") == b.get("date")
             and clean_news_text(a.get("title", "")).casefold() == clean_news_text(b.get("title", "")).casefold()):
         return True
+    if governor_stage(a) or governor_stage(b):
+        return same_governor_event(a, b)
     ka, kb = set(event_keys(a)), set(event_keys(b))
     if any(semantic_window(k) is not None for k in ka | kb):
         return similar(a, b)
@@ -5293,8 +5199,11 @@ def similar(a, b):
         # Regional and municipal honors are different awards.
         if _HONOR.search((b if ha else a).get("title", "")):
             return False
-    if same_regional_sports_chair(a, b):
-        return True
+    if (regional_sports_chair_surname(a) or regional_sports_chair_surname(b)) and (
+            _REGIONAL_SPORT_COMMITTEE.search(a.get("title", "")) and
+            _REGIONAL_SPORT_COMMITTEE.search(b.get("title", ""))):
+        # Explicit chair vs deputy must not fall back to generic name matching.
+        return same_regional_sports_chair(a, b)
     # Opening ceremony and start of service are the same transport-line stage,
     # even if one of the stories is initially classified as a VIP visit.
     ta, tb = transport_stage_identity(a), transport_stage_identity(b)
@@ -5426,8 +5335,6 @@ def similar(a, b):
     # Уникальная должность главы региона: разные заголовки и пропущенное
     # имя назначенного не должны создавать много Telegram-уведомлений.
     # При этом арест, увольнение и назначение — разные стадии.
-    if regional_governor_stage(a) or regional_governor_stage(b):
-        return same_regional_governor_decision(a, b, days_apart)
     # «вице-губернатор» = «заместитель губернатора», но только когда
     # установлен один и тот же человек (несколько заместителей — разные посты).
     deputy_a = is_regional_deputy_appointment(a)
@@ -5526,6 +5433,10 @@ def blocked_by_seen(keys, seen, today):
 
 
 def event_keys(ev):
+    governor_id = governor_key(ev)
+    if governor_id:
+        # Do not append the generic position key, which can merge two governors.
+        return [governor_id]
     typed_id = prosecutor_deputy_identity(ev) or canonical_visit_identity(ev) or editorial_event_identity(ev)
     honor = regional_honor_recipient(ev)
     if honor and honor[0]:
@@ -5541,10 +5452,6 @@ def event_keys(ev):
     honor_id = honorary_citizen_key(ev)
     if honor_id:
         return [honor_id]
-    governor_id = governor_key(ev)
-    if governor_id:
-        # Do not append the generic position key, which can merge two governors.
-        return [governor_id]
     deputy = regional_deputy_identity(ev)
     if deputy:
         # Имеющие подтверждённое имя региональные заместители не должны
@@ -5643,7 +5550,13 @@ def priority(ev):
     затем заголовок с фамилией; затем дата."""
     title = ev.get("title", "")
     named_honor = ev.get("type") in ("title", "award") and _HONOR.search(title) and _recipient(title)
-    return (ev.get("rank", 3), 1 if APPOINTER_FORM.search(title) else 0,
+    # Prefer identified regional heads to anonymous reprints, even if the
+    # latter have a better source rank. Otherwise an anonymous record can
+    # absorb two explicitly different appointments in the same run.
+    governor_name = actor(ev) if governor_stage(ev) else None
+    governor_name_quality = (2 if governor_name == "" else
+                             1 if governor_name and governor_name.startswith(":") else 0)
+    return (governor_name_quality, ev.get("rank", 3), 1 if APPOINTER_FORM.search(title) else 0,
             0 if (ev.get("person") or named_honor) else 1, ev.get("date", ""))
 
 
@@ -6306,6 +6219,10 @@ def notify():
         if any(published.get(ev.get("link")) != ev for ev in new):
             print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
             return 1
+        if any(same_governor_event(a, b) for i, a in enumerate(new)
+               if governor_stage(a) for b in new[i+1:]):
+            print("::error::Telegram: в дайджесте повтор одного решения о главе региона; отправка остановлена.")
+            return 1
     if not new:
         print("Новых событий нет — уведомление не нужно.")
         return 0
@@ -6397,26 +6314,147 @@ def notify():
 # Сопоставление одного кадрового решения по смыслу (не по URL или тексту
 # заголовка). Отставка, назначение врио и смена другого человека — разные поводы.
 
-ACTING = re.compile(
-    r"\b(?:врио|в\.?\s*р\.?\s*и\.?\s*о\.?|и\.?\s*о\.?)\s+"
-    r"(?:(?:глав[ыа]|губернатор\w*|руководител\w*)\s+)?"
-    r"(?:губернатор\w*|глав[ыа]\s+(?:региона|области|республики|края|Карелии|Коми)|"
-    r"губернатор\w*\s+(?:[А-ЯЁ][а-яё-]+\s+)?области)\b|"
-    r"\b(?:исполняющ\w*|исполняет|исполнять)\s+обязанност\w*\s+(?:глав[ыа]\s+)?губернатор\w*\b|"
-    r"\bвременн\w*\s+(?:исполня\w*\s+обязанност\w*|возглав\w*)\s+"
-    r"(?:губернатор\w*|глав[ыа]|регион\w*|област\w*|республик\w*)",
-    re.I,
-)
-# Some reports omit "temporary" altogether while describing the very same
-# handover: "Мурманскую область возглавил выпускник ПетрГУ".
-HEAD_REGION = re.compile(
-    r"\b(?:регион\w*|област\w*|республик\w*)\s+возглавил[аи]?\b|"
-    r"\bвозглавил[аи]?\s+(?:регион\w*|област\w*|республик\w*)\b"
-    r"(?!\s+(?:управлени\w*|подразделени\w*|отдел\w*|"
-    r"ведомств\w*|служб\w*|комитет\w*|министерств\w*))|"
-    r"\bстал[аи]?\s+(?:нов\w*\s+)?(?:губернатор\w*|главой\s+региона)\b",
-    re.I,
-)
+# The subject is the *destination office*, not a word "governor" or
+# previously mentioned region. Capture the appointee in the decision slot.
+_GOV_TERRITORY = (r"(?:[а-яё-]+\s+(?:области|края|автономного\s+округа)|"
+                  r"республики(?:\s+(?:Коми|Карелии))?|"
+                  r"региона|области|края|Коми|Карелии|Заполярья|Поморья|"
+                  r"Ленобласти|Петербурга|Санкт-Петербурга)")
+_GOV_GENITIVE = (r"(?:губернатора(?:\s+" + _GOV_TERRITORY + r")?|"
+                 r"главы\s+" + _GOV_TERRITORY + r")")
+_GOV_TEMP_ROLE = (r"(?:(?:врио|в\.?\s*р\.?\s*и\.?\s*о\.?|и\.?\s*о\.?)\s+|"
+                  r"(?:временно\s+)?исполняющ\w*\s+обязанност\w*\s+)" + _GOV_GENITIVE)
+_GOV_DEST_ROLE = (r"(?:" + _GOV_TEMP_ROLE + r"|"
+                  r"(?:новым\s+)?(?:губернатором(?:\s+" + _GOV_TERRITORY + r")?|"
+                  r"главой\s+" + _GOV_TERRITORY + r")|"
+                  r"на\s+(?:пост|должность)\s+" + _GOV_GENITIVE + r")")
+_GOV_ACTIVE = r"(?:назначил[аи]?|назначили|назначить|утвердил[аи]?|избрал[аи]?|избрали)"
+_GOV_PASSIVE = r"(?:назначен[аоы]?|избран[аоы]?|утвержд[её]н[аоы]?)"
+_GOV_TRANSITION = r"(?:стал[аи]?|" + _GOV_PASSIVE + r")"
+_GOV_ROLE_FRONT = (r"(?:" + _GOV_DEST_ROLE + r"|"
+                   r"(?:новый\s+)?губернатор(?:\s+" + _GOV_TERRITORY + r")?|"
+                   r"(?:новый\s+)?глава\s+" + _GOV_TERRITORY + r")")
+_GOV_REGION_OBJECT = (r"(?:(?:[а-яё-]+ую\s+)?область|регион|"
+                      r"республику(?:\s+(?:Коми|Карелию))?)")
+_GOV_APPOINT_ACTIVE = re.compile(
+    r"\b(?P<verb>" + _GOV_ACTIVE + r")\b\s+(?P<who>[^!?;]{0,110}?)\b(?P<role>" +
+    _GOV_DEST_ROLE + r")\b", re.I)
+_GOV_APPOINT_PASSIVE = re.compile(
+    r"\b(?P<verb>" + _GOV_TRANSITION + r")\b\s+(?P<role>" + _GOV_DEST_ROLE + r")\b", re.I)
+_GOV_APPOINT_FRONT = re.compile(
+    r"\b(?P<role>" + _GOV_ROLE_FRONT + r")\s+(?P<verb>" +
+    _GOV_PASSIVE + r"|стал[аи]?|назначили|избрали)\b\s*(?P<who>[^!?;]{0,100})", re.I)
+_GOV_SIGNED_DECREE = re.compile(
+    r"\b(?:подписал[аи]?|подписан|опубликован)\s+(?:указ|распоряжение)\s+о\s+назначении\s+"
+    r"(?P<who>[^!?;]{1,100}?)\s+(?P<role>" + _GOV_DEST_ROLE + r")\b", re.I)
+_GOV_HEAD_AFTER = re.compile(r"\b(?:временно\s+)?возглавил[аи]?\s+" + _GOV_REGION_OBJECT + r"\b", re.I)
+_GOV_HEAD_BEFORE = re.compile(r"\b" + _GOV_REGION_OBJECT + r"\s+(?:временно\s+)?возглавил[аи]?\b", re.I)
+_GOV_NEW_HEAD_TITLE = re.compile(
+    r"\bв\s+(?:[а-яё-]+\s+области|республике\s+(?:Коми|Карелии)|"
+    r"регионе|Ленобласти|Петербурге|Санкт-Петербурге)\s+(?:теперь\s+)?"
+    r"(?:новый\s+(?:глава|губернатор))\s*[.!?…]*$", re.I)
+_GOV_DECREE = re.compile(
+    r"\bуказ\w*\s+[«\"„]?(?:об?\s+)?(?:временно\s+)?исполняющ\w*\s+"
+    r"обязанност\w*\s+" + _GOV_GENITIVE, re.I)
+_GOV_DECREE_NAME = re.compile(
+    r"\bназначить\s+(?P<who>[^!?;]{1,100}?)\s+(?:временно\s+)?исполняющ\w*", re.I)
+_GOV_OTHER_ROLE_PREFIX = re.compile(
+    r"\b(?:заместител\w*|зам\.?|вице[- ]?|помощник\w*|советник\w*|"
+    r"спецпредставител\w*|представител\w*|пресс[- ]секретар\w*|"
+    r"бывш\w*|экс[- ]?)\s*$", re.I)
+_GOV_INAUGURATION = re.compile(
+    r"\b(?:вступил[аи]?\s+в\s+должность|прин[яе]л[аи]?\s+присягу)\s+" +
+    _GOV_GENITIVE, re.I)
+_GOV_NAME = r"[А-ЯЁ][а-яё]+(?:-[А-ЯЁа-яё][а-яё]+)?"
+_GOV_NAME_RUN = re.compile(_GOV_NAME + r"(?:\s+" + _GOV_NAME + r"){0,2}")
+_GOV_PATRONYMIC = re.compile(r"(?:вич|вича|вичу|вичем|вне|вна|вны|вну|вной|нич|ична|ичны)$", re.I)
+
+
+def _gov_appointed_name(fragment, *, at_end=False):
+    """Use just the appointee's grammatical slot, not generic event.person."""
+    text = (fragment or "").strip(" \t\n«»\"„:—–,")
+    if at_end:
+        m = re.search(r"(" + _GOV_NAME + r"(?:\s+" + _GOV_NAME + r"){0,2})$", text)
+    else:
+        m = _GOV_NAME_RUN.match(text)
+    if not m:
+        return ""
+    words = m.group(0).split()
+    if any(w.casefold() in NAME_STOP or w.casefold() in NOT_ACTORS or
+           w.casefold() in NOT_FIRST_NAMES for w in words):
+        return ""
+    if len(words) == 1:
+        return ":" + name_stem(words[0]) if len(words[0]) >= 4 else ""
+    if len(words) == 3:
+        if _GOV_PATRONYMIC.search(words[2]):
+            last, first = words[:2]  # Surname Name Patronymic
+        elif _GOV_PATRONYMIC.search(words[1]):
+            first, last = words[0], words[2]
+        else:
+            return ""
+    else:
+        first, last = words
+    return name_stem(first) + ":" + name_stem(last)
+
+
+def _governor_appointment_evidence(title, summary=""):
+    """Return stage and a name only when a regional-head decision is explicit.
+    No inference from the source region, employer or person field.
+    """
+    title = normalize(title or "")
+    # Election and taking office are separate from the acting appointment.
+    # A genuine head is never inferred from a deputy/adviser/press secretary.
+    m = _GOV_INAUGURATION.search(title)
+    if m and not _GOV_OTHER_ROLE_PREFIX.search(title[:m.start()]):
+        return "governor_inauguration", _gov_appointed_name(title[:m.start()], at_end=True)
+    decree = _GOV_SIGNED_DECREE.search(title)
+    if decree:
+        return "acting_governor", _gov_appointed_name(decree.group("who"))
+    for pattern in (_GOV_APPOINT_ACTIVE, _GOV_APPOINT_PASSIVE, _GOV_APPOINT_FRONT):
+        for m in pattern.finditer(title):
+            if _GOV_OTHER_ROLE_PREFIX.search(title[:m.start("role")]):
+                continue
+            # Instrumental "appointed by the governor as minister" is not
+            # appointment TO the governor office.
+            if pattern is _GOV_APPOINT_PASSIVE and re.match(
+                    r"\s+(?:на\s+должность\s+|на\s+пост\s+|министром\b|начальником\b|директором\b|председателем\b|заместителем\b|руководителем\b|советником\b)",
+                    title[m.end():], re.I):
+                continue
+            verb = m.group("verb").casefold()
+            role = m.group("role")
+            event_stage = ("governor_elected" if verb.startswith("избр") and
+                           not re.match(_GOV_TEMP_ROLE, role, re.I) else "acting_governor")
+            if pattern is _GOV_APPOINT_ACTIVE:
+                person = _gov_appointed_name(m.group("who"))
+                if not person and not m.group("who").strip():
+                    person = _gov_appointed_name(title[m.end():])
+            elif pattern is _GOV_APPOINT_FRONT:
+                person = _gov_appointed_name(m.group("who"))
+            else:
+                person = _gov_appointed_name(title[:m.start()], at_end=True)
+                if not person:
+                    person = _gov_appointed_name(title[m.end():])
+            return event_stage, person
+    m = _GOV_HEAD_BEFORE.search(title)
+    if m:
+        return "acting_governor", _gov_appointed_name(title[m.end():])
+    m = _GOV_HEAD_AFTER.search(title)
+    if m:
+        return "acting_governor", _gov_appointed_name(title[:m.start()], at_end=True)
+    # A short journalistic headline is sufficient ONLY with a direct
+    # decree/appointment in the lead. A governor quoted about another new
+    # director is not a governor appointment.
+    if _GOV_NEW_HEAD_TITLE.search(title):
+        lead = normalize(summary or "")[:450]
+        if _GOV_DECREE.search(lead):
+            named = _GOV_DECREE_NAME.search(lead)
+            return "acting_governor", _gov_appointed_name(named.group("who")) if named else ""
+        stage_name, person = _governor_appointment_evidence(lead)
+        if stage_name:
+            return stage_name, person
+    return "", ""
+
+
 GOVERNOR = re.compile(
     r"\bгубернатор\w*\b|\bглав[ыуа]\s+(?:(?:[А-ЯЁ][а-яё-]+)\s+)?"
     r"(?:области|республики|региона|края|Заполярья)\b",
@@ -6483,8 +6521,7 @@ def stage(ev):
     if typ == "appointment":
         if MUNICIPAL.search(title) and not re.search(r"\bгубернатор\w*\b", title, re.I):
             return ""
-        if ACTING.search(title) or HEAD_REGION.search(title):
-            return "acting_governor"
+        return _governor_appointment_evidence(title, ev.get("summary", ""))[0]
     if typ == "leave" and GOVERNOR.search(title) and (DEPARTURE.search(title) or GOVERNOR_REMOVAL.search(title)):
         # A *deputy governor* stepping down is not the regional governor.
         without_deputies = re.sub(r"\b(?:вице[- ]?|зам)\s*губернатор\w*\b|"
@@ -6508,7 +6545,7 @@ def _stem(word):
         if word.endswith(suffix) and len(word) - len(suffix) >= 5:
             word = word[:-len(suffix)]
             break
-    return word[:6]
+    return word
 
 
 def _names(text):
@@ -6535,23 +6572,16 @@ def actor(ev, event_stage=None):
     if not s or s == "governor_election_schedule":
         return ""
     title = ev.get("title", "")
-    if s == "acting_governor":
-        title = re.split(r"\bпосле\s+(?:ареста|задержания|отставки|увольнения)",
-                         title, maxsplit=1, flags=re.I)[0]
+    if s in {"acting_governor", "governor_elected", "governor_inauguration"}:
+        return _governor_appointment_evidence(title, ev.get("summary", ""))[1]
     # Do not extract "Владимир Путин" as the person who departed.
     names = _names(title)
     if len(names) == 1:
         return next(iter(names))
-    surname = BEFORE_VERB_SURNAME.search(title)
-    if surname and surname.group(1).casefold() not in NOT_ACTORS:
-        return ":" + _stem(surname.group(1))
     if names:
         return ""  # several people mentioned in title: ambiguous
     # Only one unambiguous person in the first sentence of the lead.
     summary = (ev.get("summary", "") or "").split(".", 1)[0][:350]
-    if s == "acting_governor":
-        summary = re.split(r"\bпосле\s+(?:ареста|задержания|отставки|увольнения)",
-                           summary, maxsplit=1, flags=re.I)[0]
     names = _names(summary)
     return next(iter(names)) if len(names) == 1 else ""
 
@@ -6561,8 +6591,8 @@ def key(ev):
     if not s:
         return ""
     region = (ev.get("region") or "").casefold().strip()
-    # Do not include the name here: unnamed headlines and named ones must be
-    # matched semantically, while explicitly different people stay separate.
+    # Named and unnamed variants have different keys; same_event reconciles
+    # them within a short window while protecting confirmed different people.
     a = actor(ev, s)
     return f"govdecision:{region}:{s}:{a or 'unknown'}"
 
@@ -6575,9 +6605,9 @@ def same_event(a, b):
         gap = abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days)
     except (KeyError, ValueError, TypeError):
         return False
-    if gap > (10 if sa == "governor_departure" else 3):
-        return False
     pa, pb = actor(a, sa), actor(b, sb)
+    if gap > (10 if sa == "governor_departure" else 14 if pa and pb else 3):
+        return False
     # Surname-only and full-name identifications may overlap.
     if pa and pb and pa != pb:
         if pa.startswith(":") and pb.endswith(pa):

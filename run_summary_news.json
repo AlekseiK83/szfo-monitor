@@ -2,37 +2,41 @@
  "date": "2026-12-27",
  "new": [
   {
-   "type": "status",
+   "type": "launch",
    "level": "head",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Ленинградцы — среди победителей всероссийского студенческого проекта «Твой Ход»",
-   "summary": "Студенты и преподаватели Ленинградской области стали победителями и призёрами шестого сезона Всероссийского студенческого проекта «Твой Ход». Итоги конкурса подвели в Москве на V Всероссийском студенческом форуме. Об этом сообщил губернатор Александр Дрозденко. 27 декабря 2026",
-   "link": "https://lenobl.ru/ru/dlya-smi/news/101407/",
+   "org_class": "podved",
+   "region": "Псковская область",
+   "title": "Молитвенную комнату открыли в Великолукском филиале Псковской областной больницы",
+   "summary": "В Великолукском филиале Псковской областной клинической больницы открылась и была освящена молитвенная комната в честь святого апостола и евангелиста Луки, сообщили Псковской Ленте Новостей в [...]",
+   "link": "http://pln-pskov.ru/society/609556.html",
    "date": "2026-12-27",
-   "source": "Правительство Ленинградской области",
-   "source_id": "lo_gov",
-   "rank": 1,
-   "person": "Твой Ход",
-   "orgs": []
+   "source": "Псковская лента новостей",
+   "source_id": "pln",
+   "rank": 3,
+   "person": "",
+   "orgs": [
+    "Псковская областная больница",
+    "Псковская областная клиническая"
+   ]
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-27-editorial-engine-v2.0.2",
-  "items_received": 3402,
-  "items_fresh": 3134,
+  "items_received": 3427,
+  "items_fresh": 3171,
   "detected": 99,
   "relevance_accepted": 75,
-  "relevance_rejected": 34,
+  "relevance_rejected": 35,
   "region_rejected": 6,
   "candidates": 69,
   "rejection_reasons": {
-   "central_federal_service_rank_not_szfo": 2,
-   "missing_regional_event_anchor": 14,
+   "central_federal_service_rank_not_szfo": 1,
+   "missing_regional_event_anchor": 15,
    "foreign_event_geography_overrides_org_dictionary": 4,
-   "seasonal_fireworks_not_significant_project": 4,
+   "multi_story_roundup": 1,
    "minor_local_utility_without_regional_scale": 1,
    "regional_prosecutor_deputy_appointee_not_identified": 3,
+   "seasonal_fireworks_not_significant_project": 4,
    "invalid_article_url": 3,
    "incident_investigation_without_leader_target": 1,
    "historical_launch_not_new_event": 1,
@@ -46,6 +50,11 @@
    },
    {
     "reason": "missing_regional_event_anchor",
+    "title": "ЦТАК: Ким Чен Ын посетил открытие нового горнолыжного комплекса в Самджиёне",
+    "source": "ТАСС"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
     "title": "Силуанов возглавил новый совет по развитию фондового рынка при правительстве",
     "source": "Ведомости"
    },
@@ -55,19 +64,14 @@
     "source": "АБН24"
    },
    {
-    "reason": "central_federal_service_rank_not_szfo",
-    "title": "Главе МЧС России Александру Куренкову присвоено воинское звание генерала армии",
-    "source": "МЧС России (Telegram)"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Глава МЧС России, Министр строительства и ЖКХ РФ совместно со специалистами Минздрава России, Роспотребнадзора, Минтруда прибыли в Дудинку Красноярского края для координации восста",
     "source": "МЧС России (Telegram)"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Праздник без происшествий: как правильно запускать салюты и жечь бенгальские огни",
-    "source": "Клопс"
+    "reason": "multi_story_roundup",
+    "title": "четыре компании стали первыми резидентами территории опережающего развития «Столица Севера» в Архангельске.",
+    "source": "Александр Цыбульский (Telegram)"
    },
    {
     "reason": "minor_local_utility_without_regional_scale",
@@ -115,7 +119,7 @@
     "source": "Google Новости · Ленинградская область"
    }
   ],
-  "not_detected": 3028,
+  "not_detected": 3064,
   "duplicates": 68,
   "new_events": 1,
   "sources": [
@@ -141,8 +145,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 87",
-    "items": 87
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "interfax",
@@ -151,8 +155,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 76",
-    "items": 76
+    "status": "rss 78",
+    "items": 78
    },
    {
     "id": "vedomosti",
@@ -201,8 +205,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 77",
-    "items": 77
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "genproc_78",
@@ -216,8 +220,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lo_zaks",
@@ -226,8 +230,8 @@
    },
    {
     "id": "47news",
-    "status": "html 115",
-    "items": 115
+    "status": "html 116",
+    "items": 116
    },
    {
     "id": "online47",
@@ -241,8 +245,8 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "29ru",
@@ -251,8 +255,8 @@
    },
    {
     "id": "region29",
-    "status": "html 75",
-    "items": 75
+    "status": "html 74",
+    "items": 74
    },
    {
     "id": "news29",
@@ -266,13 +270,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "newsvo",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "krassever",
@@ -291,13 +295,13 @@
    },
    {
     "id": "klops",
-    "status": "html 29",
-    "items": 29
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "genproc_39",
@@ -341,8 +345,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 14",
-    "items": 14
+    "status": "html 19",
+    "items": 19
    },
    {
     "id": "genproc_10",
@@ -351,8 +355,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "informpskov",
@@ -416,8 +420,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "bport_tg",
@@ -426,13 +430,13 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "dp_tg",
@@ -471,8 +475,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "mchs_10_tg",
@@ -481,8 +485,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "mvd_53_tg",
@@ -491,23 +495,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_lo",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_arh",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_vol",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_klg",
@@ -521,23 +525,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_psk",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_nov",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "rosbalt",

@@ -1,63 +1,37 @@
 {
  "date": "2026-12-27",
- "new": [
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "В Кудрово досрочно открыли движение по новой транспортной развязке",
-   "summary": "Губернатор Александр Дрозденко открыл рабочее движение на подъезде к транспортно-пересадочному узлу «Кудрово». Объект обеспечит транспортную связь будущего ТПУ с федеральной трассой Р-21 «Кола» и улучшит сообщение между Ленинградской областью и Санкт-Петербургом. Работы велись в рамках национального проекта «Инфраструктура для жизни». 23 декабря 2026",
-   "link": "https://lenobl.ru/ru/dlya-smi/news/101362/",
-   "date": "2026-12-27",
-   "source": "Правительство Ленинградской области",
-   "source_id": "lo_gov",
-   "rank": 1,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Петербург и Ленобласть заняли второе место в России по числу магазинных краж",
-   "summary": "Петербург и Ленобласть заняли второе место среди регионов России по числу магазинных краж за девять месяцев 2026 года. На два региона пришлось 14% случаев из общей статистики, следует из данных компании BIT. Наибольший процент краж зафиксирован в Москве и Подмосковье — почти 29%, третье место у Свердловской области — 7,7%. В десятку регионов вошли Иркутская, Тюменская, Челябинская и Новосибирская области, Башкортостан, Пермский край и Татарстан. Такие данные аналитики BIT предоставили РБК. Всего за январь–сентябрь 2026 года в стране зафиксировано 250 337 случаев — на 7,6% больше, чем за аналогичный период 2025-го. За шесть лет количество магазинных краж выросло почти в шесть раз: с 58,1 тыс. в 2020 году до 328,4 тыс. в 2025-м. Меняется и характер краж: растёт число повторных инцидентов…",
-   "link": "https://www.dp.ru/a/2026/12/26/peterburg-i-lenoblast-zanjali",
-   "date": "2026-12-26",
-   "source": "Деловой Петербург",
-   "source_id": "dp",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-26-editorial-engine-v2.0.1",
-  "items_received": 3472,
-  "items_fresh": 3177,
-  "detected": 90,
-  "relevance_accepted": 71,
-  "relevance_rejected": 32,
+  "items_received": 3399,
+  "items_fresh": 3088,
+  "detected": 99,
+  "relevance_accepted": 76,
+  "relevance_rejected": 34,
   "region_rejected": 5,
-  "candidates": 66,
+  "candidates": 71,
   "rejection_reasons": {
    "central_federal_service_rank_not_szfo": 2,
-   "missing_regional_event_anchor": 10,
-   "seasonal_fireworks_not_significant_project": 6,
+   "missing_regional_event_anchor": 13,
+   "seasonal_fireworks_not_significant_project": 5,
+   "foreign_event_geography_overrides_org_dictionary": 4,
    "minor_local_utility_without_regional_scale": 1,
-   "not_an_executive_office_decision": 2,
    "regional_prosecutor_deputy_appointee_not_identified": 3,
    "invalid_article_url": 3,
    "incident_investigation_without_leader_target": 1,
-   "foreign_event_geography_overrides_org_dictionary": 3,
-   "historical_launch_not_new_event": 1
+   "historical_launch_not_new_event": 1,
+   "not_an_executive_office_decision": 1
   },
   "rejected_examples": [
    {
     "reason": "central_federal_service_rank_not_szfo",
     "title": "Главе МЧС Александру Куренкову присвоено воинское звание генерала армии",
     "source": "Президент России"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "FT: новый глава ЕЦБ столкнется с риском долгового кризиса в ЕС",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -75,6 +49,11 @@
     "source": "МЧС России (Telegram)"
    },
    {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Глава МЧС России, Министр строительства и ЖКХ РФ совместно со специалистами Минздрава России, Роспотребнадзора, Минтруда прибыли в Дудинку Красноярского края для координации восста",
+    "source": "МЧС России (Telegram)"
+   },
+   {
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "Праздник без происшествий: как правильно запускать салюты и жечь бенгальские огни",
     "source": "Клопс"
@@ -88,16 +67,6 @@
     "reason": "minor_local_utility_without_regional_scale",
     "title": "Историческое событие для Арктики: стартовало строительство газопровода «Волхов — Мурманск»",
     "source": "Правительство Мурманской области"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Стало известно, когда псковичам можно будет запускать салюты на новогодних праздниках",
-    "source": "Псковская лента новостей"
-   },
-   {
-    "reason": "not_an_executive_office_decision",
-    "title": "Псковичу, виновному в ДТП в Воронежской области, избрали меру пресечения",
-    "source": "Псковская лента новостей"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
@@ -130,9 +99,9 @@
     "source": "Google Новости · Санкт-Петербург"
    }
   ],
-  "not_detected": 3077,
-  "duplicates": 64,
-  "new_events": 2,
+  "not_detected": 2981,
+  "duplicates": 71,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -156,8 +125,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -216,8 +185,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 71",
-    "items": 71
+    "status": "html 72",
+    "items": 72
    },
    {
     "id": "genproc_78",
@@ -236,8 +205,8 @@
    },
    {
     "id": "lo_zaks",
-    "status": "html 42",
-    "items": 42
+    "status": "html 41",
+    "items": 41
    },
    {
     "id": "47news",
@@ -246,8 +215,8 @@
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "genproc_47",
@@ -266,8 +235,8 @@
    },
    {
     "id": "region29",
-    "status": "html 75",
-    "items": 75
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
@@ -311,8 +280,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 74",
-    "items": 74
+    "status": "rss 70",
+    "items": 70
    },
    {
     "id": "genproc_39",
@@ -356,8 +325,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 4",
+    "items": 4
    },
    {
     "id": "genproc_10",
@@ -366,8 +335,8 @@
    },
    {
     "id": "pln",
-    "status": "html 102",
-    "items": 102
+    "status": "rss 2",
+    "items": 2
    },
    {
     "id": "informpskov",
@@ -436,8 +405,8 @@
    },
    {
     "id": "bport_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "rusever_tg",
@@ -506,43 +475,43 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_lo",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_arh",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_vol",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_klg",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_mur",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "gnews_kar",
-    "status": "error: HTTP 429",
-    "items": 0
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_psk",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_komi",
@@ -551,8 +520,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "rosbalt",
@@ -568,17 +537,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "gnews_kar",
-   "name": "Google Новости · Республика Карелия",
-   "status": "error: HTTP 429"
   }
  ]
 }

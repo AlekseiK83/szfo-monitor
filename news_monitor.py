@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-26-editorial-engine-v2.0.1"
+QUALITY_POLICY_VERSION = "2026-12-27-editorial-engine-v2.0.2"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -5138,24 +5138,31 @@ def same_dated_identity(a, b, key_a, key_b):
         return False
 
 
+def same_article_identity(a, b):
+    """Stable URL, headline and type, independent of feed date."""
+    link_a, link_b = safe_news_url(a.get("link", "")), safe_news_url(b.get("link", ""))
+    title_a = clean_news_text(a.get("title", "")).casefold()
+    return bool(link_a and link_a == link_b and title_a and
+                a.get("type") == b.get("type") and
+                title_a == clean_news_text(b.get("title", "")).casefold())
+
+
 def publication_match(a, b, legacy_keys=True):
     """One comparison for rebuild, run and URL audit.
 
     For typed canonical events, respect role/person/site AND date window.
-    Never let the old generic key intersection bypass a negative semantic
-    comparison. Other categories retain the established matching policy.
+    For legacy events, the exact article is stronger than a reissued feed
+    timestamp. A URL alone is never proof of equality.
     """
-    link_a, link_b = safe_news_url(a.get("link", "")), safe_news_url(b.get("link", ""))
-    if (link_a and link_a == link_b and a.get("type") == b.get("type")
-            and a.get("date") == b.get("date")
-            and clean_news_text(a.get("title", "")).casefold() == clean_news_text(b.get("title", "")).casefold()):
+    article = same_article_identity(a, b)
+    if article and a.get("date") == b.get("date"):
         return True
     if governor_stage(a) or governor_stage(b):
         return same_governor_event(a, b)
     ka, kb = set(event_keys(a)), set(event_keys(b))
     if any(semantic_window(k) is not None for k in ka | kb):
         return similar(a, b)
-    return similar(a, b) or (legacy_keys and bool(ka & kb))
+    return article or similar(a, b) or (legacy_keys and bool(ka & kb))
 
 
 def similar(a, b):
@@ -5627,7 +5634,7 @@ def reconcile(events, cfg):
         keys = event_keys(ev)
         match = next((e for e in kept if publication_match(ev, e, legacy_keys=False)), None)
         if match is not None:
-            if any(semantic_window(k) is not None for k in keys):
+            if same_article_identity(ev, match) or any(semantic_window(k) is not None for k in keys):
                 match["date"] = min(match["date"], ev["date"])
                 for k in event_keys(match):
                     seen[k] = match["date"]
@@ -6215,13 +6222,25 @@ def notify():
     if policy == QUALITY_POLICY_VERSION and new:
         # A rebuild may have removed or changed some of the previous news.
         # Never send a stale digest or partially resend a modified digest.
-        published = {ev.get("link"): ev for ev in load_json(EVENTS_FILE, [])}
-        if any(published.get(ev.get("link")) != ev for ev in new):
+        published = load_json(EVENTS_FILE, [])
+        # One article URL can have more than one legitimate card (e.g. a
+        # later decision reported on an updated page). Membership must check
+        # the full record, not whichever record happens to be last for a URL.
+        if any(ev not in published for ev in new):
             print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
             return 1
-        if any(same_governor_event(a, b) for i, a in enumerate(new)
-               if governor_stage(a) for b in new[i+1:]):
+        if (any(same_governor_event(a, b) for i, a in enumerate(new)
+                if governor_stage(a) for b in new[i+1:]) or
+                any(same_governor_event(a, b) for a in new if governor_stage(a)
+                    for b in published if b != a)):
             print("::error::Telegram: в дайджесте повтор одного решения о главе региона; отправка остановлена.")
+            return 1
+        if (any(published.count(a) > 1 for a in new) or
+                any(same_article_identity(a, b) and publication_match(a, b)
+                    for i, a in enumerate(new) for b in new[i+1:]) or
+                any(same_article_identity(a, b) and publication_match(a, b)
+                    for a in new for b in published if b != a)):
+            print("::error::Telegram: в архиве повтор одной публикации; отправка остановлена.")
             return 1
     if not new:
         print("Новых событий нет — уведомление не нужно.")
@@ -6316,7 +6335,7 @@ def notify():
 
 # The subject is the *destination office*, not a word "governor" or
 # previously mentioned region. Capture the appointee in the decision slot.
-_GOV_TERRITORY = (r"(?:[а-яё-]+\s+(?:области|края|автономного\s+округа)|"
+_GOV_TERRITORY = (r"(?:[а-яё-]+(?:ой|ей|ого|его)\s+(?:области|края|автономного\s+округа)|"
                   r"республики(?:\s+(?:Коми|Карелии))?|"
                   r"региона|области|края|Коми|Карелии|Заполярья|Поморья|"
                   r"Ленобласти|Петербурга|Санкт-Петербурга)")
@@ -6347,6 +6366,68 @@ _GOV_APPOINT_FRONT = re.compile(
 _GOV_SIGNED_DECREE = re.compile(
     r"\b(?:подписал[аи]?|подписан|опубликован)\s+(?:указ|распоряжение)\s+о\s+назначении\s+"
     r"(?P<who>[^!?;]{1,100}?)\s+(?P<role>" + _GOV_DEST_ROLE + r")\b", re.I)
+# Russian appointment headlines have several case frames.  The instrumental
+# frame above is only one of them.  Recognize the *office noun phrase* in
+# accusative (active object), nominative (passive subject) and genitive
+# (decree), allowing bounded agreeing modifiers, not arbitrary words.
+# This separates "назначил нового главу региона" from "назначил советника
+# главы региона" and "назначил губернатора директором".
+_GOV_CASE_MOD = {
+    "acc": r"(?:(?:самого|самую|наиболее|более|[а-яё-]+(?:ого|его|ую|юю))\s+){0,4}",
+    "nom": r"(?:(?:самый|самая|наиболее|более|[а-яё-]+(?:ый|ий|ой|ая|яя))\s+){0,4}",
+    "gen": r"(?:(?:самого|наиболее|более|[а-яё-]+(?:ого|его|ой|ей))\s+){0,4}",
+}
+_GOV_CASE_NOUN = {
+    "acc": r"(?:губернатора(?:\s+" + _GOV_TERRITORY + r")?|главу\s+" + _GOV_TERRITORY + r")",
+    "nom": r"(?:губернатор(?:\s+" + _GOV_TERRITORY + r")?|глава\s+" + _GOV_TERRITORY + r")",
+    "gen": _GOV_GENITIVE,
+}
+_GOV_NP = {case: _GOV_CASE_MOD[case] + noun for case, noun in _GOV_CASE_NOUN.items()}
+_GOV_FINITE_ACTIVE = r"(?:назначил[аи]?|назначили|утвердил[аи]?|утвердили|(?:пере)?избрал[аи]?|(?:пере)?избрали)"
+_GOV_OBJECT_AFTER = re.compile(
+    r"\b(?P<verb>" + _GOV_FINITE_ACTIVE + r")\b\s+(?P<role>" + _GOV_NP["acc"] + r")\b", re.I)
+_GOV_OBJECT_BEFORE = re.compile(
+    r"\b(?P<role>" + _GOV_NP["acc"] + r")\s+(?P<verb>" + _GOV_FINITE_ACTIVE + r")\b", re.I)
+_GOV_SUBJECT_AFTER = re.compile(
+    r"\b(?P<verb>" + _GOV_PASSIVE + r"|переизбран[аоы]?)\b\s+(?P<role>" + _GOV_NP["nom"] + r")\b", re.I)
+_GOV_DECREED_OBJECT = re.compile(
+    r"\b(?:подписал[аи]?|подписан|опубликован)\s+(?:указ|распоряжение)\s+о\s+назначении\s+"
+    r"(?P<role>" + _GOV_NP["gen"] + r")\b", re.I)
+# A governor mentioned as the person being appointed to ANOTHER office is
+# not an appointment to governor. Also reject an incomplete noun phrase
+# such as "губернатора ... [другой должности]" rather than guessing.
+_GOV_OTHER_DESTINATION = re.compile(
+    r"^\s*(?:[,—–]\s*)?(?:(?:на\s+(?:должность|пост)\b)|"
+    r"(?:(?:[а-яё-]+(?:ым|им)|исполняющ\w*\s+обязанност\w*)\s+){0,3}"
+    r"(?:министром|начальником|директором|председателем|заместителем|руководителем|"
+    r"советником|помощником|полпредом|сенатором|послом|вице[- ]?премьером|"
+    r"секретар[её]м|главой\s+(?!"+_GOV_TERRITORY+r"\b))\b)", re.I)
+_GOV_NON_OBJECT_PREFIX = re.compile(
+    r"\b(?:врио|в\.?\s*р\.?\s*и\.?\s*о\.?|и\.?\s*о\.?|"
+    r"исполняющ\w*\s+обязанност\w*|у|для|от|до|после|около)\s*$", re.I)
+_GOV_PAST_MODIFIER = re.compile(r"\b(?:бывш\w*|экс[- ]?|прежн\w*|действующ\w*)\s+", re.I)
+_GOV_AFFILIATION_PREFIX = re.compile(
+    r"\b(?:правительств\w*|администраци\w*|министерств\w*|комитет\w*|"
+    r"ведомств\w*|департамент\w*|парламент\w*|республик\w*|област\w*|регион\w*)\s*$", re.I)
+
+
+def _gov_case_frame(title):
+    """A separately bounded office-slot parser, independent of appointee names."""
+    for pattern in (_GOV_OBJECT_AFTER, _GOV_OBJECT_BEFORE, _GOV_SUBJECT_AFTER, _GOV_DECREED_OBJECT):
+        for m in pattern.finditer(title):
+            role = m.group("role")
+            if (_GOV_OTHER_ROLE_PREFIX.search(title[:m.start("role")]) or
+                    (pattern is _GOV_OBJECT_BEFORE and _GOV_NON_OBJECT_PREFIX.search(title[:m.start("role")])) or
+                    _GOV_PAST_MODIFIER.search(role) or _GOV_OTHER_DESTINATION.match(title[m.end():])):
+                continue
+            # With a fronted object, the person after the verb is the
+            # appointing authority, not the appointee.
+            person = "" if pattern is _GOV_OBJECT_BEFORE else _gov_appointed_name(title[m.end():])
+            verb = m.groupdict().get("verb") or ""
+            return ("governor_elected" if "избр" in verb.casefold() else "acting_governor", person)
+    return "", ""
+
+
 _GOV_HEAD_AFTER = re.compile(r"\b(?:временно\s+)?возглавил[аи]?\s+" + _GOV_REGION_OBJECT + r"\b", re.I)
 _GOV_HEAD_BEFORE = re.compile(r"\b" + _GOV_REGION_OBJECT + r"\s+(?:временно\s+)?возглавил[аи]?\b", re.I)
 _GOV_NEW_HEAD_TITLE = re.compile(
@@ -6384,6 +6465,10 @@ def _gov_appointed_name(fragment, *, at_end=False):
            w.casefold() in NOT_FIRST_NAMES for w in words):
         return ""
     if len(words) == 1:
+        # "глава правительства Херсонщины" describes a former employer;
+        # its geographic proper noun is not the appointed person.
+        if at_end and _GOV_AFFILIATION_PREFIX.search(text[:m.start()]):
+            return ""
         return ":" + name_stem(words[0]) if len(words[0]) >= 4 else ""
     if len(words) == 3:
         if _GOV_PATRONYMIC.search(words[2]):
@@ -6416,9 +6501,7 @@ def _governor_appointment_evidence(title, summary=""):
                 continue
             # Instrumental "appointed by the governor as minister" is not
             # appointment TO the governor office.
-            if pattern is _GOV_APPOINT_PASSIVE and re.match(
-                    r"\s+(?:на\s+должность\s+|на\s+пост\s+|министром\b|начальником\b|директором\b|председателем\b|заместителем\b|руководителем\b|советником\b)",
-                    title[m.end():], re.I):
+            if pattern is _GOV_APPOINT_PASSIVE and _GOV_OTHER_DESTINATION.match(title[m.end():]):
                 continue
             verb = m.group("verb").casefold()
             role = m.group("role")
@@ -6435,6 +6518,9 @@ def _governor_appointment_evidence(title, summary=""):
                 if not person:
                     person = _gov_appointed_name(title[m.end():])
             return event_stage, person
+    case_stage, case_actor = _gov_case_frame(title)
+    if case_stage:
+        return case_stage, case_actor
     m = _GOV_HEAD_BEFORE.search(title)
     if m:
         return "acting_governor", _gov_appointed_name(title[m.end():])
@@ -6892,24 +6978,27 @@ def main():
         # original archive object even in an embedded/test invocation.
         candidate = [dict(ev) for ev in before]
         after, _seen = reconcile(candidate, cfg)
-        before_links = {ev.get("link", "") for ev in before}
-        after_links = {ev.get("link", "") for ev in after}
+        # A link is not a row identifier: two copies of one article can
+        # have different feed dates, and valid updated articles can share a URL.
+        # Reconcile keeps the original dictionary objects (of our local copies).
+        retained_ids = {id(ev) for ev in after}
+        retained_links = {ev.get("link", "") for ev in after}
         print(f"QUALITY_POLICY: {QUALITY_POLICY_VERSION}")
         print(f"PREVIEW: событий было {len(before)}, останется {len(after)}; "
               f"удалено/объединено {len(before) - len(after)}")
-        for ev in before:
-            if ev.get("link", "") not in after_links:
-                print(f"  REMOVE/MERGE: {ev.get('title', '')[:140]}")
-        for ev in after:
-            if ev.get("link", "") in before_links:
-                orig = next((x for x in before if x.get("link") == ev.get("link")), None)
-                if orig and orig.get("title") != ev.get("title"):
-                    print(f"  TITLE: {orig.get('title', '')[:100]} => {ev.get('title', '')[:100]}")
-                if orig and orig.get("region") != ev.get("region"):
-                    print(f"  REGION: {orig.get('region', '')} => {ev.get('region', '')}: {ev.get('title', '')[:100]}")
-                if orig and (orig.get("type"), orig.get("level")) != (ev.get("type"), ev.get("level")):
-                    print(f"  CLASS: {orig.get('type', '')}/{orig.get('level', '')} => "
-                          f"{ev.get('type', '')}/{ev.get('level', '')}: {ev.get('title', '')[:100]}")
+        for orig, ev in zip(before, candidate):
+            if id(ev) not in retained_ids:
+                date_label = (f" ({orig.get('date', '')}; URL уже сохранён)"
+                              if orig.get("link", "") in retained_links else "")
+                print(f"  REMOVE/MERGE: {orig.get('title', '')[:140]}{date_label}")
+                continue
+            if orig.get("title") != ev.get("title"):
+                print(f"  TITLE: {orig.get('title', '')[:100]} => {ev.get('title', '')[:100]}")
+            if orig.get("region") != ev.get("region"):
+                print(f"  REGION: {orig.get('region', '')} => {ev.get('region', '')}: {ev.get('title', '')[:100]}")
+            if (orig.get("type"), orig.get("level")) != (ev.get("type"), ev.get("level")):
+                print(f"  CLASS: {orig.get('type', '')}/{orig.get('level', '')} => "
+                      f"{ev.get('type', '')}/{ev.get('level', '')}: {ev.get('title', '')[:100]}")
         print("PREVIEW: данные, HTML и Telegram не изменены")
         return 0
     if args.rebuild:

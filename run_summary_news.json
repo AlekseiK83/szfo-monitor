@@ -1,20 +1,36 @@
 {
  "date": "2026-12-27",
- "new": [],
+ "new": [
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Ленинградская область",
+   "title": "Ленинградцы — среди победителей всероссийского студенческого проекта «Твой Ход»",
+   "summary": "Студенты и преподаватели Ленинградской области стали победителями и призёрами шестого сезона Всероссийского студенческого проекта «Твой Ход». Итоги конкурса подвели в Москве на V Всероссийском студенческом форуме. Об этом сообщил губернатор Александр Дрозденко. 27 декабря 2026",
+   "link": "https://lenobl.ru/ru/dlya-smi/news/101407/",
+   "date": "2026-12-27",
+   "source": "Правительство Ленинградской области",
+   "source_id": "lo_gov",
+   "rank": 1,
+   "person": "Твой Ход",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "quality_policy": "2026-12-26-editorial-engine-v2.0.1",
-  "items_received": 3399,
-  "items_fresh": 3088,
+  "quality_policy": "2026-12-27-editorial-engine-v2.0.2",
+  "items_received": 3402,
+  "items_fresh": 3134,
   "detected": 99,
-  "relevance_accepted": 76,
+  "relevance_accepted": 75,
   "relevance_rejected": 34,
-  "region_rejected": 5,
-  "candidates": 71,
+  "region_rejected": 6,
+  "candidates": 69,
   "rejection_reasons": {
    "central_federal_service_rank_not_szfo": 2,
-   "missing_regional_event_anchor": 13,
-   "seasonal_fireworks_not_significant_project": 5,
+   "missing_regional_event_anchor": 14,
    "foreign_event_geography_overrides_org_dictionary": 4,
+   "seasonal_fireworks_not_significant_project": 4,
    "minor_local_utility_without_regional_scale": 1,
    "regional_prosecutor_deputy_appointee_not_identified": 3,
    "invalid_article_url": 3,
@@ -30,17 +46,12 @@
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "FT: новый глава ЕЦБ столкнется с риском долгового кризиса в ЕС",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
     "title": "Силуанов возглавил новый совет по развитию фондового рынка при правительстве",
     "source": "Ведомости"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "За запуск салютов в Волгоградской области грозят штрафы до 1 млн рублей",
+    "reason": "missing_regional_event_anchor",
+    "title": "Министр ЖКХ Файзуллин поразился отсутствию ремонта в домах Дудинки",
     "source": "АБН24"
    },
    {
@@ -59,24 +70,19 @@
     "source": "Клопс"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В МЧС рассказали, как запускать новогодние фейерверки без риска получить травму",
-    "source": "Клопс"
-   },
-   {
     "reason": "minor_local_utility_without_regional_scale",
     "title": "Историческое событие для Арктики: стартовало строительство газопровода «Волхов — Мурманск»",
     "source": "Правительство Мурманской области"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Окна для салютов: когда в Псковской области разрешат запускать пиротехнику",
-    "source": "ПАИ"
-   },
-   {
     "reason": "regional_prosecutor_deputy_appointee_not_identified",
     "title": "Назначен заместитель прокурора Псковской области",
     "source": "Прокуратура Псковской области"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Сыктывкаре нет специализированных мест для запуска фейерверков - МЧС",
+    "source": "Комиинформ"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
@@ -89,6 +95,11 @@
     "source": "Первый Арктический (Telegram)"
    },
    {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Сыктывкаре нет специализированных мест для запуска фейерверков - МЧС",
+    "source": "Комиинформ (Telegram)"
+   },
+   {
     "reason": "incident_investigation_without_leader_target",
     "title": "Полиция Заполярья В Мурманской области по факту смертельной автоаварии на федеральной трассе «Кола» возбуждено уголовное дело Следователем ОМВД России «Печенгский» возбуждено уголо",
     "source": "МВД 51 (Telegram)"
@@ -97,11 +108,16 @@
     "reason": "missing_regional_event_anchor",
     "title": "Сына петербургского прокурора назначили прокурором Кировска",
     "source": "Google Новости · Санкт-Петербург"
+   },
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Сына петербургского прокурора назначили прокурором Кировска",
+    "source": "Google Новости · Ленинградская область"
    }
   ],
-  "not_detected": 2981,
-  "duplicates": 71,
-  "new_events": 0,
+  "not_detected": 3028,
+  "duplicates": 68,
+  "new_events": 1,
   "sources": [
    {
     "id": "kremlin",
@@ -125,8 +141,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 87",
+    "items": 87
    },
    {
     "id": "interfax",
@@ -135,8 +151,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 66",
-    "items": 66
+    "status": "rss 76",
+    "items": 76
    },
    {
     "id": "vedomosti",
@@ -185,8 +201,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 72",
-    "items": 72
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -200,8 +216,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lo_zaks",
@@ -215,8 +231,8 @@
    },
    {
     "id": "online47",
-    "status": "html 30",
-    "items": 30
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "genproc_47",
@@ -225,23 +241,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "29ru",
-    "status": "rss 98",
-    "items": 98
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "region29",
-    "status": "html 77",
-    "items": 77
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
-    "status": "html 24",
-    "items": 24
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -255,8 +271,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "krassever",
@@ -275,13 +291,13 @@
    },
    {
     "id": "klops",
-    "status": "html 31",
-    "items": 31
+    "status": "html 29",
+    "items": 29
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 70",
-    "items": 70
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "genproc_39",
@@ -290,8 +306,8 @@
    },
    {
     "id": "mur_gov",
-    "status": "html 53",
-    "items": 53
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "mur_gub_tg",
@@ -300,8 +316,8 @@
    },
    {
     "id": "bport",
-    "status": "html 35",
-    "items": 35
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
@@ -310,8 +326,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "genproc_51",
@@ -325,8 +341,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 4",
-    "items": 4
+    "status": "html 14",
+    "items": 14
    },
    {
     "id": "genproc_10",
@@ -335,8 +351,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 2",
-    "items": 2
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "informpskov",
@@ -400,8 +416,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "bport_tg",
@@ -410,28 +426,28 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "first_arctic_tg",
+    "status": "telegram 18",
+    "items": 18
+   },
+   {
+    "id": "dp_tg",
     "status": "telegram 20",
     "items": 20
    },
    {
-    "id": "dp_tg",
-    "status": "telegram 19",
-    "items": 19
-   },
-   {
     "id": "online47_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "stolicaonego_tg",
@@ -475,28 +491,28 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_lo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_arh",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "gnews_vol",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
@@ -505,23 +521,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_psk",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_komi",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_nov",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "rosbalt",

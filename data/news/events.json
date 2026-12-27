@@ -1,17 +1,17 @@
 [
  {
-  "type": "launch",
+  "type": "status",
   "level": "head",
   "org_class": "gov",
   "region": "Ленинградская область",
-  "title": "В Кудрово досрочно открыли движение по новой транспортной развязке",
-  "summary": "Губернатор Александр Дрозденко открыл рабочее движение на подъезде к транспортно-пересадочному узлу «Кудрово». Объект обеспечит транспортную связь будущего ТПУ с федеральной трассой Р-21 «Кола» и улучшит сообщение между Ленинградской областью и Санкт-Петербургом. Работы велись в рамках национального проекта «Инфраструктура для жизни». 23 декабря 2026",
-  "link": "https://lenobl.ru/ru/dlya-smi/news/101362/",
+  "title": "Ленинградцы — среди победителей всероссийского студенческого проекта «Твой Ход»",
+  "summary": "Студенты и преподаватели Ленинградской области стали победителями и призёрами шестого сезона Всероссийского студенческого проекта «Твой Ход». Итоги конкурса подвели в Москве на V Всероссийском студенческом форуме. Об этом сообщил губернатор Александр Дрозденко. 27 декабря 2026",
+  "link": "https://lenobl.ru/ru/dlya-smi/news/101407/",
   "date": "2026-12-27",
   "source": "Правительство Ленинградской области",
   "source_id": "lo_gov",
   "rank": 1,
-  "person": "",
+  "person": "Твой Ход",
   "orgs": []
  },
  {
@@ -105,36 +105,6 @@
   "orgs": []
  },
  {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Мурманская область",
-  "title": "Путин назначил нового главу Мурманской области",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONzBJQzNnM3haZ0ZPbGZBcTZqeU1rUVRxZ1pSbndETk5WQkV1bGtvOTVIZEVkeXNKZVZaWWZYQXFNOF9IcFJNT1JHS3hwZFVhYTlLb0V6cU15NERsanh1ajFzTkZlNExna3hQdGptSUI4MFRCbm5xRmxLVFpBZENvcGg2X2lielhDWmRZ?oc=5",
-  "date": "2026-12-26",
-  "source": "Google Новости · Мурманская область",
-  "source_id": "gnews_mur",
-  "rank": 4,
-  "person": "",
-  "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Мурманская область",
-  "title": "В Мурманскую область назначили самого молодого главу региона в России",
-  "summary": "",
-  "link": "https://b-port.com/news/371409",
-  "date": "2026-12-26",
-  "source": "Б-порт",
-  "source_id": "bport",
-  "rank": 3,
-  "person": "",
-  "orgs": []
- },
- {
   "type": "launch",
   "level": "head",
   "org_class": "business",
@@ -146,21 +116,6 @@
   "source": "Первый Арктический (Telegram)",
   "source_id": "first_arctic_tg",
   "rank": 3,
-  "person": "",
-  "orgs": []
- },
- {
-  "type": "appointment",
-  "level": "head",
-  "org_class": "gov",
-  "region": "Мурманская область",
-  "title": "Бывший глава правительства Херсонщины назначен врио губернатора Мурманской области",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYVZnejktOFVIOVl0dkRPRkdTVlNtRzNmclJDckZoVlVyNU4xSXlzcmVLVzg2WU1ValN0SE43R2kyMWszajk1TWg1MGFnRzI4eTRGWkRBQUFCY3g5ZDF5dVBzQ0lkZzdTblVXVHNMZVFIVGljbE41QXdJWEV1a1ZzX1ZEWHE1dw?oc=5",
-  "date": "2026-12-26",
-  "source": "Google Новости · Мурманская область",
-  "source_id": "gnews_mur",
-  "rank": 4,
   "person": "",
   "orgs": []
  },

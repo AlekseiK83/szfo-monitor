@@ -46,7 +46,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Полный набор регрессионных тестов
-        run: python -m unittest discover -s tests -q
+        run: python -m unittest discover -s tests -q -b
 
       - name: Предварительная пересборка без сохранения
         if: ${{ env.RUN_MODE == 'preview' }}
@@ -103,7 +103,7 @@ jobs:
 
             echo "::notice::Получаем свежий main и повторяем действие без конфликтного rebase"
             git checkout -B main refs/remotes/origin/main
-            python -m unittest discover -s tests -q
+            python -m unittest discover -s tests -q -b
             if [[ "$RUN_MODE" == "rebuild" ]]; then
               python news_monitor.py --rebuild
             else

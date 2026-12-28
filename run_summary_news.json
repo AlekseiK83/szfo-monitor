@@ -1,46 +1,25 @@
 {
- "date": "2026-12-27",
- "new": [
-  {
-   "type": "launch",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Псковская область",
-   "title": "Молитвенную комнату открыли в Великолукском филиале Псковской областной больницы",
-   "summary": "В Великолукском филиале Псковской областной клинической больницы открылась и была освящена молитвенная комната в честь святого апостола и евангелиста Луки, сообщили Псковской Ленте Новостей в [...]",
-   "link": "http://pln-pskov.ru/society/609556.html",
-   "date": "2026-12-27",
-   "source": "Псковская лента новостей",
-   "source_id": "pln",
-   "rank": 3,
-   "person": "",
-   "orgs": [
-    "Псковская областная больница",
-    "Псковская областная клиническая"
-   ]
-  }
- ],
+ "date": "2026-12-28",
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-27-editorial-engine-v2.0.2",
-  "items_received": 3427,
-  "items_fresh": 3171,
-  "detected": 99,
-  "relevance_accepted": 75,
-  "relevance_rejected": 35,
-  "region_rejected": 6,
-  "candidates": 69,
+  "items_received": 3352,
+  "items_fresh": 3005,
+  "detected": 92,
+  "relevance_accepted": 73,
+  "relevance_rejected": 27,
+  "region_rejected": 5,
+  "candidates": 68,
   "rejection_reasons": {
    "central_federal_service_rank_not_szfo": 1,
-   "missing_regional_event_anchor": 15,
    "foreign_event_geography_overrides_org_dictionary": 4,
+   "missing_regional_event_anchor": 12,
    "multi_story_roundup": 1,
    "minor_local_utility_without_regional_scale": 1,
-   "regional_prosecutor_deputy_appointee_not_identified": 3,
+   "not_an_executive_office_decision": 2,
+   "regional_prosecutor_deputy_appointee_not_identified": 1,
    "seasonal_fireworks_not_significant_project": 4,
-   "invalid_article_url": 3,
-   "incident_investigation_without_leader_target": 1,
-   "historical_launch_not_new_event": 1,
-   "not_an_executive_office_decision": 1
+   "historical_launch_not_new_event": 1
   },
   "rejected_examples": [
    {
@@ -49,8 +28,8 @@
     "source": "Президент России"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "ЦТАК: Ким Чен Ын посетил открытие нового горнолыжного комплекса в Самджиёне",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр культуры Японии подал в отставку из-за финансового скандала",
     "source": "ТАСС"
    },
    {
@@ -64,11 +43,6 @@
     "source": "АБН24"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Глава МЧС России, Министр строительства и ЖКХ РФ совместно со специалистами Минздрава России, Роспотребнадзора, Минтруда прибыли в Дудинку Красноярского края для координации восста",
-    "source": "МЧС России (Telegram)"
-   },
-   {
     "reason": "multi_story_roundup",
     "title": "четыре компании стали первыми резидентами территории опережающего развития «Столица Севера» в Архангельске.",
     "source": "Александр Цыбульский (Telegram)"
@@ -77,6 +51,11 @@
     "reason": "minor_local_utility_without_regional_scale",
     "title": "Историческое событие для Арктики: стартовало строительство газопровода «Волхов — Мурманск»",
     "source": "Правительство Мурманской области"
+   },
+   {
+    "reason": "not_an_executive_office_decision",
+    "title": "Псковичу, виновному в ДТП в Воронежской области, избрали меру пресечения",
+    "source": "Псковская лента новостей"
    },
    {
     "reason": "regional_prosecutor_deputy_appointee_not_identified",
@@ -104,24 +83,24 @@
     "source": "Комиинформ (Telegram)"
    },
    {
-    "reason": "incident_investigation_without_leader_target",
-    "title": "Полиция Заполярья В Мурманской области по факту смертельной автоаварии на федеральной трассе «Кола» возбуждено уголовное дело Следователем ОМВД России «Печенгский» возбуждено уголо",
-    "source": "МВД 51 (Telegram)"
+    "reason": "historical_launch_not_new_event",
+    "title": "Ми-6 на детской площадке и несколько адресов прописки: 80 лет назад в Калининграде открылся Дом пионеров (архивные фото) Клопс",
+    "source": "Google Новости · Калининградская область"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Министр транспорта Ростовской области Алена Беликова уходит в отставку",
+    "source": "Google Новости · Калининградская область"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Сына петербургского прокурора назначили прокурором Кировска",
-    "source": "Google Новости · Санкт-Петербург"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Сына петербургского прокурора назначили прокурором Кировска",
-    "source": "Google Новости · Ленинградская область"
+    "title": "Путин назначил врио губернатора Мурманской области главу правительства оккупированной части Херсонской обл...",
+    "source": "Google Новости · Калининградская область"
    }
   ],
-  "not_detected": 3064,
+  "not_detected": 2905,
   "duplicates": 68,
-  "new_events": 1,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -145,8 +124,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -155,8 +134,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 78",
-    "items": 78
+    "status": "rss 29",
+    "items": 29
    },
    {
     "id": "vedomosti",
@@ -180,8 +159,8 @@
    },
    {
     "id": "mchs_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "rosguard",
@@ -205,8 +184,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 76",
-    "items": 76
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "genproc_78",
@@ -260,8 +239,8 @@
    },
    {
     "id": "news29",
-    "status": "html 26",
-    "items": 26
+    "status": "html 25",
+    "items": 25
    },
    {
     "id": "genproc_29",
@@ -295,8 +274,8 @@
    },
    {
     "id": "klops",
-    "status": "html 24",
-    "items": 24
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
@@ -345,8 +324,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 19",
-    "items": 19
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -355,8 +334,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 41",
-    "items": 41
+    "status": "html 101",
+    "items": 101
    },
    {
     "id": "informpskov",
@@ -395,8 +374,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -420,8 +399,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "bport_tg",
@@ -450,8 +429,8 @@
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "stolicaonego_tg",
@@ -495,8 +474,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_lo",
@@ -505,18 +484,18 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_vol",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_klg",
-    "status": "rss 63",
-    "items": 63
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_mur",
@@ -530,18 +509,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_nov",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "rosbalt",
@@ -557,12 +536,17 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 2,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
+  },
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
   }
  ]
 }

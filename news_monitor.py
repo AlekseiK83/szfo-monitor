@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-27-editorial-engine-v2.0.3"
+QUALITY_POLICY_VERSION = "2026-12-28-editorial-engine-v2.0.4"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -1727,6 +1727,8 @@ _NEW_HONOR_ACTION = re.compile(
 
 def headline_scope_rejection(title, summary=""):
     title = normalize(title or "")
+    if governor_presentation_only(title, summary):
+        return "regional_head_presentation_not_new_decision"
     if _FUNERAL_SCHEDULE.search(title):
         return "funeral_schedule_not_personnel_event"
     if _HONOR_INTERVIEW.search(title) and not _NEW_HONOR_ACTION.search(title.split(":", 1)[0]):
@@ -6353,6 +6355,9 @@ def notify():
         if any(ev not in published for ev in new):
             print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
             return 1
+        if any(governor_presentation_only(ev.get("title", ""), ev.get("summary", "")) for ev in new):
+            print("::error::Telegram: представление главы региона не является новым кадровым решением.")
+            return 1
         if (any(same_governor_event(a, b) for i, a in enumerate(new)
                 if governor_stage(a) for b in new[i+1:]) or
                 any(same_governor_event(a, b) for a in new if governor_stage(a)
@@ -6663,6 +6668,97 @@ def _governor_appointment_evidence(title, summary=""):
         if stage_name:
             return stage_name, person
     return "", ""
+
+
+# Presenting an already designated regional head is a protocol event, not
+# a new appointment. Apply this BEFORE generic personnel detection and
+# event-key generation, even if the archive no longer contains the decree.
+# Match the grammatical object rather than the presenter or an incidental
+# mention of a governor. Do not apply to other offices (including deputies).
+_GOV_PRESENT_VERB = r"(?:представил[аи]?|представит|представят|представлен[аоы]?)"
+_GOV_PRESENT_ACC = (r"(?:" + _GOV_CASE_NOUN["acc"] +
+                    r"|руководителя\s+" + _GOV_TERRITORY + r")")
+_GOV_PRESENT_OBJECT = (r"(?:нового\s+|новую\s+)?" +
+                       r"(?:" + _GOV_TEMP_ROLE + r"|" + _GOV_PRESENT_ACC + r")")
+_GOV_PRESENT_SUBJECT = (r"(?:новый\s+|новая\s+)?" +
+                        r"(?:" + _GOV_TEMP_ROLE + r"|" + _GOV_CASE_NOUN["nom"] +
+                        r"|руководитель\s+" + _GOV_TERRITORY + r")")
+_GOV_PRESENT_AUDIENCE = (r"(?:(?:правительству|депутатам|жителям|коллективу|"
+                         r"общественности|членам\s+правительства)"
+                         r"(?:\s+" + _GOV_TERRITORY + r")?\s+)?")
+_GOV_PRESENT_NAME = r"(?-i:" + _GOV_NAME + r"(?:\s+" + _GOV_NAME + r"){0,2})"
+_GOV_PRESENT_ADVERB = r"(?:(?:официально|торжественно|публично)\s+)?"
+_GOV_PRESENT_AFTER = re.compile(
+    r"\b" + _GOV_PRESENT_VERB + r"\s+" + _GOV_PRESENT_ADVERB +
+    _GOV_PRESENT_AUDIENCE + r"(?:" + _GOV_PRESENT_NAME + r"(?:,\s+|\s+в\s+качестве\s+))?" +
+    _GOV_PRESENT_OBJECT + r"\b", re.I)
+_GOV_PRESENT_PASSIVE = re.compile(
+    r"\bпредставлен[аоы]?\s+" + _GOV_PRESENT_ADVERB + _GOV_PRESENT_AUDIENCE +
+    _GOV_PRESENT_SUBJECT + r"\b", re.I)
+_GOV_PRESENT_BEFORE = re.compile(
+    r"\b(?:(?:нового|новую)\s+" + _GOV_PRESENT_ACC +
+    r"|(?:нового\s+)?" + _GOV_TEMP_ROLE + r"|" + _GOV_PRESENT_SUBJECT + r")\b\s+"
+    r"(?:" + _GOV_PRESENT_NAME + r"\s+)?" + _GOV_PRESENT_AUDIENCE +
+    _GOV_PRESENT_ADVERB + r"(?:представили|представят|представлен[аоы]?)\b", re.I)
+# With singular active voice, require an overt accusative modifier/role.
+# Bare "врио губернатора представил ..." normally denotes the presenter.
+_GOV_PRESENT_FRONT_ACC = re.compile(
+    r"\b(?:нового\s+(?:" + _GOV_TEMP_ROLE + r"|" + _GOV_PRESENT_ACC +
+    r")|новую\s+главу\s+" + _GOV_TERRITORY +
+    r")\b\s+(?:" + _GOV_PRESENT_NAME + r"\s+)?" +
+    _GOV_PRESENT_AUDIENCE + _GOV_PRESENT_ADVERB + r"представил[а]?\b", re.I)
+_GOV_PRESENT_NOUN = re.compile(
+    r"\b(?:официальное\s+|торжественное\s+)?представление\s+(?:нового\s+)?"
+    r"(?:" + _GOV_TEMP_ROLE + r"|" + _GOV_GENITIVE + r")\b", re.I)
+_GOV_PRESENT_AWARD = re.compile(
+    r"\b(?:к\s+(?:наград\w*|награждени\w*|присвоени\w*|зван\w*)|"
+    r"на\s+награждени\w*)\b", re.I)
+_GOV_PRESENT_INDEPENDENT = re.compile(
+    r"\b(?:назначил[аи]?|назначен[аоы]?|избрал[аи]?|избран[аоы]?|"
+    r"переизбран[аоы]?|переизбрали|утвердил[аи]?|утвержд[её]н[аоы]?|"
+    r"вступил[аи]?\s+в\s+должность|прин[яе]л[аи]?\s+присягу|"
+    r"приступил[аи]?\s+к\s+(?:исполнению\s+обязанностей|работе)|"
+    r"подписал[аи]?\s+указ|подписан\s+указ)\b", re.I)
+
+
+# A shortened headline ("представили нового врио") requires an
+# unambiguous regional-head ceremony as the main fact of the lead.
+_GOV_PRESENT_SHORT = re.compile(
+    r"\b" + _GOV_PRESENT_VERB + r"\s+" + _GOV_PRESENT_ADVERB +
+    r"(?:нового|новую)\s+(?:врио|главу|руководителя)\s*[.!?…]*$", re.I)
+
+
+def _governor_presentation_phrase(text):
+    return any(not _GOV_OTHER_ROLE_PREFIX.search(text[:match.start()])
+               for p in (_GOV_PRESENT_AFTER, _GOV_PRESENT_PASSIVE, _GOV_PRESENT_BEFORE,
+                         _GOV_PRESENT_FRONT_ACC, _GOV_PRESENT_NOUN)
+               for match in p.finditer(text))
+
+
+def governor_presentation_only(title, summary=""):
+    """A ceremony cannot create a new regional-head appointment.
+
+    A real decision or inauguration in the headline remains eligible.
+    Appointment reminders in the body do not turn a ceremony into a decision.
+    """
+    title = normalize(title or "")
+    if not _governor_presentation_phrase(title):
+        if not _GOV_PRESENT_SHORT.search(title):
+            return False
+        lead = normalize(summary or "")
+        # Telegram can repeat the headline at the beginning of its body.
+        if lead.casefold().startswith(title.casefold()):
+            lead = lead[len(title):].lstrip(" .:—–")
+        lead = first_sentence(lead, limit=500)
+        if not _governor_presentation_phrase(lead):
+            return False
+        if _GOV_PRESENT_INDEPENDENT.search(lead):
+            return False
+    main_clause = re.split(r"[,—–]\s*(?:которого|которую|который|которая|ранее|напомним)\b",
+                           title, maxsplit=1, flags=re.I)[0]
+    if _GOV_PRESENT_AWARD.search(title) or _GOV_PRESENT_INDEPENDENT.search(main_clause):
+        return False
+    return not bool(_governor_appointment_evidence(main_clause)[0])
 
 
 GOVERNOR = re.compile(

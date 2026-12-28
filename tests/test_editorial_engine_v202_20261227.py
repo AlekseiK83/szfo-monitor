@@ -257,13 +257,21 @@ class EditorialV202(unittest.TestCase):
             setup(st,Path(td))
             n.save_json(n.EVENTS_FILE,[GOV[0],BRIDGE[0]])
             n.save_json(n.SEEN_FILE,{k:e["date"] for e in (GOV[0],BRIDGE[0]) for k in n.event_keys(e)})
-            feeds=feed(GOV[1:]+[BRIDGE[1],OTHER])
+            # v2.0.3: the actual theft ranking must now be rejected.
+            # Keep an independent genuinely significant event to verify the
+            # original delivery/no-repeat contract instead of weakening it.
+            control=dict(OTHER,type="launch",
+                         title="В Санкт-Петербурге открыли завод микроэлектроники за 3 млрд рублей",
+                         summary="Введён в эксплуатацию новый промышленный завод.",
+                         link="https://example.test/new-industrial-project")
+            feeds=feed(GOV[1:]+[BRIDGE[1],OTHER,control])
             st.enter_context(patch.object(n,"fetch_source",
                 side_effect=lambda src,cache:(feeds.get(src["id"],[]),"ok")))
             fresh,_=n.run(DAY,verbose=False)
-            self.assertEqual([e["link"] for e in fresh],[OTHER["link"]])
+            self.assertEqual([e["link"] for e in fresh],[control["link"]])
             current=n.load_json(n.EVENTS_FILE,[])
             self.assertEqual(len(current),3)
+            self.assertNotIn(OTHER["link"],[e["link"] for e in current])
             self.assertEqual(sum(e["link"]==BRIDGE[0]["link"] for e in current),1)
             self.assertEqual(sum(e["link"]==GOV[0]["link"] for e in current),1)
             self.assertEqual(n.load_json(n.RUN_SUMMARY,{})["new"],fresh)

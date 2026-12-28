@@ -1,94 +1,38 @@
 {
- "date": "2026-12-28",
- "new": [
-  {
-   "type": "visit",
-   "level": "head",
-   "org_class": "company",
-   "region": "Санкт-Петербург",
-   "title": "На минувшей неделе в Санкт-Петербурге состоялись сразу два международных события.",
-   "summary": "На минувшей неделе в Санкт-Петербурге состоялись сразу два международных события. Коротко о них и о новостях федерального уровня. 1. По приглашению Президента России Владимира Путина на ежегодный неформальный саммит прибыли лидеры стран СНГ. В год 35-летия Содружества Независимых Государств президенты России, Беларуси, Казахстана, Киргизии, Таджикистана, Туркменистана, Узбекистана и премьер-министр Армении обсудили новые инициативы и расширение сотрудничества. 2. На саммите ЕАЭС в Санкт-Петербурге было принято 16 совместных документов и заявление по Армении. В числе наиболее актуальных решений Высшего совета – план развития общего рынка газа до 2030 года, распоряжение о функционировании единого рынка услуг, ряд мер по упрощению и развитию торговли с Сербией и Пакистаном. 3. Президент…",
-   "link": "https://t.me/a_beglov/16055",
-   "date": "2026-12-28",
-   "source": "Александр Беглов (Telegram)",
-   "source_id": "spb_beglov_tg",
-   "rank": 1,
-   "person": "",
-   "orgs": [
-    "Содружество"
-   ]
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Александр Корушкин возглавил Ассоциацию ветеранов СВО ​Псковской области",
-   "summary": "Направления сотрудничества правительства Псковской области с региональной Ассоциацией ветеранов СВО, а также вопросы поддержки и адаптации наших бойцов обсудил глава региона Михаил Ведерников на рабочей встрече с Александром Корушкиным. Губернатор поздравил с избранием – теперь Александр Корушкин возглавляет эту организацию. С самого начала СВО он ушёл добровольцем на передовую, командовал штурмовым отделением, награждён медалями «За отвагу», «За храбрость» и «За освобождение Авдеевки». После ранения вернулся домой, но продолжил служить Родине – прошёл обучение в Высшей школе государственного управления РАНХиГС по программе «Современное публичное управление. Время героев», успешно руководил Печорским филиалом «Дружины». «Сейчас в ассоциации 160 ветеранов, но потенциально стать частью этой…",
-   "link": "https://informpskov.ru/news/526356.html",
-   "date": "2026-12-28",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Александр Корушкин",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Псковская область",
-   "title": "Екатерина Астафьева возглавила Центр общественного здоровья и медпрофилактики Псковской области",
-   "summary": "Заместитель главного врача Псковской областной клинической больницы Екатерина Астафьева возглавила Центр общественного здоровья и медицинской профилактики Псковской области, сообщили ПАИ в министерстве здравоохранения региона. Сегодня, 28 декабря, заместитель министра здравоохранения Псковской области Ирина Жаворонкова представила коллективу Екатерину Астафьеву в качестве исполняющей обязанности главного врача до процедуры проведения кадрового конкурса. Екатерина Астафьева ранее работала в различных должностях в Псковской городской поликлинике. Прошла путь от врача-терапевта до исполняющей обязанности главного врача поликлиники. В последние годы работала заместителем главного врача Псковской областной клинической больницы, является главным внештатным терапевтом министерства…",
-   "link": "https://informpskov.ru/news/526354.html",
-   "date": "2026-12-28",
-   "source": "ПАИ",
-   "source_id": "informpskov",
-   "rank": 3,
-   "person": "Екатерина Астафьева",
-   "orgs": [
-    "Псковская областная клиническая"
-   ]
-  }
- ],
+ "date": "2026-12-29",
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-28-editorial-engine-v2.0.4",
-  "items_received": 2564,
-  "items_fresh": 2299,
+  "items_received": 3482,
+  "items_fresh": 3100,
   "detected": 79,
   "relevance_accepted": 59,
-  "relevance_rejected": 42,
+  "relevance_rejected": 44,
   "region_rejected": 1,
   "candidates": 58,
   "rejection_reasons": {
-   "central_federal_service_rank_not_szfo": 1,
    "missing_regional_event_anchor": 10,
-   "regional_head_presentation_not_new_decision": 13,
+   "regional_head_presentation_not_new_decision": 12,
    "funeral_schedule_not_personnel_event": 1,
    "road_crossing_without_regional_scale": 2,
-   "seasonal_fireworks_not_significant_project": 4,
    "incident_statistics_not_institutional_status": 1,
+   "seasonal_fireworks_not_significant_project": 5,
    "honorific_interview_not_new_award": 2,
-   "foreign_event_geography_overrides_org_dictionary": 5,
-   "historical_launch_not_new_event": 1,
+   "invalid_article_url": 3,
+   "foreign_event_geography_overrides_org_dictionary": 6,
    "not_an_executive_office_decision": 1,
    "regional_prosecutor_deputy_appointee_not_identified": 1
   },
   "rejected_examples": [
    {
-    "reason": "central_federal_service_rank_not_szfo",
-    "title": "Главе МЧС Александру Куренкову присвоено воинское звание генерала армии",
-    "source": "Президент России"
+    "reason": "missing_regional_event_anchor",
+    "title": "Путин подписал закон об отмене пятилетней стратегии Сириуса",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
-    "title": "Военную академию ГУР возглавил сын генерала с коррупционным прошлым",
+    "title": "Помощник Портала поставщиков станет контрактным управляющим",
     "source": "РИА Новости"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин подписал закон о снижении налога на прибыль для анимационных студий до 3% на 2027-31 гг.",
-    "source": "Интерфакс"
    },
    {
     "reason": "regional_head_presentation_not_new_decision",
@@ -111,19 +55,14 @@
     "source": "АБН24"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Новгородцам напомнили о правилах безопасности при запуске салютов",
-    "source": "АБН24"
-   },
-   {
-    "reason": "regional_head_presentation_not_new_decision",
-    "title": "Полпред Игорь Руденя представил врио губернатора Мурманской области Машкауцана",
-    "source": "АБН24"
-   },
-   {
     "reason": "incident_statistics_not_institutional_status",
     "title": "Петербург и Ленобласть заняли второе место в России по числу магазинных краж",
     "source": "Деловой Петербург"
+   },
+   {
+    "reason": "regional_head_presentation_not_new_decision",
+    "title": "В Мурманской области представили врио губернатора Семёна Машкауцана",
+    "source": "Б-порт"
    },
    {
     "reason": "regional_head_presentation_not_new_decision",
@@ -132,12 +71,7 @@
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Запускать салюты в Пскове можно будет только на территории городского пляжа",
-    "source": "Псковская лента новостей"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Названо место в Пскове, где можно запускать новогодние фейерверки",
+    "title": "Названо место в Пскове, где можно безопасно запускать новогодние фейерверки",
     "source": "ПАИ"
    },
    {
@@ -149,11 +83,26 @@
     "reason": "honorific_interview_not_new_award",
     "title": "Народный корреспондент: «В Емве волки съели собаку»",
     "source": "БНК (Telegram)"
+   },
+   {
+    "reason": "road_crossing_without_regional_scale",
+    "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
+    "source": "Официально 53. Новгородская область (Telegram)"
+   },
+   {
+    "reason": "regional_head_presentation_not_new_decision",
+    "title": "В Мурманской области представили врио губернатора Семёна Машкауцана",
+    "source": "Б-порт (Telegram)"
+   },
+   {
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Губернатор Ямало-Ненецкого АО Дмитрий Артюхов дал старт строительству арктического курорта «Рай-Из» — самого масштабного объекта региона на ближайшие годы и…",
+    "source": "Первый Арктический (Telegram)"
    }
   ],
-  "not_detected": 2198,
-  "duplicates": 55,
-  "new_events": 3,
+  "not_detected": 3000,
+  "duplicates": 58,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -172,8 +121,8 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
@@ -187,8 +136,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "vedomosti",
@@ -237,13 +186,13 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "lo_gov",
@@ -252,8 +201,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lo_zaks",
@@ -267,13 +216,13 @@
    },
    {
     "id": "online47",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "arh_gub_tg",
@@ -292,23 +241,23 @@
    },
    {
     "id": "news29",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 52",
+    "items": 52
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 2",
-    "items": 2
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "newsvo",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -322,23 +271,23 @@
    },
    {
     "id": "genproc_35",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "klops",
-    "status": "html 27",
-    "items": 27
+    "status": "html 30",
+    "items": 30
    },
    {
     "id": "newkaliningrad",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 68",
+    "items": 68
    },
    {
     "id": "genproc_39",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "mur_gov",
@@ -352,13 +301,13 @@
    },
    {
     "id": "bport",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 36",
+    "items": 36
    },
    {
     "id": "severpost",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "tv21_tg",
@@ -367,8 +316,8 @@
    },
    {
     "id": "genproc_51",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "kar_tg",
@@ -377,18 +326,18 @@
    },
    {
     "id": "stolicaonego",
+    "status": "html 1",
+    "items": 1
+   },
+   {
+    "id": "genproc_10",
     "status": "html 44",
     "items": 44
    },
    {
-    "id": "genproc_10",
-    "status": "error: ConnectTimeout",
-    "items": 0
-   },
-   {
     "id": "pln",
-    "status": "rss 77",
-    "items": 77
+    "status": "html 90",
+    "items": 90
    },
    {
     "id": "informpskov",
@@ -397,13 +346,13 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "genproc_60",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 50",
+    "items": 50
    },
    {
     "id": "bnkomi",
@@ -417,18 +366,18 @@
    },
    {
     "id": "komiinform",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "rss 20",
+    "items": 20
    },
    {
     "id": "genproc_11",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -437,8 +386,8 @@
    },
    {
     "id": "53news",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 40",
+    "items": 40
    },
    {
     "id": "novgorod_ru",
@@ -447,13 +396,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "error: ConnectTimeout",
-    "items": 0
+    "status": "html 43",
+    "items": 43
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "bport_tg",
@@ -462,8 +411,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
@@ -477,13 +426,13 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "stolicaonego_tg",
@@ -492,8 +441,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "komiinform_tg",
@@ -527,28 +476,28 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 65",
+    "items": 65
    },
    {
     "id": "gnews_lo",
-    "status": "rss 41",
-    "items": 41
+    "status": "rss 44",
+    "items": 44
    },
    {
     "id": "gnews_arh",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 47",
+    "items": 47
    },
    {
     "id": "gnews_klg",
-    "status": "rss 67",
-    "items": 67
+    "status": "rss 66",
+    "items": 66
    },
    {
     "id": "gnews_mur",
@@ -557,23 +506,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_nov",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "rosbalt",
@@ -582,124 +531,19 @@
    },
    {
     "id": "herzen_official",
-    "status": "error: ConnectTimeout",
+    "status": "herzen 0",
     "items": 0
    }
   ],
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 22,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "spbdnevnik",
-   "name": "Петербургский дневник",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_78",
-   "name": "Прокуратура Санкт-Петербурга",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "online47",
-   "name": "Online47",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_47",
-   "name": "Прокуратура Ленинградской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "news29",
-   "name": "news29.ru",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_29",
-   "name": "Прокуратура Архангельской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "newsvo",
-   "name": "newsvo.ru",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_35",
-   "name": "Прокуратура Вологодской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "newkaliningrad",
-   "name": "Новый Калининград",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_39",
-   "name": "Прокуратура Калининградской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "bport",
-   "name": "Б-порт",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "severpost",
-   "name": "СеверПост",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_51",
-   "name": "Прокуратура Мурманской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_10",
-   "name": "Прокуратура Республики Карелия",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_60",
-   "name": "Прокуратура Псковской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "komiinform",
-   "name": "Комиинформ",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_11",
-   "name": "Прокуратура Республики Коми",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "53news",
-   "name": "53 новости",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "genproc_53",
-   "name": "Прокуратура Новгородской области",
-   "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "herzen_official",
-   "name": "РГПУ им. А. И. Герцена",
-   "status": "error: ConnectTimeout"
   }
  ]
 }

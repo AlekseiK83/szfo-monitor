@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-27-editorial-engine-v2.0.2"
+QUALITY_POLICY_VERSION = "2026-12-27-editorial-engine-v2.0.3"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -2633,6 +2633,126 @@ def routine_exhibition_opening(title, summary=""):
                           r"представил\w*)\b", title, re.I))
 
 
+
+# A place in a table of incident counts is not a new formal status or
+# achievement of a regional institution. Keep actual prizes and indicators
+# of administrative performance (e.g. speed of resolving utility incidents).
+_STATUS_INCIDENT = (
+    r"(?:краж\w*|хищени\w*|граб[её]ж\w*|разбо[йея]\w*|мошенничеств\w*|"
+    r"преступлени\w*|преступност\w*|ДТП|"
+    r"(?:дорожн\w*\s+)?(?:авари[ийяю]\w*|аварийност\w*)|пожар\w*|"
+    r"правонарушени\w*|происшестви\w*)"
+)
+_STATUS_INCIDENT_METRIC = re.compile(
+    r"\b(?:числ\w*|количеств\w*|частот\w*|уровн\w*|дол[яиею]\w*|рост\w*|"
+    r"распростран[её]нност\w*|статистик\w*|динамик\w*|(?:больше|меньше)\s+всего)\s+"
+    r"(?:[^.!?;,:\s]+\s+){0,4}?" + _STATUS_INCIDENT + r"\b|"
+    r"\bпо\s+(?:[^.!?;,:\s]+\s+){0,2}?" + _STATUS_INCIDENT + r"\b|"
+    r"\bсам\w*\s+криминальн\w*\s+(?:город\w*|регион\w*|област\w*)\b",
+    re.I,
+)
+_STATUS_PERFORMANCE = re.compile(
+    r"\b(?:снижен\w*|сокращен\w*|раскры\w*|"
+    r"предотвращ\w*|пресеч\w*|ликвидаци\w*|ликвидирован\w*|"
+    r"расследован\w*|профилактик\w*|оперативност\w*|эффективност\w*|"
+    r"реагирован\w*|защищ[её]нност\w*|борьб\w*)\b", re.I)
+_STATUS_FORMAL_PRIZE = re.compile(
+    r"\b(?:побед\w*|лауреат\w*|приз[её]р\w*|удостоен\w*|награжд\w*)\b"
+    r"[^.!?]{0,100}\b(?:конкурс\w*|преми\w*|наград\w*)\b|"
+    r"\b(?:конкурс\w*|преми\w*|наград\w*)\b[^.!?]{0,100}"
+    r"\b(?:побед\w*|лауреат\w*|приз[её]р\w*|удостоен\w*|награжд\w*)\b", re.I)
+_STATUS_RANK_SIGNAL = re.compile(
+    r"\b(?:рейтинг\w*|лидер\w*|топ|мест[оае]|тройк\w*|десятк\w*|"
+    r"перв\w*|втор\w*|треть\w*)\b", re.I)
+
+
+def observational_incident_status(title, summary=""):
+    """Exclude descriptive public-safety statistics, not genuine recognition."""
+    title = normalize(title or "")
+    if _STATUS_FORMAL_PRIZE.search(title):
+        return False
+    scopes = [title]
+    # An elliptical ranking headline may leave its actual metric to the lead.
+    if _STATUS_RANK_SIGNAL.search(title):
+        scopes.append(first_sentence(normalize(summary or ""), limit=450))
+    for scope in scopes:
+        for m in _STATUS_INCIDENT_METRIC.finditer(scope):
+            # In "по снижению числа краж" or "по числу раскрытых краж"
+            # the measured subject is performance, not incidence.
+            if not _STATUS_PERFORMANCE.search(scope[max(0, m.start()-28):m.end()]):
+                return True
+    return False
+
+
+# Opening a road crossing is not by itself proof of an event of regional
+# significance. Require evidence of scale/transport-system effect. A flag
+# "national project", a governor's quote, federal co-financing or a new
+# structure on the site of an old bridge alone do not prove that scale.
+_ROAD_CROSSING = (r"(?:мост(?:а|у|ом|е|ы|ов|ам|ами|ах)?|переправ\w*|"
+                  r"путепровод\w*|эстакад\w*|виадук\w*|развязк\w*)")
+_CROSSING_CONSTRUCTION = re.compile(
+    r"\b(?:открыл[аи]?|открыт[аоы]?|запустил[аи]?|запущен[аоы]?|"
+    r"вв[её]л[иа]?\s+в\s+эксплуатацию|введ[её]н[аоы]?\s+в\s+эксплуатацию|"
+    r"сдал[аи]?|сдан[аоы]?|построил[аи]?|построен[аоы]?|"
+    r"(?:начал[аи]?|завершил[аи]?)\s+строительство|"
+    r"(?:строительство|реконструкция|открытие|ввод)\s+)\s*"
+    r"(?:(?:[а-яё-]+(?:ый|ий|ой|ая|яя|ую|юю|ого|его|ой|ей|ной|ные|ных))\s+){0,4}"
+    + _ROAD_CROSSING + r"\b|"
+    r"\b" + _ROAD_CROSSING + r"\b[^.!?;]{0,100}"
+    r"\b(?:открыт[аоы]?|введ[её]н[аоы]?\s+в\s+эксплуатацию|"
+    r"построен[аоы]?|сдан[аоы]?\s+в\s+эксплуатацию)\b|"
+    r"\b(?:мост|переправу|путепровод|эстакаду|виадук|развязку)\b[^.!?;]{0,80}"
+    r"\b(?:открыли|запустили|построили|ввели\s+в\s+эксплуатацию)\b", re.I)
+_CROSSING_MOVEMENT = re.compile(r"\bдвижени\w*\b", re.I)
+_CROSSING_CAPEX = re.compile(
+    r"\b(?:стоимост\w*\s+(?:(?:строительств\w*|реконструкци\w*|возведени\w*)\s+)?(?:этого\s+)?(?:проект\w*|объект\w*|"
+    + _ROAD_CROSSING + r")|"
+    r"(?:проект\w*|объект\w*|" + _ROAD_CROSSING + r")\s+стоимостью|"
+    r"на\s+(?:строительств\w*|реконструкци\w*|возведени\w*)"
+    r"\s+(?:этого\s+)?(?:" + _ROAD_CROSSING + r"|объект\w*)|"
+    r"(?:строительств\w*|реконструкци\w*)\s+(?:" + _ROAD_CROSSING + r")"
+    r"\s+(?:обошл\w*|стои\w*))"
+    r"[^.!?;]{0,65}?\b(\d+(?:[ \u00a0]\d{3})*(?:[.,]\d+)?)\s*"
+    r"(млрд|миллиард\w*|млн|миллион\w*)\s*(?:рубл\w*|₽)", re.I)
+_CROSSING_STRATEGIC_LINK = re.compile(
+    r"\b(?:межрегиональн\w*|международн\w*)\s+"
+    r"(?:транспортн\w*\s+)?(?:коридор\w*|магистрал\w*|связ\w*)\b|"
+    r"\b(?:соедин\w*|связал\w*|свяж\w*|обеспеч\w*\s+(?:транспортн\w*\s+)?(?:связ\w*|доступ\w*|соединени\w*))\b[^.!?;]{0,140}"
+    r"\b(?:транспортно[- ]пересадочн\w*\s+узл\w*|ТПУ|"
+    r"федеральн\w*\s+трасс\w*|магистральн\w*\s+трасс\w*|"
+    r"морск\w*\s+порт\w*|международн\w*\s+аэропорт\w*)\b", re.I)
+_CROSSING_SYSTEM_EFFECT = re.compile(
+    r"\b(?:сниз\w*|сниж\w*|сократ\w*|сокращ\w*|разгруз\w*|уменьш\w*)\b[^.!?;]{0,100}"
+    r"\b(?:транспортн\w*\s+(?:нагрузк\w*|поток\w*)|"
+    r"пробк\w*|нагрузк\w*)\b[^.!?;]{0,65}"
+    r"\b(?:центр\w*\s+город\w*|историческ\w*\s+центр\w*|"
+    r"городск\w*\s+центр\w*|магистрал\w*|трасс\w*)\b|"
+    r"\b(?:нов\w*|альтернативн\w*)\s+(?:транспортн\w*\s+)?"
+    r"(?:коридор\w*|маршрут\w*)\s+(?:между|для)\s+"
+    r"(?:регион\w*|субъект\w*\s+РФ|городск\w*\s+район\w*)\b", re.I)
+
+
+def minor_road_crossing_launch(title, summary=""):
+    """Require positive evidence of regional scale for crossing launches."""
+    title = normalize(title or "")
+    if not re.search(r"\b" + _ROAD_CROSSING + r"\b", title, re.I):
+        return False
+    if not (_CROSSING_MOVEMENT.search(title) or _CROSSING_CONSTRUCTION.search(title)):
+        return False
+    # Inspect the substantive annotation too: costs or network function often
+    # appear after a governor quote, not in the first sentence.
+    evidence = title + ". " + normalize(summary or "")[:1300]
+    if _CROSSING_STRATEGIC_LINK.search(evidence) or _CROSSING_SYSTEM_EFFECT.search(evidence):
+        return False
+    for m in _CROSSING_CAPEX.finditer(evidence):
+        amount = float(re.sub(r"\s", "", m.group(1)).replace(",", "."))
+        if m.group(2).casefold().startswith(("млрд", "миллиард")):
+            amount *= 1000
+        if amount >= 1000:  # RUB million; comparable to the existing major utility scale
+            return False
+    return True
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
     scope_reason = headline_scope_rejection(title, summary)
@@ -2702,6 +2822,10 @@ def event_relevance(title, summary, detection, source, organizations):
         return False, "energy_unit_without_significant_project_milestone"
     if detection["type"] == "launch" and routine_water_treatment_technical_start(title, summary):
         return False, "water_treatment_technical_start_not_major_opening"
+    if detection["type"] == "status" and observational_incident_status(title, summary):
+        return False, "incident_statistics_not_institutional_status"
+    if detection["type"] == "launch" and minor_road_crossing_launch(title, summary):
+        return False, "road_crossing_without_regional_scale"
     if detection["type"] == "launch" and minor_local_utility_launch(title, summary):
         return False, "minor_local_utility_without_regional_scale"
     if detection["type"] == "launch" and pending_launch_without_completion(title):

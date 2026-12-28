@@ -1,25 +1,76 @@
 {
  "date": "2026-12-28",
- "new": [],
+ "new": [
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "Руденя представил нового врио губернатора Мурманской области",
+   "summary": "Полномочный представитель президента в Северо-Западном федеральном округе Игорь Руденя 28 декабря представил в правительстве Мурманской области временно исполняющего обязанности губернатора Семена Машкауцана. На встрече с новым врио присутствовали члены правительства региона, депутаты областной думы, главы муниципалитетов и представители силовых ведомств. Господин Руденя, обращаясь к новому руководителю Мурманской области, призвал уделить особое внимание социальной сфере и вопросам демографии, а также поддержке семей с детьми, участников СВО и их родственников.",
+   "link": "https://www.kommersant.ru/doc/9225565",
+   "date": "2026-12-28",
+   "source": "Коммерсантъ Санкт-Петербург",
+   "source_id": "kommersant_spb",
+   "rank": 2,
+   "person": "Игорь Руденя",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "В Мурманске официально представили нового главу региона",
+   "summary": "В Мурманске официально представили нового главу региона Сегодня полпред президента России на Северо-Западе Игорь Руденя представил правительству Мурманской области врио губернатора Семена Машкауцана. Среди главных задач нового руководителя региона – развитие социальной сферы, улучшение демографической ситуации, поддержка семей с детьми, участников СВО и их близких. При этом Руденя подчеркнул, что все успешные начинания предыдущей команды необходимо сохранить. Напомним, указ о назначении Семена Машкауцана Владимир Путин подписал 26 декабря. Не грузятся фото и видео? Читайте нас в MAX",
+   "link": "https://t.me/tv21_life/17213",
+   "date": "2026-12-28",
+   "source": "ТВ-21 (Telegram)",
+   "source_id": "tv21_tg",
+   "rank": 3,
+   "person": "Северо-Западе Игорь",
+   "orgs": []
+  },
+  {
+   "type": "leave",
+   "level": "deputy",
+   "org_class": "force",
+   "region": "Калининградская область",
+   "title": "Бывший вице-премьер Калининградской области Елисеев перешёл в Генпрокуратуру РФ",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rdkM5U1BTeXFzZWZlNHZDa2R0VVZRdFh2MEM2V3FKb05HS0F2QWVaV005TXhmaUVWeTI2d3BycTF2WE5nNHpPTjRNVk4wcjhCS0VLV21zQlRwZw?oc=5",
+   "date": "2026-12-28",
+   "source": "Google Новости · Калининградская область",
+   "source_id": "gnews_klg",
+   "rank": 4,
+   "person": "",
+   "orgs": []
+  }
+ ],
  "diagnostics": {
-  "quality_policy": "2026-12-27-editorial-engine-v2.0.2",
-  "items_received": 3352,
-  "items_fresh": 3005,
-  "detected": 92,
-  "relevance_accepted": 73,
-  "relevance_rejected": 27,
-  "region_rejected": 5,
-  "candidates": 68,
+  "quality_policy": "2026-12-27-editorial-engine-v2.0.3",
+  "items_received": 3436,
+  "items_fresh": 3126,
+  "detected": 84,
+  "relevance_accepted": 64,
+  "relevance_rejected": 34,
+  "region_rejected": 2,
+  "candidates": 62,
   "rejection_reasons": {
    "central_federal_service_rank_not_szfo": 1,
-   "foreign_event_geography_overrides_org_dictionary": 4,
-   "missing_regional_event_anchor": 12,
+   "funeral_schedule_not_personnel_event": 2,
+   "missing_regional_event_anchor": 10,
+   "seasonal_fireworks_not_significant_project": 4,
+   "incident_statistics_not_institutional_status": 1,
    "multi_story_roundup": 1,
    "minor_local_utility_without_regional_scale": 1,
-   "not_an_executive_office_decision": 2,
-   "regional_prosecutor_deputy_appointee_not_identified": 1,
-   "seasonal_fireworks_not_significant_project": 4,
-   "historical_launch_not_new_event": 1
+   "honorific_interview_not_new_award": 2,
+   "invalid_article_url": 3,
+   "road_crossing_without_regional_scale": 1,
+   "foreign_event_geography_overrides_org_dictionary": 5,
+   "historical_launch_not_new_event": 1,
+   "not_an_executive_office_decision": 1,
+   "regional_prosecutor_deputy_appointee_not_identified": 1
   },
   "rejected_examples": [
    {
@@ -28,9 +79,14 @@
     "source": "Президент России"
    },
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Министр культуры Японии подал в отставку из-за финансового скандала",
-    "source": "ТАСС"
+    "reason": "funeral_schedule_not_personnel_event",
+    "title": "Прощание с Татьяной Тарасовой пройдет 30 декабря в Москве",
+    "source": "РИА Новости"
+   },
+   {
+    "reason": "funeral_schedule_not_personnel_event",
+    "title": "Прощание с Татьяной Тарасовой пройдет",
+    "source": "Интерфакс"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -38,9 +94,14 @@
     "source": "Ведомости"
    },
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Министр ЖКХ Файзуллин поразился отсутствию ремонта в домах Дудинки",
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "Новгородцам напомнили о правилах безопасности при запуске салютов",
     "source": "АБН24"
+   },
+   {
+    "reason": "incident_statistics_not_institutional_status",
+    "title": "Петербург и Ленобласть заняли второе место в России по числу магазинных краж",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "multi_story_roundup",
@@ -53,19 +114,24 @@
     "source": "Правительство Мурманской области"
    },
    {
-    "reason": "not_an_executive_office_decision",
-    "title": "Псковичу, виновному в ДТП в Воронежской области, избрали меру пресечения",
-    "source": "Псковская лента новостей"
-   },
-   {
-    "reason": "regional_prosecutor_deputy_appointee_not_identified",
-    "title": "Назначен заместитель прокурора Псковской области",
-    "source": "Прокуратура Псковской области"
-   },
-   {
     "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Сыктывкаре нет специализированных мест для запуска фейерверков - МЧС",
-    "source": "Комиинформ"
+    "title": "В Псковской области определили время для запуска фейерверков на праздники",
+    "source": "КП Псков (Telegram)"
+   },
+   {
+    "reason": "honorific_interview_not_new_award",
+    "title": "Народный корреспондент: «В Емве волки съели собаку»",
+    "source": "БНК"
+   },
+   {
+    "reason": "honorific_interview_not_new_award",
+    "title": "Народный корреспондент: «В Емве волки съели собаку»",
+    "source": "БНК (Telegram)"
+   },
+   {
+    "reason": "road_crossing_without_regional_scale",
+    "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
+    "source": "Официально 53. Новгородская область (Telegram)"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
@@ -78,29 +144,14 @@
     "source": "Первый Арктический (Telegram)"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Сыктывкаре нет специализированных мест для запуска фейерверков - МЧС",
-    "source": "Комиинформ (Telegram)"
-   },
-   {
-    "reason": "historical_launch_not_new_event",
-    "title": "Ми-6 на детской площадке и несколько адресов прописки: 80 лет назад в Калининграде открылся Дом пионеров (архивные фото) Клопс",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Министр транспорта Ростовской области Алена Беликова уходит в отставку",
-    "source": "Google Новости · Калининградская область"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин назначил врио губернатора Мурманской области главу правительства оккупированной части Херсонской обл...",
-    "source": "Google Новости · Калининградская область"
+    "title": "Губернатор Ямало-Ненецкого АО Дмитрий Артюхов дал старт строительству арктического курорта «Рай-Из» — самого масштабного объекта региона на ближайшие годы и…",
+    "source": "Первый Арктический (Telegram)"
    }
   ],
-  "not_detected": 2905,
-  "duplicates": 68,
-  "new_events": 0,
+  "not_detected": 3031,
+  "duplicates": 59,
+  "new_events": 3,
   "sources": [
    {
     "id": "kremlin",
@@ -119,13 +170,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -134,8 +185,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "vedomosti",
@@ -174,8 +225,8 @@
    },
    {
     "id": "spb_beglov_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "dp",
@@ -184,8 +235,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 79",
-    "items": 79
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -209,13 +260,13 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
-    "status": "html 29",
-    "items": 29
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "genproc_47",
@@ -229,18 +280,18 @@
    },
    {
     "id": "29ru",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "region29",
-    "status": "html 74",
-    "items": 74
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -249,13 +300,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "newsvo",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "krassever",
@@ -274,13 +325,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 27",
+    "items": 27
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 53",
+    "items": 53
    },
    {
     "id": "genproc_39",
@@ -309,8 +360,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "genproc_51",
@@ -324,8 +375,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 32",
+    "items": 32
    },
    {
     "id": "genproc_10",
@@ -334,8 +385,8 @@
    },
    {
     "id": "pln",
-    "status": "html 101",
-    "items": 101
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "informpskov",
@@ -344,8 +395,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "genproc_60",
@@ -374,8 +425,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "nov_official_tg",
@@ -384,8 +435,8 @@
    },
    {
     "id": "53news",
-    "status": "html 41",
-    "items": 41
+    "status": "html 40",
+    "items": 40
    },
    {
     "id": "novgorod_ru",
@@ -399,18 +450,18 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "bport_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "first_arctic_tg",
@@ -424,13 +475,13 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 6",
+    "items": 6
    },
    {
     "id": "lentv24_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 20",
+    "items": 20
    },
    {
     "id": "stolicaonego_tg",
@@ -439,8 +490,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -454,8 +505,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 4",
-    "items": 4
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "mchs_10_tg",
@@ -464,8 +515,8 @@
    },
    {
     "id": "mvd_51_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "mvd_53_tg",
@@ -484,18 +535,18 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "gnews_vol",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_klg",
-    "status": "rss 62",
-    "items": 62
+    "status": "rss 66",
+    "items": 66
    },
    {
     "id": "gnews_mur",
@@ -509,18 +560,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 48",
+    "items": 48
    },
    {
     "id": "gnews_nov",
-    "status": "rss 46",
-    "items": 46
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "rosbalt",
@@ -536,17 +587,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
   }
  ]
 }

@@ -1,84 +1,94 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "new": [
   {
-   "type": "launch",
-   "level": "head",
-   "org_class": "business",
-   "region": "Псковская область",
-   "title": "Новый дом на Рижском проспекте в Пскове досрочно ввели в эксплуатацию",
-   "summary": "Группа компаний «ЛУГ-Девелопмент» завершила строительство многоквартирного дома по адресу: Рижский проспект, 94г в Пскове. [...]",
-   "link": "http://pln-pskov.ru/npsk/609705.html",
-   "date": "2026-12-29",
-   "source": "Псковская лента новостей",
-   "source_id": "pln",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
-   "type": "status",
+   "type": "award",
    "level": "head",
    "org_class": "gov",
-   "region": "Ленинградская область",
-   "title": "Ленинградская АЭС получила разрешение на вывод из эксплуатации второго энергоблока",
-   "summary": "Ленинградская АЭС получила разрешение на вывод из эксплуатации второго энергоблока Ленинградская АЭС получила лицензию на вывод из эксплуатации второго энергоблока с реактором РБМК-1000. Разрешение Федеральной службы по экологическому, технологическому и атомному надзору выдано АО «Концерн Росэнергоатом» и действует до 23 декабря 2056 года. Таким образом, оба энергоблока первой очереди станции получили правовой статус, необходимый для начала работ по выводу из эксплуатации. Лицензию на аналогичные работы с первым энергоблоком Ростехнадзор выдал в декабре 2025 года. По словам директора Ленинградской АЭС Владимира Перегуды, следующим этапом станет практическая реализация проекта. При этом главным приоритетом останется безопасность людей и окружающей среды. Все работы будут проводиться в…",
-   "link": "https://t.me/online47news/100390",
+   "region": "Санкт-Петербург",
+   "title": "Александр Беглов вручил награды петербургским спортсменам и поблагодарил их за 6 тысяч медалей, добытых для города в 2026 году",
+   "summary": "Александр Беглов вручил награды петербургским спортсменам и поблагодарил их за 6 тысяч медалей, добытых для города в 2026 году Сегодня в Актовом зале Смольного губернатор Александр Беглов вручил награды в области физической культуры и спорта. «Уходящий год был непростым, но успешным для петербургской спортивной школы. Лучшим спортсменом года в России признан петербуржец, пловец Егор Корнев, завоевавший три золотые медали на чемпионате мира. Наши спортсмены завоевали более шести тысяч медалей, из них 535 - на международных соревнованиях», - подчеркнул губернатор. Почетное звание «Заслуженный работник физической культуры Санкт-Петербурга» присвоено 10 тренерам и педагогам. Нагрудного знака «За заслуги в развитии физической культуры и спорта Санкт-Петербурга» удостоены 44 человека. Почетного…",
+   "link": "https://t.me/smolnypress/6052",
    "date": "2026-12-29",
-   "source": "Online47 (Telegram)",
-   "source_id": "online47_tg",
-   "rank": 3,
+   "source": "Смольный (Telegram)",
+   "source_id": "spb_smolny_tg",
+   "rank": 1,
    "person": "",
    "orgs": [
-    "Ленинградская АЭС",
-    "Ленинградской АЭС"
+    "Петербургский спорт"
    ]
   },
   {
-   "type": "leave",
+   "type": "launch",
    "level": "head",
-   "org_class": "force",
-   "region": "Калининградская область",
-   "title": "Куратор Калининградской области в полпредстве перешёл в Генпрокуратуру",
+   "org_class": "company",
+   "region": "Мурманская область",
+   "title": "Эксперт Бизиков назвал стоимость запуска проекта беспилотной доставки",
+   "summary": "Цена может доходить до 12 млн рублей без учета издержек в дальнейшей эксплуатации, считает директор Молодежного научно-технического центра МГТУ им. Н.Э. Баумана",
+   "link": "https://tass.ru/ekonomika/28465721",
+   "date": "2026-12-30",
+   "source": "ТАСС",
+   "source_id": "tass",
+   "rank": 2,
+   "person": "Эксперт Бизиков",
+   "orgs": [
+    "МГТУ"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Новгородская область",
+   "title": "Общественную палату Новгородской области вновь возглавила Ольга Виниченко",
    "summary": "",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ1ZENUl3OG9ZMXBTUHZXNEpDelF6czhCUkl6NThnZk00RkJ5OWxXaFRtT01BZUNxOFNEOFlGc3VNRnM2LUstWlZtRnRfVmRVMHpEeTlwc2pxWDdvb3N6YXl2NHVUMGdRYkduX1dSZ3VmSXRBdzd3RUtSNVBldG1USzU1aE1tdzhWLVpFZ0M4ZFRqX19mR2J6N2MtTW1YUmkzYkhVT19oVVZHUQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40aGFNRFl2MGZMYmo2RjhXTUo1bmprSjFva0dIVVp6NDZKZVF2bi1pNVdhU0UycnVoRzRWd1Q1S0xxUlM3T2xDX09oZnotQTF1dmRHb193?oc=5",
    "date": "2026-12-29",
-   "source": "Google Новости · Калининградская область",
-   "source_id": "gnews_klg",
+   "source": "Google Новости · Новгородская область",
+   "source_id": "gnews_nov",
    "rank": 4,
-   "person": "",
+   "person": "Ольга Виниченко",
+   "orgs": []
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Мурманская область",
+   "title": "Указом Президента Семён Машкауцан назначен временно исполняющим обязанности губернатора Мурманской области",
+   "summary": "",
+   "link": "https://gov-murman.ru/info/news/580391/",
+   "date": "2026-12-30",
+   "source": "Правительство Мурманской области",
+   "source_id": "mur_gov",
+   "rank": 1,
+   "person": "Семён Машкауцан",
    "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-29-editorial-engine-v2.0.5",
-  "items_received": 3495,
-  "items_fresh": 3209,
-  "detected": 66,
-  "relevance_accepted": 48,
-  "relevance_rejected": 56,
+  "items_received": 3532,
+  "items_fresh": 3172,
+  "detected": 69,
+  "relevance_accepted": 52,
+  "relevance_rejected": 54,
   "region_rejected": 0,
-  "candidates": 48,
+  "candidates": 52,
   "rejection_reasons": {
-   "foreign_event_geography_overrides_org_dictionary": 7,
-   "incident_investigation_without_leader_target": 1,
-   "seasonal_fireworks_not_significant_project": 16,
+   "missing_regional_event_anchor": 11,
+   "seasonal_fireworks_not_significant_project": 14,
    "regional_head_presentation_not_new_decision": 10,
-   "missing_regional_event_anchor": 10,
-   "funeral_schedule_not_personnel_event": 1,
+   "foreign_event_geography_overrides_org_dictionary": 5,
    "multi_story_roundup": 10,
+   "invalid_article_url": 3,
    "road_crossing_without_regional_scale": 1
   },
   "rejected_examples": [
    {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Героя России Абуталимова назначили министром по нацполитике и делам религий Дагестана",
+    "reason": "missing_regional_event_anchor",
+    "title": "Умер экс-начальник Центрального управления ракетного топлива и горючего МО",
     "source": "ТАСС"
-   },
-   {
-    "reason": "incident_investigation_without_leader_target",
-    "title": "После смерти топ-менеджера Family Garden возбудили уголовное дело",
-    "source": "РИА Новости"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
@@ -98,11 +108,6 @@
    {
     "reason": "missing_regional_event_anchor",
     "title": "Первый энергоблок АЭС «Руппур» вышел на финальный этап ввода в эксплуатацию",
-    "source": "Ведомости"
-   },
-   {
-    "reason": "funeral_schedule_not_personnel_event",
-    "title": "Прощание с Татьяной Тарасовой состоится 30 декабря в Москве",
     "source": "Ведомости"
    },
    {
@@ -127,11 +132,6 @@
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Зарплаты отстали от роста цен, а за браки начнут платить: экономические новости недели",
-    "source": "29.ru"
-   },
-   {
-    "reason": "multi_story_roundup",
     "title": "Картина недели 38-летняя жительница Мезени предстанет перед судом за кражу",
     "source": "Регион 29"
    },
@@ -144,11 +144,26 @@
     "reason": "multi_story_roundup",
     "title": "Картина недели Каждый пятый родитель в России не контролирует траты детей в онлайн-играх",
     "source": "Регион 29"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "Калининграда: инцидент с Boeing, поддержка ОЭЗ и тоннель в бастионе",
+    "source": "Новый Калининград"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "МЧС напомнило калининградцам, где нельзя запускать фейерверки в праздники",
+    "source": "Новый Калининград"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "Калининграда: повышения по всем фронтам, авиальготы и новый субчик для Большого",
+    "source": "Новый Калининград"
    }
   ],
-  "not_detected": 3105,
-  "duplicates": 45,
-  "new_events": 3,
+  "not_detected": 3069,
+  "duplicates": 48,
+  "new_events": 4,
   "sources": [
    {
     "id": "kremlin",
@@ -167,13 +182,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 99",
-    "items": 99
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -182,8 +197,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 105",
-    "items": 105
+    "status": "rss 102",
+    "items": 102
    },
    {
     "id": "vedomosti",
@@ -232,8 +247,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 74",
-    "items": 74
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -247,8 +262,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lo_zaks",
@@ -287,8 +302,8 @@
    },
    {
     "id": "news29",
-    "status": "html 27",
-    "items": 27
+    "status": "html 24",
+    "items": 24
    },
    {
     "id": "genproc_29",
@@ -297,13 +312,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 5",
+    "items": 5
    },
    {
     "id": "newsvo",
-    "status": "rss 53",
-    "items": 53
+    "status": "rss 52",
+    "items": 52
    },
    {
     "id": "krassever",
@@ -322,8 +337,8 @@
    },
    {
     "id": "klops",
-    "status": "html 25",
-    "items": 25
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
@@ -357,8 +372,8 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "genproc_51",
@@ -372,8 +387,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 49",
-    "items": 49
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -382,8 +397,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 82",
-    "items": 82
+    "status": "html 90",
+    "items": 90
    },
    {
     "id": "informpskov",
@@ -422,8 +437,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "nov_official_tg",
@@ -447,8 +462,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "bport_tg",
@@ -457,8 +472,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "first_arctic_tg",
@@ -472,8 +487,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lentv24_tg",
@@ -487,8 +502,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "komiinform_tg",
@@ -522,13 +537,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_lo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 43",
+    "items": 43
    },
    {
     "id": "gnews_arh",
@@ -537,13 +552,13 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 41",
+    "items": 41
    },
    {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 63",
+    "items": 63
    },
    {
     "id": "gnews_mur",
@@ -552,23 +567,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 29",
+    "items": 29
    },
    {
     "id": "gnews_psk",
-    "status": "rss 48",
-    "items": 48
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_nov",
-    "status": "rss 34",
-    "items": 34
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "rosbalt",
@@ -584,17 +599,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ReadTimeout"
   }
  ]
 }

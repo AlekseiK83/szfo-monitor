@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-28-editorial-engine-v2.0.4"
+QUALITY_POLICY_VERSION = "2026-12-29-editorial-engine-v2.0.5"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -3701,15 +3701,83 @@ def remove_source_tail(title, source_id=""):
     return title
 
 
-def multi_story_roundup(title, summary=""):
-    """A labeled weekly/daily/monthly roundup is not an atomic event.
+# Roundup labels beyond "Итоги недели": newspaper digests and generic
+# editorial introductions. Require an actual heading (or a trailing editorial
+# label), not a time phrase or the word "итоги" in an ordinary report.
+_ROUNDUP_RECENT = r"(?:(?:минувш\w*|прошедш\w*|прошл\w*|уходящ\w*|текущ\w*|эт\w*|последн\w*)\s+)?"
+_ROUNDUP_PERIOD = r"(?:недел[яиюеь]|день|дня|дней|дне|месяц[ае]?|суток|сутки|год[ауе]?)"
+_ROUNDUP_ADJ = (r"(?:(?:главн\w*|важн\w*|ключев\w*|значим\w*|знаков\w*|"
+                r"городск\w*|региональн\w*|международн\w*|федеральн\w*|"
+                r"местн\w*|экономическ\w*|политическ\w*|общественн\w*|"
+                r"крупн\w*|интересн\w*|актуальн\w*|громк\w*|основн\w*)\s+){0,4}")
+_ROUNDUP_ITEMS = r"(?:событи(?:я|й|ях|ям|ями)|новост(?:и|ей|ях|ям|ями))"
+_ROUNDUP_BYLINE = (r"^\s*(?:#[\w-]+\s+)*"
+                   r"(?:(?-i:(?:[А-ЯЁ][А-ЯЁа-яё-]+\s+){1,2}[А-ЯЁ][А-ЯЁа-яё-]+)\s*:\s*)?")
+_ROUNDUP_EXTENDED_LABEL = re.compile(
+    _ROUNDUP_BYLINE + r"(?:"
+    # A digest of news, a short overview of the principal events of a period.
+    r"(?:(?:еженедельный|ежедневный|ежемесячный|недельный|дневной|месячный)\s+)"
+    r"(?:обзор|дайджест|сводка)\b|"
+    r"(?:новостной\s+|информационный\s+)?дайджест(?:\s*[:—–]|\s+" +
+    _ROUNDUP_ADJ + _ROUNDUP_ITEMS + r"\b)|"
+    r"(?:(?:краткий\s+)?обзор\s+|коротко\s+о\s+|"
+    r"(?:все\s+)?(?:главные|важные|ключевые|значимые|знаковые|интересные)\s+)"
+    + _ROUNDUP_ADJ + _ROUNDUP_ITEMS + r"\s+(?:за\s+)?" +
+    _ROUNDUP_RECENT + _ROUNDUP_PERIOD + r"\b|"
+    r"(?:главное|коротко\s+о\s+главном|события|новости|картина)\s+"
+    r"(?:за\s+)?" + _ROUNDUP_RECENT + _ROUNDUP_PERIOD + r"\b|"
+    r"чем\s+запомнил(?:ась|ся|ись)\s+" + _ROUNDUP_RECENT + _ROUNDUP_PERIOD + r"\b|"
+    r"итоги\s+" + _ROUNDUP_RECENT + r"(?:недели|дня|месяца)\b|"
+    r"главное\s+к\s+(?:утру|вечеру|полудню)\s+"
+    r"(?:понедельника|вторника|среды|четверга|пятницы|субботы|воскресенья)\b|"
+    r"топ[- ]?\d{1,2}\s+" + _ROUNDUP_ADJ + r"(?:дел|событий|новостей)\s+" +
+    _ROUNDUP_RECENT + _ROUNDUP_PERIOD + r"\b|"
+    r"о\s+ч[её]м\s+писал[аи]?\s+[^.!?]{1,90}\s+на\s+" +
+    _ROUNDUP_RECENT + r"неделе\b"
+    r")", re.I)
+# A headline that simply announces someone's weekly recap, optionally
+# specifying the date range. Do not match "подвёл итоги ... и назначил ...".
+_ROUNDUP_RECAP_HEADING = re.compile(
+    r"^\s*(?:[А-ЯЁа-яё-]+\s+){0,3}подв[её]л[аи]?\s+итоги\s+" +
+    _ROUNDUP_RECENT + r"(?:недели|дня|месяца)\s*"
+    r"(?:с\s+\d{1,2}(?:\s+[а-яё]+)?\s+по(?:\s+\d{1,2}(?:\s+[а-яё]+)?)?)?"
+    r"\s*[.!?…:]*$", re.I)
+_ROUNDUP_TRAILING_LABEL = re.compile(
+    r"(?:^|[:—–|])\s*(?:главное\s+за\s+|" + _ROUNDUP_ADJ +
+    _ROUNDUP_ITEMS + r"\s+(?:за\s+)?)" + _ROUNDUP_RECENT +
+    _ROUNDUP_PERIOD + r"\s*[.!?…]*$", re.I)
+# An implicit retrospective like "На минувшей неделе ... состоялись сразу
+# два международных события." is a collection, even without a digest label.
+# A count of specific objects/actions ("открыли два завода", "назначили двух
+# глав") or a generic noun qualified by one named project is NOT this pattern.
+_ROUNDUP_PERIOD_IN_LEAD = re.compile(
+    r"\b(?:на|за|в\s+течение|по\s+итогам)\s+" + _ROUNDUP_RECENT +
+    r"(?:недел[июеь]|месяц[ае]?|день|дня|суток|сутки|год[ауе]?)\b", re.I)
+_ROUNDUP_GENERIC_INTRO = re.compile(
+    r"\b(?:состоял(?:ись|ось)|прошл[ои]|произошл[ои]|случил(?:ись|ось)|"
+    r"был[ои])\s+(?:сразу\s+)?(?:два|две|три|четыре|пять|шесть|"
+    r"семь|восемь|девять|десять|несколько|много|ряд|целый\s+ряд|\d{1,2})\s+" +
+    _ROUNDUP_ADJ + r"(?:событи[яй]|новост[еи]й?)\s*(?:[.!?…:;]|$)", re.I)
 
-    Evaluate the source's heading, not mentions later in an ordinary article.
-    In particular, 'Итоги недели: ✅ ... ✅ ...' must never become one launch.
+
+def multi_story_roundup(title, summary=""):
+    """Reject explicit digests and generic multi-event retrospective leads.
+
+    Same contract for incoming, archived and audit records. Numbered/bulleted
+    details alone are never evidence of multiple events; neither is an
+    incidental reference to a past week in the body of an atomic report.
     """
     for part in (title or "", summary or ""):
-        heading = clean_news_text(part)[:110]
-        if ROUNDUP_HEADLINE.match(heading):
+        heading = clean_news_text(part)
+        if (ROUNDUP_HEADLINE.match(heading[:110]) or _ROUNDUP_EXTENDED_LABEL.match(heading[:200])
+                or _ROUNDUP_RECAP_HEADING.match(first_sentence(heading, limit=200).strip())):
+            return True
+        # Check a trailing label on the headline only. The body may end with
+        # an unrelated "главное за день" navigation/link.
+        if part == title and _ROUNDUP_TRAILING_LABEL.search(heading):
+            return True
+        lead = first_sentence(heading, limit=220)
+        if _ROUNDUP_PERIOD_IN_LEAD.search(lead) and _ROUNDUP_GENERIC_INTRO.search(lead):
             return True
     return False
 
@@ -6354,6 +6422,9 @@ def notify():
         # the full record, not whichever record happens to be last for a URL.
         if any(ev not in published for ev in new):
             print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
+            return 1
+        if any(multi_story_roundup(ev.get("title", ""), ev.get("summary", "")) for ev in new):
+            print("::error::Telegram: обзор нескольких событий не является отдельной новостью.")
             return 1
         if any(governor_presentation_only(ev.get("title", ""), ev.get("summary", "")) for ev in new):
             print("::error::Telegram: представление главы региона не является новым кадровым решением.")

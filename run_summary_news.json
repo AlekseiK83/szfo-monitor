@@ -2,38 +2,27 @@
  "date": "2026-12-29",
  "new": [],
  "diagnostics": {
-  "quality_policy": "2026-12-28-editorial-engine-v2.0.4",
-  "items_received": 3482,
-  "items_fresh": 3100,
-  "detected": 79,
-  "relevance_accepted": 59,
-  "relevance_rejected": 44,
+  "quality_policy": "2026-12-29-editorial-engine-v2.0.5",
+  "items_received": 3392,
+  "items_fresh": 3039,
+  "detected": 73,
+  "relevance_accepted": 56,
+  "relevance_rejected": 50,
   "region_rejected": 1,
-  "candidates": 58,
+  "candidates": 55,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 10,
-   "regional_head_presentation_not_new_decision": 12,
+   "regional_head_presentation_not_new_decision": 11,
    "funeral_schedule_not_personnel_event": 1,
    "road_crossing_without_regional_scale": 2,
-   "incident_statistics_not_institutional_status": 1,
-   "seasonal_fireworks_not_significant_project": 5,
-   "honorific_interview_not_new_award": 2,
+   "multi_story_roundup": 10,
+   "seasonal_fireworks_not_significant_project": 7,
    "invalid_article_url": 3,
    "foreign_event_geography_overrides_org_dictionary": 6,
+   "missing_regional_event_anchor": 8,
    "not_an_executive_office_decision": 1,
    "regional_prosecutor_deputy_appointee_not_identified": 1
   },
   "rejected_examples": [
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Путин подписал закон об отмене пятилетней стратегии Сириуса",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "missing_regional_event_anchor",
-    "title": "Помощник Портала поставщиков станет контрактным управляющим",
-    "source": "РИА Новости"
-   },
    {
     "reason": "regional_head_presentation_not_new_decision",
     "title": "Руденя представил нового врио губернатора Мурманской области",
@@ -55,9 +44,34 @@
     "source": "АБН24"
    },
    {
-    "reason": "incident_statistics_not_institutional_status",
-    "title": "Петербург и Ленобласть заняли второе место в России по числу магазинных краж",
+    "reason": "multi_story_roundup",
+    "title": "Коротко о значимых городских событиях минувшей недели.",
+    "source": "Александр Беглов (Telegram)"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "На минувшей неделе в Санкт-Петербурге состоялись сразу два международных события.",
+    "source": "Александр Беглов (Telegram)"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Ленобласти определили 57 площадок для запуска новогодних фейерверков",
     "source": "Деловой Петербург"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "Зарплаты отстали от роста цен, а за браки начнут платить: экономические новости недели",
+    "source": "29.ru"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "Калининграда: повышения по всем фронтам, авиальготы и новый субчик для Большого",
+    "source": "Новый Калининград"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "О чем писал «Новый Калининград» на прошедшей неделе",
+    "source": "Новый Калининград"
    },
    {
     "reason": "regional_head_presentation_not_new_decision",
@@ -75,33 +89,18 @@
     "source": "ПАИ"
    },
    {
-    "reason": "honorific_interview_not_new_award",
-    "title": "Народный корреспондент: «В Емве волки съели собаку»",
-    "source": "БНК"
-   },
-   {
-    "reason": "honorific_interview_not_new_award",
-    "title": "Народный корреспондент: «В Емве волки съели собаку»",
-    "source": "БНК (Telegram)"
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Пскове определили единственное место для запуска фейерверков",
+    "source": "КП Псков (Telegram)"
    },
    {
     "reason": "road_crossing_without_regional_scale",
     "title": "На обновлённом мосту через реку Перехода в Старорусском округе открылось движение",
     "source": "Официально 53. Новгородская область (Telegram)"
-   },
-   {
-    "reason": "regional_head_presentation_not_new_decision",
-    "title": "В Мурманской области представили врио губернатора Семёна Машкауцана",
-    "source": "Б-порт (Telegram)"
-   },
-   {
-    "reason": "foreign_event_geography_overrides_org_dictionary",
-    "title": "Губернатор Ямало-Ненецкого АО Дмитрий Артюхов дал старт строительству арктического курорта «Рай-Из» — самого масштабного объекта региона на ближайшие годы и…",
-    "source": "Первый Арктический (Telegram)"
    }
   ],
-  "not_detected": 3000,
-  "duplicates": 58,
+  "not_detected": 2936,
+  "duplicates": 55,
   "new_events": 0,
   "sources": [
    {
@@ -126,8 +125,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -136,8 +135,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "vedomosti",
@@ -186,8 +185,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 77",
-    "items": 77
+    "status": "html 78",
+    "items": 78
    },
    {
     "id": "genproc_78",
@@ -226,13 +225,13 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 3",
-    "items": 3
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "region29",
@@ -251,8 +250,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
@@ -276,13 +275,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 68",
-    "items": 68
+    "status": "rss 74",
+    "items": 74
    },
    {
     "id": "genproc_39",
@@ -301,8 +300,8 @@
    },
    {
     "id": "bport",
-    "status": "html 36",
-    "items": 36
+    "status": "html 37",
+    "items": 37
    },
    {
     "id": "severpost",
@@ -326,8 +325,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 1",
-    "items": 1
+    "status": "html 14",
+    "items": 14
    },
    {
     "id": "genproc_10",
@@ -336,8 +335,8 @@
    },
    {
     "id": "pln",
-    "status": "html 90",
-    "items": 90
+    "status": "rss 14",
+    "items": 14
    },
    {
     "id": "informpskov",
@@ -346,8 +345,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "genproc_60",
@@ -401,8 +400,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
@@ -411,13 +410,13 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "dp_tg",
@@ -426,8 +425,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "lentv24_tg",
@@ -441,8 +440,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -476,23 +475,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 65",
-    "items": 65
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_lo",
-    "status": "rss 44",
-    "items": 44
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_arh",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 36",
+    "items": 36
    },
    {
     "id": "gnews_vol",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 40",
+    "items": 40
    },
    {
     "id": "gnews_klg",
@@ -506,13 +505,13 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "gnews_psk",
-    "status": "rss 50",
-    "items": 50
+    "status": "rss 46",
+    "items": 46
    },
    {
     "id": "gnews_komi",
@@ -521,8 +520,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 37",
+    "items": 37
    },
    {
     "id": "rosbalt",

@@ -41,6 +41,7 @@ from news_staffing import detect_staffing, staffing_region_for_story, workforce_
 from news_proceedings import detect_proceedings
 from news_source_rosbalt import fetch_rosbalt_fallback, article_metadata, google_news_rosbalt, ROSBALT_GOOGLE_RSS
 from news_diagnostics import Trace, lookup as trace_lookup, canonical_url, TRACE_FILE
+from news_date_audit import DateAudit, attach_listing_hints, fetch_article_page, VERSION as DATE_AUDIT_VERSION
 
 SOURCES_FILE = Path("news_sources.json")
 DATA_DIR = Path("data/news")
@@ -3318,12 +3319,14 @@ def parse_feed(xml_text):
     for it in root.iter("item"):                              # RSS
         items.append({"title": _text(it.find("title")), "link": _text(it.find("link")),
                       "date": _text(it.find("pubDate")) or _text(it.find("{http://purl.org/dc/elements/1.1/}date")),
+                      "_date_kind": "rss_pubdate" if _text(it.find("pubDate")) else "rss_dc",
                       "summary": _text(it.find("description"))})
     for it in root.iter("{http://www.w3.org/2005/Atom}entry"):   # Atom
         link_el = it.find("atom:link", ns)
         items.append({"title": _text(it.find("atom:title", ns)),
                       "link": link_el.get("href", "") if link_el is not None else "",
                       "date": _text(it.find("atom:published", ns)) or _text(it.find("atom:updated", ns)),
+                      "_date_kind": "atom_published" if _text(it.find("atom:published", ns)) else "atom_updated",
                       "summary": _text(it.find("atom:summary", ns)) or _text(it.find("atom:content", ns))})
     for it in items:
         it["summary"] = safe_excerpt(strip_tags(it["summary"]))
@@ -3476,7 +3479,14 @@ def parse_html_news(page_html, page_url):
         counts[title] = counts.get(title, 0) + 1
         items.append({"title": title, "link": url, "date": "", "summary": summary})
     # один и тот же текст на разных ссылках — это меню или название сайта, не новость
-    return [it for it in items if counts[it["title"]] == 1]
+    items = [it for it in items if counts[it["title"]] == 1]
+    # Shadow-only metadata: the original date/title/summary remain untouched.
+    try:
+        attach_listing_hints(items, page_html, page_url)
+    except Exception as exc:
+        for it in items:
+            it["_date_audit_listing_error"] = type(exc).__name__
+    return items
 
 
 TG_MSG_RE = re.compile(r'<div class="tgme_widget_message_wrap[^"]*"(.*?)(?=<div class="tgme_widget_message_wrap|\Z)', re.S)
@@ -6040,7 +6050,7 @@ def discarded_false_positive_keys(events):
             for key in event_keys(ev)}
 
 
-def run(today=None, verbose=True):
+def run(today=None, verbose=True, *, date_audit_fetch=None):
     cfg = ensure_university_source(load_json(SOURCES_FILE, {"sources": [], "organizations": {}}))
     organizations = cfg.get("organizations", {})
     feeds_cache = load_json(FEEDS_CACHE, {})
@@ -6087,6 +6097,8 @@ def run(today=None, verbose=True):
     trace_for_candidate = {}
     diagnostics = {"quality_policy": QUALITY_POLICY_VERSION, "items_received": 0, "items_fresh": 0, "detected": 0, "relevance_accepted": 0, "relevance_rejected": 0, "region_rejected": 0, "candidates": 0, "rejection_reasons": {}, "rejected_examples": [], "not_detected": 0, "duplicates": 0}
     trace = Trace(today.isoformat())
+    date_audit = DateAudit(today, FRESH_DAYS, fetch=date_audit_fetch)
+    date_audit_errors = []
     for src in cfg["sources"]:
         if not src.get("enabled", True):
             continue
@@ -6094,6 +6106,8 @@ def run(today=None, verbose=True):
         # Совместимость с исходным контрактом fetch_source(src, feeds_cache).
         # Тесты и внешние интеграции могут подменять эту функцию двухаргументным mock.
         items, status = fetch_source(src, feeds_cache)
+        fetch_status = status  # editorial_decision reuses the local status variable
+        date_audit.source(src, fetch_status)
         trace.source(src["id"], status, len(items))
         statuses.append((src["id"], src["name"], status, round(time.time() - t0, 1)))
         if verbose:
@@ -6113,11 +6127,21 @@ def run(today=None, verbose=True):
                 trace.records[trace_index]["date_origin"] = "html_listing_dateline"
             diagnostics["items_received"] += 1
             if not safe_news_url(it.get("link", "")):
+                try:
+                    date_audit.observe(trace_index, raw_it, it, src, fetch_status, None, recovered_date)
+                except Exception as exc:
+                    if len(date_audit_errors) < 10:
+                        date_audit_errors.append({"stage": "observe", "source": src["id"], "error": type(exc).__name__})
                 trace.update(trace_index, "relevance_rejected", "invalid_article_url")
                 diagnostics["relevance_rejected"] += 1
                 diagnostics["rejection_reasons"]["invalid_article_url"] = diagnostics["rejection_reasons"].get("invalid_article_url", 0) + 1
                 continue
             d = parse_date(it.get("date"))
+            try:
+                date_audit.observe(trace_index, raw_it, it, src, fetch_status, d, recovered_date)
+            except Exception as exc:
+                if len(date_audit_errors) < 10:
+                    date_audit_errors.append({"stage": "observe", "source": src["id"], "error": type(exc).__name__})
             if d and d < fresh_from:
                 trace.update(trace_index, "old", "outside_freshness_window")
                 continue
@@ -6242,6 +6266,23 @@ def run(today=None, verbose=True):
     save_json(EVENTS_FILE, events)
     save_json(SEEN_FILE, seen)
     save_json(FEEDS_CACHE, feeds_cache)
+    # Diagnostic-only comparison after all editorial decisions have been
+    # made. Fail-open for the existing stream; an audit failure is explicit.
+    try:
+        audit_report = date_audit.finalize(
+            trace.records, candidates={trace_for_candidate[id(e)]: e for e in candidates},
+            published=events, new_indices={trace_for_candidate[id(e)] for e in fresh_new},
+            duplicate_match=lambda a, b: publication_match(a, b, legacy_keys=False))
+        audit_report["errors"] = date_audit_errors
+        audit_report["status"] = "degraded" if date_audit_errors or audit_report["items"] != len(trace.records) or audit_report["listing_parse_errors"] else "ok"
+    except Exception as exc:
+        audit_report = {"version": DATE_AUDIT_VERSION, "mode": "shadow", "status": "degraded",
+                        "errors": date_audit_errors + [{"stage": "finalize", "error": type(exc).__name__}]}
+    diagnostics["date_audit"] = audit_report
+    if verbose:
+        print(f"DATE_AUDIT: {DATE_AUDIT_VERSION}; status={audit_report['status']}; "
+              f"items={audit_report.get('items', 0)}; new_unknown={audit_report.get('unknown_date_new', 0)}; "
+              f"detail_attempts={audit_report.get('detail_attempts', 0)}")
     trace.write()
     errors = [s for s in statuses if s[2].startswith("error")]
     diagnostics["new_events"] = len(fresh_new)
@@ -7515,7 +7556,7 @@ def main():
         return 0
     if args.notify:
         return notify()
-    run()
+    run(date_audit_fetch=fetch_article_page)
     return 0
 
 

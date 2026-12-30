@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-30-editorial-engine-v2.0.6"
+QUALITY_POLICY_VERSION = "2026-12-30-editorial-engine-v2.0.7"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -3993,6 +3993,70 @@ def parse_date(s):
     return None
 
 
+
+# HTML listings sometimes put the publication timestamp in a separate
+# paragraph inside the article link; split_anchor returns it as the lead.
+# Accept only a standalone, clock-bearing dateline, never a date mentioned
+# in a normal sentence. Structured RSS/Telegram dates remain authoritative.
+_LISTING_MONTHS = {name: i for i, name in enumerate((
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря"), 1)}
+_LISTING_CALENDAR = (r"(?P<day>\d{1,2})\s+(?P<month>" +
+                     "|".join(_LISTING_MONTHS) + r")(?:\s+(?P<year>20\d{2}))?")
+_LISTING_CLOCK = r"(?P<hour>[01]?\d|2[0-3]):(?P<minute>[0-5]\d)"
+_LISTING_DATELINES = (
+    re.compile(_LISTING_CLOCK + r"\s*[-–—]\s*" + _LISTING_CALENDAR, re.I),
+    re.compile(_LISTING_CALENDAR + r"\s*[,–—-]\s*" + _LISTING_CLOCK, re.I),
+)
+
+
+def listing_dateline_date(summary, as_of):
+    """Recover a publication date only from an unambiguous HTML dateline.
+
+    A missing year is anchored to the collection/archived day, not the
+    machine's current date. For a yearless timestamp on an already published
+    article, take the most recent occurrence not after that reference day.
+    Never reinterpret a date with an explicit year.
+    """
+    text = normalize(summary or "").strip()
+    m = next((m for pattern in _LISTING_DATELINES
+              if (m := pattern.fullmatch(text))), None)
+    if not m:
+        return None
+    month = _LISTING_MONTHS[m.group("month").lower()]
+    year = int(m.group("year")) if m.group("year") else as_of.year
+    try:
+        published = date(year, month, int(m.group("day")))
+        if not m.group("year") and published > as_of:
+            published = published.replace(year=year - 1)
+    except ValueError:
+        return None
+    return published if published <= as_of else None
+
+
+def recover_html_publication_date(item, src, as_of, *, archived=False):
+    """Use exact listing metadata when no structured date was supplied.
+
+    Archive dates formerly defaulted to the collection day. Only correct a
+    saved date backwards using its own dateline; leave all prose untouched.
+    Clear a successfully interpreted date-only lead (not editorial content).
+    """
+    if src.get("type") != "site":
+        return None
+    if not archived and item.get("date"):
+        return None
+    if archived:
+        try:
+            as_of = date.fromisoformat(item["date"])
+        except (KeyError, TypeError, ValueError):
+            return None
+    published = listing_dateline_date(item.get("summary", ""), as_of)
+    if published:
+        item["date"] = published.isoformat()
+        item["summary"] = ""
+    return published
+
+
 def fetch_rosbalt_resilient(src, today=None):
     """HTML Росбалта -> публичный поисковый RSS, с явной маркировкой канала."""
     today = today or g.msk_today()
@@ -5922,6 +5986,8 @@ def reconcile(events, cfg):
         ev["title"], ev["summary"] = normalized_card_text(
             ev.get("title", ""), ev.get("summary", ""),
             ev.get("source_id", ""), is_telegram, archived=True)
+        recover_html_publication_date(ev, srcs.get(ev.get("source_id"), {}),
+                                      None, archived=True)
         ev["rank"] = ranks.get(ev.get("source_id"), ev.get("rank", 3))
         ev["person"] = ev.get("person") or extract_person(ev["title"])
     qualified = []
@@ -6039,7 +6105,12 @@ def run(today=None, verbose=True):
                            (bool(link) and urlparse(link).hostname in ("t.me", "www.t.me", "telegram.me")))
             it["title"], it["summary"] = normalized_card_text(
                 it.get("title", ""), it.get("summary", ""), src.get("id", ""), is_telegram)
+            # Resolve a listing dateline BEFORE freshness and duplicate checks.
+            recovered_date = recover_html_publication_date(it, src, today)
             trace_index = trace.start_item(it.get("link"), src["id"], it.get("title", ""))
+            if recovered_date:
+                trace.records[trace_index]["publication_date"] = recovered_date.isoformat()
+                trace.records[trace_index]["date_origin"] = "html_listing_dateline"
             diagnostics["items_received"] += 1
             if not safe_news_url(it.get("link", "")):
                 trace.update(trace_index, "relevance_rejected", "invalid_article_url")

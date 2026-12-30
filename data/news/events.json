@@ -1,5 +1,22 @@
 [
  {
+  "type": "status",
+  "level": "head",
+  "org_class": "company",
+  "region": "Республика Карелия",
+  "title": "Инжиниринговый центр ПетрГУ выиграл федеральную субсидию",
+  "summary": "250 миллионов рублей получит инжиниринговый центр ПетрГУ на обновление лабораторной базы.",
+  "link": "https://stolicaonego.ru/news/inzhiniringovyj-tsentr-petrgu-vyigral-federalnuju-subsidiju/",
+  "date": "2026-12-30",
+  "source": "Столица на Onego",
+  "source_id": "stolicaonego",
+  "rank": 3,
+  "person": "",
+  "orgs": [
+   "ПетрГУ"
+  ]
+ },
+ {
   "type": "appointment",
   "level": "head",
   "org_class": "gov",
@@ -18,15 +35,30 @@
   "type": "appointment",
   "level": "head",
   "org_class": "gov",
+  "region": "Вологодская область",
+  "title": "В Вологде депутаты избрали нового главу города",
+  "summary": "Депутаты Вологодской городской думы избрали главой города Руслана Ваниева, который ранее временно занимал этот пост. Об этом «Ъ Северо-Запад» сообщили в городской администрации.",
+  "link": "https://www.kommersant.ru/doc/9227043",
+  "date": "2026-12-30",
+  "source": "Коммерсантъ Санкт-Петербург",
+  "source_id": "kommersant_spb",
+  "rank": 2,
+  "person": "Руслана Ваниева",
+  "orgs": []
+ },
+ {
+  "type": "appointment",
+  "level": "head",
+  "org_class": "gov",
   "region": "Новгородская область",
-  "title": "Общественную палату Новгородской области вновь возглавила Ольга Виниченко",
-  "summary": "",
-  "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40aGFNRFl2MGZMYmo2RjhXTUo1bmprSjFva0dIVVp6NDZKZVF2bi1pNVdhU0UycnVoRzRWd1Q1S0xxUlM3T2xDX09oZnotQTF1dmRHb193?oc=5",
+  "title": "Председателем Общественной палаты Новгородской области стала Ольга Виниченко",
+  "summary": "В Новгородской области завершилось формирование общественной палаты нового созыва на 2026-2029 годы. Палата обновилась наполовину. В неё вошли 30 человек, представляющих самые разные сферы: юристы, врачи, педагоги, спортсмены, предприниматели, активисты некоммерческих организаций.",
+  "link": "https://news.novgorod.ru/news/predsedatelem-obshchestvennoy-palaty-novgorodskoy-oblasti-stala-olga-vinichenko--211561.html",
   "date": "2026-12-29",
-  "source": "Google Новости · Новгородская область",
-  "source_id": "gnews_nov",
-  "rank": 4,
-  "person": "Ольга Виниченко",
+  "source": "Новгород.ру",
+  "source_id": "novgorod_ru",
+  "rank": 3,
+  "person": "Председателем Общественной",
   "orgs": []
  },
  {

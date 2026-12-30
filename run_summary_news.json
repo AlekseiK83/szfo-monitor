@@ -2,58 +2,83 @@
  "date": "2026-12-30",
  "new": [
   {
-   "type": "status",
-   "level": "head",
-   "org_class": "business",
-   "region": "Санкт-Петербург",
-   "title": "Петербург вошёл в тройку лидеров по взносам в программу долгосрочных сбережений",
-   "summary": "Петербург занял третье место среди регионов России по объёму взносов в программу долгосрочных сбережений (ПДС) по итогам девяти месяцев 2026 года, подсчитали аналитики негосударственного пенсионного фонда (НПФ) \"Будущее\" на основе данных Банка России. За указанный период петербуржцы внесли в программу 22,6 млрд рублей собственных средств, что на 66% больше, чем годом ранее. Северная столица уступила только Москве (64 млрд рублей) и Московской области (33,5 млрд рублей). В пятёрку регионов-лидеров также вошли Краснодарский край (18,9 млрд рублей) и Татарстан (18,1 млрд рублей). В целом по России объём личных взносов участников ПДС за январь — сентябрь вырос на 81% год к году, до 565,5 млрд рублей. По данным Центробанка на 1 декабря, совокупный объём привлечённых в рамках программы средств…",
-   "link": "https://www.dp.ru/a/2026/12/30/peterburg-voshjol-v-trojku-liderov",
-   "date": "2026-12-30",
-   "source": "Деловой Петербург",
-   "source_id": "dp",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  },
-  {
    "type": "launch",
    "level": "head",
-   "org_class": "podved",
-   "region": "Республика Карелия",
-   "title": "В Детской республиканской больнице Карелии ввели в эксплуатацию новое медицинское оборудование",
-   "summary": "Осенью 2026 года больница получила оборудование и мебель на сумму более 270 млн рублей.",
-   "link": "https://stolicaonego.ru/news/v-detskoj-respublikanskoj-bolnitse-karelii-vveli-v-ekspluatatsiju-novoe-meditsinskoe-oborudovanie/",
+   "org_class": "company",
+   "region": "Ленинградская область",
+   "title": "#РаботаНаРезультат: в 2026 году в Ленобласти введены в эксплуатацию 22 модульные очистные станции.",
+   "summary": "#РаботаНаРезультат: в 2026 году в Ленобласти введены в эксплуатацию 22 модульные очистные станции. «В этом году выполнена колоссальная работа по повышению качества и надёжности водоснабжения и водоотведения. Теперь 14 новых станций водоподготовки Леноблводоканала обеспечивают чистой водой более 20 тысяч жителей Ленобласти. Объекты уже работают в Рощино, Красносельском, Токарево, Коробицыно и Житково Выборгского района; в Громово, Ромашках, Петровском и Моторном Приозерского района; в Вистино Кингисеппского района; в Заводском Всеволожского района; две в Ефимовском, в Тамбовском переулке и на Нижегородской улице Бокситогорского района; в микрорайоне Пороги в Волхове», — рассказал председатель комитета по ЖКХ Ленобласти Денис Беляев. Он добавил, что 8 новых станций очистки сточных вод…",
+   "link": "https://t.me/lenobladminka/32197",
    "date": "2026-12-30",
-   "source": "Столица на Onego",
-   "source_id": "stolicaonego",
-   "rank": 3,
+   "source": "Ленобласть (Telegram)",
+   "source_id": "lo_tg",
+   "rank": 1,
+   "person": "",
+   "orgs": [
+    "Леноблводоканал"
+   ]
+  },
+  {
+   "type": "status",
+   "level": "head",
+   "org_class": "company",
+   "region": "Санкт-Петербург",
+   "title": "ВТБ, ЛСР и «Агроторг» возглавили рейтинг крупнейших налогоплательщиков Петербурга",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5LWTZQS3ZmcjBfdzRLa3FlM1VFWUkxbzVxTXFQRHJweFRhR2N0NHN4cU0xdElJM2hUN1liQVhUV3hNY0h0eFc0QlVwMHA0LW1KUHJOZExNZw?oc=5",
+   "date": "2026-12-29",
+   "source": "Google Новости · Санкт-Петербург",
+   "source_id": "gnews_spb",
+   "rank": 4,
+   "person": "",
+   "orgs": [
+    "ЛСР"
+   ]
+  },
+  {
+   "type": "appointment",
+   "level": "head",
+   "org_class": "gov",
+   "region": "Республика Карелия",
+   "title": "Новые поезда и новый министр: главное за день в Карелии",
+   "summary": "",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNlBnWnJQdjg3Q24tcG0taXhRem1nUk9xMFBvNEl6cUlDdlV0RUFiWElqbGM1cjhINzU5dmlZcDQzRC1xemxtUUdrUmF4OGRJdl9Ga00tbUJVUl9qcnFQWGR0YXNlRnA3X1d5WEd0WFduVG93YTI3QVZiX3d1Mkk0dG91dExlajRsVktvQWtn?oc=5",
+   "date": "2026-12-30",
+   "source": "Google Новости · Республика Карелия",
+   "source_id": "gnews_kar",
+   "rank": 4,
    "person": "",
    "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-30-editorial-engine-v2.0.7",
-  "items_received": 3623,
-  "items_fresh": 3356,
-  "detected": 82,
-  "relevance_accepted": 58,
-  "relevance_rejected": 58,
+  "items_received": 3114,
+  "items_fresh": 2858,
+  "detected": 79,
+  "relevance_accepted": 56,
+  "relevance_rejected": 60,
   "region_rejected": 0,
-  "candidates": 58,
+  "candidates": 56,
   "rejection_reasons": {
+   "missing_regional_event_anchor": 12,
    "seasonal_fireworks_not_significant_project": 13,
    "regional_head_presentation_not_new_decision": 9,
-   "missing_regional_event_anchor": 13,
    "routine_collective_sports_ceremony_not_scope": 1,
+   "technical_decommission_permission_not_realized_milestone": 1,
    "launch_regulation_not_commissioning": 1,
-   "multi_story_roundup": 8,
+   "multi_story_roundup": 11,
    "invalid_article_url": 3,
    "road_crossing_without_regional_scale": 1,
-   "foreign_event_geography_overrides_org_dictionary": 8,
+   "foreign_event_geography_overrides_org_dictionary": 7,
    "foreign_personnel_destination": 1
   },
   "rejected_examples": [
+   {
+    "reason": "missing_regional_event_anchor",
+    "title": "Мишустин освободил от должности первого замминистра сельского хозяйства Фастову",
+    "source": "Интерфакс"
+   },
    {
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "В Петрозаводске и двух населенных пунктах Карелии запретили запускать фейерверки",
@@ -78,6 +103,11 @@
     "reason": "routine_collective_sports_ceremony_not_scope",
     "title": "Александр Беглов вручил награды петербургским спортсменам и поблагодарил их за 6 тысяч медалей, добытых для города в 2026 году",
     "source": "Смольный (Telegram)"
+   },
+   {
+    "reason": "technical_decommission_permission_not_realized_milestone",
+    "title": "ЛАЭС получила лицензию на вывод из эксплуатации второго энергоблока",
+    "source": "Деловой Петербург"
    },
    {
     "reason": "launch_regulation_not_commissioning",
@@ -118,21 +148,1831 @@
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "В Вологодской области ограничили запуск салютов",
     "source": "newsvo.ru"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Вологодской области ввели ограничения на запуск салютов и фейерверков",
-    "source": "Красный Север"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Вологодской области ввели ограничения на запуск фейерверков",
-    "source": "cherinfo.ru"
    }
   ],
-  "not_detected": 3243,
-  "duplicates": 56,
-  "new_events": 2,
+  "not_detected": 2745,
+  "duplicates": 53,
+  "date_audit": {
+   "version": "2026-12-30-date-audit-v2.1-shadow",
+   "mode": "shadow",
+   "observed_on": "2026-12-30",
+   "items": 3114,
+   "states": {
+    "confirmed": 1824,
+    "inferred": 899,
+    "missing": 385,
+    "conflict": 1,
+    "future": 5
+   },
+   "sources": {
+    "kremlin": {
+     "status": "rss 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "kremlin_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "government": {
+     "status": "rss 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "tass": {
+     "status": "rss 99",
+     "items": 99,
+     "states": {
+      "confirmed": 99
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "ria": {
+     "status": "rss 99",
+     "items": 99,
+     "states": {
+      "confirmed": 99
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "interfax": {
+     "status": "rss 25",
+     "items": 25,
+     "states": {
+      "confirmed": 25
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "kommersant_spb": {
+     "status": "rss 162",
+     "items": 162,
+     "states": {
+      "confirmed": 162
+     },
+     "candidate_states": {
+      "confirmed": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "vedomosti": {
+     "status": "rss 200",
+     "items": 200,
+     "states": {
+      "confirmed": 200
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "abnews": {
+     "status": "rss 100",
+     "items": 100,
+     "states": {
+      "confirmed": 100
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "sledcom_tg": {
+     "status": "telegram 14",
+     "items": 14,
+     "states": {
+      "confirmed": 14
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_tg": {
+     "status": "telegram 13",
+     "items": 13,
+     "states": {
+      "confirmed": 13
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mchs_tg": {
+     "status": "telegram 12",
+     "items": 12,
+     "states": {
+      "confirmed": 12
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "rosguard": {
+     "status": "error: SSLError",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "spb_smolny_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "spb_beglov_tg": {
+     "status": "telegram 3",
+     "items": 3,
+     "states": {
+      "confirmed": 3
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "dp": {
+     "status": "rss 100",
+     "items": 100,
+     "states": {
+      "confirmed": 100
+     },
+     "candidate_states": {
+      "confirmed": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "spbdnevnik": {
+     "status": "html 73",
+     "items": 73,
+     "states": {
+      "inferred": 65,
+      "conflict": 1,
+      "missing": 7
+     },
+     "candidate_states": {},
+     "date_disagreements": 33,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_78": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "lo_gov": {
+     "status": "html 82",
+     "items": 82,
+     "states": {
+      "missing": 72,
+      "inferred": 10
+     },
+     "candidate_states": {},
+     "date_disagreements": 5,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "lo_tg": {
+     "status": "telegram 9",
+     "items": 9,
+     "states": {
+      "confirmed": 9
+     },
+     "candidate_states": {
+      "confirmed": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "lo_zaks": {
+     "status": "html 40",
+     "items": 40,
+     "states": {
+      "missing": 19,
+      "inferred": 21
+     },
+     "candidate_states": {},
+     "date_disagreements": 20,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "47news": {
+     "status": "html 115",
+     "items": 115,
+     "states": {
+      "missing": 58,
+      "inferred": 57
+     },
+     "candidate_states": {},
+     "date_disagreements": 57,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "online47": {
+     "status": "html 28",
+     "items": 28,
+     "states": {
+      "confirmed": 4,
+      "inferred": 23,
+      "missing": 1
+     },
+     "candidate_states": {},
+     "date_disagreements": 18,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_47": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "arh_gub_tg": {
+     "status": "telegram 9",
+     "items": 9,
+     "states": {
+      "confirmed": 9
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "29ru": {
+     "status": "rss 99",
+     "items": 99,
+     "states": {
+      "confirmed": 99
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "region29": {
+     "status": "html 95",
+     "items": 95,
+     "states": {
+      "missing": 2,
+      "inferred": 93
+     },
+     "candidate_states": {},
+     "date_disagreements": 72,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "news29": {
+     "status": "html 26",
+     "items": 26,
+     "states": {
+      "missing": 4,
+      "inferred": 22
+     },
+     "candidate_states": {},
+     "date_disagreements": 16,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_29": {
+     "status": "error: ReadTimeout",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "vol_gub_tg": {
+     "status": "telegram 2",
+     "items": 2,
+     "states": {
+      "confirmed": 2
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "newsvo": {
+     "status": "rss 55",
+     "items": 55,
+     "states": {
+      "confirmed": 55
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "krassever": {
+     "status": "html 85",
+     "items": 85,
+     "states": {
+      "inferred": 50,
+      "missing": 35
+     },
+     "candidate_states": {
+      "inferred": 1
+     },
+     "date_disagreements": 23,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "cherinfo": {
+     "status": "rss 100",
+     "items": 100,
+     "states": {
+      "confirmed": 100
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_35": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "klops": {
+     "status": "html 31",
+     "items": 31,
+     "states": {
+      "missing": 5,
+      "inferred": 26
+     },
+     "candidate_states": {},
+     "date_disagreements": 6,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "newkaliningrad": {
+     "status": "rss 112",
+     "items": 112,
+     "states": {
+      "confirmed": 112
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_39": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mur_gov": {
+     "status": "html 57",
+     "items": 57,
+     "states": {
+      "missing": 36,
+      "inferred": 16,
+      "future": 5
+     },
+     "candidate_states": {},
+     "date_disagreements": 11,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mur_gub_tg": {
+     "status": "telegram 5",
+     "items": 5,
+     "states": {
+      "confirmed": 5
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "bport": {
+     "status": "html 36",
+     "items": 36,
+     "states": {
+      "missing": 30,
+      "inferred": 6
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "severpost": {
+     "status": "rss 30",
+     "items": 30,
+     "states": {
+      "confirmed": 30
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "tv21_tg": {
+     "status": "telegram 16",
+     "items": 16,
+     "states": {
+      "confirmed": 16
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_51": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "kar_tg": {
+     "status": "telegram 9",
+     "items": 9,
+     "states": {
+      "confirmed": 9
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "stolicaonego": {
+     "status": "html 46",
+     "items": 46,
+     "states": {
+      "inferred": 2,
+      "missing": 44
+     },
+     "candidate_states": {
+      "inferred": 2,
+      "missing": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_10": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "pln": {
+     "status": "rss 79",
+     "items": 79,
+     "states": {
+      "confirmed": 79
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "informpskov": {
+     "status": "rss 50",
+     "items": 50,
+     "states": {
+      "confirmed": 50
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "pskovkp_tg": {
+     "status": "telegram 7",
+     "items": 7,
+     "states": {
+      "confirmed": 7
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_60": {
+     "status": "error: HTTP 500",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "bnkomi": {
+     "status": "rss 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "bnkomi_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "komiinform": {
+     "status": "rss 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_11": {
+     "status": "error: HTTP 502",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "nov_gov": {
+     "status": "html 78",
+     "items": 78,
+     "states": {
+      "missing": 71,
+      "inferred": 7
+     },
+     "candidate_states": {},
+     "date_disagreements": 5,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "nov_official_tg": {
+     "status": "telegram 16",
+     "items": 16,
+     "states": {
+      "confirmed": 16
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "53news": {
+     "status": "html 41",
+     "items": 41,
+     "states": {
+      "inferred": 40,
+      "missing": 1
+     },
+     "candidate_states": {},
+     "date_disagreements": 16,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "novgorod_ru": {
+     "status": "rss 30",
+     "items": 30,
+     "states": {
+      "confirmed": 30
+     },
+     "candidate_states": {
+      "confirmed": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "genproc_53": {
+     "status": "error: ReadTimeout",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "fontanka_tg": {
+     "status": "telegram 8",
+     "items": 8,
+     "states": {
+      "confirmed": 8
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "bport_tg": {
+     "status": "telegram 15",
+     "items": 15,
+     "states": {
+      "confirmed": 15
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "rusever_tg": {
+     "status": "telegram 18",
+     "items": 18,
+     "states": {
+      "confirmed": 18
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "first_arctic_tg": {
+     "status": "telegram 11",
+     "items": 11,
+     "states": {
+      "confirmed": 11
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "dp_tg": {
+     "status": "telegram 19",
+     "items": 19,
+     "states": {
+      "confirmed": 19
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "online47_tg": {
+     "status": "telegram 10",
+     "items": 10,
+     "states": {
+      "confirmed": 10
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "lentv24_tg": {
+     "status": "telegram 15",
+     "items": 15,
+     "states": {
+      "confirmed": 15
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "stolicaonego_tg": {
+     "status": "telegram 14",
+     "items": 14,
+     "states": {
+      "confirmed": 14
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "informpskov_tg": {
+     "status": "telegram 14",
+     "items": 14,
+     "states": {
+      "confirmed": 14
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "komiinform_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "novgorodru_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {
+      "confirmed": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "vol_gov2_tg": {
+     "status": "telegram 4",
+     "items": 4,
+     "states": {
+      "confirmed": 4
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mchs_10_tg": {
+     "status": "telegram 20",
+     "items": 20,
+     "states": {
+      "confirmed": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mvd_51_tg": {
+     "status": "telegram 18",
+     "items": 18,
+     "states": {
+      "confirmed": 18
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "mvd_53_tg": {
+     "status": "telegram 19",
+     "items": 19,
+     "states": {
+      "confirmed": 19
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_spb": {
+     "status": "rss 57",
+     "items": 57,
+     "states": {
+      "inferred": 57
+     },
+     "candidate_states": {
+      "inferred": 2
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 1,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_lo": {
+     "status": "rss 45",
+     "items": 45,
+     "states": {
+      "inferred": 45
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_arh": {
+     "status": "rss 27",
+     "items": 27,
+     "states": {
+      "inferred": 27
+     },
+     "candidate_states": {
+      "inferred": 1
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_vol": {
+     "status": "error: HTTP 429",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_klg": {
+     "status": "rss 62",
+     "items": 62,
+     "states": {
+      "inferred": 62
+     },
+     "candidate_states": {
+      "inferred": 4
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_mur": {
+     "status": "rss 100",
+     "items": 100,
+     "states": {
+      "inferred": 100
+     },
+     "candidate_states": {
+      "inferred": 31
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_kar": {
+     "status": "rss 32",
+     "items": 32,
+     "states": {
+      "inferred": 32
+     },
+     "candidate_states": {
+      "inferred": 4
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 1,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_psk": {
+     "status": "rss 50",
+     "items": 50,
+     "states": {
+      "inferred": 50
+     },
+     "candidate_states": {
+      "inferred": 2
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_komi": {
+     "status": "rss 35",
+     "items": 35,
+     "states": {
+      "inferred": 35
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "gnews_nov": {
+     "status": "rss 33",
+     "items": 33,
+     "states": {
+      "inferred": 33
+     },
+     "candidate_states": {
+      "inferred": 3
+     },
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "rosbalt": {
+     "status": "rosbalt via Google News 20 (direct: error: rosbalt_no_articles: no_article_links; page_stats=/news:len=13602,links=0;/:len=13602,links=0)",
+     "items": 20,
+     "states": {
+      "inferred": 20
+     },
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    },
+    "herzen_official": {
+     "status": "herzen 0",
+     "items": 0,
+     "states": {},
+     "candidate_states": {},
+     "date_disagreements": 0,
+     "unknown_date_new": 0,
+     "unconfirmed_new": 0,
+     "old_new": 0,
+     "possible_repeat_new": 0,
+     "listing_parse_errors": 0
+    }
+   },
+   "detail_attempts": 3,
+   "detail_limit": 8,
+   "detail_outcomes": {
+    "article_identity_mismatch": 1,
+    "ok": 2,
+    "budget_skipped": 1
+   },
+   "examples": [
+    {
+     "source": "gnews_spb",
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5LWTZQS3ZmcjBfdzRLa3FlM1VFWUkxbzVxTXFQRHJweFRhR2N0NHN4cU0xdElJM2hUN1liQVhUV3hNY0h0eFc0QlVwMHA0LW1KUHJOZExNZw",
+     "title": "ВТБ, ЛСР и «Агроторг» возглавили рейтинг крупнейших налогоплательщиков Петербурга",
+     "editorial_status": "new",
+     "new_for_notification": true,
+     "state": "inferred",
+     "publication_date": "2026-12-29",
+     "production_date": "2026-12-29",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-29",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_kar",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNlBnWnJQdjg3Q24tcG0taXhRem1nUk9xMFBvNEl6cUlDdlV0RUFiWElqbGM1cjhINzU5dmlZcDQzRC1xemxtUUdrUmF4OGRJdl9Ga00tbUJVUl9qcnFQWGR0YXNlRnA3X1d5WEd0WFduVG93YTI3QVZiX3d1Mkk0dG91dExlajRsVktvQWtn",
+     "title": "Новые поезда и новый министр: главное за день в Карелии",
+     "editorial_status": "new",
+     "new_for_notification": true,
+     "state": "inferred",
+     "publication_date": "2026-12-30",
+     "production_date": "2026-12-30",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-30",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "krassever",
+     "url": "https://krassever.ru/news/ruslan-vaniyev-ofitsial-no-vstupil-v-dolzhnost-glavy-vologdy",
+     "title": "Руслан Ваниев официально вступил в должность главы Вологды",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-30",
+     "production_date": "2026-12-30",
+     "production_origin": "collection_day_fallback",
+     "origins": [
+      {
+       "origin": "listing_date_marker",
+       "date": "2026-12-30",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "article_identity_mismatch"
+    },
+    {
+     "source": "stolicaonego",
+     "url": "https://stolicaonego.ru/news/v-detskoj-respublikanskoj-bolnitse-karelii-vveli-v-ekspluatatsiju-novoe-meditsinskoe-oborudovanie",
+     "title": "В Детской республиканской больнице Карелии ввели в эксплуатацию новое медицинское оборудование",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-30",
+     "production_date": "2026-12-30",
+     "production_origin": "collection_day_fallback",
+     "origins": [
+      {
+       "origin": "article_header_source_marker",
+       "date": "2026-12-30",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "ok"
+    },
+    {
+     "source": "stolicaonego",
+     "url": "https://stolicaonego.ru/news/inzhiniringovyj-tsentr-petrgu-vyigral-federalnuju-subsidiju",
+     "title": "Инжиниринговый центр ПетрГУ выиграл федеральную субсидию",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-30",
+     "production_date": "2026-12-30",
+     "production_origin": "collection_day_fallback",
+     "origins": [
+      {
+       "origin": "article_header_source_marker",
+       "date": "2026-12-30",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "ok"
+    },
+    {
+     "source": "stolicaonego",
+     "url": "https://stolicaonego.ru/news/i-o-glavy-minprirody-karelii-utverzhden-v-dolzhnosti-ministra",
+     "title": "И.о. главы Минприроды Карелии утвержден в должности министра",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "missing",
+     "publication_date": null,
+     "production_date": "2026-12-30",
+     "production_origin": "collection_day_fallback",
+     "origins": [],
+     "detail": "budget_skipped"
+    },
+    {
+     "source": "gnews_spb",
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DRUFUaHlqZU1wUzRmWVNXWGh5c0VuZ3BCY3RlbjZSVm1ETkQ4eUs3Vy0td1dRYW9fWGtvTXdFSUdFNGhvSWRZSWY2bDRLMGlDZ2dBelJJSQ",
+     "title": "Путин назначил главу правительства Херсонской области главой Мурманской области. Кто такой Машкауцан",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_arh",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUjBJVktUUUxUZ3FxQUQ3QUt5dmVVUnhZSkprODczbkwxS19OYnBQWUQ1NEVFR3NpRkNrc091QWp3TzJXY295UmxoYVhYdmxiejlmQjhLZGltU0ptNWgtNTIzWjJGYnc0RWEwT0hnTzQxZm9JWVo5Nnl0VllQVHRYYjJNNjBBX2JGaE0zTDZtODlnY1VTZWxxV0lCYXZ4Z0ktVEh3Z1VjOUpFOHl2VVFNbXgzRXdnem9MRjZJYzR5UmIzUFhkTWJhM2g1MA",
+     "title": "Путин назначил челябинца губернатором Мурманской области вместо арестованного Чибиса",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_klg",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ1ZENUl3OG9ZMXBTUHZXNEpDelF6czhCUkl6NThnZk00RkJ5OWxXaFRtT01BZUNxOFNEOFlGc3VNRnM2LUstWlZtRnRfVmRVMHpEeTlwc2pxWDdvb3N6YXl2NHVUMGdRYkduX1dSZ3VmSXRBdzd3RUtSNVBldG1USzU1aE1tdzhWLVpFZ0M4ZFRqX19mR2J6N2MtTW1YUmkzYkhVT19oVVZHUQ",
+     "title": "Куратор Калининградской области в полпредстве перешёл в Генпрокуратуру",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-29",
+     "production_date": "2026-12-29",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-29",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_klg",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5rdkM5U1BTeXFzZWZlNHZDa2R0VVZRdFh2MEM2V3FKb05HS0F2QWVaV005TXhmaUVWeTI2d3BycTF2WE5nNHpPTjRNVk4wcjhCS0VLV21zQlRwZw",
+     "title": "Бывший вице-премьер Калининградской области Елисеев перешёл в Генпрокуратуру РФ",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-28",
+     "production_date": "2026-12-28",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-28",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_klg",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcjRTbmtFck9fdVpfaTZJMUQyclBtSU92M253d015TW5KU2VVY1JyT3hWN0JOVE9LaXFNd2NGTmVJRFpnZU04aGhCZ1Z6c3RWWldkbjFSMHV2VFV0VmRJcHBHSUlGQzFXWFI0U1psckkzNHFwLTNabWljN05icWxfckcwUVJoc0RN0gGOAUFVX3lxTE1mU3hFUVVUcGtCSEJXcDdRVUhJclF1Z2dQUW9Sd0VZbm5SbGlEbHhOaUpOb3podVR2dWZscTl0MjVGb1NRVjEzanI3Ml9KVlpSOW5wVXNDd1VkZnpBaS1rTDZRMUhYQWs1WXV2XzVPUjlqeXBqNk5YN1ZJNmcwNGpscTNRYkhIeTZjSE45bmc",
+     "title": "Путин назначил врио главы Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_klg",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQZHpqeS1CX2xQVmFOeTRibThfWUpCSUtxMEppbThRdVluTzUtQ083aXBveW9MeDQ1M0FIeEdkYVhkZEFsX21VbUFpSWRuUC1QenAyaVlyT0tVVTdncDlyYlR1Wm1YZEZvdW1XNC1od2t6ckd1NjJPZmZTZVBrZWdFVGluLVhNREJjMTBmenFwQVhuMDZnWWNXc0VMOTh4MzMwT2FSQUotUzRtUHpGbDdKbFg1bjNGUjZFSnJyX1NEQmFZVXUwWHZLSFhMYUtmblFmeFc3bTlMZWE4d0I5c0t4eGkwRUJ0b0Q1",
+     "title": "Компромиссная фигура: почему врио губернатора Мурманской области назначили Семёна Машкауцана",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-28",
+     "production_date": "2026-12-28",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-28",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1YRFg5MVN6SXRCMm5fcUE1S3psaVBFbURvSUFEcnNSRkhSbTBRSldqQ3VZM196ZWY3WTBFTlFPU2RVLThyWjVhRm93MV94elNaMGdyTDV3dHR3a2hQNTZvN200R2tGQWw3cGpXWUljNURCSmhLeEpRaF90LV9QZw",
+     "title": "Путин назначил врио главы Мурманской области Семена Машкауцана",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMUNLWkhVRHkzRmhXYVlUbjhweldCT0pMdkwxZEZvT2JZa0JHNGpzOE1vUEdTbmp5aVMwQ1NFMGstSVpDYVFUcG5BWW03VjlZUGZWTks1UkZMNTZaUXYxRDZaWVJiY0hzcjVDbFFEb21ZZFRtWnJuS05Kd2NCT3paM0RNUGpXNnF1Tkk1RjhTX1M4SXgtTTRpOWs0UXoxXzZ6Y1HSAaQBQVVfeXFMT3hWejRjYkkyU05sRzJFUkhrcFBTeVdHa3I0QmNLbkFQay1fVXh2azhYU1JGZTRhdkIwbldVMkQtRlRiVDZ0WHFrZXE2YXNfMzRtMVpROU5WdklZLTBpYnRROHlMWWZsQmd5TkhxZjlqNm5hWVVPSk5sUUxyZHhlVFZzbG1BWWdUWV9rc0xoWVhZNG9vNFlTYVptM2VtZmRfR0lOc0Q",
+     "title": "Губернатором Мурманской области назначен Семён Машкауцан",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BR2hnZGhBTVNMaGpZQTU2WUxTRVoyOFNDTEZEa1l3QVhidWw4NEdYdDdFcEhSNnVxeWxFQno4cUc1SXNjRUlzZHY5eVJpd2YzSVZPb1NDODloMFozTk9EUktURHdiOVpzZE4zcU1US2PSAXtBVV95cUxNOTdaMmNtNFBnOXduVGl6Vmx5X0lMbWlUcVRRYk5ydUpUdC1mREtnYWdZR25SUm1vcWpfemZqdTFJZXRqaVozeW5Nc2xMb2MxemVCRTByakNCeE5HT2RKVVYtLVcyWnpmQ3RHb3dTSnlicE1tcUNsZ09HWXc",
+     "title": "Путин назначил врио губернатора Мурманской области: что известно о Машкауцане",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVXBXY1gzNWcwT2p2bUlkQW5WYUtndXRiMWF4YWQxeV91eW13V1pIZXBMaEo4OUdRZ2ZZSGdpSlpuNmtMdmZLTUVqNkF4eXJiczh2UEhaQWNwT0RjY2pQQl96OV9kczlJcVk3dHFlNk5YS2sxWmtqNnR6akNCRVNySHh1WUZ3b2dvLVU5a3Z6UjN5eU9PcG5Ba2NLZHl2QQ",
+     "title": "Владимир Путин назначил Семена Машкауцана врио главы Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdGY1bkZwY0x0VUlwdnN3VkdnVXAtMUMxRFp5d0hWRHZSU1dkNk9YRDZFR2JYX3REb0hSa1kzdmJWVHNCaERRR0lZekVUOFd4TTdZbEZFbkRNUzFWa3JQNTVtUUdDSUhDZVBab0k1amhaWTROei1oakZUV25MTVVXX2FPcUNkNEJEbFJ5M1Fn0gFCQVVfeXFMTXZIcmhVdDdjSHhQYXZIY3paV3Ixd3cwZzVWY1pPMUtQaU1zNmVDbUtNcEhRUXM4anlYY0JzdUswUUR3",
+     "title": "Врио губернатора Мурманской области назначен Семён Машкауцан",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQQUs4emJfRXVrUm5JaENsWUJwdlU5Z3Q0VmpaQVFYT1ZtNFAtZmU4MjFSaFVvdTM1Wnh5NzN0NGFWSzlHNW5xdDRhcmVTUTJzcExMdFpMeE5GV1lTTGNrUVNfTlJ1d3hhSXhUWm5vd2ZMOEpnQlE4RDN2dDBkaFQ2OW9zZXduZUJnakVBSHZONFZLYnFabGdTazVRX25fQU1S",
+     "title": "Семен Машкауцан назначен врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9iZjlITFdBcEZrRHd4cE4wMWRJUFEzU3lodU5IeU1uTEMwRG9SeVl3b18wMVNSWGVNei11Z0thSDNTcnc",
+     "title": "Путин назначил главу правительства оккупированной Херсонской области врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQWGVqTk90OXVXUGIzZDVjZEpXeExCZ2lZVlVKR1cyLXNfTVZuam00amQyMHpCNlhJblpqMjRpWmxCSVFtdDJVb2E2aVlfdlkycDMzeHJ5M09iRzFRMUNMOEtkNFJldlZILWdOdkNyeE4tdFdkUDBGcmpvTnljcmhWX1B6SXYtSXpJa3ZJRmJDRFlxSjRFRHlDMkV2Y2NJQWppQnE5ZnNURHZwLXZkWjFJUGNDZlNqNXJ3S2ZWVXpydWtOdw",
+     "title": "Временно исполняющим обязанности губернатора Мурманской области назначен Семен Машкауцан",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaHJGaU9jWEE4czJjcjVrU0tKU2c4Tzl5OGJpeXdnSDJLWDF0VXowZ2taeGZnRFY3M0tsUDJOOXB0QkF5M0dZd19FV3RTTmdVeEJnaUJHVjltT0NHc2dWWFFldGZIdWJ1eWctTlFHVkZtOHFoS09kUmNXV1lNS0JHZ21LOFJPMURFWVpiZFpVYURlV0RoWm5zRjZONHlGS0xmOV9kTk5sdHVMZw",
+     "title": "Путин назначил Семена Машкауцана врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-28",
+     "production_date": "2026-12-28",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-28",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQeTVXRGFNODVMTWlRS2xNU2NrSkQ4S1NVaUlnTVVPeV9UTjJqUF9HdXE5c3hJUW5mbnlSYzZJeUthOHhnNm4yU2hRY3lLcnRJYU11MUk5ZHFxY1I1Uk84OHJJOUtTRF9NY0dna2xGZkZqV3FoSG5wLUZNS3ZKemtsc09RWlhWT2R0UUlNS3lrU1J1S1BsRXJBUGtuQWRfd0wyNGhlYUdmbzhNYkdSMVVnQWVhRmJWXzJNWjFQekszS3pRSlhlNWRuSGRUNURqbFkzUmFRZFZNX3FLTVFHMk9iRlY2NUlwc0g5dGfSAe8BQVVfeXFMT0t3ai1Bc0pIZldYLTJMQXA5N2NiRkZQaHNwV2czYnNMaFNCdG5uWmhuN1Rpa3Z1dFNseXRCYzU1ejBHbFBacGNXeFZIdTV3WGZxT2RSa0lPdWpUdGJwSEZ0R0RJTnBnR3RrMGJRMENKQWlpQmVLQUtUaXhncWtKWEpYMl9Ba2hSczRsYjBkSFdHMlBTVG56Z3hxajFvNXVPV3ZibjdudkhnLWNCZDNoTmMyanZ",
+     "title": "Путин назначил главой Мурманской области чиновника из оккупационной администрации Херсонской области. Ранее на этот пост прочили бывшего сотрудника ФСБ",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONzBJQzNnM3haZ0ZPbGZBcTZqeU1rUVRxZ1pSbndETk5WQkV1bGtvOTVIZEVkeXNKZVZaWWZYQXFNOF9IcFJNT1JHS3hwZFVhYTlLb0V6cU15NERsanh1ajFzTkZlNExna3hQdGptSUI4MFRCbm5xRmxLVFpBZENvcGg2X2lielhDWmRZ",
+     "title": "Путин назначил нового главу Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9DRUFUaHlqZU1wUzRmWVNXWGh5c0VuZ3BCY3RlbjZSVm1ETkQ4eUs3Vy0td1dRYW9fWGtvTXdFSUdFNGhvSWRZSWY2bDRLMGlDZ2dBelJJSQ",
+     "title": "Путин назначил главу правительства Херсонской области главой Мурманской области. Кто такой Машкауцан",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPeTBOREQ5bnU4VGJHcEZKeHVNc2FVSUdQV0JSNzlKcXBNT3NJOE5WQ2sydTVMZEZNTmZCUl9qOHp2WlVRUDktNGEtQzB3Tk9NUHBWZlN4MVE5WkxuVFNfZDZDUk1YbE9MWmt2QmhjY1dpRW9MZHFVUlhGVzAzbjRDamhCRno5bmRQMnh1WHVnaEpZUXJndEZqWFRSRUJvcW13RnVQbVZiV1JUNXVhcUtXRE5ZNGJlVXNlOUFDc3E5SU9iczJJM3dMLUc0WXdtZjlnSkZCcW11UXBfcHlr0gHkAUFVX3lxTE5ONjQ4azJDbkpXTGdxNVB0SGNvMkRPSlZMd1hodlpjRWVZWUducVhnOGhwVE42Z3RWZ3d1cExkVG4xMV9HZDBXUGpITE9mdEZobkpTMnpHSjNPQ05RQ0g0WTM2Z1pqWU81aERRWmJEZ242QkFDQ2pidVdLcFRmTTVNemE4bGpvSS12VWdNaFBEeldrdGlTNnZ3aThTZi1qZFN4WXNuUTVETlllQkZkVnpfZnJ4YzRjTzhwc05pRGdfdEt",
+     "title": "Новым губернатором Мурманской области назначен Семён Машкауцан кто он такой, где родился и работал",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdHM1LWVJR0d1OFpLbzNIT2JSdng5d0VuRjM1RXR2MDVadzk1Z2FBLWIwTU1XMTUyOWJ2VDN0UHJrNmFta2VTQnNGLWNDX3VVeGZaNFR1bHpTWWdWaHBFNEIzOFIwNE4tSjJ5dG9QUG82bEtCR2xoMXV0VW5tLXNKa2x6bWstbDBFUHBiM2dIeXFrZHItMHppbjNZUjR4d3lsNldMdFJ3UQ",
+     "title": "Путин назначил Семена Машкауцана врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zOU1JbFN3Wk5SanZmSG16ZUxLY0MycW5femtuRHZ0eDBCLVVmeVhzV0FMblZlZ1pFWm4wMXJVN1FESjQ4WS12dGFISDFmUU1fYWk2QllUaVpGTGxlWWRmZm14QTZONC1xbXd5VEFLcw",
+     "title": "Путин назначил Семёна Машкауцана врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-28",
+     "production_date": "2026-12-28",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-28",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTjRUX25ma3daQ3ZnM3Y2S1U0ZzRFN181SzFqRWF4RzJNRjJVWWFnaUF2QTJUdmdpX1JzZldHbWJBYTR5Y2FXZi1aS242RWROVU1HcDN4U3RSLU5VUkxtMFU2WXA3clFLdXV4TTF3TUdiXzJpQnZ5VDZldUd4UmNPX3lGNGF0ZDNkUmdMQjFFN2pNYXR4OXFwN2VmUGtsaUpHNnF3Rk1NZmlvdE9rT2Y5ZnJDMTNBM05RNEgzd3l6ZXlENVRXR1N1ckxB",
+     "title": "Путин назначил главой Мурманской области чиновника из оккупированной Херсонской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE0zMUJteWlBOWw1YkxiazJTZGdVM3dNcTlIQ1N0cDNoUmhOYkhqc1YxQl9Odm5YNHkzOUxLeWlaNnBnVXB5UWFB",
+     "title": "Путин назначил челябинца губернатором Мурманской области вместо арестованного Чибиса",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_mur",
+     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBlVHBuLV9KOWdlSHY0Y0k1SHNZdTN3bFVITnVJLXhjdENHMWhCQ2tFZDhvUWp5c3pfdUh4Z3l1M0VZbHY3UWJwMnJyZUFKV3ZJdkJtTg",
+     "title": "Путин назначил врио губернатора Мурманской области",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-26",
+     "production_date": "2026-12-26",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-26",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    }
+   ],
+   "date_disagreements": 282,
+   "unknown_date_new": 0,
+   "unconfirmed_new": 2,
+   "listing_parse_errors": 0,
+   "old_new": 0,
+   "possible_repeat_new": 0,
+   "errors": [],
+   "status": "ok"
+  },
+  "new_events": 3,
   "sources": [
    {
     "id": "kremlin",
@@ -156,8 +1996,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 97",
-    "items": 97
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "interfax",
@@ -166,8 +2006,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 159",
-    "items": 159
+    "status": "rss 162",
+    "items": 162
    },
    {
     "id": "vedomosti",
@@ -216,13 +2056,13 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 73",
+    "items": 73
    },
    {
     "id": "genproc_78",
-    "status": "html 52",
-    "items": 52
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "lo_gov",
@@ -231,8 +2071,8 @@
    },
    {
     "id": "lo_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "lo_zaks",
@@ -251,8 +2091,8 @@
    },
    {
     "id": "genproc_47",
-    "status": "html 50",
-    "items": 50
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "arh_gub_tg",
@@ -276,8 +2116,8 @@
    },
    {
     "id": "genproc_29",
-    "status": "html 52",
-    "items": 52
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "vol_gub_tg",
@@ -286,8 +2126,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 56",
-    "items": 56
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "krassever",
@@ -301,8 +2141,8 @@
    },
    {
     "id": "genproc_35",
-    "status": "html 49",
-    "items": 49
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "klops",
@@ -311,13 +2151,13 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 114",
-    "items": 114
+    "status": "rss 112",
+    "items": 112
    },
    {
     "id": "genproc_39",
-    "status": "html 48",
-    "items": 48
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "mur_gov",
@@ -346,8 +2186,8 @@
    },
    {
     "id": "genproc_51",
-    "status": "html 49",
-    "items": 49
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "kar_tg",
@@ -356,18 +2196,18 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 44",
-    "items": 44
+    "status": "html 46",
+    "items": 46
    },
    {
     "id": "genproc_10",
-    "status": "html 44",
-    "items": 44
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "pln",
-    "status": "rss 71",
-    "items": 71
+    "status": "rss 79",
+    "items": 79
    },
    {
     "id": "informpskov",
@@ -381,8 +2221,8 @@
    },
    {
     "id": "genproc_60",
-    "status": "html 50",
-    "items": 50
+    "status": "error: HTTP 500",
+    "items": 0
    },
    {
     "id": "bnkomi",
@@ -401,8 +2241,8 @@
    },
    {
     "id": "genproc_11",
-    "status": "html 49",
-    "items": 49
+    "status": "error: HTTP 502",
+    "items": 0
    },
    {
     "id": "nov_gov",
@@ -426,13 +2266,13 @@
    },
    {
     "id": "genproc_53",
-    "status": "html 43",
-    "items": 43
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "bport_tg",
@@ -441,8 +2281,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 17",
-    "items": 17
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "first_arctic_tg",
@@ -456,8 +2296,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -471,8 +2311,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "komiinform_tg",
@@ -486,8 +2326,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "mchs_10_tg",
@@ -506,13 +2346,13 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 55",
-    "items": 55
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_lo",
-    "status": "rss 42",
-    "items": 42
+    "status": "rss 45",
+    "items": 45
    },
    {
     "id": "gnews_arh",
@@ -521,8 +2361,8 @@
    },
    {
     "id": "gnews_vol",
-    "status": "rss 35",
-    "items": 35
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_klg",
@@ -536,13 +2376,13 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
@@ -551,8 +2391,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 35",
-    "items": 35
+    "status": "rss 33",
+    "items": 33
    },
    {
     "id": "rosbalt",
@@ -568,12 +2408,67 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 1,
+ "sources_failed": 12,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
+  },
+  {
+   "id": "genproc_78",
+   "name": "Прокуратура Санкт-Петербурга",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_47",
+   "name": "Прокуратура Ленинградской области",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_29",
+   "name": "Прокуратура Архангельской области",
+   "status": "error: ReadTimeout"
+  },
+  {
+   "id": "genproc_35",
+   "name": "Прокуратура Вологодской области",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_39",
+   "name": "Прокуратура Калининградской области",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_51",
+   "name": "Прокуратура Мурманской области",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_10",
+   "name": "Прокуратура Республики Карелия",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_60",
+   "name": "Прокуратура Псковской области",
+   "status": "error: HTTP 500"
+  },
+  {
+   "id": "genproc_11",
+   "name": "Прокуратура Республики Коми",
+   "status": "error: HTTP 502"
+  },
+  {
+   "id": "genproc_53",
+   "name": "Прокуратура Новгородской области",
+   "status": "error: ReadTimeout"
+  },
+  {
+   "id": "gnews_vol",
+   "name": "Google Новости · Вологодская область",
+   "status": "error: HTTP 429"
   }
  ]
 }

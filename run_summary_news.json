@@ -1,54 +1,22 @@
 {
  "date": "2026-12-30",
- "new": [
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Республика Карелия",
-   "title": "И.о. главы Минприроды Карелии утвержден в должности министра",
-   "summary": "Руководитель Минприроды Александр Юрченко перестал быть исполняющим обязанности и официально назначен министром.",
-   "link": "https://stolicaonego.ru/news/i-o-glavy-minprirody-karelii-utverzhden-v-dolzhnosti-ministra/",
-   "date": "2026-12-30",
-   "source": "Столица на Onego",
-   "source_id": "stolicaonego",
-   "rank": 3,
-   "person": "Минприроды Александр",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "В Мурманскую область назначили самого молодого главу региона в России",
-   "summary": "14:08 – 26 декабря",
-   "link": "https://b-port.com/news/371409",
-   "date": "2026-12-30",
-   "source": "Б-порт",
-   "source_id": "bport",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-30-editorial-engine-v2.0.6",
-  "items_received": 3440,
-  "items_fresh": 3119,
-  "detected": 73,
-  "relevance_accepted": 52,
-  "relevance_rejected": 54,
+  "items_received": 3301,
+  "items_fresh": 2998,
+  "detected": 69,
+  "relevance_accepted": 48,
+  "relevance_rejected": 49,
   "region_rejected": 0,
-  "candidates": 52,
+  "candidates": 48,
   "rejection_reasons": {
    "missing_regional_event_anchor": 14,
    "foreign_event_geography_overrides_org_dictionary": 5,
-   "seasonal_fireworks_not_significant_project": 11,
-   "regional_head_presentation_not_new_decision": 9,
+   "seasonal_fireworks_not_significant_project": 10,
+   "regional_head_presentation_not_new_decision": 8,
    "routine_collective_sports_ceremony_not_scope": 1,
    "multi_story_roundup": 10,
-   "invalid_article_url": 3,
    "road_crossing_without_regional_scale": 1
   },
   "rejected_examples": [
@@ -104,17 +72,17 @@
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В аэропорту Архангельска самолёт выкатился за пределы взлетной полосы",
+    "title": "Картина недели «Юнармейская ёлка» объединила активистов Приморского округа",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели Команда «Водник-2017» победила на турнире",
+    "title": "Картина недели В Поморье усилили охрану лесов",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В Архангельске реализуется проект «Футбол без границ»",
+    "title": "Картина недели В Архангельской области полностью выполнен годовой план по лесовосстановлению",
     "source": "Регион 29"
    },
    {
@@ -128,9 +96,9 @@
     "source": "Новый Калининград"
    }
   ],
-  "not_detected": 3016,
-  "duplicates": 50,
-  "new_events": 2,
+  "not_detected": 2901,
+  "duplicates": 48,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -164,8 +132,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 109",
-    "items": 109
+    "status": "rss 110",
+    "items": 110
    },
    {
     "id": "vedomosti",
@@ -214,8 +182,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 78",
-    "items": 78
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "genproc_78",
@@ -264,8 +232,8 @@
    },
    {
     "id": "region29",
-    "status": "html 88",
-    "items": 88
+    "status": "html 89",
+    "items": 89
    },
    {
     "id": "news29",
@@ -279,8 +247,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 5",
-    "items": 5
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "newsvo",
@@ -329,8 +297,8 @@
    },
    {
     "id": "bport",
-    "status": "html 35",
-    "items": 35
+    "status": "error: ReadTimeout",
+    "items": 0
    },
    {
     "id": "severpost",
@@ -354,8 +322,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 12",
-    "items": 12
+    "status": "html 13",
+    "items": 13
    },
    {
     "id": "genproc_10",
@@ -364,8 +332,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 10",
-    "items": 10
+    "status": "rss 11",
+    "items": 11
    },
    {
     "id": "informpskov",
@@ -374,8 +342,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 8",
+    "items": 8
    },
    {
     "id": "genproc_60",
@@ -404,8 +372,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "html 78",
-    "items": 78
+    "status": "error: ConnectionError",
+    "items": 0
    },
    {
     "id": "nov_official_tg",
@@ -439,8 +407,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 13",
+    "items": 13
    },
    {
     "id": "first_arctic_tg",
@@ -454,8 +422,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "lentv24_tg",
@@ -514,13 +482,13 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_vol",
-    "status": "rss 43",
-    "items": 43
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_klg",
@@ -534,23 +502,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 28",
-    "items": 28
+    "status": "error: HTTP 429",
+    "items": 0
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 40",
-    "items": 40
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_nov",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 32",
+    "items": 32
    },
    {
     "id": "rosbalt",
@@ -566,7 +534,7 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 5,
  "failed": [
   {
    "id": "rosguard",
@@ -574,8 +542,23 @@
    "status": "error: SSLError"
   },
   {
+   "id": "bport",
+   "name": "Б-порт",
+   "status": "error: ReadTimeout"
+  },
+  {
+   "id": "nov_gov",
+   "name": "Правительство Новгородской области",
+   "status": "error: ConnectionError"
+  },
+  {
    "id": "gnews_lo",
    "name": "Google Новости · Ленинградская область",
+   "status": "error: HTTP 429"
+  },
+  {
+   "id": "gnews_kar",
+   "name": "Google Новости · Республика Карелия",
    "status": "error: HTTP 429"
   }
  ]

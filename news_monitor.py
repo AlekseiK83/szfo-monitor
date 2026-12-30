@@ -58,7 +58,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-29-editorial-engine-v2.0.5"
+QUALITY_POLICY_VERSION = "2026-12-30-editorial-engine-v2.0.6"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -2755,6 +2755,118 @@ def minor_road_crossing_launch(title, summary=""):
     return True
 
 
+# An administrative permission for a future technical shutdown is not a
+# newly realised industrial milestone. The permission is the actual action,
+# whereas the decommissioning itself is only its object.
+_DECOMMISSION_TARGET = r"(?:вывод\w*\s+из\s+эксплуатаци\w*|демонтаж\w*\s+(?:энергоблок\w*|реактор\w*|оборудовани\w*))"
+_TECHNICAL_PERMISSION = r"(?:разрешени\w*|лицензи\w*|согласовани\w*)"
+_DECOMMISSION_PERMISSION = re.compile(
+    r"\b" + _TECHNICAL_PERMISSION + r"\s+(?:на\s+|для\s+)?" + _DECOMMISSION_TARGET + r"\b|"
+    r"\b(?:на\s+)?" + _DECOMMISSION_TARGET + r"\b[^.!?;]{0,100}\b" + _TECHNICAL_PERMISSION + r"\b|"
+    r"\b(?:согласовал[аи]?|разрешил[аи]?|одобрил[аи]?)\s+" + _DECOMMISSION_TARGET + r"\b", re.I)
+_DECOMMISSION_COMPLETED = re.compile(
+    r"\b(?:вывел[аои]?|вывели|вывед[её]н[аоы]?)\b[^.!?;]{0,65}\bиз\s+эксплуатации\b|"
+    r"\b(?:завершил[аи]?|заверш[её]н[аоы]?|начал[аи]?|начат[аоы]?)\s+"
+    r"(?:фактическ\w*\s+)?" + _DECOMMISSION_TARGET, re.I)
+
+
+def technical_decommission_permission(title):
+    head = normalize(title or "")
+    return bool(_DECOMMISSION_PERMISSION.search(head) and not _DECOMMISSION_COMPLETED.search(head))
+
+
+# Routine housing stock is outside the industrial/institutional launch
+# category. A documented public-interest outcome (e.g. restoring defrauded
+# buyers' rights) is distinct from an ordinary commercial commissioning.
+_HOUSING_OBJECT = re.compile(
+    r"\b(?:многоквартирн\w*\s+дом\w*|жил\w*\s+(?:дом\w*|комплекс\w*|"
+    r"квартал\w*|корпус\w*|здани\w*)|новостройк\w*)\b", re.I)
+_GENERIC_NEW_HOUSE = re.compile(r"\bнов\w*\s+дом\w*\b", re.I)
+_HOUSING_LOCATION_PREFIX = re.compile(
+    r"\b(?:в|при|у|около|возле|рядом\s+с|на\s+территории)\s+"
+    r"(?:(?:нов\w*|строящ\w*|соседн\w*|существующ\w*)\s+)?$", re.I)
+_HOUSING_PUBLIC_OUTCOME = re.compile(
+    r"\bвосстанов\w*\s+(?:нарушенн\w*\s+)?прав\w*\s+(?:\d[\d ]*\s+)?дольщик\w*\b|"
+    r"\b(?:обманут\w*\s+дольщик\w*|проблемн\w*\s+долгостро\w*)\b|"
+    r"\b(?:переселен\w*|расселен\w*|пересел\w*|рассел\w*)\b[^.!?;]{0,100}"
+    r"\bаварийн\w*\s+(?:жиль\w*|дом\w*)\b|"
+    r"\b(?:социальн\w*\s+жиль\w*|жиль\w*\s+для\s+(?:детей[- ]сирот|сирот))\b", re.I)
+
+
+def routine_residential_launch(title, summary=""):
+    head = normalize(title or "")
+    lead = normalize(summary or "")[:800]
+    # A facility IN a housing development is not the commissioning of
+    # housing itself (e.g. "В жилом комплексе открыли детский сад").
+    housing = any(not _HOUSING_LOCATION_PREFIX.search(head[:m.start()])
+                  for m in _HOUSING_OBJECT.finditer(head))
+    if not housing and _HOUSING_OBJECT.search(lead):
+        housing = any(not _HOUSING_LOCATION_PREFIX.search(head[:m.start()])
+                      for m in _GENERIC_NEW_HOUSE.finditer(head))
+    return bool(housing and not _HOUSING_PUBLIC_OUTCOME.search(head + " " + lead))
+
+
+# A customary collective awards ceremony for athletes/coaches is not a new
+# institution-level or executive award. Preserve explicitly identified state
+# distinctions (even if the recipient is an athlete), not mere sports medals.
+_SPORTS_GROUP_RECIPIENT = re.compile(
+    r"\b(?:спортсмен(?:ы|ов|ам|ами)|спортсменок|спортсменкам|"
+    r"тренер(?:ы|ов|ам|ами)|физкультурник(?:и|ов|ам|ами))\b", re.I)
+_GROUP_AWARD_ACTION = re.compile(
+    r"\b(?:наградил[аи]?|награжден[аы]?|награжд[её]н[аы]?|вручил[аи]?\s+"
+    r"(?:государственн\w*\s+|региональн\w*\s+|городск\w*\s+)?наград\w*|"
+    r"отметил[аи]?\s+наград\w*|получил[аи]?\s+(?:региональн\w*\s+|городск\w*\s+)?наград\w*|"
+    r"удостоен[аы]?\s+наград\w*)\b", re.I)
+_EXPLICIT_STATE_DISTINCTION = re.compile(
+    r"\bгосударственн\w*\s+наград\w*\b|"
+    r"\bорден\w*\s+(?:Поч[её]та|Мужества|Дружбы|«?За\s+заслуги\s+перед\s+Отечеством)|"
+    r"\bмедал\w*\s+ордена\b|\b(?:Герой|Героя)\s+(?:России|Российской\s+Федерации)\b|"
+    r"\bзаслуженн\w*\s+(?:работник\w*\s+физическ\w*\s+культур\w*|"
+    r"тренер\w*)\s+(?:России|Российской\s+Федерации|РФ)\b", re.I)
+
+
+def routine_sports_award_ceremony(title, summary=""):
+    head = normalize(title or "")
+    lead = normalize(summary or "")[:800]
+    return bool(_SPORTS_GROUP_RECIPIENT.search(head) and _GROUP_AWARD_ACTION.search(head)
+                and not _EXPLICIT_STATE_DISTINCTION.search(head + " " + lead))
+
+
+# A cost estimate or expert quote about a future launch is not evidence that
+# the project has actually been started. Keep concrete openings, including
+# those for which costs are also reported in a separate clause.
+_PROJECT_COST = r"(?:стоимост\w*|цен\w*|затрат\w*|расход\w*|бюджет\w*)"
+_PROJECT_LAUNCH_NOUN = r"(?:запуск\w*|пуск\w*|открыти\w*|ввод\w*)"
+_LAUNCH_COST_ESTIMATE = re.compile(
+    r"\b(?:назвал[аи]?|оценил[аи]?|рассчитал[аи]?|рассказал[аи]?\s+о|"
+    r"сообщил[аи]?\s+о|подсчитал[аи]?)\s+(?:примерн\w*\s+)?"
+    + _PROJECT_COST + r"\s+" + _PROJECT_LAUNCH_NOUN + r"\b|"
+    r"\bсколько\s+(?:стоит|будет\s+стоить|обойд[её]тся)\s+" + _PROJECT_LAUNCH_NOUN + r"\b|"
+    r"\b" + _PROJECT_COST + r"\s+" + _PROJECT_LAUNCH_NOUN +
+    r"\b[^.!?;]{0,100}\b(?:оценил\w*|оценен\w*|оцен[её]н\w*|составит|"
+    r"может\s+составить|назвал\w*|рассчитал\w*)\b|"
+    r"\b" + _PROJECT_LAUNCH_NOUN + r"\b[^.!?;]{0,100}\bоценил[аи]?\s+в\s+\d", re.I)
+
+
+def launch_cost_estimate_only(title):
+    head = normalize(title or "")
+    return bool(_LAUNCH_COST_ESTIMATE.search(head) and not (ACTUAL_LAUNCH_HEADLINE.search(head)
+                or PROJECT_REAL_START.search(head) or _BINDING_PROJECT_CONTRACT.search(head)))
+
+
+def milestone_scope_rejection(title, summary, kind):
+    """One scoped decision for collection/rebuild/audit and digest defense."""
+    if kind in ("status", "launch") and technical_decommission_permission(title):
+        return "technical_decommission_permission_not_realized_milestone"
+    if kind == "launch" and routine_residential_launch(title, summary):
+        return "routine_residential_commissioning_not_scope"
+    if kind in ("award", "title") and routine_sports_award_ceremony(title, summary):
+        return "routine_collective_sports_ceremony_not_scope"
+    if kind == "launch" and launch_cost_estimate_only(title):
+        return "launch_cost_estimate_not_completed_event"
+    return ""
+
+
 def event_relevance(title, summary, detection, source, organizations):
     """Квоты/штат: место работы в СЗФО; остальные события: прежний фильтр."""
     scope_reason = headline_scope_rejection(title, summary)
@@ -2818,6 +2930,9 @@ def event_relevance(title, summary, detection, source, organizations):
             return False, "regional_deputy_appointee_not_identified"
     if detection["type"] in ("appointment", "ownership") and historical_appointment_backstory(title, summary):
         return False, "historical_appointment_not_new_event"
+    milestone_reason = milestone_scope_rejection(title, summary, detection["type"])
+    if milestone_reason:
+        return False, milestone_reason
     if detection["type"] == "launch" and uncompleted_hospitality_launch(title, summary):
         return False, "hotel_project_not_opened"
     if detection["type"] == "launch" and routine_energy_equipment_start(title, summary):
@@ -6423,6 +6538,9 @@ def notify():
         if any(ev not in published for ev in new):
             print("::error::Telegram: дайджест не совпадает с опубликованным архивом; требуется обычный прогон.")
             return 1
+        if any(milestone_scope_rejection(ev.get("title", ""), ev.get("summary", ""), ev.get("type", "")) for ev in new):
+            print("::error::Telegram: дайджест содержит событие вне редакционного периметра.")
+            return 1
         if any(multi_story_roundup(ev.get("title", ""), ev.get("summary", "")) for ev in new):
             print("::error::Telegram: обзор нескольких событий не является отдельной новостью.")
             return 1
@@ -6651,10 +6769,28 @@ _GOV_NAME_RUN = re.compile(_GOV_NAME + r"(?:\s+" + _GOV_NAME + r"){0,2}")
 _GOV_PATRONYMIC = re.compile(r"(?:вич|вича|вичу|вичем|вне|вна|вны|вну|вной|нич|ична|ичны)$", re.I)
 
 
+# Administrative attribution is not part of the appointee's name:
+# "Указом Президента Семён Машкауцан назначен ...". Strip only a recognised
+# legal attribution, not arbitrary capitalised words or a former employer.
+_GOV_AUTHORITY_LEAD = re.compile(
+    r"^\s*(?:указом|по\s+указу|согласно\s+указу|в\s+соответствии\s+с\s+указом|"
+    r"распоряжением|решением)\s+"
+    r"(?:президента(?:\s+(?:России|РФ|Российской\s+Федерации))?|главы\s+государства)"
+    r"\s*[:,—–]?\s+", re.I)
+# Optional named issuer in the genitive, only if followed by a complete
+# two/three-word proper name. No extraction from an arbitrary word sequence.
+_GOV_NAMED_ISSUER = re.compile(
+    r"^(?:[А-ЯЁ][а-яё-]*(?:а|я|ы|ой|ей)\s+){2}(?=" + _GOV_NAME +
+    r"(?:\s+" + _GOV_NAME + r"){1,2}$)")
+
+
 def _gov_appointed_name(fragment, *, at_end=False):
     """Use just the appointee's grammatical slot, not generic event.person."""
     text = (fragment or "").strip(" \t\n«»\"„:—–,")
     if at_end:
+        attribution = _GOV_AUTHORITY_LEAD.match(text)
+        if attribution:
+            text = _GOV_NAMED_ISSUER.sub("", text[attribution.end():], count=1)
         m = re.search(r"(" + _GOV_NAME + r"(?:\s+" + _GOV_NAME + r"){0,2})$", text)
     else:
         m = _GOV_NAME_RUN.match(text)

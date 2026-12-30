@@ -2,65 +2,58 @@
  "date": "2026-12-30",
  "new": [
   {
-   "type": "appointment",
+   "type": "status",
    "level": "head",
-   "org_class": "gov",
-   "region": "Вологодская область",
-   "title": "В Вологде депутаты избрали нового главу города",
-   "summary": "Депутаты Вологодской городской думы избрали главой города Руслана Ваниева, который ранее временно занимал этот пост. Об этом «Ъ Северо-Запад» сообщили в городской администрации.",
-   "link": "https://www.kommersant.ru/doc/9227043",
+   "org_class": "business",
+   "region": "Санкт-Петербург",
+   "title": "Петербург вошёл в тройку лидеров по взносам в программу долгосрочных сбережений",
+   "summary": "Петербург занял третье место среди регионов России по объёму взносов в программу долгосрочных сбережений (ПДС) по итогам девяти месяцев 2026 года, подсчитали аналитики негосударственного пенсионного фонда (НПФ) \"Будущее\" на основе данных Банка России. За указанный период петербуржцы внесли в программу 22,6 млрд рублей собственных средств, что на 66% больше, чем годом ранее. Северная столица уступила только Москве (64 млрд рублей) и Московской области (33,5 млрд рублей). В пятёрку регионов-лидеров также вошли Краснодарский край (18,9 млрд рублей) и Татарстан (18,1 млрд рублей). В целом по России объём личных взносов участников ПДС за январь — сентябрь вырос на 81% год к году, до 565,5 млрд рублей. По данным Центробанка на 1 декабря, совокупный объём привлечённых в рамках программы средств…",
+   "link": "https://www.dp.ru/a/2026/12/30/peterburg-voshjol-v-trojku-liderov",
    "date": "2026-12-30",
-   "source": "Коммерсантъ Санкт-Петербург",
-   "source_id": "kommersant_spb",
-   "rank": 2,
-   "person": "Руслана Ваниева",
+   "source": "Деловой Петербург",
+   "source_id": "dp",
+   "rank": 3,
+   "person": "",
    "orgs": []
   },
   {
-   "type": "status",
+   "type": "launch",
    "level": "head",
-   "org_class": "company",
+   "org_class": "podved",
    "region": "Республика Карелия",
-   "title": "Инжиниринговый центр ПетрГУ выиграл федеральную субсидию",
-   "summary": "250 миллионов рублей получит инжиниринговый центр ПетрГУ на обновление лабораторной базы.",
-   "link": "https://stolicaonego.ru/news/inzhiniringovyj-tsentr-petrgu-vyigral-federalnuju-subsidiju/",
+   "title": "В Детской республиканской больнице Карелии ввели в эксплуатацию новое медицинское оборудование",
+   "summary": "Осенью 2026 года больница получила оборудование и мебель на сумму более 270 млн рублей.",
+   "link": "https://stolicaonego.ru/news/v-detskoj-respublikanskoj-bolnitse-karelii-vveli-v-ekspluatatsiju-novoe-meditsinskoe-oborudovanie/",
    "date": "2026-12-30",
    "source": "Столица на Onego",
    "source_id": "stolicaonego",
    "rank": 3,
    "person": "",
-   "orgs": [
-    "ПетрГУ"
-   ]
+   "orgs": []
   }
  ],
  "diagnostics": {
   "quality_policy": "2026-12-30-editorial-engine-v2.0.7",
-  "items_received": 3469,
-  "items_fresh": 3159,
-  "detected": 79,
-  "relevance_accepted": 56,
-  "relevance_rejected": 62,
+  "items_received": 3623,
+  "items_fresh": 3356,
+  "detected": 82,
+  "relevance_accepted": 58,
+  "relevance_rejected": 58,
   "region_rejected": 0,
-  "candidates": 56,
+  "candidates": 58,
   "rejection_reasons": {
-   "detention_footage_not_new_procedural_event": 1,
-   "seasonal_fireworks_not_significant_project": 15,
+   "seasonal_fireworks_not_significant_project": 13,
    "regional_head_presentation_not_new_decision": 9,
-   "missing_regional_event_anchor": 14,
+   "missing_regional_event_anchor": 13,
    "routine_collective_sports_ceremony_not_scope": 1,
-   "multi_story_roundup": 9,
-   "uncommitted_project_plan": 2,
+   "launch_regulation_not_commissioning": 1,
+   "multi_story_roundup": 8,
    "invalid_article_url": 3,
    "road_crossing_without_regional_scale": 1,
-   "foreign_event_geography_overrides_org_dictionary": 7
+   "foreign_event_geography_overrides_org_dictionary": 8,
+   "foreign_personnel_destination": 1
   },
   "rejected_examples": [
-   {
-    "reason": "detention_footage_not_new_procedural_event",
-    "title": "ФСБ показала видео задержания трех человек за поджоги локомотивов",
-    "source": "ТАСС"
-   },
    {
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "В Петрозаводске и двух населенных пунктах Карелии запретили запускать фейерверки",
@@ -82,23 +75,18 @@
     "source": "Ведомости"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Вологодской области запретили запускать салюты при угрозе атак",
-    "source": "АБН24"
-   },
-   {
     "reason": "routine_collective_sports_ceremony_not_scope",
     "title": "Александр Беглов вручил награды петербургским спортсменам и поблагодарил их за 6 тысяч медалей, добытых для города в 2026 году",
     "source": "Смольный (Telegram)"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Риге запретили запускать новогодние фейерверки по московскому времени",
+    "reason": "launch_regulation_not_commissioning",
+    "title": "В Хельсинки хотят запретить фейерверки после запусков петард по людям и машинам",
     "source": "Деловой Петербург"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Ленобласти определили 57 площадок для запуска новогодних фейерверков",
+    "title": "В Риге запретили запускать новогодние фейерверки по московскому времени",
     "source": "Деловой Петербург"
    },
    {
@@ -108,32 +96,42 @@
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В Приморском округе завершён ремонт участка автодороги Архангельск — Онега",
+    "title": "Картина недели Интеллектуальная собственность: от проверки до регистрации",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В аэропорту Архангельска самолёт выкатился за пределы взлетной полосы",
+    "title": "Картина недели В Красноборском округе дети и взрослые плетут маскировочные костюмы для бойцов СВО",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели Команда «Водник-2017» победила на турнире",
+    "title": "Картина недели В Вельске начал работу центр «Поморское долголетие».",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В Архангельске реализуется проект «Футбол без границ»",
+    "title": "Картина недели Дружба сильнее страха: на Камерной сцене Архдрамы прошла премьера спектакля «Волк и семеро козлят»",
     "source": "Регион 29"
    },
    {
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "В Вологодской области ограничили запуск салютов",
     "source": "newsvo.ru"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Вологодской области ввели ограничения на запуск салютов и фейерверков",
+    "source": "Красный Север"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Вологодской области ввели ограничения на запуск фейерверков",
+    "source": "cherinfo.ru"
    }
   ],
-  "not_detected": 3044,
-  "duplicates": 54,
+  "not_detected": 3243,
+  "duplicates": 56,
   "new_events": 2,
   "sources": [
    {
@@ -153,13 +151,13 @@
    },
    {
     "id": "tass",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "ria",
-    "status": "rss 87",
-    "items": 87
+    "status": "rss 97",
+    "items": 97
    },
    {
     "id": "interfax",
@@ -168,8 +166,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 121",
-    "items": 121
+    "status": "rss 159",
+    "items": 159
    },
    {
     "id": "vedomosti",
@@ -183,8 +181,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "genproc_tg",
@@ -228,13 +226,13 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 81",
-    "items": 81
+    "status": "html 82",
+    "items": 82
    },
    {
     "id": "lo_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lo_zaks",
@@ -243,8 +241,8 @@
    },
    {
     "id": "47news",
-    "status": "html 113",
-    "items": 113
+    "status": "html 115",
+    "items": 115
    },
    {
     "id": "online47",
@@ -258,23 +256,23 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 6",
-    "items": 6
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "29ru",
-    "status": "rss 96",
-    "items": 96
+    "status": "rss 99",
+    "items": 99
    },
    {
     "id": "region29",
-    "status": "html 92",
-    "items": 92
+    "status": "html 95",
+    "items": 95
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -283,13 +281,13 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 2",
+    "items": 2
    },
    {
     "id": "newsvo",
-    "status": "rss 57",
-    "items": 57
+    "status": "rss 56",
+    "items": 56
    },
    {
     "id": "krassever",
@@ -343,13 +341,13 @@
    },
    {
     "id": "tv21_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "genproc_51",
-    "status": "error: ReadTimeout",
-    "items": 0
+    "status": "html 49",
+    "items": 49
    },
    {
     "id": "kar_tg",
@@ -358,8 +356,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 24",
-    "items": 24
+    "status": "html 44",
+    "items": 44
    },
    {
     "id": "genproc_10",
@@ -368,8 +366,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 28",
-    "items": 28
+    "status": "rss 71",
+    "items": 71
    },
    {
     "id": "informpskov",
@@ -378,8 +376,8 @@
    },
    {
     "id": "pskovkp_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 7",
+    "items": 7
    },
    {
     "id": "genproc_60",
@@ -413,8 +411,8 @@
    },
    {
     "id": "nov_official_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "53news",
@@ -433,23 +431,23 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "bport_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 15",
+    "items": 15
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 17",
+    "items": 17
    },
    {
     "id": "first_arctic_tg",
-    "status": "telegram 14",
-    "items": 14
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "dp_tg",
@@ -458,8 +456,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
@@ -473,8 +471,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "komiinform_tg",
@@ -508,28 +506,28 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 55",
+    "items": 55
    },
    {
     "id": "gnews_lo",
-    "status": "rss 37",
-    "items": 37
+    "status": "rss 42",
+    "items": 42
    },
    {
     "id": "gnews_arh",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "gnews_vol",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "gnews_klg",
-    "status": "rss 64",
-    "items": 64
+    "status": "rss 62",
+    "items": 62
    },
    {
     "id": "gnews_mur",
@@ -538,13 +536,13 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 29",
-    "items": 29
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "gnews_psk",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
@@ -553,8 +551,8 @@
    },
    {
     "id": "gnews_nov",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 35",
+    "items": 35
    },
    {
     "id": "rosbalt",
@@ -570,17 +568,12 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 2,
+ "sources_failed": 1,
  "failed": [
   {
    "id": "rosguard",
    "name": "Росгвардия",
    "status": "error: SSLError"
-  },
-  {
-   "id": "genproc_51",
-   "name": "Прокуратура Мурманской области",
-   "status": "error: ReadTimeout"
   }
  ]
 }

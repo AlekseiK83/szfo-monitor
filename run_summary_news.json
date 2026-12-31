@@ -1,73 +1,32 @@
 {
- "date": "2026-12-31",
- "new": [
-  {
-   "type": "status",
-   "level": "head",
-   "org_class": "podved",
-   "region": "Архангельская область",
-   "title": "«Я волшебная на всю голову»: жительница Северодвинска в третий раз стала лучшей Снегурочкой России",
-   "summary": "Дарья Анохина (Басова) играет в театре, растит двоих детей и даже в обычной жизни не расстается с новогодним настроением",
-   "link": "https://29.ru/text/world/2026/12/31/76863054/",
-   "date": "2026-12-31",
-   "source": "29.ru",
-   "source_id": "29ru",
-   "rank": 3,
-   "person": "Дарья Анохина",
-   "orgs": []
-  },
-  {
-   "type": "appointment",
-   "level": "head",
-   "org_class": "gov",
-   "region": "Мурманская область",
-   "title": "Новый глава Мурманской области поздравил северян с наступающим [видео]",
-   "summary": "Временно исполняющий обязанности губернатора Мурманской области Семён Машкауцан поздравил к жителей региона с наступающим Новым годом. Глава региона отметил, что первые дни в новой для него...",
-   "link": "https://severpost.ru/read/218089",
-   "date": "2026-12-31",
-   "source": "СеверПост",
-   "source_id": "severpost",
-   "rank": 3,
-   "person": "",
-   "orgs": []
-  }
- ],
+ "date": "2027-01-01",
+ "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-30-editorial-engine-v2.0.7",
-  "items_received": 2994,
-  "items_fresh": 2676,
-  "detected": 40,
-  "relevance_accepted": 23,
-  "relevance_rejected": 53,
+  "items_received": 2946,
+  "items_fresh": 2587,
+  "detected": 36,
+  "relevance_accepted": 22,
+  "relevance_rejected": 45,
   "region_rejected": 0,
-  "candidates": 23,
+  "candidates": 22,
   "rejection_reasons": {
-   "missing_regional_event_anchor": 7,
-   "seasonal_fireworks_not_significant_project": 13,
+   "foreign_personnel_destination": 4,
+   "missing_regional_event_anchor": 4,
+   "seasonal_fireworks_not_significant_project": 11,
    "routine_collective_sports_ceremony_not_scope": 1,
-   "foreign_event_geography_overrides_org_dictionary": 5,
+   "foreign_event_geography_overrides_org_dictionary": 4,
    "technical_decommission_permission_not_realized_milestone": 1,
    "launch_regulation_not_commissioning": 1,
-   "multi_story_roundup": 9,
-   "regional_head_presentation_not_new_decision": 10,
-   "invalid_article_url": 3,
-   "foreign_personnel_destination": 3
+   "multi_story_roundup": 7,
+   "regional_head_presentation_not_new_decision": 9,
+   "invalid_article_url": 3
   },
   "rejected_examples": [
    {
-    "reason": "missing_regional_event_anchor",
-    "title": "Яну Черникову назначили статс-секретарем - заместителем министра спорта РФ",
-    "source": "ТАСС"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Петрозаводске и двух населенных пунктах Карелии запретили запускать фейерверки",
-    "source": "Коммерсантъ Санкт-Петербург"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "В Ленобласти запускать фейерверки разрешили на 57 площадках",
-    "source": "Коммерсантъ Санкт-Петербург"
+    "reason": "foreign_personnel_destination",
+    "title": "Тимур Ревенко назначен председателем Верховного суда Дагестана",
+    "source": "Интерфакс"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -128,20 +87,30 @@
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "В Вологодской области ввели ограничения на запуск салютов и фейерверков",
     "source": "Красный Север"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Вологодской области ввели ограничения на запуск фейерверков",
+    "source": "cherinfo.ru"
+   },
+   {
+    "reason": "multi_story_roundup",
+    "title": "Калининграда: презентация «Грольмана», бензин и планы на Новый год",
+    "source": "Новый Калининград"
    }
   ],
-  "not_detected": 2603,
-  "duplicates": 21,
+  "not_detected": 2523,
+  "duplicates": 22,
   "date_audit": {
    "version": "2026-12-30-date-audit-v2.1-shadow",
    "mode": "shadow",
-   "observed_on": "2026-12-31",
-   "items": 2994,
+   "observed_on": "2027-01-01",
+   "items": 2946,
    "states": {
-    "confirmed": 1728,
-    "inferred": 925,
+    "confirmed": 1613,
+    "inferred": 977,
     "conflict": 1,
-    "missing": 335,
+    "missing": 350,
     "future": 5
    },
    "sources": {
@@ -202,10 +171,10 @@
      "listing_parse_errors": 0
     },
     "ria": {
-     "status": "rss 95",
-     "items": 95,
+     "status": "rss 100",
+     "items": 100,
      "states": {
-      "confirmed": 95
+      "confirmed": 100
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -230,10 +199,10 @@
      "listing_parse_errors": 0
     },
     "kommersant_spb": {
-     "status": "rss 129",
-     "items": 129,
+     "status": "rss 69",
+     "items": 69,
      "states": {
-      "confirmed": 129
+      "confirmed": 69
      },
      "candidate_states": {
       "confirmed": 1
@@ -274,10 +243,10 @@
      "listing_parse_errors": 0
     },
     "sledcom_tg": {
-     "status": "telegram 18",
-     "items": 18,
+     "status": "telegram 16",
+     "items": 16,
      "states": {
-      "confirmed": 18
+      "confirmed": 16
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -372,15 +341,15 @@
      "listing_parse_errors": 0
     },
     "spbdnevnik": {
-     "status": "html 73",
-     "items": 73,
+     "status": "html 75",
+     "items": 75,
      "states": {
-      "inferred": 65,
+      "inferred": 67,
       "conflict": 1,
       "missing": 7
      },
      "candidate_states": {},
-     "date_disagreements": 38,
+     "date_disagreements": 65,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -400,14 +369,14 @@
      "listing_parse_errors": 0
     },
     "lo_gov": {
-     "status": "html 82",
-     "items": 82,
+     "status": "html 79",
+     "items": 79,
      "states": {
-      "missing": 72,
+      "missing": 69,
       "inferred": 10
      },
      "candidate_states": {},
-     "date_disagreements": 7,
+     "date_disagreements": 10,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -444,14 +413,14 @@
      "listing_parse_errors": 0
     },
     "47news": {
-     "status": "html 116",
-     "items": 116,
+     "status": "html 117",
+     "items": 117,
      "states": {
-      "missing": 38,
-      "inferred": 78
+      "inferred": 106,
+      "missing": 11
      },
      "candidate_states": {},
-     "date_disagreements": 78,
+     "date_disagreements": 106,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -467,7 +436,7 @@
       "missing": 1
      },
      "candidate_states": {},
-     "date_disagreements": 18,
+     "date_disagreements": 27,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -487,10 +456,10 @@
      "listing_parse_errors": 0
     },
     "arh_gub_tg": {
-     "status": "telegram 8",
-     "items": 8,
+     "status": "telegram 9",
+     "items": 9,
      "states": {
-      "confirmed": 8
+      "confirmed": 9
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -524,7 +493,7 @@
       "inferred": 88
      },
      "candidate_states": {},
-     "date_disagreements": 78,
+     "date_disagreements": 88,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -535,11 +504,11 @@
      "status": "html 24",
      "items": 24,
      "states": {
-      "inferred": 22,
-      "missing": 2
+      "missing": 2,
+      "inferred": 22
      },
      "candidate_states": {},
-     "date_disagreements": 19,
+     "date_disagreements": 22,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -630,14 +599,14 @@
      "listing_parse_errors": 0
     },
     "klops": {
-     "status": "html 26",
-     "items": 26,
+     "status": "html 31",
+     "items": 31,
      "states": {
-      "missing": 4,
-      "inferred": 22
+      "missing": 5,
+      "inferred": 26
      },
      "candidate_states": {},
-     "date_disagreements": 4,
+     "date_disagreements": 26,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -645,10 +614,10 @@
      "listing_parse_errors": 0
     },
     "newkaliningrad": {
-     "status": "rss 82",
-     "items": 82,
+     "status": "rss 78",
+     "items": 78,
      "states": {
-      "confirmed": 82
+      "confirmed": 78
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -679,7 +648,7 @@
       "future": 5
      },
      "candidate_states": {},
-     "date_disagreements": 15,
+     "date_disagreements": 16,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -772,11 +741,9 @@
      "listing_parse_errors": 0
     },
     "stolicaonego": {
-     "status": "html 16",
-     "items": 16,
-     "states": {
-      "missing": 16
-     },
+     "status": "error: на странице нет заголовков",
+     "items": 0,
+     "states": {},
      "candidate_states": {},
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -798,13 +765,14 @@
      "listing_parse_errors": 0
     },
     "pln": {
-     "status": "rss 45",
-     "items": 45,
+     "status": "html 92",
+     "items": 92,
      "states": {
-      "confirmed": 45
+      "missing": 60,
+      "inferred": 32
      },
      "candidate_states": {},
-     "date_disagreements": 0,
+     "date_disagreements": 32,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -913,7 +881,7 @@
       "inferred": 8
      },
      "candidate_states": {},
-     "date_disagreements": 7,
+     "date_disagreements": 8,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -942,7 +910,7 @@
       "missing": 1
      },
      "candidate_states": {},
-     "date_disagreements": 29,
+     "date_disagreements": 39,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -978,10 +946,10 @@
      "listing_parse_errors": 0
     },
     "fontanka_tg": {
-     "status": "telegram 19",
-     "items": 19,
+     "status": "telegram 4",
+     "items": 4,
      "states": {
-      "confirmed": 19
+      "confirmed": 4
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1006,10 +974,10 @@
      "listing_parse_errors": 0
     },
     "rusever_tg": {
-     "status": "telegram 9",
-     "items": 9,
+     "status": "telegram 11",
+     "items": 11,
      "states": {
-      "confirmed": 9
+      "confirmed": 11
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1048,10 +1016,10 @@
      "listing_parse_errors": 0
     },
     "online47_tg": {
-     "status": "telegram 7",
-     "items": 7,
+     "status": "telegram 10",
+     "items": 10,
      "states": {
-      "confirmed": 7
+      "confirmed": 10
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1190,10 +1158,10 @@
      "listing_parse_errors": 0
     },
     "gnews_spb": {
-     "status": "rss 61",
-     "items": 61,
+     "status": "rss 60",
+     "items": 60,
      "states": {
-      "inferred": 61
+      "inferred": 60
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1204,10 +1172,10 @@
      "listing_parse_errors": 0
     },
     "gnews_lo": {
-     "status": "rss 38",
-     "items": 38,
+     "status": "rss 34",
+     "items": 34,
      "states": {
-      "inferred": 38
+      "inferred": 34
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1218,10 +1186,10 @@
      "listing_parse_errors": 0
     },
     "gnews_arh": {
-     "status": "rss 26",
-     "items": 26,
+     "status": "rss 25",
+     "items": 25,
      "states": {
-      "inferred": 26
+      "inferred": 25
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1232,10 +1200,10 @@
      "listing_parse_errors": 0
     },
     "gnews_vol": {
-     "status": "rss 36",
-     "items": 36,
+     "status": "rss 39",
+     "items": 39,
      "states": {
-      "inferred": 36
+      "inferred": 39
      },
      "candidate_states": {
       "inferred": 5
@@ -1270,7 +1238,7 @@
       "inferred": 100
      },
      "candidate_states": {
-      "inferred": 6
+      "inferred": 4
      },
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -1280,10 +1248,10 @@
      "listing_parse_errors": 0
     },
     "gnews_kar": {
-     "status": "rss 23",
-     "items": 23,
+     "status": "rss 22",
+     "items": 22,
      "states": {
-      "inferred": 23
+      "inferred": 22
      },
      "candidate_states": {
       "inferred": 2
@@ -1310,10 +1278,10 @@
      "listing_parse_errors": 0
     },
     "gnews_komi": {
-     "status": "rss 33",
-     "items": 33,
+     "status": "rss 30",
+     "items": 30,
      "states": {
-      "inferred": 33
+      "inferred": 30
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1324,13 +1292,13 @@
      "listing_parse_errors": 0
     },
     "gnews_nov": {
-     "status": "rss 31",
-     "items": 31,
+     "status": "rss 24",
+     "items": 24,
      "states": {
-      "inferred": 31
+      "inferred": 24
      },
      "candidate_states": {
-      "inferred": 1
+      "inferred": 2
      },
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -1380,7 +1348,7 @@
      "new_for_notification": false,
      "state": "inferred",
      "publication_date": "2026-12-30",
-     "production_date": "2026-12-31",
+     "production_date": "2027-01-01",
      "production_origin": "collection_day_fallback",
      "origins": [
       {
@@ -1565,25 +1533,6 @@
     },
     {
      "source": "gnews_mur",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPR2tMOHN4cjBFUV9RSjhTbm93ZUszVWZCSDc2Y2dVYmlkZG1UWEFQWE41Tlo0V1hOLXc3VzFtV254WmEyeWl6WlRtRWFsUGZ2OHpEQ0NwR3NZd0lNR2V3T2FmdXB6M3c0b2FxR1UycFBZejlrei1JT3dSbWI2MUNZeVRiZ2JCcVA0anhtaVgwLXdGbUhybUNESmFDc21KYnZ1WWFZN2JTcWdqVTZJV3BIRU80UjNZMjhoeUE",
-     "title": "Семён Машкауцан назначен врио губернатора Мурманской области",
-     "editorial_status": "duplicate",
-     "new_for_notification": false,
-     "state": "inferred",
-     "publication_date": "2026-12-27",
-     "production_date": "2026-12-27",
-     "production_origin": "source_date",
-     "origins": [
-      {
-       "origin": "aggregator_feed_date",
-       "date": "2026-12-27",
-       "grade": "inferred"
-      }
-     ],
-     "detail": "not_needed"
-    },
-    {
-     "source": "gnews_mur",
      "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTFAwZzFlenlVaG4zRWxfRlAzMFB6QVVrQTNHQ2l5V2EyVWN3UUhnWmlna2dlMHZ3VXl2bGMxcjdB",
      "title": "Семён Машкауцан возглавил Мурманскую область: полпред Руденя поставил новые задачи",
      "editorial_status": "duplicate",
@@ -1615,25 +1564,6 @@
       {
        "origin": "aggregator_feed_date",
        "date": "2026-12-28",
-       "grade": "inferred"
-      }
-     ],
-     "detail": "not_needed"
-    },
-    {
-     "source": "gnews_mur",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNM3J5QktLeWZFUHROcWRIYkZQaEZ0bkREcFR1X3pHQlJMejZCWFp0UUNwYUVPdVc3dUFXcm1UOGQzZHpTNzZzVXRXRTdhM1ZtTERteGZ0Y1RkbkEtM1pIRlgxYk1fcnVLeF9pYmJZVzk5LVhGX2s5SHJ5UXltU25qclExVkxpNTRNTlg1OEZzUHlJRlVoUWpKZ0dxaWc0aDhFRkJlWmpUTlFpbG5tUVgtUUllU2Q4OHFfUklnNTZNTE9UdlE",
-     "title": "А вышел из Херсона // Врио губернатора Мурманской области назначен Семен Машкауцан",
-     "editorial_status": "duplicate",
-     "new_for_notification": false,
-     "state": "inferred",
-     "publication_date": "2026-12-27",
-     "production_date": "2026-12-27",
-     "production_origin": "source_date",
-     "origins": [
-      {
-       "origin": "aggregator_feed_date",
-       "date": "2026-12-27",
        "grade": "inferred"
       }
      ],
@@ -1679,6 +1609,25 @@
     },
     {
      "source": "gnews_nov",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40aGFNRFl2MGZMYmo2RjhXTUo1bmprSjFva0dIVVp6NDZKZVF2bi1pNVdhU0UycnVoRzRWd1Q1S0xxUlM3T2xDX09oZnotQTF1dmRHb193",
+     "title": "Общественную палату Новгородской области вновь возглавила Ольга Виниченко",
+     "editorial_status": "duplicate",
+     "new_for_notification": false,
+     "state": "inferred",
+     "publication_date": "2026-12-29",
+     "production_date": "2026-12-29",
+     "production_origin": "source_date",
+     "origins": [
+      {
+       "origin": "aggregator_feed_date",
+       "date": "2026-12-29",
+       "grade": "inferred"
+      }
+     ],
+     "detail": "not_needed"
+    },
+    {
+     "source": "gnews_nov",
      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYzRhRm8zQ0RmNTJqS3p1MHZZd24xSXJZUTZhX3QwTDBNY2I2Y3FjUDR4azZWOHlZMl9acFltaGQ4dDNodHlhVzBtdk14YXhoS3RkYV9pTHBnczhzczYxZ2lxZEV3QldnX3QxT3JGMkcyLUdSRmRjUmNGUUpRY0kzOG8yNGprZkhPRzlPaTduUlZNRXdYSXc",
      "title": "И.о. главы Минприроды Карелии утвержден в должности министра",
      "editorial_status": "duplicate",
@@ -1697,7 +1646,7 @@
      "detail": "not_needed"
     }
    ],
-   "date_disagreements": 363,
+   "date_disagreements": 509,
    "unknown_date_new": 0,
    "unconfirmed_new": 0,
    "listing_parse_errors": 0,
@@ -1706,7 +1655,7 @@
    "errors": [],
    "status": "ok"
   },
-  "new_events": 2,
+  "new_events": 0,
   "sources": [
    {
     "id": "kremlin",
@@ -1730,8 +1679,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 100",
+    "items": 100
    },
    {
     "id": "interfax",
@@ -1740,8 +1689,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 129",
-    "items": 129
+    "status": "rss 69",
+    "items": 69
    },
    {
     "id": "vedomosti",
@@ -1755,8 +1704,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "genproc_tg",
@@ -1790,8 +1739,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 73",
-    "items": 73
+    "status": "html 75",
+    "items": 75
    },
    {
     "id": "genproc_78",
@@ -1800,8 +1749,8 @@
    },
    {
     "id": "lo_gov",
-    "status": "html 82",
-    "items": 82
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "lo_tg",
@@ -1815,8 +1764,8 @@
    },
    {
     "id": "47news",
-    "status": "html 116",
-    "items": 116
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
@@ -1830,8 +1779,8 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "29ru",
@@ -1880,13 +1829,13 @@
    },
    {
     "id": "klops",
-    "status": "html 26",
-    "items": 26
+    "status": "html 31",
+    "items": 31
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 82",
-    "items": 82
+    "status": "rss 78",
+    "items": 78
    },
    {
     "id": "genproc_39",
@@ -1930,8 +1879,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 16",
-    "items": 16
+    "status": "error: на странице нет заголовков",
+    "items": 0
    },
    {
     "id": "genproc_10",
@@ -1940,8 +1889,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 45",
-    "items": 45
+    "status": "html 92",
+    "items": 92
    },
    {
     "id": "informpskov",
@@ -2005,8 +1954,8 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 19",
-    "items": 19
+    "status": "telegram 4",
+    "items": 4
    },
    {
     "id": "bport_tg",
@@ -2015,8 +1964,8 @@
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 9",
-    "items": 9
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "first_arctic_tg",
@@ -2030,8 +1979,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "lentv24_tg",
@@ -2080,23 +2029,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 61",
-    "items": 61
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_lo",
-    "status": "rss 38",
-    "items": 38
+    "status": "rss 34",
+    "items": 34
    },
    {
     "id": "gnews_arh",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 25",
+    "items": 25
    },
    {
     "id": "gnews_vol",
-    "status": "rss 36",
-    "items": 36
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "gnews_klg",
@@ -2110,8 +2059,8 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 23",
-    "items": 23
+    "status": "rss 22",
+    "items": 22
    },
    {
     "id": "gnews_psk",
@@ -2120,13 +2069,13 @@
    },
    {
     "id": "gnews_komi",
-    "status": "rss 33",
-    "items": 33
+    "status": "rss 30",
+    "items": 30
    },
    {
     "id": "gnews_nov",
-    "status": "rss 31",
-    "items": 31
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "rosbalt",
@@ -2142,7 +2091,7 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 11,
+ "sources_failed": 12,
  "failed": [
   {
    "id": "rosguard",
@@ -2178,6 +2127,11 @@
    "id": "genproc_51",
    "name": "Прокуратура Мурманской области",
    "status": "error: ConnectTimeout"
+  },
+  {
+   "id": "stolicaonego",
+   "name": "Столица на Onego",
+   "status": "error: на странице нет заголовков"
   },
   {
    "id": "genproc_10",

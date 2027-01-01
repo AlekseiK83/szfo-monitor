@@ -1925,7 +1925,16 @@
         "awardees": 0,
         "szfo": 0
       }
+    },
+    {
+      "date": "2027-01-01",
+      "stats": {
+        "documents": 8,
+        "awarding": 2,
+        "awardees": 273,
+        "szfo": 21
+      }
     }
   ],
-  "updated_at": "2026-12-31 21:12:33"
+  "updated_at": "2027-01-01 21:13:46"
 }

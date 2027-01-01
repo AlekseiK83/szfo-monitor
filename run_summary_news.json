@@ -3,30 +3,30 @@
  "new": [],
  "diagnostics": {
   "quality_policy": "2026-12-30-editorial-engine-v2.0.7",
-  "items_received": 2946,
-  "items_fresh": 2587,
-  "detected": 36,
-  "relevance_accepted": 22,
-  "relevance_rejected": 45,
+  "items_received": 2844,
+  "items_fresh": 2493,
+  "detected": 32,
+  "relevance_accepted": 20,
+  "relevance_rejected": 42,
   "region_rejected": 0,
-  "candidates": 22,
+  "candidates": 20,
   "rejection_reasons": {
-   "foreign_personnel_destination": 4,
-   "missing_regional_event_anchor": 4,
-   "seasonal_fireworks_not_significant_project": 11,
+   "seasonal_fireworks_not_significant_project": 10,
+   "missing_regional_event_anchor": 3,
    "routine_collective_sports_ceremony_not_scope": 1,
    "foreign_event_geography_overrides_org_dictionary": 4,
    "technical_decommission_permission_not_realized_milestone": 1,
    "launch_regulation_not_commissioning": 1,
    "multi_story_roundup": 7,
    "regional_head_presentation_not_new_decision": 9,
-   "invalid_article_url": 3
+   "invalid_article_url": 3,
+   "foreign_personnel_destination": 3
   },
   "rejected_examples": [
    {
-    "reason": "foreign_personnel_destination",
-    "title": "Тимур Ревенко назначен председателем Верховного суда Дагестана",
-    "source": "Интерфакс"
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "В Нидерландах в новогоднюю ночь массово запускают пиротехнику вопреки запрету",
+    "source": "ТАСС"
    },
    {
     "reason": "missing_regional_event_anchor",
@@ -59,23 +59,18 @@
     "source": "Деловой Петербург"
    },
    {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Встретить праздник с огоньком. Где в Ленобласти и Петербурге запускать фейерверки - список мест",
-    "source": "47news"
-   },
-   {
     "reason": "multi_story_roundup",
-    "title": "Картина недели Девять проектов Шенкурского округа получили поддержку по программе регрантинга",
+    "title": "Картина недели Магистранты САФУ представили проекты по развитию экспорта и международного сотрудничества",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели Архангельская область приняла участие во всероссийском конкурсе на лучшее творческое оформление благоустроенных пространств",
+    "title": "Картина недели Интеллектуальная собственность: от проверки до регистрации",
     "source": "Регион 29"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели В Поморье продолжат развивать профильные смены в детских лагерях",
+    "title": "Картина недели В Красноборском округе дети и взрослые плетут маскировочные костюмы для бойцов СВО",
     "source": "Регион 29"
    },
    {
@@ -97,20 +92,25 @@
     "reason": "multi_story_roundup",
     "title": "Калининграда: презентация «Грольмана», бензин и планы на Новый год",
     "source": "Новый Калининград"
+   },
+   {
+    "reason": "seasonal_fireworks_not_significant_project",
+    "title": "Мурманские спасатели напомнили, как безопасно запускать фейерверки в Новый год",
+    "source": "Б-порт"
    }
   ],
-  "not_detected": 2523,
-  "duplicates": 22,
+  "not_detected": 2434,
+  "duplicates": 20,
   "date_audit": {
    "version": "2026-12-30-date-audit-v2.1-shadow",
    "mode": "shadow",
    "observed_on": "2027-01-01",
-   "items": 2946,
+   "items": 2844,
    "states": {
-    "confirmed": 1613,
-    "inferred": 977,
+    "confirmed": 1609,
+    "inferred": 935,
     "conflict": 1,
-    "missing": 350,
+    "missing": 294,
     "future": 5
    },
    "sources": {
@@ -171,10 +171,10 @@
      "listing_parse_errors": 0
     },
     "ria": {
-     "status": "rss 100",
-     "items": 100,
+     "status": "rss 95",
+     "items": 95,
      "states": {
-      "confirmed": 100
+      "confirmed": 95
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -199,10 +199,10 @@
      "listing_parse_errors": 0
     },
     "kommersant_spb": {
-     "status": "rss 69",
-     "items": 69,
+     "status": "rss 71",
+     "items": 71,
      "states": {
-      "confirmed": 69
+      "confirmed": 71
      },
      "candidate_states": {
       "confirmed": 1
@@ -341,15 +341,15 @@
      "listing_parse_errors": 0
     },
     "spbdnevnik": {
-     "status": "html 75",
-     "items": 75,
+     "status": "html 76",
+     "items": 76,
      "states": {
-      "inferred": 67,
+      "inferred": 68,
       "conflict": 1,
       "missing": 7
      },
      "candidate_states": {},
-     "date_disagreements": 65,
+     "date_disagreements": 54,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -416,11 +416,11 @@
      "status": "html 117",
      "items": 117,
      "states": {
-      "inferred": 106,
-      "missing": 11
+      "missing": 14,
+      "inferred": 103
      },
      "candidate_states": {},
-     "date_disagreements": 106,
+     "date_disagreements": 103,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -486,14 +486,14 @@
      "listing_parse_errors": 0
     },
     "region29": {
-     "status": "html 90",
-     "items": 90,
+     "status": "html 89",
+     "items": 89,
      "states": {
       "missing": 2,
-      "inferred": 88
+      "inferred": 87
      },
      "candidate_states": {},
-     "date_disagreements": 88,
+     "date_disagreements": 85,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -542,10 +542,10 @@
      "listing_parse_errors": 0
     },
     "newsvo": {
-     "status": "rss 51",
-     "items": 51,
+     "status": "rss 50",
+     "items": 50,
      "states": {
-      "confirmed": 51
+      "confirmed": 50
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -606,7 +606,7 @@
       "inferred": 26
      },
      "candidate_states": {},
-     "date_disagreements": 26,
+     "date_disagreements": 22,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -614,10 +614,10 @@
      "listing_parse_errors": 0
     },
     "newkaliningrad": {
-     "status": "rss 78",
-     "items": 78,
+     "status": "rss 72",
+     "items": 72,
      "states": {
-      "confirmed": 78
+      "confirmed": 72
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -741,9 +741,11 @@
      "listing_parse_errors": 0
     },
     "stolicaonego": {
-     "status": "error: на странице нет заголовков",
-     "items": 0,
-     "states": {},
+     "status": "html 1",
+     "items": 1,
+     "states": {
+      "missing": 1
+     },
      "candidate_states": {},
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -765,14 +767,13 @@
      "listing_parse_errors": 0
     },
     "pln": {
-     "status": "html 92",
-     "items": 92,
+     "status": "rss 3",
+     "items": 3,
      "states": {
-      "missing": 60,
-      "inferred": 32
+      "confirmed": 3
      },
      "candidate_states": {},
-     "date_disagreements": 32,
+     "date_disagreements": 0,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -910,7 +911,7 @@
       "missing": 1
      },
      "candidate_states": {},
-     "date_disagreements": 39,
+     "date_disagreements": 38,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -960,10 +961,10 @@
      "listing_parse_errors": 0
     },
     "bport_tg": {
-     "status": "telegram 16",
-     "items": 16,
+     "status": "telegram 18",
+     "items": 18,
      "states": {
-      "confirmed": 16
+      "confirmed": 18
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1016,10 +1017,10 @@
      "listing_parse_errors": 0
     },
     "online47_tg": {
-     "status": "telegram 10",
-     "items": 10,
+     "status": "telegram 11",
+     "items": 11,
      "states": {
-      "confirmed": 10
+      "confirmed": 11
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1058,10 +1059,10 @@
      "listing_parse_errors": 0
     },
     "informpskov_tg": {
-     "status": "telegram 10",
-     "items": 10,
+     "status": "telegram 11",
+     "items": 11,
      "states": {
-      "confirmed": 10
+      "confirmed": 11
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1102,10 +1103,10 @@
      "listing_parse_errors": 0
     },
     "vol_gov2_tg": {
-     "status": "telegram 13",
-     "items": 13,
+     "status": "telegram 12",
+     "items": 12,
      "states": {
-      "confirmed": 13
+      "confirmed": 12
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1158,10 +1159,10 @@
      "listing_parse_errors": 0
     },
     "gnews_spb": {
-     "status": "rss 60",
-     "items": 60,
+     "status": "rss 61",
+     "items": 61,
      "states": {
-      "inferred": 60
+      "inferred": 61
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1186,10 +1187,10 @@
      "listing_parse_errors": 0
     },
     "gnews_arh": {
-     "status": "rss 25",
-     "items": 25,
+     "status": "rss 23",
+     "items": 23,
      "states": {
-      "inferred": 25
+      "inferred": 23
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1200,13 +1201,13 @@
      "listing_parse_errors": 0
     },
     "gnews_vol": {
-     "status": "rss 39",
-     "items": 39,
+     "status": "rss 38",
+     "items": 38,
      "states": {
-      "inferred": 39
+      "inferred": 38
      },
      "candidate_states": {
-      "inferred": 5
+      "inferred": 4
      },
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -1216,10 +1217,10 @@
      "listing_parse_errors": 0
     },
     "gnews_klg": {
-     "status": "rss 59",
-     "items": 59,
+     "status": "rss 57",
+     "items": 57,
      "states": {
-      "inferred": 59
+      "inferred": 57
      },
      "candidate_states": {
       "inferred": 2
@@ -1248,13 +1249,13 @@
      "listing_parse_errors": 0
     },
     "gnews_kar": {
-     "status": "rss 22",
-     "items": 22,
+     "status": "rss 21",
+     "items": 21,
      "states": {
-      "inferred": 22
+      "inferred": 21
      },
      "candidate_states": {
-      "inferred": 2
+      "inferred": 1
      },
      "date_disagreements": 0,
      "unknown_date_new": 0,
@@ -1264,10 +1265,10 @@
      "listing_parse_errors": 0
     },
     "gnews_psk": {
-     "status": "rss 49",
-     "items": 49,
+     "status": "rss 50",
+     "items": 50,
      "states": {
-      "inferred": 49
+      "inferred": 50
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1278,10 +1279,10 @@
      "listing_parse_errors": 0
     },
     "gnews_komi": {
-     "status": "rss 30",
-     "items": 30,
+     "status": "rss 28",
+     "items": 28,
      "states": {
-      "inferred": 30
+      "inferred": 28
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1292,10 +1293,10 @@
      "listing_parse_errors": 0
     },
     "gnews_nov": {
-     "status": "rss 24",
-     "items": 24,
+     "status": "rss 23",
+     "items": 23,
      "states": {
-      "inferred": 24
+      "inferred": 23
      },
      "candidate_states": {
       "inferred": 2
@@ -1402,25 +1403,6 @@
      "source": "gnews_vol",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQTUZReHpvT1FYNDVnX25vZVMyNVoxQXp1Y1BJa1R0eGQ5RTd4a0JjVl85M1gtenVlOUhETkptMHBITTEyQ2FoSWpFVllRV3gwNGtUekpScUZ6Y0JacVR5S0V2WGdpLUFHMUhwOEhsMzRXdVpueUVONmpiVUswWVJaOE8tZjZTZmduVDJEci1LTQ",
      "title": "Депутаты Вологодской гордумы избрали Ваниева новым главой города",
-     "editorial_status": "duplicate",
-     "new_for_notification": false,
-     "state": "inferred",
-     "publication_date": "2026-12-30",
-     "production_date": "2026-12-30",
-     "production_origin": "source_date",
-     "origins": [
-      {
-       "origin": "aggregator_feed_date",
-       "date": "2026-12-30",
-       "grade": "inferred"
-      }
-     ],
-     "detail": "not_needed"
-    },
-    {
-     "source": "gnews_vol",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nSXg2T3RlZ2lha3VYYmktR3pNLW9XcEZPOUNKeWtIdmNxN2dzcXVwNDNzeEdBTVIyZGdCeWlGaHE2OGxSN0JQdjdNSjZrQWc1UVdGXzdlNXFFcTA",
-     "title": "Руслан Ваниев назначен главой Вологды",
      "editorial_status": "duplicate",
      "new_for_notification": false,
      "state": "inferred",
@@ -1589,25 +1571,6 @@
      "detail": "not_needed"
     },
     {
-     "source": "gnews_kar",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNlBnWnJQdjg3Q24tcG0taXhRem1nUk9xMFBvNEl6cUlDdlV0RUFiWElqbGM1cjhINzU5dmlZcDQzRC1xemxtUUdrUmF4OGRJdl9Ga00tbUJVUl9qcnFQWGR0YXNlRnA3X1d5WEd0WFduVG93YTI3QVZiX3d1Mkk0dG91dExlajRsVktvQWtn",
-     "title": "Новые поезда и новый министр: главное за день в Карелии",
-     "editorial_status": "duplicate",
-     "new_for_notification": false,
-     "state": "inferred",
-     "publication_date": "2026-12-30",
-     "production_date": "2026-12-30",
-     "production_origin": "source_date",
-     "origins": [
-      {
-       "origin": "aggregator_feed_date",
-       "date": "2026-12-30",
-       "grade": "inferred"
-      }
-     ],
-     "detail": "not_needed"
-    },
-    {
      "source": "gnews_nov",
      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40aGFNRFl2MGZMYmo2RjhXTUo1bmprSjFva0dIVVp6NDZKZVF2bi1pNVdhU0UycnVoRzRWd1Q1S0xxUlM3T2xDX09oZnotQTF1dmRHb193",
      "title": "Общественную палату Новгородской области вновь возглавила Ольга Виниченко",
@@ -1646,7 +1609,7 @@
      "detail": "not_needed"
     }
    ],
-   "date_disagreements": 509,
+   "date_disagreements": 455,
    "unknown_date_new": 0,
    "unconfirmed_new": 0,
    "listing_parse_errors": 0,
@@ -1679,8 +1642,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 95",
+    "items": 95
    },
    {
     "id": "interfax",
@@ -1689,8 +1652,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 69",
-    "items": 69
+    "status": "rss 71",
+    "items": 71
    },
    {
     "id": "vedomosti",
@@ -1739,8 +1702,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 75",
-    "items": 75
+    "status": "html 76",
+    "items": 76
    },
    {
     "id": "genproc_78",
@@ -1789,8 +1752,8 @@
    },
    {
     "id": "region29",
-    "status": "html 90",
-    "items": 90
+    "status": "html 89",
+    "items": 89
    },
    {
     "id": "news29",
@@ -1809,8 +1772,8 @@
    },
    {
     "id": "newsvo",
-    "status": "rss 51",
-    "items": 51
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "krassever",
@@ -1834,8 +1797,8 @@
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 78",
-    "items": 78
+    "status": "rss 72",
+    "items": 72
    },
    {
     "id": "genproc_39",
@@ -1879,8 +1842,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "error: на странице нет заголовков",
-    "items": 0
+    "status": "html 1",
+    "items": 1
    },
    {
     "id": "genproc_10",
@@ -1889,8 +1852,8 @@
    },
    {
     "id": "pln",
-    "status": "html 92",
-    "items": 92
+    "status": "rss 3",
+    "items": 3
    },
    {
     "id": "informpskov",
@@ -1959,8 +1922,8 @@
    },
    {
     "id": "bport_tg",
-    "status": "telegram 16",
-    "items": 16
+    "status": "telegram 18",
+    "items": 18
    },
    {
     "id": "rusever_tg",
@@ -1979,8 +1942,8 @@
    },
    {
     "id": "online47_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "lentv24_tg",
@@ -1994,8 +1957,8 @@
    },
    {
     "id": "informpskov_tg",
-    "status": "telegram 10",
-    "items": 10
+    "status": "telegram 11",
+    "items": 11
    },
    {
     "id": "komiinform_tg",
@@ -2009,8 +1972,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 13",
-    "items": 13
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "mchs_10_tg",
@@ -2029,8 +1992,8 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 60",
-    "items": 60
+    "status": "rss 61",
+    "items": 61
    },
    {
     "id": "gnews_lo",
@@ -2039,18 +2002,18 @@
    },
    {
     "id": "gnews_arh",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "gnews_vol",
-    "status": "rss 39",
-    "items": 39
+    "status": "rss 38",
+    "items": 38
    },
    {
     "id": "gnews_klg",
-    "status": "rss 59",
-    "items": 59
+    "status": "rss 57",
+    "items": 57
    },
    {
     "id": "gnews_mur",
@@ -2059,23 +2022,23 @@
    },
    {
     "id": "gnews_kar",
-    "status": "rss 22",
-    "items": 22
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_psk",
-    "status": "rss 49",
-    "items": 49
+    "status": "rss 50",
+    "items": 50
    },
    {
     "id": "gnews_komi",
-    "status": "rss 30",
-    "items": 30
+    "status": "rss 28",
+    "items": 28
    },
    {
     "id": "gnews_nov",
-    "status": "rss 24",
-    "items": 24
+    "status": "rss 23",
+    "items": 23
    },
    {
     "id": "rosbalt",
@@ -2091,7 +2054,7 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 12,
+ "sources_failed": 11,
  "failed": [
   {
    "id": "rosguard",
@@ -2127,11 +2090,6 @@
    "id": "genproc_51",
    "name": "Прокуратура Мурманской области",
    "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "stolicaonego",
-   "name": "Столица на Onego",
-   "status": "error: на странице нет заголовков"
   },
   {
    "id": "genproc_10",

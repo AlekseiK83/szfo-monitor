@@ -1,0 +1,217 @@
+{
+  "version": "2027-01-02-source-resilience-v2.3-shadow",
+  "required_editorial_policy": "2027-01-01-editorial-engine-v2.2",
+  "rotation_limit": 8,
+  "candidate_sources": [
+    {
+      "id": "shadow_proc_78",
+      "name": "Прокуратура Санкт-Петербурга (Telegram)",
+      "type": "telegram",
+      "url": "procspb",
+      "region": "Санкт-Петербург",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_78"
+    },
+    {
+      "id": "shadow_proc_47",
+      "name": "Прокуратура Ленинградской области (Telegram)",
+      "type": "telegram",
+      "url": "prok_lenobl",
+      "region": "Ленинградская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_47"
+    },
+    {
+      "id": "shadow_proc_29",
+      "name": "Прокуратура Архангельской области (Telegram)",
+      "type": "telegram",
+      "url": "arhoblprok",
+      "region": "Архангельская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_29"
+    },
+    {
+      "id": "shadow_proc_35",
+      "name": "Прокуратура Вологодской области (Telegram)",
+      "type": "telegram",
+      "url": "prokuratura35",
+      "region": "Вологодская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_35"
+    },
+    {
+      "id": "shadow_proc_39",
+      "name": "Прокуратура Калининградской области (Telegram)",
+      "type": "telegram",
+      "url": "prokuratura39",
+      "region": "Калининградская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_39"
+    },
+    {
+      "id": "shadow_proc_51",
+      "name": "Прокуратура Мурманской области (Telegram)",
+      "type": "telegram",
+      "url": "procmurmansk",
+      "region": "Мурманская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_51"
+    },
+    {
+      "id": "shadow_proc_10",
+      "name": "Прокуратура Республики Карелия (Telegram)",
+      "type": "telegram",
+      "url": "kareliaproc",
+      "region": "Республика Карелия",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_10"
+    },
+    {
+      "id": "shadow_proc_60",
+      "name": "Прокуратура Псковской области (Telegram)",
+      "type": "telegram",
+      "url": "prokuratura_psk",
+      "region": "Псковская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_60"
+    },
+    {
+      "id": "shadow_proc_11",
+      "name": "Прокуратура Республики Коми (Telegram)",
+      "type": "telegram",
+      "url": "komiproc",
+      "region": "Республика Коми",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_11"
+    },
+    {
+      "id": "shadow_proc_53",
+      "name": "Прокуратура Новгородской области (Telegram)",
+      "type": "telegram",
+      "url": "novgorodproc",
+      "region": "Новгородская область",
+      "rank": 1,
+      "role": "fallback",
+      "primary": "genproc_53"
+    },
+    {
+      "id": "shadow_rosguard_szo",
+      "name": "Росгвардия. Северо-Западный округ",
+      "type": "telegram",
+      "url": "rosgvardszo",
+      "region": null,
+      "rank": 1,
+      "role": "fallback",
+      "primary": "rosguard",
+      "region_from_text": true
+    },
+    {
+      "id": "shadow_rosguard_fed",
+      "name": "Росгвардия (Telegram)",
+      "type": "telegram",
+      "url": "rosgvardofficial",
+      "region": null,
+      "rank": 1,
+      "role": "fallback",
+      "primary": "rosguard",
+      "region_from_text": true
+    },
+    {
+      "id": "shadow_klg_gov",
+      "name": "Правительство Калининградской области (Telegram)",
+      "type": "telegram",
+      "url": "government_kgd",
+      "region": "Калининградская область",
+      "rank": 1,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_psk_gov",
+      "name": "Псковская область (официальный канал)",
+      "type": "telegram",
+      "url": "pskov_oblast",
+      "region": "Псковская область",
+      "rank": 1,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_komi_gub",
+      "name": "Глава Республики Коми (Telegram)",
+      "type": "telegram",
+      "url": "goldshtein_komi",
+      "region": "Республика Коми",
+      "rank": 1,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_arh_gov",
+      "name": "Правительство Архангельской области (Telegram)",
+      "type": "telegram",
+      "url": "arkhangelsk_reg",
+      "region": "Архангельская область",
+      "rank": 1,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_mur_gov",
+      "name": "Правительство Мурманской области (Telegram)",
+      "type": "telegram",
+      "url": "pmo51",
+      "region": "Мурманская область",
+      "rank": 1,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_rugrad",
+      "name": "RUGRAD",
+      "type": "rss",
+      "url": "https://rugrad.online/news/rss/",
+      "region": "Калининградская область",
+      "rank": 3,
+      "role": "expansion"
+    },
+    {
+      "id": "shadow_rknews",
+      "name": "Республика (Карелия)",
+      "type": "rss",
+      "url": "https://rknews.ru/feed/",
+      "region": "Республика Карелия",
+      "rank": 3,
+      "role": "expansion",
+      "article_hosts": [
+        "rk.karelia.ru",
+        "rknews.ru"
+      ],
+      "link_alias_pending": true
+    },
+    {
+      "id": "shadow_nao_gov",
+      "name": "Администрация Ненецкого автономного округа",
+      "type": "rss",
+      "url": "https://adm-nao.ru/press/government/rss/",
+      "region": "Архангельская область",
+      "rank": 1,
+      "role": "expansion",
+      "region_from_text": true
+    },
+    {
+      "id": "informpskov_tg",
+      "name": "ПАИ (Telegram)",
+      "type": "telegram",
+      "url": "informpskov",
+      "region": "Псковская область",
+      "rank": 3,
+      "role": "existing_control",
+      "primary": "informpskov"
+    }
+  ]
+}

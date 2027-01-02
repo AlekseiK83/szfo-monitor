@@ -59,7 +59,7 @@ STREAM_DESCRIPTION = (
     "юбилеи организаций · изменения персонала · процессуальные события"
 )
 
-QUALITY_POLICY_VERSION = "2026-12-30-editorial-engine-v2.0.7"
+QUALITY_POLICY_VERSION = "2027-01-01-editorial-engine-v2.2"
 
 KEEP_EVENTS_DAYS = 120       # сколько держать события на странице
 KEEP_SEEN_DAYS = 45          # память дедупликации
@@ -911,6 +911,8 @@ def detect(title, summary, organizations):
     # решение» из аннотации, которая не является новым назначением.
     if direct_dismissal and not APPOINT_VERB.search(title) and not HEAD_VERB.search(title):
         appoint = False
+    if officeholder_activity_only(title):
+        return None
     if not appoint and not leave:
         return None
     # «Врио станет один из замов» — предварительное предположение, а не
@@ -2855,8 +2857,143 @@ def launch_cost_estimate_only(title):
                 or PROJECT_REAL_START.search(head) or _BINDING_PROJECT_CONTRACT.search(head)))
 
 
+# v2.2: a role of the actor is not evidence of a personnel decision.
+# Only finite, current actions in the headline can rescue a mixed headline;
+# a reminder in the article body cannot turn a greeting into an appointment.
+_ROLE_ACTIVITY = re.compile(
+    r"\b(?:поздравил[аи]?|поздравили|поздравля\w*|обратил[аи]?сь|обратился|"
+    r"рассказал[аи]?|заявил[аи]?|сообщил[аи]?|прокомментировал[аи]?|ответил[аи]?|"
+    r"пообещал[аи]?|объяснил[аи]?|поделил[аи]?сь|поделился|выступил[аи]?|"
+    r"встретил[аи]?сь|встретился|посетил[аи]?|пров[её]л[аи]?|"
+    r"открыл[аи]?|запустил[аи]?|вручил[аи]?|наградил[аи]?|обсудил[аи]?)\b", re.I)
+_ROLE_DECISION = re.compile(
+    r"\b(?:назначен[аоы]?|назначил[аи]?|назначили|избран[аоы]?|избрал[аи]?|"
+    r"переизбран[аоы]?|переизбрали|переназначен[аоы]?|возглавил[аи]?|"
+    r"утвержд[её]н[аоы]?|утвердил[аи]?|вступил[аи]?\s+в\s+должност\w*|"
+    r"приступил[аи]?\s+к\s+(?:работе|исполнению\s+обязанностей)|"
+    r"стал[аи]?\s+(?:нов\w*\s+)?(?:главой|директором|руководителем|министром|"
+    r"губернатором|председателем|прокурором|ректором|начальником|заместителем|врио)|"
+    r"продлил[аи]?\s+(?:полномочия|контракт)|"
+    r"покинул[аи]?\s+(?:пост|должност\w*)|уш[её]л\s+в\s+отставку|ушла\s+в\s+отставку|"
+    r"освобожд[её]н[аоы]?\s+от\s+должности)\b", re.I)
+_ROLE_BACKGROUND = re.compile(r"[,—–]\s*(?:котор\w*|ранее|напомним|бывш\w*)\b", re.I)
+_ROLE_COMPOUND_DECISION = re.compile(r"(?:\s+и\s+|[;.!?]\s+)", re.I)
+_ROLE_DECISION_ANNOUNCER = re.compile(r"(?:сообщил[аи]?|заявил[аи]?|рассказал[аи]?|объявил[аи]?|подтвердил[аи]?)", re.I)
+_ROLE_DECISION_COMPLEMENT = re.compile(r"^\s*,?\s*что\s+(.+)", re.I)
+_ROLE_HISTORICAL_CONTEXT = re.compile(
+    r"\b(?:ранее|напомним|в\s+прошл\w*|на\s+прошл\w*|"
+    r"(?:день|недел\w*|месяц\w*|год\w*|лет)\s+назад|"
+    r"ещ[её]\s+в\s+20\d{2}\s+году|был[аи]?\s+назначен\w*)\b", re.I)
+
+
+def officeholder_activity_only(title):
+    head = normalize(title or "")
+    action = _ROLE_ACTIVITY.search(head)
+    if not action or not POSITION.search(head[:action.start()]):
+        return False
+    before = _ROLE_BACKGROUND.split(head[:action.start()], maxsplit=1)[0]
+    if _ROLE_DECISION.search(before) or (BECOME.search(before) and INSTRUMENTAL.search(before)):
+        return False
+    # After the activity, only an independent coordinated staff action
+    # (not "рассказал, что ранее назначен") counts.
+    after = head[action.end():]
+    if _ROLE_DECISION_ANNOUNCER.fullmatch(action.group(0)):
+        complement = _ROLE_DECISION_COMPLEMENT.match(after)
+        if complement:
+            claim = complement[1]
+            if (_ROLE_DECISION.search(claim) and POSITION.search(claim)
+                    and not _ROLE_HISTORICAL_CONTEXT.search(claim)
+                    and not UNCERTAIN.search(claim)):
+                return False
+    for split in _ROLE_COMPOUND_DECISION.finditer(after):
+        rest = after[split.end():].lstrip()
+        if _ROLE_DECISION.match(rest):
+            return False
+    return True
+
+
+# Leisure and entertainment distinctions do not imply a professional or
+# institutional status change. Keep professional competitions and state
+# honors, even where the person is a theatre employee or local resident.
+_LEISURE_CONTEST_ROLE = re.compile(
+    r"\b(?:снегуроч\w*|дед\w*\s+мороз\w*|мисс\s+(?:красот\w*|(?:город\w*|росси\w*))|"
+    r"конкурс\w*\s+красот\w*|любител\w*\s+конкурс\w*\s+костюм\w*)\b", re.I)
+_LEISURE_CONTEST_RESULT = re.compile(
+    r"\b(?:лучш\w*|побед\w*|выиграл\w*|приз[её]р\w*|конкурс\w*|титул\w*|"
+    r"корон\w*|чемпион\w*)\b", re.I)
+_FORMAL_PROFESSIONAL_HONOR = re.compile(
+    r"\b(?:государственн\w*\s+наград\w*|орден\w*|медал\w*\s+(?:мин\w*|за\s+заслуг\w*)|"
+    r"(?:заслуженн\w*|народн\w*)\s+(?:артист\w*|работник\w*|врач\w*|учител\w*)|"
+    r"преми\w*\s+(?:президент\w*|правительств\w*|минкультур\w*))\b", re.I)
+
+
+def leisure_contest_only(title, summary=""):
+    head = normalize(title or "")
+    return bool(_LEISURE_CONTEST_ROLE.search(head) and _LEISURE_CONTEST_RESULT.search(head)
+                and not _FORMAL_PROFESSIONAL_HONOR.search(head))
+
+
+# Annual output counters do not announce a discrete commissioning. A named
+# single project or explicitly completed programme/phase remains eligible.
+_PERIOD_RETROSPECT = re.compile(
+    r"\b(?:в\s+20\d{2}\s+году|за\s+20\d{2}\s+год|"
+    r"(?:за|по\s+итогам)\s+(?:минувш\w*|прошедш\w*|прошл\w*|уходящ\w*|эт\w*|текущ\w*)?\s*"
+    r"(?:год\w*|квартал\w*|полугоди\w*|месяц\w*)|"
+    r"с\s+начала\s+год\w*|по\s+итогам\s+\d+\s+месяц\w*)\b", re.I)
+_LAUNCH_COUNTER = re.compile(
+    r"\b(?:[2-9]|[1-9]\d+|дв[аеух]|три|тр[её]х|четыре|пять|шесть|семь|восемь|девять|"
+    r"десять|несколько|десятк\w*|сотн\w*)\s+(?:[а-яё-]+\s+){0,4}?"
+    r"(?:станци[йяию]|объект\w*|предприяти\w*|завод\w*|школ\w*|"
+    r"производств\w*|мост\w*|дом\w*|лини[йяию]|комплекс\w*)\b", re.I)
+_COMPLETED_PROGRAMME = re.compile(
+    r"\b(?:завершил\w*|заверш[её]н\w*|закончил\w*|реализован\w*|"
+    r"выполнил\w*|выполнен\w*)\s+(?:[а-яё-]+\s+){0,4}?"
+    r"(?:программ\w*|проект\w*|этап\w*|модернизаци\w*|реконструкци\w*)\b|"
+    r"\b(?:программ\w*|проект\w*|этап\w*|модернизаци\w*|реконструкци\w*)"
+    r"\s+(?:[а-яё-]+\s+){0,3}?(?:заверш[её]н\w*|реализован\w*)\b", re.I)
+_IMMEDIATE_LAUNCH = re.compile(r"\b(?:сегодня|вчера|только\s+что|на\s+этой\s+неделе)\b", re.I)
+
+
+def retrospective_launch_total(title, summary=""):
+    head = normalize(title or "")
+    # An independently reported new commissioning is not erased by a
+    # trailing yearly statistic ("запустили завод — за год открыто 11").
+    clauses = re.split(r"\s+[—–-]\s+|[;.!?]\s+", head)
+    if len(clauses) > 1 and any((ACTUAL_LAUNCH_HEADLINE.search(c) or PROJECT_REAL_START.search(c))
+                              and not _PERIOD_RETROSPECT.search(c) and not _LAUNCH_COUNTER.search(c)
+                              for c in clauses):
+        return False
+    return bool(_PERIOD_RETROSPECT.search(head) and _LAUNCH_COUNTER.search(head)
+                and not _COMPLETED_PROGRAMME.search(head)
+                and not _IMMEDIATE_LAUNCH.search(head))
+
+
+# Descriptive money-flow rankings are not a change of legal or institutional
+# status. Keep formal prizes, programme performance and professional rankings.
+_ECONOMIC_OBSERVATION = re.compile(
+    r"\b(?:по\s+(?:объ[её]м\w*\s+)?(?:взнос\w*|"
+    r"сумм\w*\s+(?:налог\w*|вклад\w*|взнос\w*)|"
+    r"объ[её]м\w*\s+(?:вклад\w*|сбережени\w*|налог\w*))|"
+    r"рейтинг\w*\s+(?:крупнейш\w*|крупн\w*)\s+налогоплательщик\w*)\b", re.I)
+
+
+def observational_economic_status(title, summary=""):
+    head = normalize(title or "")
+    return bool(_STATUS_RANK_SIGNAL.search(head)
+                and _ECONOMIC_OBSERVATION.search(head + " " + first_sentence(summary or "", limit=400))
+                and not _STATUS_FORMAL_PRIZE.search(head))
+
+
 def milestone_scope_rejection(title, summary, kind):
     """One scoped decision for collection/rebuild/audit and digest defense."""
+    if kind in ("appointment", "leave") and officeholder_activity_only(title):
+        return "officeholder_activity_not_new_personnel_decision"
+    if kind in ("status", "award", "title") and leisure_contest_only(title, summary):
+        return "leisure_contest_not_significant_honor"
+    if kind == "launch" and retrospective_launch_total(title, summary):
+        return "retrospective_launch_total_not_new_milestone"
+    if kind == "status" and observational_economic_status(title, summary):
+        return "descriptive_money_flow_ranking_not_status_change"
     if kind in ("status", "launch") and technical_decommission_permission(title):
         return "technical_decommission_permission_not_realized_milestone"
     if kind == "launch" and routine_residential_launch(title, summary):
@@ -3870,7 +4007,9 @@ _ROUNDUP_RECAP_HEADING = re.compile(
 _ROUNDUP_TRAILING_LABEL = re.compile(
     r"(?:^|[:—–|])\s*(?:главное\s+за\s+|" + _ROUNDUP_ADJ +
     _ROUNDUP_ITEMS + r"\s+(?:за\s+)?)" + _ROUNDUP_RECENT +
-    _ROUNDUP_PERIOD + r"\s*[.!?…]*$", re.I)
+    _ROUNDUP_PERIOD +
+    r"(?:(?:\s+(?:в|на|по)\s+(?:[А-ЯЁа-яё-]+\s*){1,5})|"
+    r"(?:\s*,?\s+\d{1,2}\s+[а-яё]+(?:\s+20\d{2})?)){0,2}\s*[.!?…]*$", re.I)
 # An implicit retrospective like "На минувшей неделе ... состоялись сразу
 # два международных события." is a collection, even without a digest label.
 # A count of specific objects/actions ("открыли два завода", "назначили двух
@@ -3907,6 +4046,22 @@ def multi_story_roundup(title, summary=""):
     return False
 
 
+_RUBRIC_TAG = r"#(?:РаботаНаРезультат|Новости(?:Дня|Недели)?|Итоги(?:Дня|Недели|Года)?|Официально|Общество|Промышленность)"
+_SERVICE_HASHTAG_PREFIX = re.compile(r"^\s*(?:" + _RUBRIC_TAG + r"\b\s*[:—–-]?\s+)+", re.I)
+_SERVICE_HASHTAG_SUFFIX = re.compile(r"(?:\s+" + _RUBRIC_TAG + r"\b)+\s*$", re.I)
+_SEMANTIC_HASHTAG = re.compile(r"(?<![\w#])#([\w-]+)")
+
+
+def strip_service_hashtags(text):
+    # Remove explicit editorial rubrics only. A tagged company, person or
+    # locality may be the sole subject/region anchor; keep the actual words.
+    original = (text or "").strip()
+    clean = _SERVICE_HASHTAG_PREFIX.sub("", original)
+    clean = _SERVICE_HASHTAG_SUFFIX.sub("", clean).strip()
+    clean = _SEMANTIC_HASHTAG.sub(lambda m: m[1].replace("_", " "), clean)
+    return clean[:1].upper() + clean[1:] if clean and clean != original else clean
+
+
 def normalized_card_text(title, summary, source_id="", is_telegram=False, archived=False):
     """One preparation contract before detecting, deduplicating and persisting.
 
@@ -3930,6 +4085,8 @@ def normalized_card_text(title, summary, source_id="", is_telegram=False, archiv
                     or _TELEGRAM_INCOMPLETE_CLAUSE.search(title)):
                 title = rebuilt
         title = telegram_implicit_lead(title)
+        title = strip_service_hashtags(title)
+        raw_summary = strip_service_hashtags(raw_summary)
     if not is_telegram and len(title) >= 55 and clean_news_text(raw_summary).startswith(clean_news_text(title)[:45]):
         repaired = telegram_implicit_lead(title)
         if repaired != title:
@@ -3999,7 +4156,10 @@ def parse_date(s):
         pass
     m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s)
     if m:
-        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
     return None
 
 
@@ -6050,7 +6210,7 @@ def discarded_false_positive_keys(events):
             for key in event_keys(ev)}
 
 
-def run(today=None, verbose=True, *, date_audit_fetch=None):
+def run(today=None, verbose=True, *, date_audit_fetch=None, enforce_dates=True):
     cfg = ensure_university_source(load_json(SOURCES_FILE, {"sources": [], "organizations": {}}))
     organizations = cfg.get("organizations", {})
     feeds_cache = load_json(FEEDS_CACHE, {})
@@ -6097,8 +6257,28 @@ def run(today=None, verbose=True, *, date_audit_fetch=None):
     trace_for_candidate = {}
     diagnostics = {"quality_policy": QUALITY_POLICY_VERSION, "items_received": 0, "items_fresh": 0, "detected": 0, "relevance_accepted": 0, "relevance_rejected": 0, "region_rejected": 0, "candidates": 0, "rejection_reasons": {}, "rejected_examples": [], "not_detected": 0, "duplicates": 0}
     trace = Trace(today.isoformat())
-    date_audit = DateAudit(today, FRESH_DAYS, fetch=date_audit_fetch)
+    date_audit = DateAudit(today, FRESH_DAYS, fetch=date_audit_fetch, enforce=enforce_dates)
     date_audit_errors = []
+    diagnostics["date_deferred"] = 0
+    diagnostics["date_stale_candidates"] = 0
+
+    def audited_date(idx, current, *, detail=False):
+        try:
+            return date_audit.choose(idx, current, allow_detail=detail)
+        except Exception as exc:
+            if len(date_audit_errors) < 10:
+                date_audit_errors.append({"stage": "date_preflight", "source": trace.records[idx]["source"],
+                                          "error": type(exc).__name__})
+            # Keep the established behavior if date evidence is unavailable.
+            return current, False
+
+    def defer_future(idx):
+        trace.update(idx, "relevance_rejected", "confirmed_future_publication_date")
+        diagnostics["relevance_rejected"] += 1
+        diagnostics["date_deferred"] += 1
+        key = "confirmed_future_publication_date"
+        diagnostics["rejection_reasons"][key] = diagnostics["rejection_reasons"].get(key, 0) + 1
+
     for src in cfg["sources"]:
         if not src.get("enabled", True):
             continue
@@ -6142,6 +6322,10 @@ def run(today=None, verbose=True, *, date_audit_fetch=None):
             except Exception as exc:
                 if len(date_audit_errors) < 10:
                     date_audit_errors.append({"stage": "observe", "source": src["id"], "error": type(exc).__name__})
+            d, deferred = audited_date(trace_index, d)
+            if deferred:
+                defer_future(trace_index)
+                continue
             if d and d < fresh_from:
                 trace.update(trace_index, "old", "outside_freshness_window")
                 continue
@@ -6176,6 +6360,28 @@ def run(today=None, verbose=True, *, date_audit_fetch=None):
             trace.update(trace_index, "candidate")
             diagnostics["candidates"] += 1
 
+    # Fetch detail only after editorial classification (not the entire feed),
+    # before any fingerprints/deduplication. Likely new URLs first; the same
+    # cache, per-source and global budget are shared with final diagnostics.
+    if enforce_dates:
+        archived_urls = {canonical_url(e.get("link", "")) for e in events}
+        candidates.sort(key=lambda e: (canonical_url(e["link"]) in archived_urls, priority(e)))
+        accepted = []
+        for ev in candidates:
+            idx = trace_for_candidate[id(ev)]
+            effective, deferred = audited_date(idx, date.fromisoformat(ev["date"]), detail=True)
+            if deferred:
+                defer_future(idx)
+                continue
+            if effective and effective < fresh_from:
+                diagnostics["date_stale_candidates"] += 1
+                trace.update(idx, "old", "confirmed_publication_outside_freshness_window")
+                continue
+            if effective:
+                ev["date"] = effective.isoformat()
+            accepted.append(ev)
+        candidates = accepted
+        diagnostics["candidates"] = len(candidates)
     # одно событие — одна запись: сначала самый авторитетный источник, остальные склеиваются
     candidates.sort(key=priority)
     new_events = []
@@ -6266,8 +6472,8 @@ def run(today=None, verbose=True, *, date_audit_fetch=None):
     save_json(EVENTS_FILE, events)
     save_json(SEEN_FILE, seen)
     save_json(FEEDS_CACHE, feeds_cache)
-    # Diagnostic-only comparison after all editorial decisions have been
-    # made. Fail-open for the existing stream; an audit failure is explicit.
+    # Complete the report using the same evidence and detail-request cache.
+    # Fail-open on diagnostic errors; all active decisions were made above.
     try:
         audit_report = date_audit.finalize(
             trace.records, candidates={trace_for_candidate[id(e)]: e for e in candidates},
@@ -6276,13 +6482,14 @@ def run(today=None, verbose=True, *, date_audit_fetch=None):
         audit_report["errors"] = date_audit_errors
         audit_report["status"] = "degraded" if date_audit_errors or audit_report["items"] != len(trace.records) or audit_report["listing_parse_errors"] else "ok"
     except Exception as exc:
-        audit_report = {"version": DATE_AUDIT_VERSION, "mode": "shadow", "status": "degraded",
+        audit_report = {"version": DATE_AUDIT_VERSION, "mode": "conservative" if enforce_dates else "shadow", "status": "degraded",
                         "errors": date_audit_errors + [{"stage": "finalize", "error": type(exc).__name__}]}
     diagnostics["date_audit"] = audit_report
     if verbose:
         print(f"DATE_AUDIT: {DATE_AUDIT_VERSION}; status={audit_report['status']}; "
               f"items={audit_report.get('items', 0)}; new_unknown={audit_report.get('unknown_date_new', 0)}; "
-              f"detail_attempts={audit_report.get('detail_attempts', 0)}")
+              f"detail_attempts={audit_report.get('detail_attempts', 0)}; "
+              f"date_actions={audit_report.get('date_actions', {})}; stale_candidates={diagnostics['date_stale_candidates']}")
     trace.write()
     errors = [s for s in statuses if s[2].startswith("error")]
     diagnostics["new_events"] = len(fresh_new)

@@ -1,8 +1,8 @@
-"""Non-enforcing publication-date audit for the significant-events stream.
+"""Publication-date evidence and conservative application for significant events.
 
-No editorial decisions or archived event dates are changed here. Date hints are
-attached to input items only; audit output is written to existing diagnostics.
-A retrieved timestamp is evidence from a source, not proof of an event date.
+Only explicit, non-conflicting publication metadata can modify a live
+candidate's date. Weak hints stay diagnostic. No archived events are changed
+here; publication date is evidence from a source, not the event occurrence.
 """
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -14,7 +14,7 @@ import re
 import time
 from urllib.parse import urljoin, urlsplit
 
-VERSION = "2026-12-30-date-audit-v2.1-shadow"
+VERSION = "2027-01-01-date-integrity-v2.2"
 MAX_DETAIL_REQUESTS = 8
 MAX_PER_SOURCE = 2
 DETAIL_BUDGET_SECONDS = 35
@@ -443,14 +443,19 @@ def fetch_article_page(url, source_url, deadline):
 
 
 class DateAudit:
-    """Collect evidence and create a shadow report without touching event objects."""
-    def __init__(self, observed_on, fresh_days, fetch=None):
+    """Collect evidence, optionally apply verified dates, report all decisions."""
+    def __init__(self, observed_on, fresh_days, fetch=None, *, enforce=False):
         self.today = observed_on
         self.cutoff = observed_on - timedelta(days=fresh_days)
         self.fetch = fetch
         self.inputs = {}
         self.sources = {}
         self.detail_stats = Counter()
+        self.enforce = enforce
+        self.detail_counts = Counter()
+        self.detail_cache = {}
+        self.resolved_details = {}
+        self.deadline = None
 
     def source(self, src, status):
         self.sources[src["id"]] = (src, status)
@@ -463,7 +468,9 @@ class DateAudit:
                               "feed_date_unspecified" if source_status.startswith("rss") else "source_date_unspecified")
             # An aggregator date is a date of the indexed item, not proof
             # of the date in the originating article.
-            if "news.google.com" in source.get("url", "") and origin != "atom_updated":
+            if ("news.google.com" in source.get("url", "") or
+                    "google news" in source_status.casefold() or
+                    "news.google.com" in (it.get("link") or "")) and origin != "atom_updated":
                 origin = "aggregator_feed_date"
             grade = "updated_only" if origin == "atom_updated" else (
                 "confirmed" if origin in ("rss_pubdate", "atom_published", "telegram_timestamp") else "inferred")
@@ -491,57 +498,103 @@ class DateAudit:
                               "title": it.get("title", ""), "hints": hints,
                               "listing_error": raw.get("_date_audit_listing_error", ""),
                               "production_date": (active_date or self.today).isoformat(),
+                              "effective_date": (active_date or self.today).isoformat(),
+                              "date_action": "legacy",
                               "production_origin": "listing_dateline" if recovered else "source_date" if active_date else "collection_day_fallback"}
 
+    def resolve(self, index, *, allow_detail=False):
+        """Resolve one input; detail requests/cache shared by preflight and report."""
+        if index in self.resolved_details:
+            return self.resolved_details[index]
+        item = self.inputs[index]
+        src, source_status = self.sources[item["source"]]
+        hints = list(item["hints"])
+        state, val, evidence = _evidence(hints, self.today)
+        detail = "not_needed"
+        if allow_detail and source_status.startswith("html ") and state != "confirmed":
+            url, source_url = item["url"], src.get("news_url") or src.get("url", "")
+            identity = _url_identity(url)
+            if not self.fetch:
+                detail = "disabled"
+            elif identity in self.detail_cache:
+                cached = self.detail_cache[identity]
+                if cached[0] == _title_key(item["title"]):
+                    hints.extend(cached[1])
+                    detail = "cached_" + cached[2]
+                else:
+                    detail = "cached_title_mismatch"
+            elif not _allowed_detail(url, source_url):
+                detail = "outside_source"
+            else:
+                if self.deadline is None:
+                    self.deadline = time.monotonic() + DETAIL_BUDGET_SECONDS
+                if (sum(self.detail_counts.values()) >= MAX_DETAIL_REQUESTS
+                        or self.detail_counts[item["source"]] >= MAX_PER_SOURCE
+                        or time.monotonic() >= self.deadline):
+                    detail = "budget_skipped"
+                else:
+                    self.detail_counts[item["source"]] += 1
+                    try:
+                        found, detail = article_hints(self.fetch(url, source_url, self.deadline), url, item["title"])
+                        hints.extend(found)
+                        self.detail_cache[identity] = (_title_key(item["title"]), found, detail)
+                    except Exception as e:
+                        detail = "fetch_failed_" + type(e).__name__
+                        self.detail_cache[identity] = (_title_key(item["title"]), [], detail)
+            state, val, evidence = _evidence(hints, self.today)
+            self.detail_stats[detail] += 1
+        result = (state, val, evidence, detail)
+        if allow_detail:
+            self.resolved_details[index] = result
+        return result
+
+    def choose(self, index, current, *, allow_detail=False):
+        """Return (effective calendar date or legacy value, defer future).
+
+        Do not reinterpret imprecise dates, unknown/updated-only metadata
+        or conflicting sources. A future is deferred only when explicit
+        publication metadata (not a generic future calendar marker) says so.
+        """
+        if not self.enforce:
+            return current, False
+        item = self.inputs[index]
+        state, val, evidence, detail = self.resolve(index, allow_detail=allow_detail)
+        if item["listing_error"]:
+            return current, False
+        if state == "confirmed":
+            effective = date.fromisoformat(val)
+            if effective.isoformat() != item["production_date"]:
+                item["date_action"] = "confirmed_date_applied"
+            elif item["production_origin"] == "collection_day_fallback" and item["date_action"] == "legacy":
+                item["date_action"] = "confirmed_fallback"
+            item["effective_date"] = effective.isoformat()
+            return effective, False
+        # Future rows lose their original trust grade in the evidence table;
+        # restrict deferral to explicit publication origins, not URL/calendar.
+        trusted = {"rss_pubdate", "atom_published", "telegram_timestamp",
+                   "listing_published", "article_meta_published",
+                   "article_jsonld_published", "article_header_published"}
+        if state == "future" and any(r["origin"] in trusted and r["grade"] == "future"
+                                      for r in evidence):
+            item["date_action"] = "confirmed_future_deferred"
+            return current, True
+        return current, False
+
     def finalize(self, records, *, candidates=None, published=None, new_indices=None, duplicate_match=None):
-        # All candidate statuses are based on the unmodified v2.0.7 logic.
         eligible = {"new", "upgraded", "duplicate"}
         if new_indices is None:
             new_indices = {i for i in self.inputs if records[i]["status"] == "new"}
         ordered = sorted(self.inputs, key=lambda i: (0 if i in new_indices else {"upgraded": 1, "duplicate": 2}.get(records[i]["status"], 3), i))
-        counts, detail_cache = Counter(), {}
-        deadline = time.monotonic() + DETAIL_BUDGET_SECONDS
         results = {}
         for i in ordered:
             item = self.inputs[i]
-            src, source_status = self.sources[item["source"]]
-            hints = list(item["hints"])
-            state, val, evidence = _evidence(hints, self.today)
-            detail = "not_needed"
-            if source_status.startswith("html ") and records[i]["status"] in eligible and state != "confirmed":
-                url, source_url = item["url"], src.get("news_url") or src.get("url", "")
-                identity = _url_identity(url)
-                if not self.fetch:
-                    detail = "disabled"
-                elif identity in detail_cache:
-                    # Cache key includes the title: a reused URL can have
-                    # a different event, and identity verification uses title.
-                    cached = detail_cache[identity]
-                    if cached[0] == _title_key(item["title"]):
-                        hints.extend(cached[1])
-                        detail = "cached_" + cached[2]
-                    else:
-                        detail = "cached_title_mismatch"
-                elif not _allowed_detail(url, source_url):
-                    detail = "outside_source"
-                elif sum(counts.values()) >= MAX_DETAIL_REQUESTS or counts[item["source"]] >= MAX_PER_SOURCE or time.monotonic() >= deadline:
-                    detail = "budget_skipped"
-                else:
-                    counts[item["source"]] += 1
-                    try:
-                        found, detail = article_hints(self.fetch(url, source_url, deadline), url, item["title"])
-                        hints.extend(found)
-                        detail_cache[identity] = (_title_key(item["title"]), found, detail)
-                    except Exception as e:
-                        detail = "fetch_failed_" + type(e).__name__
-                        detail_cache[identity] = (_title_key(item["title"]), [], detail)
-                state, val, evidence = _evidence(hints, self.today)
-                self.detail_stats[detail] += 1
+            state, val, evidence, detail = self.resolve(i, allow_detail=records[i]["status"] in eligible)
             old = bool(val and val < self.cutoff.isoformat())
             rec = {"state": state, "publication_date": val,
                    "production_date": item["production_date"],
                    "production_origin": item["production_origin"],
-                   "origins": evidence, "detail": detail}
+                   "origins": evidence, "detail": detail,
+                   "effective_date": item["effective_date"], "date_action": item["date_action"]}
             if val and val != item["production_date"]:
                 rec["date_disagrees"] = True
             if old:
@@ -589,9 +642,12 @@ class DateAudit:
                                  "title": records[i]["title"], "editorial_status": status, "new_for_notification": i in new_indices, **rec})
         examples.sort(key=lambda r: (0 if r["new_for_notification"] else 1,
                                      0 if r.get("older_than_freshness_window") or r.get("possible_repeat_with_corrected_date") else 1))
-        return {"version": VERSION, "mode": "shadow", "observed_on": self.today.isoformat(),
+        return {"version": VERSION, "mode": "conservative" if self.enforce else "shadow", "observed_on": self.today.isoformat(),
                 "items": len(results), "states": dict(total), "sources": per_source,
-                "detail_attempts": sum(counts.values()), "detail_limit": MAX_DETAIL_REQUESTS,
+                "detail_attempts": sum(self.detail_counts.values()), "detail_limit": MAX_DETAIL_REQUESTS,
+                "date_actions": dict(Counter(r["date_action"] for r in results.values())),
+                "confirmed_stale_deferred": sum(r["date_action"] == "confirmed_date_applied"
+                    and records[i]["status"] == "old" for i, r in results.items()),
                 "detail_outcomes": dict(self.detail_stats), "examples": examples[:30],
                 "date_disagreements": sum(p["date_disagreements"] for p in per_source.values()),
                 "unknown_date_new": sum(p["unknown_date_new"] for p in per_source.values()),

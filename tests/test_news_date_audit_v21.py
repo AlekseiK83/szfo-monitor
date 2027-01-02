@@ -1,4 +1,4 @@
-"""v2.1 shadow date audit; production decisions must remain on v2.0.7."""
+"""Original v2.1 shadow contract; explicit non-enforcing mode in v2.2."""
 import json
 import unittest
 from collections import Counter
@@ -195,7 +195,7 @@ class DateAuditV21(unittest.TestCase):
                 if fail_audit:
                     st.enter_context(patch.object(a.DateAudit,"finalize",side_effect=RuntimeError("audit failure")))
                 n.save_json(n.SOURCES_FILE,config); n.save_json(n.EVENTS_FILE,[OFFICIAL])
-                fresh,_=n.run(DAY,verbose=False,date_audit_fetch=fetch)
+                fresh,_=n.run(DAY,verbose=False,date_audit_fetch=fetch,enforce_dates=False)
                 return fresh,n.load_json(n.EVENTS_FILE,[]),n.load_json(n.SEEN_FILE,{}),n.load_json(n.RUN_SUMMARY,{}),n.load_json(n.TRACE_FILE,{})
         disabled=run_case(None)
         shadow=run_case(lambda url,base,deadline:page(url=url,title=TITLE if url==URL else new_title,
@@ -213,7 +213,8 @@ class DateAuditV21(unittest.TestCase):
         self.assertEqual(failed[3]["diagnostics"]["date_audit"]["status"],"degraded")
         # Audit fields do not leak into event storage or notification payload.
         self.assertTrue(all("date_audit" not in e for e in shadow[1]))
-        self.assertEqual(shadow[3]["diagnostics"]["quality_policy"],"2026-12-30-editorial-engine-v2.0.7")
+        self.assertEqual(shadow[3]["diagnostics"]["quality_policy"],n.QUALITY_POLICY_VERSION)
+        self.assertEqual(shadow[3]["diagnostics"]["date_audit"]["mode"],"shadow")
 
     def test_encoding_and_budget(self):
         text='<meta http-equiv="Content-Type" content="text/html; charset=windows-1251">Новости'

@@ -2,28 +2,32 @@
  "date": "2027-01-02",
  "new": [],
  "diagnostics": {
-  "quality_policy": "2026-12-30-editorial-engine-v2.0.7",
-  "items_received": 2597,
-  "items_fresh": 2207,
-  "detected": 27,
-  "relevance_accepted": 13,
-  "relevance_rejected": 29,
+  "quality_policy": "2027-01-01-editorial-engine-v2.2",
+  "items_received": 2672,
+  "items_fresh": 2307,
+  "detected": 26,
+  "relevance_accepted": 10,
+  "relevance_rejected": 33,
   "region_rejected": 0,
-  "candidates": 13,
+  "candidates": 10,
   "rejection_reasons": {
-   "multi_story_roundup": 5,
-   "missing_regional_event_anchor": 4,
+   "foreign_event_geography_overrides_org_dictionary": 7,
+   "missing_regional_event_anchor": 3,
    "seasonal_fireworks_not_significant_project": 8,
-   "foreign_event_geography_overrides_org_dictionary": 6,
+   "incident_investigation_without_leader_target": 1,
    "technical_decommission_permission_not_realized_milestone": 1,
+   "descriptive_money_flow_ranking_not_status_change": 1,
    "launch_regulation_not_commissioning": 1,
+   "leisure_contest_not_significant_honor": 1,
+   "multi_story_roundup": 3,
+   "invalid_article_url": 3,
    "foreign_personnel_destination": 3,
    "regional_head_presentation_not_new_decision": 1
   },
   "rejected_examples": [
    {
-    "reason": "multi_story_roundup",
-    "title": "Новый носитель в РФ, старые проблемы на Украине. 2026 год в СНГ",
+    "reason": "foreign_event_geography_overrides_org_dictionary",
+    "title": "Бывший министр науки Ирана погиб вместе с семьей при ударах США и Израиля",
     "source": "ТАСС"
    },
    {
@@ -37,6 +41,11 @@
     "source": "АБН24"
    },
    {
+    "reason": "incident_investigation_without_leader_target",
+    "title": "В Волгоградской области возбуждено уголовное дело по факту гибели восьми человек при пожаре",
+    "source": "СК России (Telegram)"
+   },
+   {
     "reason": "foreign_event_geography_overrides_org_dictionary",
     "title": "Александр Беглов выразил соболезнования губернатору Курской области Александру Хинштейну в связи с гибелью жителей после атаки на Льгов",
     "source": "Смольный (Telegram)"
@@ -44,6 +53,11 @@
    {
     "reason": "technical_decommission_permission_not_realized_milestone",
     "title": "ЛАЭС получила лицензию на вывод из эксплуатации второго энергоблока",
+    "source": "Деловой Петербург"
+   },
+   {
+    "reason": "descriptive_money_flow_ranking_not_status_change",
+    "title": "Петербург вошёл в тройку лидеров по взносам в программу долгосрочных сбережений",
     "source": "Деловой Петербург"
    },
    {
@@ -57,13 +71,13 @@
     "source": "29.ru"
    },
    {
-    "reason": "multi_story_roundup",
-    "title": "Картина недели Магистранты САФУ представили проекты по развитию экспорта и международного сотрудничества",
-    "source": "Регион 29"
+    "reason": "leisure_contest_not_significant_honor",
+    "title": "«Я волшебная на всю голову»: жительница Северодвинска в третий раз стала лучшей Снегурочкой России",
+    "source": "29.ru"
    },
    {
     "reason": "multi_story_roundup",
-    "title": "Картина недели Интеллектуальная собственность: от проверки до регистрации",
+    "title": "Картина недели Магистранты САФУ представили проекты по развитию экспорта и международного сотрудничества",
     "source": "Регион 29"
    },
    {
@@ -85,29 +99,21 @@
     "reason": "seasonal_fireworks_not_significant_project",
     "title": "Мурманские спасатели напомнили, как безопасно запускать фейерверки в Новый год",
     "source": "Б-порт"
-   },
-   {
-    "reason": "seasonal_fireworks_not_significant_project",
-    "title": "Мурманские спасатели напомнили, как безопасно запускать фейерверки в Новый год",
-    "source": "Б-порт (Telegram)"
-   },
-   {
-    "reason": "multi_story_roundup",
-    "title": "Дайджест актуальных новостей",
-    "source": "Б-порт (Telegram)"
    }
   ],
-  "not_detected": 2165,
-  "duplicates": 13,
+  "not_detected": 2267,
+  "duplicates": 10,
+  "date_deferred": 0,
+  "date_stale_candidates": 0,
   "date_audit": {
-   "version": "2026-12-30-date-audit-v2.1-shadow",
-   "mode": "shadow",
+   "version": "2027-01-01-date-integrity-v2.2",
+   "mode": "conservative",
    "observed_on": "2027-01-02",
-   "items": 2597,
+   "items": 2672,
    "states": {
-    "confirmed": 1474,
-    "inferred": 897,
-    "missing": 221,
+    "inferred": 875,
+    "confirmed": 1485,
+    "missing": 307,
     "future": 5
    },
    "sources": {
@@ -168,10 +174,10 @@
      "listing_parse_errors": 0
     },
     "ria": {
-     "status": "rss 95",
-     "items": 95,
+     "status": "rss 98",
+     "items": 98,
      "states": {
-      "confirmed": 95
+      "confirmed": 98
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -196,10 +202,10 @@
      "listing_parse_errors": 0
     },
     "kommersant_spb": {
-     "status": "rss 7",
-     "items": 7,
+     "status": "rss 9",
+     "items": 9,
      "states": {
-      "confirmed": 7
+      "confirmed": 9
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -238,10 +244,10 @@
      "listing_parse_errors": 0
     },
     "sledcom_tg": {
-     "status": "telegram 18",
-     "items": 18,
+     "status": "telegram 16",
+     "items": 16,
      "states": {
-      "confirmed": 18
+      "confirmed": 16
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -325,9 +331,7 @@
      "states": {
       "confirmed": 100
      },
-     "candidate_states": {
-      "confirmed": 1
-     },
+     "candidate_states": {},
      "date_disagreements": 0,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
@@ -336,14 +340,14 @@
      "listing_parse_errors": 0
     },
     "spbdnevnik": {
-     "status": "html 74",
-     "items": 74,
+     "status": "html 71",
+     "items": 71,
      "states": {
-      "inferred": 67,
+      "inferred": 64,
       "missing": 7
      },
      "candidate_states": {},
-     "date_disagreements": 60,
+     "date_disagreements": 45,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -370,7 +374,7 @@
       "inferred": 10
      },
      "candidate_states": {},
-     "date_disagreements": 10,
+     "date_disagreements": 9,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -407,14 +411,14 @@
      "listing_parse_errors": 0
     },
     "47news": {
-     "status": "html 118",
-     "items": 118,
+     "status": "html 117",
+     "items": 117,
      "states": {
-      "inferred": 107,
-      "missing": 11
+      "missing": 20,
+      "inferred": 97
      },
      "candidate_states": {},
-     "date_disagreements": 107,
+     "date_disagreements": 97,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -430,7 +434,7 @@
       "missing": 1
      },
      "candidate_states": {},
-     "date_disagreements": 28,
+     "date_disagreements": 23,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -450,10 +454,10 @@
      "listing_parse_errors": 0
     },
     "arh_gub_tg": {
-     "status": "telegram 11",
-     "items": 11,
+     "status": "telegram 12",
+     "items": 12,
      "states": {
-      "confirmed": 11
+      "confirmed": 12
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -469,9 +473,7 @@
      "states": {
       "confirmed": 100
      },
-     "candidate_states": {
-      "confirmed": 1
-     },
+     "candidate_states": {},
      "date_disagreements": 0,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
@@ -480,14 +482,14 @@
      "listing_parse_errors": 0
     },
     "region29": {
-     "status": "html 80",
-     "items": 80,
+     "status": "html 77",
+     "items": 77,
      "states": {
       "missing": 2,
-      "inferred": 78
+      "inferred": 75
      },
      "candidate_states": {},
-     "date_disagreements": 77,
+     "date_disagreements": 71,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -495,11 +497,11 @@
      "listing_parse_errors": 0
     },
     "news29": {
-     "status": "html 25",
-     "items": 25,
+     "status": "html 26",
+     "items": 26,
      "states": {
       "inferred": 23,
-      "missing": 2
+      "missing": 3
      },
      "candidate_states": {},
      "date_disagreements": 23,
@@ -522,10 +524,10 @@
      "listing_parse_errors": 0
     },
     "vol_gub_tg": {
-     "status": "telegram 12",
-     "items": 12,
+     "status": "telegram 14",
+     "items": 14,
      "states": {
-      "confirmed": 12
+      "confirmed": 14
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -593,14 +595,14 @@
      "listing_parse_errors": 0
     },
     "klops": {
-     "status": "html 30",
-     "items": 30,
+     "status": "html 28",
+     "items": 28,
      "states": {
       "missing": 4,
-      "inferred": 26
+      "inferred": 24
      },
      "candidate_states": {},
-     "date_disagreements": 24,
+     "date_disagreements": 17,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -608,10 +610,10 @@
      "listing_parse_errors": 0
     },
     "newkaliningrad": {
-     "status": "rss 45",
-     "items": 45,
+     "status": "rss 39",
+     "items": 39,
      "states": {
-      "confirmed": 45
+      "confirmed": 39
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -684,9 +686,7 @@
      "states": {
       "confirmed": 30
      },
-     "candidate_states": {
-      "confirmed": 1
-     },
+     "candidate_states": {},
      "date_disagreements": 0,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
@@ -735,10 +735,10 @@
      "listing_parse_errors": 0
     },
     "stolicaonego": {
-     "status": "html 3",
-     "items": 3,
+     "status": "html 8",
+     "items": 8,
      "states": {
-      "missing": 3
+      "missing": 8
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -761,10 +761,10 @@
      "listing_parse_errors": 0
     },
     "pln": {
-     "status": "rss 4",
-     "items": 4,
+     "status": "rss 11",
+     "items": 11,
      "states": {
-      "confirmed": 4
+      "confirmed": 11
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -867,11 +867,14 @@
      "listing_parse_errors": 0
     },
     "nov_gov": {
-     "status": "error: ConnectionError",
-     "items": 0,
-     "states": {},
+     "status": "html 79",
+     "items": 79,
+     "states": {
+      "missing": 71,
+      "inferred": 8
+     },
      "candidate_states": {},
-     "date_disagreements": 0,
+     "date_disagreements": 8,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -900,7 +903,7 @@
       "missing": 1
      },
      "candidate_states": {},
-     "date_disagreements": 39,
+     "date_disagreements": 37,
      "unknown_date_new": 0,
      "unconfirmed_new": 0,
      "old_new": 0,
@@ -936,10 +939,10 @@
      "listing_parse_errors": 0
     },
     "fontanka_tg": {
-     "status": "telegram 7",
-     "items": 7,
+     "status": "telegram 9",
+     "items": 9,
      "states": {
-      "confirmed": 7
+      "confirmed": 9
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -950,10 +953,10 @@
      "listing_parse_errors": 0
     },
     "bport_tg": {
-     "status": "telegram 20",
-     "items": 20,
+     "status": "telegram 19",
+     "items": 19,
      "states": {
-      "confirmed": 20
+      "confirmed": 19
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -964,10 +967,10 @@
      "listing_parse_errors": 0
     },
     "rusever_tg": {
-     "status": "telegram 15",
-     "items": 15,
+     "status": "telegram 16",
+     "items": 16,
      "states": {
-      "confirmed": 15
+      "confirmed": 16
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1092,10 +1095,10 @@
      "listing_parse_errors": 0
     },
     "vol_gov2_tg": {
-     "status": "telegram 8",
-     "items": 8,
+     "status": "telegram 10",
+     "items": 10,
      "states": {
-      "confirmed": 8
+      "confirmed": 10
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1148,10 +1151,10 @@
      "listing_parse_errors": 0
     },
     "gnews_spb": {
-     "status": "rss 58",
-     "items": 58,
+     "status": "rss 60",
+     "items": 60,
      "states": {
-      "inferred": 58
+      "inferred": 60
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1162,10 +1165,10 @@
      "listing_parse_errors": 0
     },
     "gnews_lo": {
-     "status": "rss 25",
-     "items": 25,
+     "status": "rss 24",
+     "items": 24,
      "states": {
-      "inferred": 25
+      "inferred": 24
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1176,10 +1179,10 @@
      "listing_parse_errors": 0
     },
     "gnews_arh": {
-     "status": "rss 19",
-     "items": 19,
+     "status": "rss 21",
+     "items": 21,
      "states": {
-      "inferred": 19
+      "inferred": 21
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1190,10 +1193,10 @@
      "listing_parse_errors": 0
     },
     "gnews_vol": {
-     "status": "rss 32",
-     "items": 32,
+     "status": "rss 31",
+     "items": 31,
      "states": {
-      "inferred": 32
+      "inferred": 31
      },
      "candidate_states": {
       "inferred": 4
@@ -1222,10 +1225,10 @@
      "listing_parse_errors": 0
     },
     "gnews_mur": {
-     "status": "rss 100",
-     "items": 100,
+     "status": "rss 84",
+     "items": 84,
      "states": {
-      "inferred": 100
+      "inferred": 84
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1252,10 +1255,10 @@
      "listing_parse_errors": 0
     },
     "gnews_psk": {
-     "status": "rss 47",
-     "items": 47,
+     "status": "rss 49",
+     "items": 49,
      "states": {
-      "inferred": 47
+      "inferred": 49
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1266,10 +1269,10 @@
      "listing_parse_errors": 0
     },
     "gnews_komi": {
-     "status": "rss 26",
-     "items": 26,
+     "status": "rss 24",
+     "items": 24,
      "states": {
-      "inferred": 26
+      "inferred": 24
      },
      "candidate_states": {},
      "date_disagreements": 0,
@@ -1280,10 +1283,10 @@
      "listing_parse_errors": 0
     },
     "gnews_nov": {
-     "status": "rss 25",
-     "items": 25,
+     "status": "rss 27",
+     "items": 27,
      "states": {
-      "inferred": 25
+      "inferred": 27
      },
      "candidate_states": {
       "inferred": 1
@@ -1324,6 +1327,11 @@
    },
    "detail_attempts": 1,
    "detail_limit": 8,
+   "date_actions": {
+    "legacy": 2668,
+    "confirmed_fallback": 4
+   },
+   "confirmed_stale_deferred": 0,
    "detail_outcomes": {
     "article_identity_mismatch": 1
    },
@@ -1346,6 +1354,8 @@
       }
      ],
      "detail": "article_identity_mismatch",
+     "effective_date": "2027-01-02",
+     "date_action": "legacy",
      "date_disagrees": true
     },
     {
@@ -1365,7 +1375,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_vol",
@@ -1384,7 +1396,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_vol",
@@ -1403,7 +1417,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_vol",
@@ -1422,7 +1438,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_klg",
@@ -1441,7 +1459,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-29",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_kar",
@@ -1460,7 +1480,9 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     },
     {
      "source": "gnews_nov",
@@ -1479,10 +1501,12 @@
        "grade": "inferred"
       }
      ],
-     "detail": "not_needed"
+     "detail": "not_needed",
+     "effective_date": "2026-12-30",
+     "date_action": "legacy"
     }
    ],
-   "date_disagreements": 454,
+   "date_disagreements": 416,
    "unknown_date_new": 0,
    "unconfirmed_new": 0,
    "listing_parse_errors": 0,
@@ -1515,8 +1539,8 @@
    },
    {
     "id": "ria",
-    "status": "rss 95",
-    "items": 95
+    "status": "rss 98",
+    "items": 98
    },
    {
     "id": "interfax",
@@ -1525,8 +1549,8 @@
    },
    {
     "id": "kommersant_spb",
-    "status": "rss 7",
-    "items": 7
+    "status": "rss 9",
+    "items": 9
    },
    {
     "id": "vedomosti",
@@ -1540,8 +1564,8 @@
    },
    {
     "id": "sledcom_tg",
-    "status": "telegram 18",
-    "items": 18
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "genproc_tg",
@@ -1575,8 +1599,8 @@
    },
    {
     "id": "spbdnevnik",
-    "status": "html 74",
-    "items": 74
+    "status": "html 71",
+    "items": 71
    },
    {
     "id": "genproc_78",
@@ -1600,8 +1624,8 @@
    },
    {
     "id": "47news",
-    "status": "html 118",
-    "items": 118
+    "status": "html 117",
+    "items": 117
    },
    {
     "id": "online47",
@@ -1615,8 +1639,8 @@
    },
    {
     "id": "arh_gub_tg",
-    "status": "telegram 11",
-    "items": 11
+    "status": "telegram 12",
+    "items": 12
    },
    {
     "id": "29ru",
@@ -1625,13 +1649,13 @@
    },
    {
     "id": "region29",
-    "status": "html 80",
-    "items": 80
+    "status": "html 77",
+    "items": 77
    },
    {
     "id": "news29",
-    "status": "html 25",
-    "items": 25
+    "status": "html 26",
+    "items": 26
    },
    {
     "id": "genproc_29",
@@ -1640,8 +1664,8 @@
    },
    {
     "id": "vol_gub_tg",
-    "status": "telegram 12",
-    "items": 12
+    "status": "telegram 14",
+    "items": 14
    },
    {
     "id": "newsvo",
@@ -1665,13 +1689,13 @@
    },
    {
     "id": "klops",
-    "status": "html 30",
-    "items": 30
+    "status": "html 28",
+    "items": 28
    },
    {
     "id": "newkaliningrad",
-    "status": "rss 45",
-    "items": 45
+    "status": "rss 39",
+    "items": 39
    },
    {
     "id": "genproc_39",
@@ -1715,8 +1739,8 @@
    },
    {
     "id": "stolicaonego",
-    "status": "html 3",
-    "items": 3
+    "status": "html 8",
+    "items": 8
    },
    {
     "id": "genproc_10",
@@ -1725,8 +1749,8 @@
    },
    {
     "id": "pln",
-    "status": "rss 4",
-    "items": 4
+    "status": "rss 11",
+    "items": 11
    },
    {
     "id": "informpskov",
@@ -1765,8 +1789,8 @@
    },
    {
     "id": "nov_gov",
-    "status": "error: ConnectionError",
-    "items": 0
+    "status": "html 79",
+    "items": 79
    },
    {
     "id": "nov_official_tg",
@@ -1790,18 +1814,18 @@
    },
    {
     "id": "fontanka_tg",
-    "status": "telegram 7",
-    "items": 7
+    "status": "telegram 9",
+    "items": 9
    },
    {
     "id": "bport_tg",
-    "status": "telegram 20",
-    "items": 20
+    "status": "telegram 19",
+    "items": 19
    },
    {
     "id": "rusever_tg",
-    "status": "telegram 15",
-    "items": 15
+    "status": "telegram 16",
+    "items": 16
    },
    {
     "id": "first_arctic_tg",
@@ -1845,8 +1869,8 @@
    },
    {
     "id": "vol_gov2_tg",
-    "status": "telegram 8",
-    "items": 8
+    "status": "telegram 10",
+    "items": 10
    },
    {
     "id": "mchs_10_tg",
@@ -1865,23 +1889,23 @@
    },
    {
     "id": "gnews_spb",
-    "status": "rss 58",
-    "items": 58
+    "status": "rss 60",
+    "items": 60
    },
    {
     "id": "gnews_lo",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_arh",
-    "status": "rss 19",
-    "items": 19
+    "status": "rss 21",
+    "items": 21
    },
    {
     "id": "gnews_vol",
-    "status": "rss 32",
-    "items": 32
+    "status": "rss 31",
+    "items": 31
    },
    {
     "id": "gnews_klg",
@@ -1890,8 +1914,8 @@
    },
    {
     "id": "gnews_mur",
-    "status": "rss 100",
-    "items": 100
+    "status": "rss 84",
+    "items": 84
    },
    {
     "id": "gnews_kar",
@@ -1900,18 +1924,18 @@
    },
    {
     "id": "gnews_psk",
-    "status": "rss 47",
-    "items": 47
+    "status": "rss 49",
+    "items": 49
    },
    {
     "id": "gnews_komi",
-    "status": "rss 26",
-    "items": 26
+    "status": "rss 24",
+    "items": 24
    },
    {
     "id": "gnews_nov",
-    "status": "rss 25",
-    "items": 25
+    "status": "rss 27",
+    "items": 27
    },
    {
     "id": "rosbalt",
@@ -1927,7 +1951,7 @@
   "trace_file": "data/news/last_run_trace.json"
  },
  "sources_total": 86,
- "sources_failed": 13,
+ "sources_failed": 12,
  "failed": [
   {
    "id": "rosguard",
@@ -1983,11 +2007,6 @@
    "id": "genproc_11",
    "name": "Прокуратура Республики Коми",
    "status": "error: ConnectTimeout"
-  },
-  {
-   "id": "nov_gov",
-   "name": "Правительство Новгородской области",
-   "status": "error: ConnectionError"
   },
   {
    "id": "genproc_53",

@@ -1,0 +1,73 @@
+name: Значимые события СЗФО — теневой аудит источников
+
+on:
+  schedule:
+    # Отдельно от штатного news.yml (его запуск — на 37-й минуте).
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: szfo-source-shadow-v23
+  cancel-in-progress: false
+
+jobs:
+  source-shadow:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Установка зависимостей
+        run: python -m pip install -r requirements.txt
+
+      - name: Тесты теневого модуля
+        run: python -m unittest discover -s tests -p test_news_sources_shadow.py -q
+
+      - name: Восстановление истории наблюдений из предыдущего артефакта
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/szfo-shadow-prior"
+          if previous=$(gh run list --workflow news-source-shadow.yml --branch main --status success --limit 10 --json databaseId --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID)][0].databaseId // empty"); then
+            if [[ "$previous" =~ ^[0-9]+$ ]]; then
+              if ! gh run download "$previous" --name szfo-source-shadow-v23 --dir "$RUNNER_TEMP/szfo-shadow-prior"; then
+                echo "::warning::История недоступна; текущий отчёт будет началом новой серии."
+                rm -f "$RUNNER_TEMP/szfo-shadow-prior/history.json"
+              fi
+            else
+              echo "Предыдущего успешного прогона пока нет."
+            fi
+          else
+            echo "::warning::Не удалось получить список прогонов; история не восстановлена."
+          fi
+
+      - name: Теневой сбор и проверка на временной копии архива
+        shell: bash
+        run: |
+          set -euo pipefail
+          python news_sources_shadow.py --output "$RUNNER_TEMP/szfo-shadow-output" --history "$RUNNER_TEMP/szfo-shadow-prior/history.json"
+          cat "$RUNNER_TEMP/szfo-shadow-output/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Сохранение диагностического артефакта
+        uses: actions/upload-artifact@v4
+        with:
+          name: szfo-source-shadow-v23
+          path: ${{ runner.temp }}/szfo-shadow-output/
+          retention-days: 30
+          if-no-files-found: error
+          overwrite: true
